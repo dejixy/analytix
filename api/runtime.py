@@ -47,6 +47,7 @@ from config import (
     BETS_FILE,
     BETS_ODDS_FILE,
     BETS_SHARP_FILE,
+    NBA_FILE,
 )
 from api.alerts import AlertService
 from api.baskets import Bot
@@ -54,6 +55,7 @@ from api.edges import EdgeService
 from api.watchers import WatcherService
 from api.analyzer import AnalyzerService
 from api.bets import BetsService
+from api.nba import NbaService
 from api.longtail import LongTailRecorder
 from api.news import NewsService
 from api.regime import RegimeService
@@ -143,6 +145,7 @@ class Runtime:
         self.watchers = WatcherService(self, WATCHERS_FILE if mode == "live" else None)   # trade tickets, paper-tracked
         self.bets = BetsService(self, BETS_FILE if mode == "live" else None, BETS_ODDS_FILE if mode == "live" else None,
                                 BETS_SHARP_FILE if mode == "live" else None)
+        self.nba = NbaService(self, NBA_FILE if mode == "live" else None)      # the NBA's own bets page (/nba)
         self.analyzer = AnalyzerService(self, ANALYZER_DUNE_FILE, ANALYZER_SCREEN_LOG if mode == "live" else None,
                                         ANALYZER_HEAT_LOG if mode == "live" else None)   # where money is being made, by category and chain
         self._saved_fp: dict[tuple, tuple] = {}
@@ -219,6 +222,7 @@ class Runtime:
         await self.watchers.start()
         await self.analyzer.start()
         await self.bets.start()
+        await self.nba.start()
         await self.alerts.start()
         await self.positions.start()
         log.info("analytix %s mode started for %s", self.mode, ", ".join(self.coins))
@@ -237,6 +241,7 @@ class Runtime:
         await self.watchers.stop()
         await self.analyzer.stop()
         await self.bets.stop()
+        await self.nba.stop()
         await self.positions.stop()
         await self.alerts.stop()
         for t in self._tasks:

@@ -123,6 +123,34 @@ def _score(c: dict) -> int | None:
     return int(f) if f is not None else None
 
 
+def _num(v) -> float | None:
+    """A line or price as ESPN writes it: -7.5, "+7.5", "o230.5", "u230.5", "PK", "EVEN", "-110"."""
+    s = str(v if v is not None else "").strip().upper().lstrip("OU")
+    if s in ("PK", "PICK"):
+        return 0.0
+    return _f(s.replace("EVEN", "100").replace("+", "")) if s else None
+
+
+def _close(side: dict, key: str):
+    for k in ("close", "current", "open"):
+        v = _d(side.get(k)).get(key)
+        if v is not None:
+            return v
+    return None
+
+
+def _lines(o: dict) -> dict:
+    """The spread (the home side's line) and the total, with their prices, in either of ESPN's shapes; {} without."""
+    ps, tot = _d(o.get("pointSpread")), _d(o.get("total"))
+    out = {"spread": _f(o.get("spread")) if o.get("spread") is not None else _num(_close(_d(ps.get("home")), "line")),
+           "spread_home_odds": _f(_d(o.get("homeTeamOdds")).get("spreadOdds")) or _num(_close(_d(ps.get("home")), "odds")),
+           "spread_away_odds": _f(_d(o.get("awayTeamOdds")).get("spreadOdds")) or _num(_close(_d(ps.get("away")), "odds")),
+           "total": _f(o.get("overUnder")) or _num(_close(_d(tot.get("over")), "line")),
+           "over_odds": _f(o.get("overOdds")) or _num(_close(_d(tot.get("over")), "odds")),
+           "under_odds": _f(o.get("underOdds")) or _num(_close(_d(tot.get("under")), "odds"))}
+    return {k: v for k, v in out.items() if v is not None}
+
+
 def parse_event(ev: dict, sport: str, league: str) -> dict | None:
     comp = _first(ev.get("competitions"))
     teams = {_d(c).get("homeAway"): _d(c) for c in comp.get("competitors") or []}
@@ -135,7 +163,8 @@ def parse_event(ev: dict, sport: str, league: str) -> dict | None:
     odds = {"home_ml": _ml(odds_raw.get("homeTeamOdds")) or _ml(ml.get("home")),
             "away_ml": _ml(odds_raw.get("awayTeamOdds")) or _ml(ml.get("away")),
             "draw_ml": _ml(odds_raw.get("drawOdds")) or _ml(ml.get("draw")),
-            "provider": _d(odds_raw.get("provider")).get("name"), "details": odds_raw.get("details")}
+            "provider": _d(odds_raw.get("provider")).get("name"), "details": odds_raw.get("details"),
+            **_lines(odds_raw)}
     prob = _d(_d(_d(comp.get("situation")).get("lastPlay")).get("probability"))
     win_prob = None
     if prob.get("homeWinPercentage") is not None:

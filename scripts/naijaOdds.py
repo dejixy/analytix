@@ -37,6 +37,10 @@ In-game: the same loop reads SportyBet's live football every 30 seconds (score, 
 and sends it for the bets page's In-game section. --try-live reads it once, prints what came back and saves SportyBet's
 reply to sportybet_live.json.
 
+NBA (the /nba page): with every read of the books it also reads SportyBet's NBA games (winner, handicaps, totals and
+each team's points, overtime included), and with the live football every 30 seconds the NBA games being played.
+--try-nba reads both once and prints what was understood.
+
 The combo builder's other markets (draw no bet, over/under 0.5 to 4.5, each team's goals, both teams to score, a
 result or over x, total corners) are read from SportyBet (markets 11, 18, 19, 20, 29 and 166) and from whatever of them
 Bet9ja's competition lists carry (S_DNB, S_OU, S_HAOU, S_GGNG, S_CHANCEMIXOU, S_CHANCEMIXGGOU, S_OUCORNERS), and sent
@@ -255,6 +259,10 @@ LIVE_MARKETS = "1,10,11,18,19,20,29"             # in-game: 1X2, double chance, 
 SPORTY_LIVE = ("https://www.sportybet.com/api/ng/factsCenter/liveOrPrematchEvents?sportId=sr%3Asport%3A1&marketId="
                + LIVE_MARKETS.replace(",", "%2C") + "&_t={t}")
 LIVE_EVERY_S = 30
+NBA = "sr:tournament:132"
+NBA_MARKETS = "219,223,225,227,228"          # winner, handicap, total, home team's and away team's points (overtime in)
+SPORTY_LIVE_NBA = ("https://www.sportybet.com/api/ng/factsCenter/liveOrPrematchEvents?sportId=sr%3Asport%3A2&marketId="
+                   + NBA_MARKETS.replace(",", "%2C") + "&_t={t}")
 # 1X2, double chance, draw no bet, 3-way and Asian handicap, over/under, home/away goals, GG/NG, anytime goalscorer,
 # corners, home/draw/away or over, goalkeeper saves (and who starts in goal), shots and shots on target (match, home, away),
 # a goal scored by a substitute, 1Up and 2Up
@@ -632,6 +640,147 @@ def to_send(rows: list[dict]) -> list[dict]:
     return out
 
 
+def nba_code(mid: str, spec: str, oid: str) -> str | None:
+    """A SportyBet basketball outcome as the server's NBA code (engine/hoops.py): BW1, BH1M55, BO2245, BT1O1185."""
+    def num(key):
+        for part in spec.replace(" ", "").split("|"):
+            k, _, v = part.partition("=")
+            if k == key:
+                try:
+                    return float(v)
+                except ValueError:
+                    return None
+        return None
+
+    def line(x):
+        return int(round(abs(x) * 10))
+    if mid == "219":
+        return {"4": "BW1", "5": "BW2"}.get(oid)
+    if mid == "223" and num("hcp") is not None:                   # the line is the home side's
+        h = num("hcp")
+        side, x = (1, h) if oid == "1714" else (2, -h) if oid == "1715" else (None, None)
+        return None if side is None else f"BH{side}{'M' if x < 0 else 'P'}{line(x)}"
+    if mid in ("225", "227", "228") and num("total") is not None and oid in ("12", "13"):
+        team = {"225": "", "227": "T1", "228": "T2"}[mid]
+        return f"B{team}{'O' if oid == '12' else 'U'}{line(num('total'))}"
+    return None
+
+
+def nba_rows(data, live: bool = False) -> list[dict]:
+    """The NBA's games in a SportyBet reply (pre-game list or live), as the server takes them."""
+    out = []
+
+    def walk(x, tid):
+        if isinstance(x, dict):
+            if isinstance(x.get("events"), list) and x.get("id"):
+                tid = str(x["id"])
+            if x.get("homeTeamName") and x.get("awayTeamName"):
+                t = (((x.get("sport") or {}).get("category") or {}).get("tournament") or {}).get("id") or tid
+                if t != NBA or not x.get("estimateStartTime"):
+                    return
+                odds, ids = {}, {}
+                for m in x.get("markets") or []:
+                    for o in m.get("outcomes") or []:
+                        if o.get("isActive") == 0:
+                            continue
+                        k = nba_code(str(m.get("id")), str(m.get("specifier") or ""), str(o.get("id")))
+                        try:
+                            if k and float(o.get("odds")) > 1:
+                                odds[k] = float(o["odds"])
+                                ids[k] = {"event": x.get("eventId"), "market": str(m.get("id")),
+                                          "specifier": str(m.get("specifier") or ""), "outcome": str(o.get("id"))}
+                        except (TypeError, ValueError):
+                            pass
+                if odds:
+                    row = {"home": x["homeTeamName"], "away": x["awayTeamName"], "t_ms": int(x["estimateStartTime"]),
+                           "league": "NBA", "odds": odds, "ids": ids}
+                    if live:
+                        row["live"] = {"score": str(x.get("setScore") or ""), "played": str(x.get("playedSeconds") or ""),
+                                       "remaining": str(x.get("remainingTimeInPeriod") or ""),
+                                       "status": str(x.get("matchStatus") or ""), "period": str(x.get("period") or "")}
+                    out.append(row)
+                return
+            for v in x.values():
+                walk(v, tid)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v, tid)
+
+    walk(data, None)
+    return out
+
+
+def read_nba(session) -> list[dict]:
+    """SportyBet's coming NBA games with their markets."""
+    r = session.post(SPORTY_EVENTS, json=[{"sportId": "sr:sport:2", "marketId": NBA_MARKETS, "tournamentId": [[NBA]]}], timeout=40)
+    r.raise_for_status()
+    return nba_rows(r.json())
+
+
+def send(args, path: str, rows: list[dict]) -> str:
+    body = json.dumps({"book": "sportybet", "rows": rows, "sent_ms": int(time.time() * 1000)}).encode()
+    req = urllib.request.Request(f"{args.server.rstrip('/')}{path}", data=body, method="POST",
+                                 headers={"Content-Type": "application/json", "X-Bets-Token": args.token})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return r.read().decode()[:200]
+
+
+def nba_once(args) -> None:
+    """With every read of the books: SportyBet's NBA games, for the /nba page."""
+    try:
+        rows = read_nba(sporty_session())
+        reply = send(args, "/api/nba/odds", rows)
+        print(f"  NBA (SportyBet): {len(rows)} games sent · server: {reply}")
+    except urllib.error.HTTPError as exc:
+        print(f"  NBA (SportyBet): not sent (HTTP {exc.code}" + (": the server is on an older version)" if exc.code in (404, 405) else ")"))
+    except Exception as exc:                                      # noqa: BLE001 - football still goes
+        print(f"  NBA (SportyBet): not read ({type(exc).__name__}: {str(exc)[:120]})")
+
+
+_nba_said = [""]
+
+
+def serve_nba_live(args, session) -> None:
+    """Every 30 seconds between reads: SportyBet's NBA games being played, for the /nba page's In-game section."""
+    try:
+        r = session.get(SPORTY_LIVE_NBA.format(t=int(time.time() * 1000)), timeout=30)
+        r.raise_for_status()
+        rows = nba_rows(r.json(), live=True)
+        if not rows and _nba_said[0] == "none":
+            return                                                # nothing on: nothing to send again
+        send(args, "/api/nba/live", rows)
+        state = "sending" if rows else "none"
+        if state != _nba_said[0]:
+            print(time.strftime("%H:%M:%S"), " ", f"NBA in-game: sending the live games ({len(rows)} now)" if rows
+                  else "NBA in-game: no NBA games being played right now")
+        _nba_said[0] = state
+    except Exception as exc:                                      # noqa: BLE001 - the next look tries again
+        msg = f"NBA in-game: couldn't read or send the live games ({type(exc).__name__})"
+        if isinstance(exc, urllib.error.HTTPError) and exc.code in (404, 405):
+            msg = "NBA in-game: the server is on an older version (pull and restart it)"
+        if msg != _nba_said[0]:
+            print(time.strftime("%H:%M:%S"), " ", msg)
+        _nba_said[0] = msg
+
+
+def try_nba() -> None:
+    """SportyBet's NBA read once, coming and live, with what was understood printed."""
+    s = sporty_session()
+    rows = read_nba(s)
+    print(f"{len(rows)} coming NBA games understood")
+    for x in rows[:12]:
+        o = x["odds"]
+        print(f"  {x['home']} v {x['away']}: winner {o.get('BW1')}/{o.get('BW2')}, "
+              f"{sum(1 for k in o if k.startswith('BH'))} handicaps, {sum(1 for k in o if k[1] in 'OU')} totals, "
+              f"{sum(1 for k in o if k.startswith('BT'))} team totals")
+    r = s.get(SPORTY_LIVE_NBA.format(t=int(time.time() * 1000)), timeout=30)
+    live = nba_rows(r.json(), live=True)
+    print(f"{len(live)} NBA games being played (HTTP {r.status_code})")
+    for x in live:
+        lv = x["live"]
+        print(f"  {x['home']} v {x['away']}: {lv['score']}, {lv['status']} {lv['remaining']} left, {len(x['odds'])} prices")
+
+
 def read_live(session) -> tuple[list[dict], object]:
     """SportyBet's football being played now: (rows as the server takes them, SportyBet's reply)."""
     r = session.get(SPORTY_LIVE.format(t=int(time.time() * 1000)), timeout=30)
@@ -727,6 +876,12 @@ def push(server: str, token: str, book: str, rows: list[dict]) -> str:
 
 
 def once(args) -> None:
+    books(args)
+    if "sportybet" in args.books and not args.find:
+        nba_once(args)
+
+
+def books(args) -> None:
     for book in args.books.split(","):
         book = book.strip().lower()
         try:
@@ -780,11 +935,14 @@ def main() -> None:
     ap.add_argument("--try-code", action="store_true", help="make one SportyBet booking code and print SportyBet's answer")
     ap.add_argument("--try-vet", default="", metavar="CODE", help="load one SportyBet booking code and print what came back")
     ap.add_argument("--try-live", action="store_true", help="read SportyBet's live football once and print what came back")
+    ap.add_argument("--try-nba", action="store_true", help="read SportyBet's NBA once (coming and live) and print what was understood")
     args = ap.parse_args()
     if args.try_code:
         return try_code()
     if args.try_live:
         return try_live()
+    if args.try_nba:
+        return try_nba()
     if args.try_vet:
         return try_vet(args.try_vet)
     args.server = args.server.rstrip("/")
@@ -823,6 +981,7 @@ def main() -> None:
                 if time.time() - live_at >= LIVE_EVERY_S - 1:
                     live_at = time.time()
                     serve_live(args, session)
+                    serve_nba_live(args, session)
             time.sleep(min(15, max(0, wake - time.time())))
 
 

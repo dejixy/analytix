@@ -55,6 +55,11 @@ def create_app(mode: str = MODE, replay_file: Path = REPLAY_FILE, speed: float =
             """The bets suite: the same build."""
             return FileResponse(FRONTEND_DIST / "index.html")
 
+        @app.get("/nba", include_in_schema=False)
+        async def nba_page():
+            """The NBA bets page: the same build."""
+            return FileResponse(FRONTEND_DIST / "index.html")
+
         @app.get("/analyzer", include_in_schema=False)
         async def analyzer_page():
             """The Analyzer: the same build again."""

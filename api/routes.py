@@ -284,6 +284,89 @@ async def bets_live_push(request: Request):
         raise HTTPException(403, str(exc))
 
 
+# ── the NBA bets page (api/nba.py) ──────────────────────────────────────────
+def _nba_kinds(markets: str) -> tuple | None:
+    from engine import hoops as H
+    got = tuple(k for k in H.KINDS if k in {m.strip().lower() for m in markets.split(",")})
+    return got or None
+
+
+def _pub(request: Request) -> bool:
+    return bool(request.scope.get("analytix_public"))
+
+
+@router.get("/nba")
+async def nba(request: Request):
+    """The NBA bets page: the rollover, value bets and paper record, on SportyBet's NBA prices and ESPN's lines."""
+    return _rt(request).nba.snapshot(_pub(request))
+
+
+async def _json(request: Request) -> dict:
+    try:
+        payload = await request.json()
+    except ValueError:
+        raise HTTPException(400, "send JSON")
+    return payload if isinstance(payload, dict) else {}
+
+
+@router.post("/nba/odds")
+async def nba_odds(request: Request):
+    """From the laptop collector: SportyBet's NBA prices."""
+    try:
+        return _rt(request).nba.push(await _json(request), request.headers.get("x-bets-token", ""), _pub(request))
+    except PermissionError as exc:
+        raise HTTPException(403, str(exc))
+
+
+@router.get("/nba/live")
+async def nba_live(request: Request):
+    """In-game: SportyBet's live NBA games at odds 1.20 to 2.00, priced from ESPN's pre-game line, the score and the clock."""
+    return await _rt(request).nba.live()
+
+
+@router.post("/nba/live")
+async def nba_live_push(request: Request):
+    """From the laptop collector, every 30 seconds: SportyBet's NBA games being played."""
+    try:
+        return _rt(request).nba.live_push(await _json(request), request.headers.get("x-bets-token", ""), _pub(request))
+    except PermissionError as exc:
+        raise HTTPException(403, str(exc))
+
+
+@router.get("/nba/combo")
+async def nba_combo(request: Request, target: float = 10, days: int = 1, least: float = 0, markets: str = "", games: int = 0):
+    """The NBA combo builder: the best SportyBet slip for a total-odds target."""
+    return await _rt(request).nba.combo(target, days, least or None, _nba_kinds(markets), games or None)
+
+
+@router.get("/nba/combo/bundle")
+async def nba_combo_bundle(request: Request, target: float = 10, days: int = 1, least: float = 0, markets: str = "",
+                           games: int = 0, tickets: int = 5):
+    """The NBA Mixer bundle: several tickets, no game on more than two."""
+    return await _rt(request).nba.bundle(target, days, least or None, _nba_kinds(markets), games or None, tickets)
+
+
+@router.get("/nba/combo/code")
+async def nba_combo_code(request: Request, target: float = 10, days: int = 1, least: float = 0, markets: str = "",
+                         which: str = "slip", games: int = 0, tickets: int = 5):
+    """A SportyBet booking code for the NBA slip, or ticket k of the bundle (which=t<k>), made on the laptop."""
+    which = which if which[:1] == "t" and which[1:].isdigit() and len(which) <= 3 else "slip"
+    return await _rt(request).nba.combo_code(target, days, least or None, _nba_kinds(markets), which, games or None, tickets,
+                                             _pub(request))
+
+
+@router.get("/nba/vet")
+async def nba_vet(request: Request, code: str = "", markets: str = ""):
+    """The NBA Vet: a SportyBet ticket by its booking code, game by game against the NBA board."""
+    return await _rt(request).nba.vet(code[:20], _nba_kinds(markets), _pub(request))
+
+
+@router.get("/nba/vet/code")
+async def nba_vet_code(request: Request, code: str = "", markets: str = ""):
+    """A SportyBet booking code for the vetted NBA ticket."""
+    return await _rt(request).nba.vet_code(code[:20], _nba_kinds(markets), _pub(request))
+
+
 @router.get("/bets/vet")
 async def bets_vet(request: Request, code: str = "", markets: str = "", leagues: str = ""):
     """The Vet: a SportyBet ticket by its booking code, game by game against the board, with swaps from these markets
