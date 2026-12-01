@@ -1,6 +1,7 @@
 """The bets suite: names, fair prices, history, stats, the value list, the rollover pick, the paper book, readers."""
 import asyncio
 import math
+import json
 import random
 import time
 from datetime import datetime, timezone
@@ -1371,3 +1372,112 @@ def test_the_mixer_bundle_puts_no_game_on_more_than_two_tickets():
     code = asyncio.run(svc.combo_code(3, which="t2", tickets=4))                       # ticket 2's booking code
     assert code["status"] == "waiting" and code["games"] == got["tickets"][1]["n"]
     assert asyncio.run(svc.combo_code(3, which="t9", tickets=4))["status"] == "none"   # no ticket 9
+
+
+def test_in_game_reads_the_clock():
+    from engine import live as L
+    m = lambda played, status: L.minute_of({"played": played, "status": status})
+    assert abs(m("34:12", "1st half") - 34.2) < 1e-9 and m("47:10", "1st half") == 45 and m("45:00", "Half time") == 45
+    assert m("50:00", "2nd half") == 50 and m("40:00", "2nd half") == 45 and m("95:30", "2nd half") == L.REG_MIN
+    assert m("100:00", "Extra time 1st half") is None and m("", "1st half") is None and m("0:00", "Not start") is None
+    assert L.score_of({"score": "2:1"}) == (2, 1) and L.score_of({"score": ""}) is None
+    g = L.finals(1.6, 1.1, 30, 1, 0)
+    assert abs(sum(g.values()) - 1) < 1e-9 and min(g) == (1, 0)
+    assert L.chance("O05", g) == (1.0, 0.0) or L.chance("O05", g)[0] > 0.999                  # already decided
+    win, void = L.chance("DNB2", g)
+    assert void > 0 and abs(win + void + L.chance("1", g)[0] - 1) < 1e-9
+
+
+def test_in_game_prices_live_bets_and_leaves_out_what_the_model_cant_see():
+    from engine import live as L
+    from engine import goals as G
+    t = int(time.time() * 1000)
+    pre = _sharp("Arsenal", "Chelsea", t - 40 * 60_000, 1.70, 3.8, 5.0, read=t - 2 * H, sid="s1")
+    lh, la = G.fit(pre["fair"]["1"], pre["fair"]["X"], pre["fair"]["2"])
+    grid = L.finals(lh, la, 40, 1, 0)
+    p = {m: L.chance(m, grid) for m in ("1", "X", "2", "1X", "O15", "U35", "DNB1", "O05")}
+    odds = {m: round(0.95 / p[m][0], 2) for m in ("1", "X", "2")}                    # SportyBet's 1X2, a 5% margin
+    odds.update({"1X": round(1.0 / p["1X"][0], 2), "O15": round(0.95 / p["O15"][0], 2), "O05": 1.01,
+                 "U35": round(1.0 / p["U35"][0], 2), "DNB1": round((1 - p["DNB1"][1]) / p["DNB1"][0], 2)})
+    live = {"score": "1:0", "played": "40:00", "status": "1st half"}
+    row = {"home": "Arsenal", "away": "Chelsea", "t_ms": pre["t_ms"], "league": "Premier League", "odds": odds,
+           "ids": {m: {"event": "sr:match:7", "market": "1", "specifier": "", "outcome": m} for m in odds}, "live": live, "event": "sr:match:7"}
+    odd = dict(row, home="Leeds", away="Hull", odds={"1": 3.0, "X": 3.2, "2": 2.4}, live=live)      # 10 men? far from the model
+    pre2 = _sharp("Leeds", "Hull", t - 40 * 60_000, 1.70, 3.8, 5.0, read=t - 2 * H, sid="s2")
+    late = dict(row, home="Everton", away="Fulham", live={"score": "0:0", "played": "88:00", "status": "2nd half"})
+    none = dict(row, home="Burnley", away="Wolves")                                                 # no pre-match price
+    got = L.price([row, odd, late, none], [pre, pre2])
+    assert got["games"] == 4 and got["priced"] == 1
+    assert got["left_out"] == {"SportyBet's live prices disagree with the model (a red card or injury?)": 1,
+                               "past 85 minutes": 1, "no pre-match Pinnacle price": 1}
+    shown = {x["market"]: x for x in got["bets"]}
+    for m, x in shown.items():
+        assert L.LIVE_MIN <= x["odds"] <= L.LIVE_MAX and L.LIVE_EDGE <= x["edge"] <= B.EDGE_MAX and x["minute"] == 40 and x["score"] == [1, 0]
+        assert abs(x["edge"] - (x["odds"] * x["p_win"] + x["p_void"] - 1)) < 1e-12 and x["sel"]["event"] == "sr:match:7"
+    assert "O05" not in shown and "O15" not in shown                                     # decided; 5% under fair
+    assert {m for m in ("1X", "U35", "DNB1") if L.LIVE_MIN <= odds[m] <= L.LIVE_MAX} <= set(shown)
+    assert [x["p"] for x in got["bets"]] == sorted((x["p"] for x in got["bets"]), reverse=True)   # likeliest first
+    store: dict = {}
+    L.keep_prematch(store, [pre, dict(pre2, read_ms=t)], t)                                # read during the game: not kept
+    assert list(store) == ["s1"]
+    L.keep_prematch(store, [], t + 5 * H)                                                 # long over: dropped
+    assert store == {}
+
+
+def test_in_game_through_the_laptop(monkeypatch):
+    import importlib.util
+    monkeypatch.setenv("ANALYTIX_BETS_TOKEN", "s3cret")
+    t = int(time.time() * 1000)
+    spec = importlib.util.spec_from_file_location("naijaOdds", Path(__file__).parent.parent / "scripts" / "naijaOdds.py")
+    N = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(N)
+    reply = {"bizCode": 10000, "data": [{"name": "Premier League", "events": [
+        {"eventId": "sr:match:7", "homeTeamName": "Arsenal", "awayTeamName": "Chelsea", "estimateStartTime": t - 40 * 60_000,
+         "setScore": "1:0", "playedSeconds": "40:00", "matchStatus": "1st half",
+         "markets": [{"id": "1", "outcomes": [{"id": "1", "odds": "1.20", "isActive": 1}, {"id": "2", "odds": "5.5", "isActive": 1},
+                                              {"id": "3", "odds": "13", "isActive": 1}]},
+                     {"id": "18", "specifier": "total=2.5", "outcomes": [{"id": "12", "odds": "1.9", "isActive": 1, "desc": "Over 2.5"},
+                                                                         {"id": "13", "odds": "1.8", "isActive": 1, "desc": "Under 2.5"}]}]},
+        {"eventId": "sr:match:8", "homeTeamName": "Leeds", "awayTeamName": "Hull", "estimateStartTime": t + H,
+         "matchStatus": "Not start", "markets": [{"id": "1", "outcomes": [{"id": "1", "odds": "2.0", "isActive": 1}]}]}]}]}
+
+    class Session:
+        def get(self, url, timeout=None):
+            self.url = url
+            return SimpleNamespace(json=lambda: reply, raise_for_status=lambda: None)
+    rows, _ = N.read_live(Session())
+    assert [r["home"] for r in rows] == ["Arsenal"] and rows[0]["live"] == {"score": "1:0", "played": "40:00", "status": "1st half", "period": ""}
+    svc = BetsService(SimpleNamespace(mode="live"))
+    svc.sharp_oa = [_sharp("Arsenal", "Chelsea", t - 40 * 60_000, 1.30, 5.5, 10.0, read=t - 2 * H, sid="s1")]
+    sent = []
+
+    class Reply:
+        def __init__(self, req):
+            sent.append(req)
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self):
+            got = svc.live_push(json.loads(sent[-1].data), sent[-1].get_header("X-bets-token"))
+            return json.dumps(got).encode()
+    monkeypatch.setattr(N.urllib.request, "urlopen", lambda req, timeout=None: Reply(req))
+    N.serve_live(SimpleNamespace(server="http://localhost:8001", token="s3cret"), Session())
+    assert sent[0].full_url == "http://localhost:8001/api/bets/live" and len(svc.live_rows) == 1
+    assert svc.live_rows[0]["event"] == "sr:match:7" and svc.live_rows[0]["odds"]["O25"] == 1.9
+    with pytest.raises(PermissionError):
+        svc.live_push({"rows": []}, "wrong")
+    got = asyncio.run(svc.live())
+    assert got["fresh"] and got["games"] == 1 and got["priced"] + sum(got["left_out"].values()) == 1 and "s1" in svc.prematch
+    svc.live_at -= L_FRESH_S() + 1
+    assert asyncio.run(svc.live())["fresh"] is False
+    from api.public import OPEN_PATHS, TOKEN_PATHS
+    assert "/api/bets/live" in OPEN_PATHS and TOKEN_PATHS["/api/bets/live"] == ("POST",)
+
+
+def L_FRESH_S():
+    from engine import live as L
+    return L.FRESH_S

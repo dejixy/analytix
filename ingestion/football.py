@@ -161,6 +161,22 @@ def ou_of(g: dict, read_ms: int) -> dict:
     return {}
 
 
+def parse_live(payload: dict) -> list[dict]:
+    """A push of SportyBet's live games from scripts/naijaOdds.py: as parse_push's rows, with each game's score and
+    clock ({score: "1:0", played: "34:12", status, period}) and SportyBet's event id."""
+    out = []
+    for r in (payload.get("rows") or [])[:400]:
+        if not isinstance(r, dict) or not isinstance(r.get("live"), dict):
+            continue
+        _, got = parse_push({"rows": [r]})
+        if got:
+            row = got[0]
+            row["live"] = {k: str(r["live"].get(k) or "")[:24] for k in ("score", "played", "status", "period")}
+            row["event"] = next((v["event"] for v in (row.get("ids") or {}).values() if v.get("event")), None)
+            out.append(row)
+    return out
+
+
 # ── The Odds API ─────────────────────────────────────────────────────────────
 def intl_sports(sports: list) -> dict[str, tuple[str, str]]:
     """The international competitions in season on The Odds API, as {sport key: (title, sport key)}."""

@@ -47,6 +47,7 @@ from engine import betstudy as S
 from engine import combos as C
 from engine import corners as K
 from engine import goals as G
+from engine import live as L
 from engine import vet as V
 from ingestion import football as F
 
@@ -116,6 +117,10 @@ class BetsService:
         self._tasks: list[asyncio.Task] = []
         self.codes: dict[str, dict] = {}                      # SportyBet booking codes by slip: {signature: job}
         self.vets: dict[str, dict] = {}                       # SportyBet tickets to vet, by booking code: {code: job}
+        self.live_rows: list[dict] = []                       # SportyBet's live games, as the laptop last sent them
+        self.live_at = 0.0
+        self.prematch: dict[str, dict] = {}                   # each game's pre-match sharp price, kept into the game
+        self._live_view: tuple | None = None
         self.fetch_history, self.fetch_fixtures, self.fetch_odds_api = F.fetch_history, F.fetch_fixtures, F.fetch_odds_api
         self.fetch_sports = F.fetch_sports
         self._load_sharp()
@@ -698,6 +703,27 @@ class BetsService:
                 "odds": num(x.get("odds")), "active": num(x.get("active"), int, 1), "t_ms": num(x.get("t_ms"), int),
                 **{k: str(x.get(k) or "")[:n] for k, n in (("home", 60), ("away", 60), ("league", 80), ("market_desc", 60),
                                                             ("desc", 80), ("status", 20))}}
+
+    # ── in-game: SportyBet's live football, read on the laptop, priced by the goals model ──
+    def live_push(self, payload: dict, token: str = "", public: bool = False) -> dict:
+        """From the collector, every 30 seconds: SportyBet's games being played (engine/live.py prices them)."""
+        self._check(token, public)
+        self.live_rows, self.live_at = F.parse_live(payload), time.time()
+        L.keep_prematch(self.prematch, self.sharp(), int(self.live_at * 1000))
+        return {"games": len(self.live_rows)}
+
+    async def live(self) -> dict:
+        """The In-game section: the live bets at 1.20 to 2.00 priced at or near fair, likeliest first."""
+        now = time.time()
+        L.keep_prematch(self.prematch, self.sharp(), int(now * 1000))
+        out = {"fresh": now - self.live_at <= L.FRESH_S, "at_ms": int(self.live_at * 1000) if self.live_at else None,
+               "range": [L.LIVE_MIN, L.LIVE_MAX], "edge": [L.LIVE_EDGE, L.LIVE_EDGE_LOW, B.EDGE_MAX], "now_ms": int(now * 1000)}
+        if not out["fresh"]:
+            return {**out, "bets": [], "games": 0, "priced": 0, "left_out": {}}
+        key = (self.live_at, len(self.prematch), self._sharp_v)
+        if not self._live_view or self._live_view[0] != key:
+            self._live_view = (key, await asyncio.to_thread(L.price, self.live_rows, list(self.prematch.values())))
+        return {**out, **self._live_view[1]}
 
     def code_jobs(self, token: str = "", public: bool = False) -> list[dict]:
         """For the collector: the slips waiting for a code."""
