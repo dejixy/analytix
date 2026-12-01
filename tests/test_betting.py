@@ -1232,7 +1232,8 @@ def _sporty_games(games, t):
     return sharp, {"sportybet": {"t_ms": t, "rows": rows}}
 
 
-def test_the_vet_flags_games_and_fixes_the_ticket():
+def test_the_vet_flags_games_and_fixes_the_ticket(monkeypatch):
+    monkeypatch.setattr(B, "day_end", lambda now_ms: now_ms + B.DAY)            # swaps up to "midnight", at any hour
     from engine import combos as C
     from engine import vet as V
     t = int(time.time() * 1000)
@@ -1243,8 +1244,9 @@ def test_the_vet_flags_games_and_fixes_the_ticket():
                                   ("Hull", "Watford", 8, (1.30, 5.2, 9.5), {"1": 1.39})], t)
     board = B.build(books, sharp, [], {}, t)
     pool = C.legs(board, "sportybet", t, t, t + 7 * B.DAY)
+    kick = {0: 5, 2: 7, 3: 8, 4: 8}                                       # each game's own kick-off (hours from now)
     leg = lambda i, odds, **k: {"event": f"sr:match:{i}", "market": "1", "specifier": "", "outcome": "1", "odds": odds,
-                                "active": 1, "t_ms": t + 5 * H, "status": "Not start", **k}
+                                "active": 1, "t_ms": t + kick.get(i, 5) * H, "status": "Not start", **k}
     ticket = [leg(0, 1.73), leg(2, 1.15), leg(3, 1.39), leg(4, 1.39), leg(999, 1.5, home="Somewhere", away="Else", market_desc="1X2", desc="Home"),
               leg(998, 2.0, t_ms=t - H, status="H1")]
     got = V.vet(ticket, board, pool, t)
@@ -1271,7 +1273,8 @@ def test_the_vet_flags_games_and_fixes_the_ticket():
                 assert k == x["fix"] or o["bet"]["sel"]["event"] not in taken
 
 
-def test_the_vet_never_offers_a_game_already_on_the_ticket():
+def test_the_vet_never_offers_a_game_already_on_the_ticket(monkeypatch):
+    monkeypatch.setattr(B, "day_end", lambda now_ms: now_ms + B.DAY)
     from engine import combos as C
     from engine import vet as V
     t = int(time.time() * 1000)
@@ -1292,6 +1295,7 @@ def test_the_vet_never_offers_a_game_already_on_the_ticket():
 
 
 def test_the_vet_loads_a_code_through_the_laptop(monkeypatch):
+    monkeypatch.setattr(B, "day_end", lambda now_ms: now_ms + B.DAY)
     import importlib.util
     monkeypatch.setenv("ANALYTIX_BETS_TOKEN", "s3cret")
     t = int(time.time() * 1000)
