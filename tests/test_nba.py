@@ -1,0 +1,207 @@
+"""The NBA bets page: ESPN's lines, the points model, the board, the rollover, in-game, the collector and the service."""
+import asyncio
+import importlib.util
+import time
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+from engine import betting as B
+from engine import hoops as H
+
+HR = B.HOUR
+ODDS = {"home_ml": -160, "away_ml": 135, "provider": "ESPN BET", "spread": -3.5, "spread_home_odds": -110,
+        "spread_away_odds": -110, "total": 237.5, "over_odds": -112, "under_odds": -108}
+
+
+def _collector():
+    spec = importlib.util.spec_from_file_location("naijaOdds", Path(__file__).parent.parent / "scripts" / "naijaOdds.py")
+    N = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(N)
+    return N
+
+
+def test_espn_lines_become_the_models_numbers():
+    from ingestion import intel as I
+    ev = {"id": "9", "date": "2026-12-02T00:00Z", "competitions": [{
+        "competitors": [{"homeAway": "home", "team": {"displayName": "Cleveland Cavaliers"}, "score": "0"},
+                        {"homeAway": "away", "team": {"displayName": "Indiana Pacers"}, "score": "0"}],
+        "status": {"type": {"state": "pre"}},
+        "odds": [{"provider": {"name": "ESPN BET"}, "details": "CLE -3.5",
+                  "moneyline": {"home": {"close": {"odds": "-160"}}, "away": {"close": {"odds": "+135"}}},
+                  "pointSpread": {"home": {"close": {"line": "-3.5", "odds": "-110"}}, "away": {"close": {"line": "+3.5", "odds": "-110"}}},
+                  "total": {"over": {"close": {"line": "o237.5", "odds": "-112"}}, "under": {"close": {"line": "u237.5", "odds": "-108"}}}}]}]}
+    g = I.parse_event(ev, "basketball", "nba")
+    assert {k: g["odds"][k] for k in ("spread", "total", "over_odds", "spread_home_odds")} == \
+        {"spread": -3.5, "total": 237.5, "over_odds": -112, "spread_home_odds": -110}
+    ln = H.line(g["odds"])
+    assert abs(ln["p_home"] - 0.5912) < 1e-3 and abs(ln["mu"] - 3.5) < 1e-9 and 237.5 < ln["t"] < 238
+    flipped = H.line({**ODDS, "spread": 3.5})                               # a wrong sign is put right by the moneyline
+    assert flipped["spread"] == -3.5 and H.line({"home_ml": None}) is None
+
+
+def test_points_model_prices_every_line():
+    ln = H.line(ODDS)
+    w1, w2 = H.chance("BW1", ln)[0], H.chance("BW2", ln)[0]
+    assert abs(w1 + w2 - 1) < 1e-12 and abs(w1 - ln["p_home"]) < 1e-12
+    for h in (-7.5, -3.5, 1.5, 6.5):                                        # a handicap and its other side add to 1
+        a, b = H.chance(H.code_hcp(1, h), ln), H.chance(H.code_hcp(2, -h), ln)
+        assert abs(a[0] + b[0] - 1) < 1e-6 and a[1] == b[1] == 0
+    whole = H.chance("BH1M40", ln)
+    assert whole[1] > 0 and abs(whole[0] + whole[1] + H.chance("BH2P40", ln)[0] - 1) < 1e-6
+    assert H.chance("BO2255", ln)[0] > H.chance("BO2375", ln)[0] > H.chance("BO2455", ln)[0]
+    assert abs(H.chance("BO2375", ln)[0] + H.chance("BU2375", ln)[0] - 1) < 1e-6
+    assert H.chance("BT1O1185", ln)[0] > H.chance("BT2O1185", ln)[0]       # the favourite scores more
+    assert H.on_line("BH1M35", ln) and H.on_line("BH2P35", ln) and H.on_line("BO2375", ln) and not H.on_line("BH1P15", ln)
+    late = H.chance("BW1", ln, 0.05, (100, 90))[0]                          # 10 up, 2.4 minutes left
+    assert late > 0.95 and H.chance("BW1", ln, 0.05, (90, 100))[0] < 0.05
+    assert H.wins("BH1M35", 104, 100) and H.wins("BH1M40", 104, 100) is None and not H.wins("BU2375", 120, 118)
+    assert H.wins("BT2O1155", 100, 116) and H.parse("BT1O1185") == ("TT", 1, True, 118.5) and H.kind("BH2P35") == "spread"
+    assert H.parse("O25") is None and H.parse("BTTS") is None
+
+
+def _games(now):
+    return [{"id": "nba:1", "home": "Cleveland Cavaliers", "away": "Indiana Pacers", "t_ms": now + 14 * HR, "line": H.line(ODDS),
+             "read_ms": now - HR},
+            {"id": "nba:2", "home": "Boston Celtics", "away": "Utah Jazz", "t_ms": now + 15 * HR,
+             "line": H.line({**ODDS, "home_ml": -500, "away_ml": 380, "spread": -11.5}), "read_ms": now - HR}]
+
+
+def _rows(now, games):
+    rows = []
+    for g in games:
+        odds = {}
+        for code in ("BW1", "BW2", "BH1M35", "BH2P35", "BH1P15", "BO2375", "BU2375", "BH2P115", "BH1M115"):
+            p, pv = H.chance(code, g["line"])
+            odds[code] = round((1 - pv) / p * 0.97, 2)
+        rows.append({"home": g["home"], "away": g["away"], "t_ms": g["t_ms"], "odds": odds,
+                     "ids": {k: {"event": g["id"], "market": "219", "specifier": "", "outcome": k} for k in odds}})
+    rows[1]["odds"]["BW1"] = round(1 / H.chance("BW1", games[1]["line"])[0] * 1.0, 2)       # the Celtics at fair
+    rows.append({**rows[0], "home": "Sharks", "away": "Tigers"})                              # no ESPN game: left off
+    return rows
+
+
+def test_board_rollover_and_value_bets(monkeypatch):
+    now = int(time.time() * 1000)
+    real_end = H.night_end
+    monkeypatch.setattr(H, "night_end", lambda now_ms: now_ms + 20 * HR)                     # whatever the time of day
+    games = _games(now)
+    board = H.board(_rows(now, games), games, now, now)
+    assert {x["home"] for x in board} == {"Cleveland Cavaliers", "Boston Celtics"}
+    x = next(x for x in board if x["home"] == "Boston Celtics" and x["market"] == "BW1")
+    assert x["model"] is None and abs(x["edge"] - (x["odds"] * x["p"] - 1)) < 1e-12 and x["others"][0]["sel"]["event"] == "nba:2"
+    assert next(x for x in board if x["market"] == "BH1P15")["model"] == "points"
+    pick = H.rollover_pick(board, now)
+    assert pick["home"] == "Boston Celtics" and pick["market"] == "BW1" and H.rollover_ok(pick)
+    assert H.rollover_pick(board, now, after_ms=games[1]["t_ms"]) is None                    # after the last leg: none left
+    assert all(not v["model"] and v["edge"] >= H.FLAT_EDGE for v in H.value_bets(board))
+    assert real_end(now) > now and real_end(now) - now <= B.DAY
+    assert time.gmtime(real_end(now) / 1000).tm_hour == H.NIGHT_END_H - 1                     # 09:00 in Lagos
+    from engine import combos as C
+    sv = {"sportybet": C.Builder(C.legs(board, "sportybet", now, now, now + 2 * B.DAY))}
+    assert C.build(sv, 1.3)["slip"] and C.bundle(sv, 1.3, 2)["tickets"]
+
+
+def test_the_nba_book_settles_basketball_markets(tmp_path):
+    now = int(time.time() * 1000)
+    book = H.Book(tmp_path / "nba.json")
+    bet = {"key": "k1", "match_id": "nba:1", "home": "Cleveland Cavaliers", "away": "Indiana Pacers", "t_ms": now - 3 * HR,
+           "market": "BH1M40", "book": "sportybet", "odds": 1.9, "p": 0.5, "edge": -0.05}
+    book.add_flat(bet, now)
+    book.add_flat({**bet, "key": "k2", "market": "BW2"}, now)
+    p = book.add_pick({**bet, "key": "k3", "market": "BW1", "odds": 1.3}, "2026-12-01", now)
+    done = book.settle([{"home": "Cleveland Cavaliers", "away": "Indiana Pacers", "t_ms": now - 3 * HR, "hg": 104, "ag": 100}])
+    assert [b["status"] for b in done] == ["void", "lost", "won"] and p["status"] == "won"
+    assert book.chain["balance"] == 5000 * 1.3 and book.flat[0]["profit"] == 0 and book.record()["flat"]["won"] == 0
+
+
+def test_in_game_reads_the_clock_and_prices_live_bets():
+    assert H.clock({"played": "29:31", "remaining": "06:29", "status": "Q3", "period": "3"}) == (29 + 31 / 60, 48.0)
+    assert H.clock({"played": "17:54", "remaining": "02:06", "status": "Q2", "period": "2"}) == (17.9, 40.0)    # FIBA
+    assert H.clock({"played": "24:00", "remaining": "00:00", "status": "Halftime", "period": "2"})[0] == 24.0
+    assert H.clock({"played": "50:00", "status": "OT", "period": "5"}) is None and H.clock({"status": "Q1"}) is None
+    now = int(time.time() * 1000)
+    games = [{**g, "t_ms": now - HR} for g in _games(now)]
+    ln = games[0]["line"]
+    f = (48 - 30) / 48
+    w = H.chance("BW1", ln, f, (70, 66))[0]
+    odds = {"BW1": round(0.96 / w, 2), "BW2": round(0.96 / (1 - w), 2)}
+    for code in ("BH1P15", "BO2375", "BU2375", "BH2P35"):
+        p, pv = H.chance(code, ln, f, (70, 66))
+        odds[code] = round((1 - pv) / p, 2)
+    live = {"score": "70:66", "played": "30:00", "remaining": "06:00", "status": "Q3", "period": "3"}
+    row = {"home": "Cleveland Cavaliers", "away": "Indiana Pacers", "t_ms": now - HR, "odds": odds, "live": live, "event": "e1"}
+    off = {**row, "home": "Boston Celtics", "away": "Utah Jazz", "odds": {"BW1": 3.0, "BW2": 1.4}}        # far from the model
+    late = {**row, "live": {**live, "played": "46:00", "remaining": "02:00", "status": "Q4", "period": "4"}}
+    sim = {**row, "home": "Sharks", "away": "Tigers", "league": "BSKT CUP"}
+    got = H.live_price([row, off, late, sim], games)
+    assert got["games"] == 3 and got["priced"] == 1 and set(got["left_out"]) == {
+        "SportyBet's live prices disagree with the model (an injury or foul trouble?)", "last 3 minutes"}
+    for x in got["bets"]:
+        assert H.LIVE_MIN <= x["odds"] <= H.LIVE_MAX and B.ROLL_EDGE <= x["edge"] <= B.EDGE_MAX and x["quarter"] == "Q3"
+
+
+def test_the_collector_reads_sportybets_nba():
+    N = _collector()
+    assert [N.nba_code("219", "", o) for o in ("4", "5")] == ["BW1", "BW2"]
+    assert N.nba_code("223", "hcp=-3.5", "1714") == "BH1M35" and N.nba_code("223", "hcp=-3.5", "1715") == "BH2P35"
+    assert N.nba_code("223", "hcp=1.5", "1715") == "BH2M15" and N.nba_code("225", "total=223.5", "12") == "BO2235"
+    assert N.nba_code("227", "total=118.5", "13") == "BT1U1185" and N.nba_code("228", "total=115.5", "12") == "BT2O1155"
+    assert N.nba_code("1", "", "1") is None
+    ev = lambda tid, live=False: {"id": tid, "events": [{"eventId": "sr:match:1", "homeTeamName": "Cleveland Cavaliers",
+                                                          "awayTeamName": "Indiana Pacers", "estimateStartTime": 1796169600000,
+                                                          "setScore": "70:66", "playedSeconds": "30:00", "remainingTimeInPeriod": "06:00",
+                                                          "matchStatus": "Q3", "period": "3",
+                                                          "markets": [{"id": "219", "outcomes": [{"id": "4", "odds": "1.40", "isActive": 1},
+                                                                                                 {"id": "5", "odds": "2.90", "isActive": 1}]},
+                                                                      {"id": "225", "specifier": "total=237.5",
+                                                                       "outcomes": [{"id": "12", "odds": "1.90", "isActive": 1},
+                                                                                    {"id": "13", "odds": "1.90", "isActive": 0}]}]}]}
+    rows = N.nba_rows({"data": [ev(N.NBA), ev("sr:tournament:999")]}, live=True)
+    assert len(rows) == 1 and rows[0]["odds"] == {"BW1": 1.4, "BW2": 2.9, "BO2375": 1.9}
+    assert rows[0]["live"] == {"score": "70:66", "played": "30:00", "remaining": "06:00", "status": "Q3", "period": "3"}
+    assert rows[0]["ids"]["BO2375"] == {"event": "sr:match:1", "market": "225", "specifier": "total=237.5", "outcome": "12"}
+
+
+def test_the_nba_service(tmp_path, monkeypatch):
+    monkeypatch.setattr(H, "night_end", lambda now_ms: now_ms + 20 * HR)
+    from api.bets import BetsService
+    from api.nba import NbaService
+    monkeypatch.setenv("ANALYTIX_BETS_TOKEN", "s3cret")
+    rt = SimpleNamespace(mode="live")
+    rt.bets = BetsService(rt)
+    svc = NbaService(rt, tmp_path / "nba.json")
+    now = int(time.time() * 1000)
+    espn = [{"id": "1", "start_ms": now + 14 * HR, "state": "pre", "completed": False, "home_score": None, "away_score": None,
+             "home": {"team": {"displayName": "Cleveland Cavaliers"}}, "away": {"team": {"displayName": "Indiana Pacers"}}, "odds": ODDS},
+            {"id": "2", "start_ms": now + 15 * HR, "state": "pre", "completed": False, "home_score": None, "away_score": None,
+             "home": {"team": {"displayName": "Boston Celtics"}}, "away": {"team": {"displayName": "Utah Jazz"}},
+             "odds": {**ODDS, "home_ml": -500, "away_ml": 380, "spread": -11.5}}]
+
+    async def fetch(sport, league, date):
+        return espn if date == (time.strftime("%Y%m%d", time.gmtime(time.time() - 5 * 3600))) else []
+    svc.fetch_scoreboard = fetch
+    asyncio.run(svc.read_espn())
+    assert svc.status["espn"]["ok"] and len(svc.lined()) == 2
+    svc.take({**espn[0], "state": "in", "odds": {**ODDS, "home_ml": 300}}, now + 15 * HR)        # a live line isn't kept
+    assert svc.games["1"]["line"]["p_home"] > 0.5
+    rows = _rows(now, _games(now))
+    with pytest.raises(PermissionError):
+        svc.push({"rows": rows}, "wrong")
+    got = svc.push({"rows": rows, "book": "sportybet"}, "s3cret")
+    assert got == {"games": 3, "matched": 2}
+    svc.pass_(now)
+    assert svc.book.open_pick()["home"] == "Boston Celtics" and svc.book.open_pick()["day"] == H.night_of(now)
+    snap = svc.snapshot()
+    assert snap["rollover"]["today"]["market"] == "BW1" and snap["tonight"] == 2 and snap["sources"]["sportybet"]["games"] == 3
+    assert svc.snapshot(public=True)["rollover"]["history"] == [] and svc.snapshot(public=True)["flat_recent"] == []
+    c = asyncio.run(svc.combo(1.3))
+    assert c["slip"]["book"] == "sportybet" and all(H.parse(x["market"]) for x in c["slip"]["legs"])
+    assert asyncio.run(svc.bundle(1.3, n=2))["tickets"]
+    assert asyncio.run(svc.combo_code(1.3))["status"] == "waiting"                 # through the football page's code queue
+    assert rt.bets.code_jobs("s3cret")[0]["selections"][0]["eventId"].startswith("nba:")
+    assert svc.live_push({"rows": []}, "s3cret") == {"games": 0} and asyncio.run(svc.live())["fresh"]
+    from api.public import OPEN_PATHS, TOKEN_PATHS
+    assert {"/nba", "/api/nba", "/api/nba/live", "/api/nba/combo", "/api/nba/vet"} <= OPEN_PATHS
+    assert TOKEN_PATHS["/api/nba/odds"] == ("POST",) and TOKEN_PATHS["/api/nba/live"] == ("POST",)

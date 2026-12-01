@@ -23,6 +23,13 @@ const GOALS = ["O25", "U25"];
 // The combo builder's other markets, in words (codes as in engine/goals.py and engine/corners.py)
 const more = (x) => {
   const m = x.market;
+  let b = m.match(/^BW([12])$/);                                                       // NBA (engine/hoops.py)
+  if (b) return `${b[1] === "1" ? x.home : x.away} to win`;
+  b = m.match(/^BH([12])([MP])(\d+)$/);
+  if (b) return `${b[1] === "1" ? x.home : x.away} ${b[2] === "M" ? "−" : "+"}${(Number(b[3]) / 10).toFixed(1)}`;
+  b = m.match(/^B(?:T([12]))?([OU])(\d{3,4})$/);
+  if (b) return `${b[1] ? `${b[1] === "1" ? x.home : x.away} ` : ""}${b[2] === "O" ? "over" : "under"} ${(Number(b[3]) / 10).toFixed(1)} points`
+    .replace(/^o/, "O").replace(/^u/, "U");
   if (m === "DNB1" || m === "DNB2") return `${m === "DNB1" ? x.home : x.away} (draw no bet)`;
   if (/^PS\d+$/.test(m)) {
     const n = (x.player || "").match(/^([^,(]+),\s*([^(]+?)\s*(\(.+\))?$/);          // "Foden, Phil (Man City)"
@@ -64,7 +71,7 @@ const more = (x) => {
 };
 // The model behind a combo leg that isn't priced from Pinnacle directly
 const MODEL = { goals: "goals model", corners: "corners model", shots: "shots model", sot: "shots model", saves: "saves model",
-  subs: "substitutes model" };
+  subs: "substitutes model", points: "points model" };
 const pick = (x) => (x.market === "1" ? x.home : x.market === "2" ? x.away : x.market === "1X" ? `${x.home} or draw (double chance)`
   : x.market === "X2" ? `${x.away} or draw (double chance)` : x.market === "X" ? "Draw" : GOALS.includes(x.market) ? MARKET[x.market]
   : x.market === "12" ? `${x.home} or ${x.away} (double chance)` : more(x) || x.market);
@@ -349,12 +356,11 @@ const LEAST = [["", "safest first"], ...[60, 65, 70, 75, 80, 85, 90].map((v) => 
 const KINDS = [["win", "1X2"], ["dc", "Double chance"], ["up1", "1Up"], ["up2", "2Up"], ["dnb", "Draw no bet"], ["o15", "Over 1.5 goals"], ["o25", "Over 2.5 goals"],
   ["btts", "Both teams to score"], ["mix", "Home/away or over"], ["handicap", "Handicap"], ["corners", "Corners"], ["shots", "Team shots"],
   ["saves", "Goalkeeper saves"], ["subs", "Substitution to score"], ["scorers", "Players to score"]];
-const ALL_KINDS = KINDS.map(([k]) => k);
 const OLD_ALL = ["win", "dnb", "goals", "team", "btts", "mix", "corners"];       // "all" before double chance had its own button
 const SAVED = "analytix.bets.combo";
-const saved = () => {
+const saved = (store = SAVED) => {
   try {
-    return JSON.parse(localStorage.getItem(SAVED)) || {};
+    return JSON.parse(localStorage.getItem(store)) || {};
   } catch {
     return {};
   }
@@ -404,10 +410,10 @@ function Scorers({ sc, q, target, pub }) {
   );
 }
 
-function SportyCode({ q, url, slip, pub }) {
+function SportyCode({ q, url, slip, pub, api = "/api/bets" }) {
   const [job, setJob] = useState(null);
   const [copied, setCopied] = useState(false);
-  const u = url || `/api/bets/combo/code?${q}`;
+  const u = url || `${api}/combo/code?${q}`;
   useEffect(() => setJob(null), [u, slip]);
   useEffect(() => {
     if (job?.status !== "waiting") return undefined;
@@ -459,14 +465,14 @@ const legName = (x) => (x.market ? pick(x) : x.label || "-");
 const legSub = (x) => `${x.home} v ${x.away}${x.league_name || x.league ? ` · ${x.league_name || x.league}` : ""}`;
 
 // The mixer bundle: several tickets at the target, no game on more than two of them
-function Mixer({ q, pub }) {
+function Mixer({ q, pub, api = "/api/bets" }) {
   const [b, setB] = useState(null);
   useEffect(() => {
     let live = true;
     setB(null);
     const h = setTimeout(async () => {
       try {
-        const r = await fetch(`/api/bets/combo/bundle?${q}`);
+        const r = await fetch(`${api}/combo/bundle?${q}`);
         const j = await r.json();
         if (live && r.ok) setB(j);
       } catch { /* the header shows when the server is down */ }
@@ -497,7 +503,7 @@ function Mixer({ q, pub }) {
             <span className="muted">chance <b className="num">{chance(s.p)}</b></span>
             <span className="muted">edge <b className={`num ${tone(s.edge)}`}>{sgn(s.edge)}</b></span>
           </div>
-          {s.book === "sportybet" && s.coded && <SportyCode q={`${q}&which=t${i + 1}`} slip={s.legs.map((x) => x.key).join()} pub={pub} />}
+          {s.book === "sportybet" && s.coded && <SportyCode api={api} q={`${q}&which=t${i + 1}`} slip={s.legs.map((x) => x.key).join()} pub={pub} />}
           <div className="az-scroll"><table className="az-table bt-t">
             <thead><tr><th>Kick-off</th><th>Bet</th><th className="r">Odds</th><th className="r">Chance</th><th>Also on</th></tr></thead>
             <tbody>
@@ -524,9 +530,9 @@ const VERDICT = { keep: ["keep", "up"], swap: ["swap it", "down"], safer: ["safe
   started: ["started", "muted"], off: ["suspended", "down"], unpriced: ["can't price this bet", "muted"], unknown: ["not on the board", "muted"] };
 const optText = (o) => (o.kind === "drop" ? "take it off" : `${legName(o.bet)} ${odd(o.bet.odds)} (${pct(o.bet.p, 1)})${o.kind === "swap" ? `, ${o.bet.home} v ${o.bet.away}` : ""}`);
 
-function Vet({ code, q, pub }) {
+function Vet({ code, q, pub, api = "/api/bets" }) {
   const [v, setV] = useState(null);
-  const u = `/api/bets/vet?code=${encodeURIComponent(code)}&${q}`;
+  const u = `${api}/vet?code=${encodeURIComponent(code)}&${q}`;
   useEffect(() => {
     if (!code) return undefined;
     let live = true;
@@ -589,7 +595,7 @@ function Vet({ code, q, pub }) {
           })}
         </tbody>
       </table></div>
-      <NewTicket v={v} code={code} q={q} pub={pub} />
+      <NewTicket v={v} code={code} q={q} pub={pub} api={api} />
     </>
   );
 }
@@ -597,7 +603,7 @@ function Vet({ code, q, pub }) {
 // The new ticket: every fix in, one bet a game, what was left off and why, and its SportyBet code
 const LEFT = { drop: "taken off", started: "already started", clash: "a second bet on one game" };
 const CHANGE = { keep: ["kept", "muted"], swap: ["swapped in", "up"], safer: ["safer bet", "up"] };
-function NewTicket({ v, code, q, pub }) {
+function NewTicket({ v, code, q, pub, api = "/api/bets" }) {
   const vt = v.vetted;
   const changed = vt.changes > 0 || vt.left.length > 0;
   return (
@@ -610,7 +616,7 @@ function NewTicket({ v, code, q, pub }) {
         {!changed && <span className="muted">nothing to change: your ticket stands</span>}
       </div>
       {changed && vt.legs.length > 0 && (vt.coded ? (
-        <SportyCode url={`/api/bets/vet/code?code=${encodeURIComponent(code)}&${q}`} slip={`${code}:${vt.legs.map((x) => x.sel.event + x.sel.outcome).join()}`} pub={pub} />
+        <SportyCode url={`${api}/vet/code?code=${encodeURIComponent(code)}&${q}`} slip={`${code}:${vt.legs.map((x) => x.sel.event + x.sel.outcome).join()}`} pub={pub} />
       ) : !pub && <div className="bt-code"><span className="muted">A SportyBet code needs the updated collector on your laptop.</span></div>)}
       {changed && (
         <div className="az-scroll"><table className="az-table bt-t">
@@ -644,27 +650,29 @@ function NewTicket({ v, code, q, pub }) {
   );
 }
 
-function Combo({ stamp, pub }) {
-  const [target, setTarget] = useState(() => saved().target || "10");
-  const [days, setDays] = useState(() => saved().days || "1");
-  const [least, setLeast] = useState(() => saved().least || "");
-  const [book, setBook] = useState(() => saved().book || "");
-  const [games, setGames] = useState(() => saved().games || "");
-  const [leagues, setLeagues] = useState(() => (Array.isArray(saved().leagues) ? saved().leagues : saved().league ? [saved().league] : []));
+function Combo({ stamp, pub, api = "/api/bets", kindsList = KINDS, store = SAVED }) {
+  const ALL_KINDS = kindsList.map(([k]) => k);
+  const saved_ = () => saved(store);
+  const [target, setTarget] = useState(() => saved_().target || "10");
+  const [days, setDays] = useState(() => saved_().days || "1");
+  const [least, setLeast] = useState(() => saved_().least || "");
+  const [book, setBook] = useState(() => saved_().book || "");
+  const [games, setGames] = useState(() => saved_().games || "");
+  const [leagues, setLeagues] = useState(() => (Array.isArray(saved_().leagues) ? saved_().leagues : saved_().league ? [saved_().league] : []));
   const flipLeague = (code, name) => {
     rememberName(code, name);
     setLeagues((ls) => (ls.includes(code) ? ls.filter((x) => x !== code) : [...ls, code]));
   };
   const [kinds, setKinds] = useState(() => {
-    const k = saved().kinds;
+    const k = saved_().kinds;
     if (!Array.isArray(k) || !k.length || OLD_ALL.every((x) => k.includes(x))) return ALL_KINDS;    // everything stays everything
     return ALL_KINDS.filter((x) => k.includes(x) || (x === "dc" && k.includes("win"))              // wins used to carry double chance
       || ((x === "up1" || x === "up2") && k.includes("up"))                                          // 1Up and 2Up shared a button
       || ((x === "o15" || x === "o25") && k.includes("goals")));                                     // over/under goals became over 1.5 and 2.5
   });
   const flip = (k) => setKinds((ks) => (ks.includes(k) ? (ks.length > 1 ? ks.filter((x) => x !== k) : ks) : ALL_KINDS.filter((x) => x === k || ks.includes(x))));
-  const [view, setView] = useState(() => (VIEWS.some(([k]) => k === saved().view) ? saved().view : "slip"));
-  const [tickets, setTickets] = useState(() => saved().tickets || "5");
+  const [view, setView] = useState(() => (VIEWS.some(([k]) => k === saved_().view) ? saved_().view : "slip"));
+  const [tickets, setTickets] = useState(() => saved_().tickets || "5");
   const [vetIn, setVetIn] = useState("");
   const [vetCode, setVetCode] = useState("");
   const vetGo = () => setVetCode(vetIn.trim().toUpperCase());
@@ -673,13 +681,13 @@ function Combo({ stamp, pub }) {
   const ok = t >= 1.1 && t <= 1000;
   useEffect(() => {
     try {
-      localStorage.setItem(SAVED, JSON.stringify({ target, days, least, book, kinds, games, leagues, view, tickets }));
+      localStorage.setItem(store, JSON.stringify({ target, days, least, book, kinds, games, leagues, view, tickets }));
     } catch { /* private window: not kept */ }
     if (!ok) return undefined;
     let live = true;
     const h = setTimeout(async () => {
       try {
-        const r = await fetch(`/api/bets/combo?target=${t}&days=${days}&least=${least || 0}&book=${book}&markets=${kinds.join(",")}&games=${games || 0}&leagues=${encodeURIComponent(leagues.join(","))}`);
+        const r = await fetch(`${api}/combo?target=${t}&days=${days}&least=${least || 0}&book=${book}&markets=${kinds.join(",")}&games=${games || 0}&leagues=${encodeURIComponent(leagues.join(","))}`);
         const j = await r.json();
         if (live && r.ok) setC(j);
       } catch { /* the header shows when the server is down */ }
@@ -752,7 +760,7 @@ function Combo({ stamp, pub }) {
       <div className="bt-kinds">
         <span className="muted">Markets</span>
         <span className="az-seg" role="group">
-          {KINDS.map(([k, label]) => <button key={k} className={kinds.includes(k) ? "on" : ""} aria-pressed={kinds.includes(k)} onClick={() => flip(k)}>{label}</button>)}
+          {kindsList.map(([k, label]) => <button key={k} className={kinds.includes(k) ? "on" : ""} aria-pressed={kinds.includes(k)} onClick={() => flip(k)}>{label}</button>)}
         </span>
       </div>
       {leagueList.length > 0 && (
@@ -767,8 +775,8 @@ function Combo({ stamp, pub }) {
           </span>
         </div>
       )}
-      {view === "mixer" && <Mixer q={`${q}&book=${book}&tickets=${tickets}`} pub={pub} />}
-      {view === "vet" && <Vet code={vetCode} q={`markets=${kinds.join(",")}&leagues=${encodeURIComponent(leagues.join(","))}`} pub={pub} />}
+      {view === "mixer" && <Mixer api={api} q={`${q}&book=${book}&tickets=${tickets}`} pub={pub} />}
+      {view === "vet" && <Vet api={api} code={vetCode} q={`markets=${kinds.join(",")}&leagues=${encodeURIComponent(leagues.join(","))}`} pub={pub} />}
       {view === "slip" && <>
       {!c ? <p className="az-note">Finding the best slip…</p> : onlyScorers ? null : s ? (
         <>
@@ -781,7 +789,7 @@ function Combo({ stamp, pub }) {
             <div><span className="muted">Edge at this price</span><b className={`num ${tone(s.edge)}`}>{sgn(s.edge)}</b></div>
             <div><span className="muted">Last kick-off</span><b className="num">{kick(s.last_ms)}</b></div>
           </div>
-          {s.book === "sportybet" ? (s.coded ? <SportyCode q={q} slip={s.legs.map((x) => x.key).join()} pub={pub} />
+          {s.book === "sportybet" ? (s.coded ? <SportyCode api={api} q={q} slip={s.legs.map((x) => x.key).join()} pub={pub} />
             : !pub && <div className="bt-code"><span className="muted">A SportyBet code needs the updated collector on your laptop.</span></div>)
             : (c.books || []).includes("sportybet") && <div className="bt-code"><button className="az-go" onClick={() => setBook("sportybet")}>Build it on SportyBet for a booking code</button></div>}
           <div className="az-scroll"><table className="az-table bt-t">
@@ -849,14 +857,14 @@ function Combo({ stamp, pub }) {
 
 // In-game: SportyBet's live football at 1.20 to 2.00, priced by the goals model from the pre-match Pinnacle prices,
 // the score and the minute; refreshed every 30 seconds
-function InGame({ pub, wide = true }) {
+function InGame({ pub, wide = true, api = "/api/bets", model = "goals model" }) {
   const [g, setG] = useState(null);
   useEffect(() => {
     let live = true;
     let timer;
     const load = async () => {
       try {
-        const r = await fetch("/api/bets/live");
+        const r = await fetch(`${api}/live`);
         const j = await r.json();
         if (live && r.ok) setG(j);
       } catch { /* the header shows when the server is down */ }
@@ -882,9 +890,9 @@ function InGame({ pub, wide = true }) {
             <tbody>
               {g.bets.map((x) => (
                 <tr key={x.key}>
-                  <td className="num">{x.minute}'</td>
+                  <td className="num">{x.quarter ? `${x.quarter} · ${x.minute}'` : `${x.minute}'`}</td>
                   <td className="num">{x.score[0]}–{x.score[1]}</td>
-                  <td className="bt-name"><b>{pick(x)}</b><span className="az-flag muted">goals model</span>
+                  <td className="bt-name"><b>{pick(x)}</b><span className="az-flag muted">{model}</span>
                     <span className="muted az-cat">{x.home} v {x.away}{x.league ? ` · ${x.league}` : ""}</span></td>
                   <td className="r num">{odd(x.odds)}</td>
                   <td className="r num muted">{odd(x.fair_odds)}</td>
@@ -1157,3 +1165,6 @@ export default function Bets() {
     </div>
   );
 }
+
+// Shared with the NBA page (Nba.jsx)
+export { Combo, InGame, Rollover, Record, Top, Seg, pick, odd, pct, sgn, tone, kick, naira, ago, chance, BOOK, MODEL };
