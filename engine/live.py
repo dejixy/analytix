@@ -21,6 +21,7 @@ page's rules. Two checks keep out what the model can't see:
     extra time isn't priced (the markets are for 90 minutes)
 """
 import math
+import re
 
 from engine import betting as B
 from engine import goals as G
@@ -34,6 +35,12 @@ FRESH_S = 120                   # live odds older than this aren't shown
 MAX_LEFT = 9                    # goals still to come, each side, in the grid
 PRE_KEEP_H = 4                  # a pre-match price is kept this long after kick-off
 LIVE_KINDS = ("win", "dc", "dnb", "o15", "o25", "goals", "team", "btts")    # the full-match goals markets
+SIMULATED = re.compile(r"\bsrl\b|simulated|e-?soccer|esports|virtual", re.I)   # SportyBet's computer-played games
+
+
+def simulated(r: dict) -> bool:
+    """A game no one plays: SportyBet's Simulated Reality League ("Coventry City Srl"), e-soccer and virtuals."""
+    return any(SIMULATED.search(str(r.get(k) or "")) for k in ("home", "away", "league"))
 
 
 def minute_of(live: dict) -> float | None:
@@ -101,8 +108,10 @@ def keep_prematch(store: dict, sharp: list[dict], now_ms: int) -> None:
 
 def price(rows: list[dict], prematch: list[dict]) -> dict:
     """Every live game priced: {"bets": [...] likeliest first, "games": n, "priced": n, "left_out": {why: n}}.
-    rows: SportyBet's live games (football.parse_live: home, away, t_ms, league, odds, ids, live)."""
+    rows: SportyBet's live games (football.parse_live: home, away, t_ms, league, odds, ids, live); simulated games
+    aren't counted at all."""
     bets, left_out, priced = [], {}, 0
+    rows = [r for r in rows if not simulated(r)]
 
     def skip(why):
         left_out[why] = left_out.get(why, 0) + 1

@@ -1406,8 +1406,10 @@ def test_in_game_prices_live_bets_and_leaves_out_what_the_model_cant_see():
     pre2 = _sharp("Leeds", "Hull", t - 40 * 60_000, 1.70, 3.8, 5.0, read=t - 2 * H, sid="s2")
     late = dict(row, home="Everton", away="Fulham", live={"score": "0:0", "played": "88:00", "status": "2nd half"})
     none = dict(row, home="Burnley", away="Wolves")                                                 # no pre-match price
-    got = L.price([row, odd, late, none], [pre, pre2])
-    assert got["games"] == 4 and got["priced"] == 1
+    srl = [dict(row, home="Coventry City Srl", away="Ipswich Town Srl"), dict(row, home="US Lecce", away="Cagliari Calcio",
+                                                                             league="Simulated Reality League Serie A")]
+    got = L.price([row, odd, late, none, *srl], [pre, pre2])
+    assert got["games"] == 4 and got["priced"] == 1                                       # simulated games aren't counted
     assert got["left_out"] == {"SportyBet's live prices disagree with the model (a red card or injury?)": 1,
                                "past 85 minutes": 1, "no pre-match Pinnacle price": 1}
     shown = {x["market"]: x for x in got["bets"]}
