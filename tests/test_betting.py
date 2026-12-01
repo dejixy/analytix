@@ -1483,3 +1483,22 @@ def test_in_game_through_the_laptop(monkeypatch):
 def L_FRESH_S():
     from engine import live as L
     return L.FRESH_S
+
+
+def test_coppa_italia_is_read_at_once_after_a_restart(tmp_path, monkeypatch):
+    from api.bets import ODDS_API_LEAGUES, espn_slug
+    monkeypatch.setenv("ANALYTIX_ODDS_API_KEY", "k")
+    sharp = tmp_path / "sharp.json"
+    sharp.write_text(json.dumps({"read_ms": NOW, "rows": [], "credits": 300}))          # saved before Coppa Italia was added
+    svc = BetsService(SimpleNamespace(mode="live"), sharp_path=sharp)
+    asked = []
+
+    async def odds_api(sports, what="odds", key=None):
+        asked.append(dict(sports))
+        return {k: [] for k in sports}, 299, []
+    svc.fetch_odds_api = odds_api
+    asyncio.run(svc._sharp_new())
+    assert list(asked[0]) == ["ITC"] and asked[0]["ITC"][1] == "soccer_italy_coppa_italia" and "ITC" in ODDS_API_LEAGUES
+    assert "ITC" in svc._read_leagues and json.loads(sharp.read_text())["leagues"][-1] == "UECL" or "ITC" in json.loads(sharp.read_text())["leagues"]
+    asyncio.run(svc._sharp_new())                                                         # read once: not again
+    assert len(asked) == 1 and espn_slug("ITC") == "ita.coppa_italia" and F.CUP_KEYS["ITC"] == "coppa_italia"

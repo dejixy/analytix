@@ -38,8 +38,9 @@ LEAGUES = {
     "T1": ("Super Lig", "soccer_turkey_super_league"), "G1": ("Greek Super League", "soccer_greece_super_league"),
 }
 CUPS = {"UCL": ("Champions League", "soccer_uefa_champs_league"), "UEL": ("Europa League", "soccer_uefa_europa_league"),
-        "UECL": ("Conference League", "soccer_uefa_europa_conference_league")}
-CUP_KEYS = {"UCL": "champs_league", "UEL": "europa_league", "UECL": "conference_league"}   # how each shows in a sport key
+        "UECL": ("Conference League", "soccer_uefa_europa_conference_league"), "ITC": ("Coppa Italia", "soccer_italy_coppa_italia")}
+CUP_KEYS = {"UCL": "champs_league", "UEL": "europa_league", "UECL": "conference_league",   # how each shows in a sport key
+            "ITC": "coppa_italia"}
 ODDS_API_SPORTS = "https://api.the-odds-api.com/v4/sports"          # the list is free: it costs no credits
 INTL_WORDS = ("nations league", "nations_league", "world cup qualif", "world_cup_qualif", "friendl", "euro qualif",
               "euro_qualif", "european championship", "copa america", "copa_america", "africa cup", "africa_cup",
