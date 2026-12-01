@@ -263,6 +263,27 @@ async def bets_combo_code(request: Request, target: float = 10, days: int = 1, l
                                               book.strip().lower()[:20] or None)
 
 
+@router.get("/bets/live")
+async def bets_live(request: Request):
+    """In-game: SportyBet's live football at odds 1.20 to 2.00, priced by the goals model from the pre-match Pinnacle
+    prices, the score and the minute."""
+    return await _rt(request).bets.live()
+
+
+@router.post("/bets/live")
+async def bets_live_push(request: Request):
+    """From the laptop collector, every 30 seconds: SportyBet's games being played."""
+    try:
+        payload = await request.json()
+    except ValueError:
+        raise HTTPException(400, "send JSON")
+    try:
+        return _rt(request).bets.live_push(payload if isinstance(payload, dict) else {}, request.headers.get("x-bets-token", ""),
+                                           bool(request.scope.get("analytix_public")))
+    except PermissionError as exc:
+        raise HTTPException(403, str(exc))
+
+
 @router.get("/bets/vet")
 async def bets_vet(request: Request, code: str = "", markets: str = "", leagues: str = ""):
     """The Vet: a SportyBet ticket by its booking code, game by game against the board, with swaps from these markets

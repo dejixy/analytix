@@ -847,6 +847,61 @@ function Combo({ stamp, pub }) {
   );
 }
 
+// In-game: SportyBet's live football at 1.20 to 2.00, priced by the goals model from the pre-match Pinnacle prices,
+// the score and the minute; refreshed every 30 seconds
+function InGame({ pub }) {
+  const [g, setG] = useState(null);
+  useEffect(() => {
+    let live = true;
+    let timer;
+    const load = async () => {
+      try {
+        const r = await fetch("/api/bets/live");
+        const j = await r.json();
+        if (live && r.ok) setG(j);
+      } catch { /* the header shows when the server is down */ }
+      if (live) timer = setTimeout(load, 30_000);
+    };
+    load();
+    return () => {
+      live = false;
+      clearTimeout(timer);
+    };
+  }, []);
+  const out = Object.entries(g?.left_out || {});
+  return (
+    <section className="panel term-wide">
+      <Top title="In-game" facts={!g ? [] : [g.fresh ? `${g.games} live games` : null, g.fresh ? `${g.priced} priced` : null,
+        `odds ${odd(g.range[0])}–${odd(g.range[1])}`, `edge ${sgn(g.edge[0], 0)}+`, g.fresh && g.at_ms ? `read ${Math.max(0, Math.round((g.now_ms - g.at_ms) / 1000))}s ago` : null]} />
+      {!g ? <p className="az-note">Reading live games…</p>
+        : !g.fresh ? <p className="az-note">{pub ? "No live odds right now." : "No live odds from SportyBet in the last 2 minutes: is the updated collector running with --loop?"}</p>
+        : !g.bets.length ? <p className="az-note">{g.games ? `No bet in the ${g.games} live games is at ${odd(g.range[0])}–${odd(g.range[1])} and priced at or near fair right now.` : "No games being played on SportyBet right now."}</p>
+        : (
+          <div className="az-scroll"><table className="az-table bt-t">
+            <thead><tr><th>Minute</th><th>Score</th><th>Bet</th><th className="r">Odds</th><th className="r">Fair odds</th><th className="r">Edge</th><th className="r">Chance</th></tr></thead>
+            <tbody>
+              {g.bets.map((x) => (
+                <tr key={x.key}>
+                  <td className="num">{x.minute}'</td>
+                  <td className="num">{x.score[0]}–{x.score[1]}</td>
+                  <td className="bt-name"><b>{pick(x)}</b><span className="az-flag muted">goals model</span>
+                    <span className="muted az-cat">{x.home} v {x.away}{x.league ? ` · ${x.league}` : ""}</span></td>
+                  <td className="r num">{odd(x.odds)}</td>
+                  <td className="r num muted">{odd(x.fair_odds)}</td>
+                  <td className={`r num ${tone(x.edge)}`}>{sgn(x.edge)}</td>
+                  <td className="r num" title={x.p_void ? `wins ${pct(x.p_win, 1)}, refunded ${pct(x.p_void, 1)}` : ""}>{pct(x.p, 1)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table></div>
+        )}
+      {g?.fresh && out.length > 0 && (
+        <div className="bt-kinds"><span className="muted">Left out: {out.map(([why, n]) => `${n} ${why}`).join(" · ")}</span></div>
+      )}
+    </section>
+  );
+}
+
 // How the goals and corners models did on past games: what they said against what happened, and how much better their
 // chances fit the results than each league's plain rate
 function Models({ m, kinds }) {
@@ -1092,6 +1147,7 @@ export default function Bets() {
           <div className="tw-5 term-col"><RollSide d={d} /></div>
           <div className="tw-7"><Value d={d} /></div>
           <Combo stamp={d.now_ms} pub={d.public} />
+          <InGame pub={d.public} />
           {!d.public && <Record rec={d.record} recent={d.flat_recent} pub={d.public} />}
           {d.study && <Study s={d.study} methods={d.methods} method={d.method} />}
           <div className={d.public ? "term-wide" : "tw-6"}><Patterns rows={d.patterns} /></div>

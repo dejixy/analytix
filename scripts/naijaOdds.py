@@ -33,6 +33,10 @@ or stake: the same "book bet" its website has) and sends the code back. --try-co
 prints SportyBet's answer, to check it works. The same loop loads the tickets the combo builder's Vet is given (a
 booking code in, its games and SportyBet's odds back); --try-vet CODE loads one and prints what came back.
 
+In-game: the same loop reads SportyBet's live football every 30 seconds (score, minute and the full-match goals markets)
+and sends it for the bets page's In-game section. --try-live reads it once, prints what came back and saves SportyBet's
+reply to sportybet_live.json.
+
 The combo builder's other markets (draw no bet, over/under 0.5 to 4.5, each team's goals, both teams to score, a
 result or over x, total corners) are read from SportyBet (markets 11, 18, 19, 20, 29 and 166) and from whatever of them
 Bet9ja's competition lists carry (S_DNB, S_OU, S_HAOU, S_GGNG, S_CHANCEMIXOU, S_CHANCEMIXGGOU, S_OUCORNERS), and sent
@@ -247,6 +251,10 @@ SPORTY = {"Premier League": 17, "Championship": 18, "League One": 24, "League Tw
           "Bundesliga": 35, "Ligue 1": 34, "Eredivisie": 37, "Liga Portugal": 238, "Premiership": 36, "Pro League": 38,
           "Super Lig": 52, "Super League 1": 185, "Champions League": 7, "Europa League": 679, "Conference League": 34480}
 SPORTY_EVENTS = "https://www.sportybet.com/api/ng/factsCenter/pcEvents"
+LIVE_MARKETS = "1,10,11,18,19,20,29"             # in-game: 1X2, double chance, draw no bet, total, each team's total, both score
+SPORTY_LIVE = ("https://www.sportybet.com/api/ng/factsCenter/liveOrPrematchEvents?sportId=sr%3Asport%3A1&marketId="
+               + LIVE_MARKETS.replace(",", "%2C") + "&_t={t}")
+LIVE_EVERY_S = 30
 # 1X2, double chance, draw no bet, 3-way and Asian handicap, over/under, home/away goals, GG/NG, anytime goalscorer,
 # corners, home/draw/away or over, goalkeeper saves (and who starts in goal), shots and shots on target (match, home, away),
 # a goal scored by a substitute, 1Up and 2Up
@@ -366,9 +374,13 @@ def sporty_rows(data, league: str = "") -> list[dict]:
                     players.pop(k, None)
                 t = x.get("estimateStartTime")
                 if odds and t:
-                    out.append({"match": f"{x['homeTeamName']} - {x['awayTeamName']}", "time": int(t) / 1000,
-                                "league": lg or "", "match_id": x.get("eventId"), "sporty_ids": sel, "more": more,
-                                "players": players, **odds})
+                    row = {"match": f"{x['homeTeamName']} - {x['awayTeamName']}", "time": int(t) / 1000,
+                           "league": lg or "", "match_id": x.get("eventId"), "sporty_ids": sel, "more": more,
+                           "players": players, **odds}
+                    if x.get("setScore") is not None or x.get("playedSeconds"):          # a game being played
+                        row["live"] = {"score": str(x.get("setScore") or ""), "played": str(x.get("playedSeconds") or ""),
+                                       "status": str(x.get("matchStatus") or ""), "period": str(x.get("period") or "")}
+                    out.append(row)
                 return
             for v in x.values():
                 walk(v, lg)
@@ -593,6 +605,11 @@ def read_book(name: str, intl: bool = True, extra: list[int] | None = None, find
         if name == "bet9ja" and (more or extra):
             seen = {r.get("match_id") for r in rows}
             rows += [r for r in bet9ja_extra(bk, extra or [], find, intl and more) if r.get("match_id") not in seen]
+    return to_send(rows)
+
+
+def to_send(rows: list[dict]) -> list[dict]:
+    """A book's rows as the server takes them: {home, away, t_ms, league, odds, ids, players, live}."""
     out = []
     for r in rows:
         teams = split_match(str(r.get("match") or ""))
@@ -609,8 +626,64 @@ def read_book(name: str, intl: bool = True, extra: list[int] | None = None, find
             names = {k: v for k, v in (r.get("players") or {}).items() if k in odds}
             if names:                                             # players to score: who they are
                 row["players"] = names
+            if r.get("live"):                                     # in-game: the score and the clock
+                row["live"] = r["live"]
             out.append(row)
     return out
+
+
+def read_live(session) -> tuple[list[dict], object]:
+    """SportyBet's football being played now: (rows as the server takes them, SportyBet's reply)."""
+    r = session.get(SPORTY_LIVE.format(t=int(time.time() * 1000)), timeout=30)
+    r.raise_for_status()
+    data = r.json()
+    return [x for x in to_send(sporty_rows(data)) if x.get("live")], data
+
+
+_live_said = [""]
+
+
+def serve_live(args, session) -> None:
+    """Every 30 seconds between reads: SportyBet's live football, sent for the page's In-game section."""
+    try:
+        rows, _ = read_live(session)
+        body = json.dumps({"book": "sportybet", "rows": rows, "sent_ms": int(time.time() * 1000)}).encode()
+        req = urllib.request.Request(f"{args.server.rstrip('/')}/api/bets/live", data=body, method="POST",
+                                     headers={"Content-Type": "application/json", "X-Bets-Token": args.token})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            r.read()
+        state = "sending" if rows else "none"
+        if state != _live_said[0]:                                # said when it changes, not every 30 seconds
+            print(time.strftime("%H:%M:%S"), " ", f"in-game: sending SportyBet's live games ({len(rows)} now)" if rows
+                  else "in-game: no live games on SportyBet right now")
+        _live_said[0] = state
+    except Exception as exc:                                      # noqa: BLE001 - the next look tries again
+        msg = f"in-game: couldn't read or send SportyBet's live games ({type(exc).__name__})"
+        if isinstance(exc, urllib.error.HTTPError) and exc.code in (404, 405):
+            msg = "in-game: the server is on an older version (pull and restart it)"
+        if msg != _live_said[0]:
+            print(time.strftime("%H:%M:%S"), " ", msg)
+        _live_said[0] = msg
+
+
+def try_live() -> None:
+    """SportyBet's live football read once: what came back, saved to sportybet_live.json, and what was understood."""
+    s = sporty_session()
+    r = s.get(SPORTY_LIVE.format(t=int(time.time() * 1000)), timeout=30)
+    print(f"HTTP {r.status_code}")
+    print(r.text[:600])
+    try:
+        data = r.json()
+    except ValueError:
+        return
+    with open("sportybet_live.json", "w", encoding="utf-8") as fh:
+        json.dump(data, fh)
+    print("saved SportyBet's reply to sportybet_live.json")
+    rows = [x for x in to_send(sporty_rows(data)) if x.get("live")]
+    print(f"{len(rows)} live games understood")
+    for x in rows[:15]:
+        lv = x["live"]
+        print(f"  {x['home']} v {x['away']}: {lv['score']} at {lv['played']} ({lv['status']}), {len(x['odds'])} prices")
 
 
 def keep_goals(bk, into: dict, find: bool = False) -> None:
@@ -706,9 +779,12 @@ def main() -> None:
     ap.add_argument("--find", action="store_true", help="list the international competitions found; send nothing")
     ap.add_argument("--try-code", action="store_true", help="make one SportyBet booking code and print SportyBet's answer")
     ap.add_argument("--try-vet", default="", metavar="CODE", help="load one SportyBet booking code and print what came back")
+    ap.add_argument("--try-live", action="store_true", help="read SportyBet's live football once and print what came back")
     args = ap.parse_args()
     if args.try_code:
         return try_code()
+    if args.try_live:
+        return try_live()
     if args.try_vet:
         return try_vet(args.try_vet)
     args.server = args.server.rstrip("/")
@@ -737,12 +813,16 @@ def main() -> None:
         session = sporty_session() if "sportybet" in args.books else None
         wake = time.time() + args.every * 60
         if session:
-            print(time.strftime("%H:%M:%S"), "  making SportyBet codes and loading tickets the page asks for, until the next read at",
+            print(time.strftime("%H:%M:%S"), "  making SportyBet codes, loading tickets and reading live games, until the next read at",
                   time.strftime("%H:%M", time.localtime(wake)))
-        while time.time() < wake:                                 # between reads: the page's SportyBet code requests
+        live_at = 0.0
+        while time.time() < wake:                                 # between reads: code requests, tickets, live games
             if session:
                 serve_codes(args, session)
                 serve_vets(args, session)
+                if time.time() - live_at >= LIVE_EVERY_S - 1:
+                    live_at = time.time()
+                    serve_live(args, session)
             time.sleep(min(15, max(0, wake - time.time())))
 
 
