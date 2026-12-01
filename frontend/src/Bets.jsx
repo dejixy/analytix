@@ -849,7 +849,7 @@ function Combo({ stamp, pub }) {
 
 // In-game: SportyBet's live football at 1.20 to 2.00, priced by the goals model from the pre-match Pinnacle prices,
 // the score and the minute; refreshed every 30 seconds
-function InGame({ pub }) {
+function InGame({ pub, wide = true }) {
   const [g, setG] = useState(null);
   useEffect(() => {
     let live = true;
@@ -870,7 +870,7 @@ function InGame({ pub }) {
   }, []);
   const out = Object.entries(g?.left_out || {});
   return (
-    <section className="panel term-wide">
+    <section className={wide ? "panel term-wide" : "panel"}>
       <Top title="In-game" facts={!g ? [] : [g.fresh ? `${g.games} live games` : null, g.fresh ? `${g.priced} priced` : null,
         `odds ${odd(g.range[0])}–${odd(g.range[1])}`, `edge ${sgn(g.edge[0], 0)}+`, g.fresh && g.at_ms ? `read ${Math.max(0, Math.round((g.now_ms - g.at_ms) / 1000))}s ago` : null]} />
       {!g ? <p className="az-note">Reading live games…</p>
@@ -1145,9 +1145,9 @@ export default function Bets() {
         <div className="term-grid">
           {!d.enabled && <p className="az-note term-wide">The bets suite reads its sources in live mode only.</p>}
           <div className="tw-5 term-col"><RollSide d={d} /></div>
-          <div className="tw-7"><Value d={d} /></div>
+          <div className="tw-7"><InGame pub={d.public} wide={false} /></div>
           <Combo stamp={d.now_ms} pub={d.public} />
-          <InGame pub={d.public} />
+          <div className="term-wide"><Value d={d} /></div>
           {!d.public && <Record rec={d.record} recent={d.flat_recent} pub={d.public} />}
           {d.study && <Study s={d.study} methods={d.methods} method={d.method} />}
           <div className={d.public ? "term-wide" : "tw-6"}><Patterns rows={d.patterns} /></div>
