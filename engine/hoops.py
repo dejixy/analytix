@@ -41,7 +41,7 @@ ROLL_MIN, ROLL_MAX = 1.20, 1.50
 ROLL_KINDS = ("winner", "total", "team")      # the rollover: a winner, or total points or a team's points over/under
 ROLL_MODEL_CUT = 0.02                         # a line priced by the points model counts 2 points less likely
 FLAT_MIN, FLAT_MAX, FLAT_EDGE = 1.20, 1.50, 0.02
-LIVE_MIN, LIVE_MAX = 1.20, 2.00
+LIVE_CHANCE, LIVE_ODDS_MIN = 0.40, 1.10      # in-game: bets at least 40% likely, at odds of 1.10 or more
 LATE_LEFT_MIN = 3.0              # in-game: nothing in the last 3 minutes (fouls, timeouts: the clock isn't the game)
 AGREE = 0.08                     # in-game: SportyBet's live winner price and the model's at most this far apart
 SIMULATED = re.compile(r"\bsrl\b|simulated|e-?basket|esports|virtual|bskt cup", re.I)
@@ -384,13 +384,13 @@ def live_price(rows: list[dict], games: list[dict]) -> dict:
             continue
         priced += 1
         for code, odds in r["odds"].items():
-            if not LIVE_MIN <= odds <= LIVE_MAX:
+            if odds < LIVE_ODDS_MIN:
                 continue
             got = chance(code, ln, f, score)
             if not got:
                 continue
             win, void = got
-            if win >= 0.995 or win + void <= 0:
+            if win >= 0.995 or win + void < LIVE_CHANCE:
                 continue
             edge = odds * win + void - 1
             if not B.ROLL_EDGE <= edge <= B.EDGE_MAX:

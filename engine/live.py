@@ -13,8 +13,8 @@ team's goals, both teams to score) is then priced on that final score, and its e
 
     edge = odds × chance of winning + chance of a refund - 1
 
-A bet is shown at odds 1.20 to 2.00 with an edge from -2% (0% in lower leagues and internationals) to +10%, the
-page's rules. Two checks keep out what the model can't see:
+A bet is shown when it's at least 40% likely, at odds of 1.10 or more, with an edge from -2% (0% in lower leagues and
+internationals) to +10%, the page's rules. Two checks keep out what the model can't see:
   - SportyBet's own live 1X2, with its margin taken out, must be within 8 points of the model's on every outcome:
     further apart, something happened the model doesn't know (a red card, an injury) and the game is left out
   - no game past 85 minutes (the prices are near certain and often suspended), at half-time the minute is 45, and
@@ -26,7 +26,8 @@ import re
 from engine import betting as B
 from engine import goals as G
 
-LIVE_MIN, LIVE_MAX = 1.20, 2.00
+LIVE_CHANCE = 0.40              # shown: bets at least this likely (a refund counted), at odds of 1.10 or more
+LIVE_ODDS_MIN = 1.10
 LIVE_EDGE, LIVE_EDGE_LOW = -0.02, 0.0
 REG_MIN = 93.0
 LATE_MIN = 85.0
@@ -107,7 +108,7 @@ def keep_prematch(store: dict, sharp: list[dict], now_ms: int) -> None:
 
 
 def price(rows: list[dict], prematch: list[dict]) -> dict:
-    """Every live game priced: {"bets": [...] likeliest first, "games": n, "priced": n, "left_out": {why: n}}.
+    """Every live game priced: {"bets": [...] likeliest first (40%+), "games": n, "priced": n, "left_out": {why: n}}.
     rows: SportyBet's live games (football.parse_live: home, away, t_ms, league, odds, ids, live); simulated games
     aren't counted at all."""
     bets, left_out, priced = [], {}, 0
@@ -144,10 +145,10 @@ def price(rows: list[dict], prematch: list[dict]) -> dict:
         priced += 1
         low = bool(s.get("intl")) or s.get("league") in B.LOWER_LEAGUES
         for code, odds in r["odds"].items():
-            if not LIVE_MIN <= odds <= LIVE_MAX or B.kind(code) not in LIVE_KINDS:
+            if odds < LIVE_ODDS_MIN or B.kind(code) not in LIVE_KINDS:
                 continue
             win, void = chance(code, grid)
-            if win >= 0.995 or win + void <= 0:                        # already decided
+            if win >= 0.995 or win + void < LIVE_CHANCE:               # already decided, or under 40%
                 continue
             edge = odds * win + void - 1
             bar = LIVE_EDGE_LOW if low else LIVE_EDGE

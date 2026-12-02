@@ -948,7 +948,7 @@ function Combo({ stamp, pub, api = "/api/bets", kindsList = KINDS, store = SAVED
   );
 }
 
-// In-game: SportyBet's live football at 1.20 to 2.00, priced by the goals model from the pre-match Pinnacle prices,
+// In-game: SportyBet's live football, bets 40%+ likely, priced by the goals model from the pre-match Pinnacle prices,
 // the score and the minute; refreshed every 30 seconds
 function InGame({ pub, wide = true, api = "/api/bets", model = "goals model" }) {
   const [g, setG] = useState(null);
@@ -973,10 +973,10 @@ function InGame({ pub, wide = true, api = "/api/bets", model = "goals model" }) 
   return (
     <section className={wide ? "panel term-wide" : "panel"}>
       <Top title="In-game" facts={!g ? [] : [g.fresh ? `${g.games} live games` : null, g.fresh ? `${g.priced} priced` : null,
-        `odds ${odd(g.range[0])}–${odd(g.range[1])}`, `edge ${sgn(g.edge[0], 0)}+`, g.fresh && g.at_ms ? `read ${Math.max(0, Math.round((g.now_ms - g.at_ms) / 1000))}s ago` : null]} />
+        `chance ${pct(g.chance)}+`, `odds ${odd(g.odds_min)}+`, `edge ${sgn(g.edge[0], 0)}+`, g.fresh && g.at_ms ? `read ${Math.max(0, Math.round((g.now_ms - g.at_ms) / 1000))}s ago` : null]} />
       {!g ? <p className="az-note">Reading live games…</p>
         : !g.fresh ? <p className="az-note">{pub ? "No live odds right now." : "No live odds from SportyBet in the last 2 minutes: is the updated collector running with --loop?"}</p>
-        : !g.bets.length ? <p className="az-note">{g.games ? `No bet in the ${g.games} live games is at ${odd(g.range[0])}–${odd(g.range[1])} and priced at or near fair right now.` : "No games being played on SportyBet right now."}</p>
+        : !g.bets.length ? <p className="az-note">{g.games ? `No bet in the ${g.games} live games is ${pct(g.chance)} likely or more and priced at or near fair right now.` : "No games being played on SportyBet right now."}</p>
         : (
           <div className="az-scroll"><table className="az-table bt-t">
             <thead><tr><th>Minute</th><th>Score</th><th>Bet</th><th className="r">Odds</th><th className="r">Fair odds</th><th className="r">Edge</th><th className="r">Chance</th></tr></thead>

@@ -750,7 +750,8 @@ class BetsService:
         now = time.time()
         L.keep_prematch(self.prematch, self.sharp(), int(now * 1000))
         out = {"fresh": now - self.live_at <= L.FRESH_S, "at_ms": int(self.live_at * 1000) if self.live_at else None,
-               "range": [L.LIVE_MIN, L.LIVE_MAX], "edge": [L.LIVE_EDGE, L.LIVE_EDGE_LOW, B.EDGE_MAX], "now_ms": int(now * 1000)}
+               "chance": L.LIVE_CHANCE, "odds_min": L.LIVE_ODDS_MIN, "edge": [L.LIVE_EDGE, L.LIVE_EDGE_LOW, B.EDGE_MAX],
+               "now_ms": int(now * 1000)}
         if not out["fresh"]:
             return {**out, "bets": [], "games": 0, "priced": 0, "left_out": {}}
         key = (self.live_at, len(self.prematch), self._sharp_v)
