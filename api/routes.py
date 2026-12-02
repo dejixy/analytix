@@ -367,6 +367,29 @@ async def nba_vet_code(request: Request, code: str = "", markets: str = ""):
     return await _rt(request).nba.vet_code(code[:20], _nba_kinds(markets), _pub(request))
 
 
+@router.get("/bets/recommend")
+async def bets_recommend(request: Request, target: float = 2):
+    """Recommended: the best single SportyBet value bet near these odds, and the likeliest slip of value bets for them."""
+    return await _rt(request).bets.recommend(target)
+
+
+@router.get("/bets/recommend/code")
+async def bets_recommend_code(request: Request, target: float = 2, which: str = "slip"):
+    """A SportyBet booking code for the recommended single bet (which=single) or slip, made on the laptop."""
+    return await _rt(request).bets.recommend_code(target, "single" if which == "single" else "slip", _pub(request))
+
+
+@router.get("/nba/recommend")
+async def nba_recommend(request: Request, target: float = 2):
+    """The NBA's Recommended: the best single value bet near these odds, and the likeliest slip of value bets."""
+    return await _rt(request).nba.recommend(target)
+
+
+@router.get("/nba/recommend/code")
+async def nba_recommend_code(request: Request, target: float = 2, which: str = "slip"):
+    return await _rt(request).nba.recommend_code(target, "single" if which == "single" else "slip", _pub(request))
+
+
 @router.get("/bets/vet")
 async def bets_vet(request: Request, code: str = "", markets: str = "", leagues: str = ""):
     """The Vet: a SportyBet ticket by its booking code, game by game against the board, with swaps from these markets

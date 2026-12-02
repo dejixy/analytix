@@ -1506,3 +1506,40 @@ def test_coppa_italia_is_read_at_once_after_a_restart(tmp_path, monkeypatch):
     assert "ITC" in svc._read_leagues and json.loads(sharp.read_text())["leagues"][-1] == "UECL" or "ITC" in json.loads(sharp.read_text())["leagues"]
     asyncio.run(svc._sharp_new())                                                         # read once: not again
     assert len(asked) == 1 and espn_slug("ITC") == "ita.coppa_italia" and F.CUP_KEYS["ITC"] == "coppa_italia"
+
+
+def test_recommended_gives_the_best_single_and_a_value_slip(monkeypatch):
+    from engine import combos as C
+    t = int(time.time() * 1000)
+    games = [("Arsenal", "Chelsea", 5, (1.50, 4.2, 6.5)), ("Everton", "Fulham", 6, (1.70, 3.8, 5.0)),
+             ("Leeds", "Brighton", 7, (1.30, 5.2, 9.5)), ("Hull", "Watford", 8, (2.00, 3.4, 3.8)),
+             ("Burnley", "Wolves", 9, (1.22, 6.5, 12)), ("Celtic", "Rangers", 30, (1.50, 4.2, 6.5))]   # tomorrow: out of 24 hours
+    lift = {"Arsenal": 1.05, "Everton": 1.07, "Leeds": 1.03, "Hull": 1.04, "Burnley": 0.95, "Celtic": 1.06}
+    rows = []
+    for h, a, hrs, o in games:
+        f = B.devig({"1": o[0], "X": o[1], "2": o[2]})
+        rows.append((h, a, hrs, o, {"1": round(lift[h] / f["1"], 2)}))
+    sharp, books = _sporty_games(rows, t)
+    board = B.build(books, sharp, [], {}, t)
+    pool = C.value_pool(board, "sportybet", t, t, t + B.DAY, lambda x: B.edge_bar(x) if x["market"] in B.CORE else None)
+    assert {x["home"] for x in pool} == {"Arsenal", "Everton", "Leeds", "Hull"}                # Burnley's under fair, Celtic's tomorrow
+    assert all(B.edge_bar(x) <= x["edge"] <= B.EDGE_MAX and x["sel"]["event"] for x in pool)
+    got = C.recommend(pool, 1.75)
+    assert got["single"]["near"] and got["single"]["home"] == "Everton"                    # within 10% of 1.75, the biggest edge
+    far = C.recommend(pool, 9.0)
+    assert not far["single"]["near"] and far["single"]["home"] == "Hull"                    # nothing near 9: the nearest price
+    s = got["slip"]
+    assert 1.75 <= s["odds"] <= 1.75 * 1.1 and all(x["edge"] >= 0.02 for x in s["legs"])
+    two = C.recommend(pool, 3.0)["slip"]
+    assert 3.0 <= two["odds"] <= 3.3 and len({x["match_id"] for x in two["legs"]}) == two["n"] >= 2
+    assert C.recommend(pool, 500)["slip"] is None and C.recommend([], 2) == {"target": 2.0, "pool": 0, "games": 0, "single": None, "slip": None}
+    monkeypatch.setenv("ANALYTIX_BETS_TOKEN", "s3cret")
+    svc = BetsService(SimpleNamespace(mode="live"))
+    svc.books, svc._board = books, (time.time(), svc._gen, board)
+    r = asyncio.run(svc.recommend(3.0))
+    assert r["slip"]["odds"] == two["odds"] and r["pool"] == 4
+    code = asyncio.run(svc.recommend_code(3.0, "single"))
+    assert code["status"] == "waiting" and svc.code_jobs("s3cret")[0]["selections"][0]["eventId"] == r["single"]["sel"]["event"]
+    assert asyncio.run(svc.recommend_code(3.0, "slip"))["status"] == "waiting"
+    from api.public import OPEN_PATHS
+    assert {"/api/bets/recommend", "/api/bets/recommend/code", "/api/nba/recommend", "/api/nba/recommend/code"} <= OPEN_PATHS

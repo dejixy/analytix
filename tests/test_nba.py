@@ -218,3 +218,24 @@ def test_the_nba_service(tmp_path, monkeypatch):
     from api.public import OPEN_PATHS, TOKEN_PATHS
     assert {"/nba", "/api/nba", "/api/nba/live", "/api/nba/combo", "/api/nba/vet"} <= OPEN_PATHS
     assert TOKEN_PATHS["/api/nba/odds"] == ("POST",) and TOKEN_PATHS["/api/nba/live"] == ("POST",)
+
+
+def test_nba_recommended(tmp_path, monkeypatch):
+    from api.bets import BetsService
+    from api.nba import NbaService
+    monkeypatch.setenv("ANALYTIX_BETS_TOKEN", "s3cret")
+    rt = SimpleNamespace(mode="live")
+    rt.bets = BetsService(rt)
+    svc = NbaService(rt, tmp_path / "nba.json")
+    now = int(time.time() * 1000)
+    games = [{**g, "t_ms": now + (3 + i) * HR} for i, g in enumerate(_games(now))]
+    for g in games:
+        svc.games[g["id"]] = {**g, "state": "pre", "completed": False}
+    rows = _rows(now, games)
+    rows[0]["odds"]["BW1"] = round(1.05 / H.chance("BW1", games[0]["line"])[0], 2)       # the Cavaliers 5% over fair
+    rows[1]["odds"]["BO2375"] = round(1.04 / H.chance("BO2375", games[1]["line"])[0], 2)  # the Celtics game's total, 4% over
+    svc.push({"rows": rows}, "s3cret")
+    r = asyncio.run(svc.recommend(1.7))
+    assert {(x["home"], x["market"]) for x in [r["single"]]} <= {("Cleveland Cavaliers", "BW1"), ("Boston Celtics", "BO2375")}
+    assert r["pool"] == 2 and r["slip"] and all(x["edge"] >= H.FLAT_EDGE for x in r["slip"]["legs"])
+    assert asyncio.run(svc.recommend_code(1.7, "single"))["status"] == "waiting"
