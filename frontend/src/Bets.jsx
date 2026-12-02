@@ -997,18 +997,21 @@ function InGame({ pub, wide = true, api = "/api/bets", model = "goals model" }) 
           <div className="az-scroll"><table className="az-table bt-t">
             <thead><tr><th>Minute</th><th>Score</th><th>Bet</th><th className="r">Odds</th><th className="r">Fair odds</th><th className="r">Edge</th><th className="r">Chance</th></tr></thead>
             <tbody>
-              {g.bets.map((x) => (
-                <tr key={x.key}>
-                  <td className="num">{x.quarter ? `${x.quarter} · ${x.minute}'` : `${x.minute}'`}</td>
-                  <td className="num">{x.score[0]}–{x.score[1]}</td>
-                  <td className="bt-name"><b>{pick(x)}</b><span className="az-flag muted">{model}</span>
-                    <span className="muted az-cat">{x.home} v {x.away}{x.league ? ` · ${x.league}` : ""}</span></td>
-                  <td className="r num">{odd(x.odds)}</td>
-                  <td className="r num muted">{odd(x.fair_odds)}</td>
-                  <td className={`r num ${tone(x.edge)}`}>{sgn(x.edge)}</td>
-                  <td className="r num" title={x.p_void ? `wins ${pct(x.p_win, 1)}, refunded ${pct(x.p_void, 1)}` : ""}>{pct(x.p, 1)}</td>
-                </tr>
-              ))}
+              {g.bets.map((x) => {
+                const held = x.state && x.state !== "on";
+                return (
+                  <tr key={x.key} className={held ? "muted" : ""} title={held ? `Passed ${Math.max(1, Math.round((g.now_ms - x.since_ms) / 60000))} min ago` : ""}>
+                    <td className="num">{x.quarter ? `${x.quarter} · ${x.minute}'` : `${x.minute}'`}</td>
+                    <td className="num">{x.score[0]}–{x.score[1]}</td>
+                    <td className="bt-name"><b>{pick(x)}</b><span className="az-flag muted">{x.state === "moved" ? "price moved" : x.state === "off" ? "not offered now" : model}</span>
+                      <span className="muted az-cat">{x.home} v {x.away}{x.league ? ` · ${x.league}` : ""}</span></td>
+                    <td className="r num">{odd(x.odds)}</td>
+                    <td className="r num muted">{odd(x.fair_odds)}</td>
+                    <td className={`r num ${x.state === "off" ? "muted" : tone(x.edge)}`}>{x.state === "off" ? "-" : sgn(x.edge)}</td>
+                    <td className="r num" title={x.p_void ? `wins ${pct(x.p_win, 1)}, refunded ${pct(x.p_void, 1)}` : ""}>{pct(x.p, 1)}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table></div>
         )}

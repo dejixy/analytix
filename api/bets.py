@@ -124,6 +124,7 @@ class BetsService:
         self.live_at = 0.0
         self.prematch: dict[str, dict] = {}                   # each game's pre-match sharp price, kept into the game
         self._live_view: tuple | None = None
+        self._live_shown: dict = {}                           # in-game bets on screen, held 3 minutes (engine/live.hold)
         self.fetch_history, self.fetch_fixtures, self.fetch_odds_api = F.fetch_history, F.fetch_fixtures, F.fetch_odds_api
         self.fetch_sports = F.fetch_sports
         self._read_leagues: set = set(FIRST_LEAGUES)          # the competitions the saved sharp read covered
@@ -757,7 +758,10 @@ class BetsService:
             return {**out, "bets": [], "games": 0, "priced": 0, "left_out": {}}
         key = (self.live_at, len(self.prematch), self._sharp_v)
         if not self._live_view or self._live_view[0] != key:
-            self._live_view = (key, await asyncio.to_thread(L.price, self.live_rows, list(self.prematch.values())))
+            got = await asyncio.to_thread(L.price, self.live_rows, list(self.prematch.values()))
+            got["bets"] = L.hold(self._live_shown, got, int(self.live_at * 1000))
+            got.pop("seen", None)
+            self._live_view = (key, got)
         return {**out, **self._live_view[1]}
 
     # ── Recommended (the Value bets box): value bets only, for odds you pick ──
