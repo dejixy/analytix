@@ -188,6 +188,55 @@ def slip(s: list[dict], with_legs: bool = True) -> dict:
     return out
 
 
+# ── Recommended (the Value bets box): value bets only, for odds you pick ──
+REC_FLOORS = FLOORS + (0.55, 0.50, 0.45, 0.40)   # a value slip may take longer prices than the combo builder's 60%
+
+
+def value_pool(board: list[dict], book: str, book_ms: int | None, now_ms: int, until_ms: int, bar) -> list[dict]:
+    """The bets a book pays above fair, at its own price: bar(x) (the least edge, or None to leave the bet out) up to
+    +10%, priced straight from the sharp price (no model), fresh, kicking off from 10 minutes to until_ms."""
+    if book_ms is None or (now_ms - book_ms) / B.HOUR > B.ODDS_FRESH_H:
+        return []
+    out = []
+    for x in board:
+        if (x["market"] == "X" or x.get("model") or not now_ms + 10 * 60_000 <= x["t_ms"] <= until_ms
+                or x["sharp_age_h"] > B.SHARP_FRESH_H or not x.get("p")):
+            continue
+        least = bar(x)
+        on = next((b for b in x.get("others") or [] if b["book"] == book), None)
+        o = on and on["odds"]
+        pv = x.get("p_void") or 0.0
+        if least is None or not o or o < LEG_MIN or not least <= o * x["p"] + pv - 1 <= B.EDGE_MAX:
+            continue
+        out.append({k: x.get(k) for k in ("key", "match_id", "home", "away", "league", "league_name", "t_ms", "market", "intl",
+                                          "p", "model", "sharp_src")}
+                   | {"book": book, "odds": o, "p_void": pv, "chance": x["p"] + pv, "edge": o * x["p"] + pv - 1,
+                      "fair_odds": (1 - pv) / x["p"], "sel": on.get("sel")})
+    return out
+
+
+def recommend(pool: list[dict], target: float, cap: int | None = None) -> dict:
+    """For odds you pick: the best single value bet (the biggest edge of those within 10% of the odds, or the nearest
+    price if none is) and the likeliest slip of value bets totalling the odds (one bet a game, safest first)."""
+    target = min(max(float(target), LEG_MIN), T_MAX)
+    single, near = None, False
+    if pool:
+        close = [x for x in pool if target / (1 + TOL) <= x["odds"] <= target * (1 + TOL)]
+        if close:
+            single, near = max(close, key=lambda x: (x["edge"], chance(x))), True
+        else:
+            single = min(pool, key=lambda x: (abs(math.log(x["odds"] / target)), -x["edge"]))
+    s = None
+    if pool:
+        b = Builder(pool, min(T_MAX, target * 2))
+        for floor in REC_FLOORS:
+            s = b.find(target, floor, cap)
+            if s:
+                break
+    return {"target": target, "pool": len(pool), "games": len({x["match_id"] for x in pool}),
+            "single": {**single, "near": near} if single else None, "slip": slip(s) if s else None}
+
+
 def snap(least: float | None) -> float | None:
     """A chosen minimum chance as one of the levels (None, or 0: safest first)."""
     return min(FLOORS, key=lambda f: abs(f - least)) if least else None

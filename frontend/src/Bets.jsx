@@ -296,10 +296,10 @@ function Value({ d }) {
   const olds = d.value.filter((x) => x.rule === "old").length;
   return (
     <section className="panel">
-      <Top title={d.public ? "Value bets" : "Value bets, flat stake"} facts={[`${d.value.length} now${olds ? ` (${olds} on the old rule)` : ""}`, `odds ${lo}–${hi}`, `edge ${pct(edge)}+ (${pct(d.settings.flat_low)}+ lower leagues)`, d.public ? null : `${naira(stake)} a bet`]}>
-        <Seg value={view} set={setView} opts={[["value", "Value"], ["near", `Everything ${lo}–${hi}`]]} />
+      <Top title={d.public ? "Value bets" : "Value bets, flat stake"} facts={view === "rec" ? [] : [`${d.value.length} now${olds ? ` (${olds} on the old rule)` : ""}`, `odds ${lo}–${hi}`, `edge ${pct(edge)}+ (${pct(d.settings.flat_low)}+ lower leagues)`, d.public ? null : `${naira(stake)} a bet`]}>
+        <Seg value={view} set={setView} opts={[["value", "Value"], ["near", `Everything ${lo}–${hi}`], ["rec", "Recommended"]]} />
       </Top>
-      {rows.length ? (
+      {view === "rec" ? <Recommend pub={d.public} /> : rows.length ? (
         <div className="az-scroll az-tall"><table className="az-table bt-t az-click">
           <thead><tr><th>Kick-off</th><th>Bet</th><th className="r">Best odds</th><th className="r">Fair odds</th><th className="r">Edge</th><th className="r">Chance</th><th>Form</th><th className="r">History</th></tr></thead>
           <tbody>
@@ -646,6 +646,99 @@ function NewTicket({ v, code, q, pub, api = "/api/bets" }) {
           </tbody>
         </table></div>
       )}
+    </>
+  );
+}
+
+// Recommended: for odds you pick, the best single value bet and the likeliest slip of value bets, each with its code
+function RecTable({ legs }) {
+  return (
+    <div className="az-scroll"><table className="az-table bt-t">
+      <thead><tr><th>Kick-off</th><th>Bet</th><th className="r">Odds</th><th className="r">Fair odds</th><th className="r">Edge</th><th className="r">Chance</th></tr></thead>
+      <tbody>
+        {legs.map((x) => (
+          <tr key={x.key}>
+            <td className="muted num">{kick(x.t_ms)}</td>
+            <td className="bt-name"><b>{pick(x)}</b><span className="muted az-cat">{x.home} v {x.away}{x.league_name || x.league ? ` · ${x.league_name || x.league}` : ""}</span></td>
+            <td className="r num">{odd(x.odds)}</td>
+            <td className="r num muted">{odd(x.fair_odds)}</td>
+            <td className={`r num ${tone(x.edge)}`}>{sgn(x.edge)}</td>
+            <td className="r num">{pct(x.chance ?? x.p, 1)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table></div>
+  );
+}
+
+function Recommend({ pub, api = "/api/bets" }) {
+  const store = `analytix.rec.${api}`;
+  const [target, setTarget] = useState(() => {
+    try {
+      return localStorage.getItem(store) || "2";
+    } catch {
+      return "2";
+    }
+  });
+  const t = Number(target);
+  const ok = Number.isFinite(t) && t >= 1.1 && t <= 1000;
+  const [r, setR] = useState(null);
+  useEffect(() => {
+    if (!ok) return undefined;
+    let live = true;
+    setR(null);
+    const h = setTimeout(async () => {
+      try {
+        localStorage.setItem(store, target);
+      } catch { /* a private window: not remembered */ }
+      try {
+        const res = await fetch(`${api}/recommend?target=${t}`);
+        const j = await res.json();
+        if (live && res.ok) setR(j);
+      } catch { /* the header shows when the server is down */ }
+    }, 400);
+    return () => {
+      live = false;
+      clearTimeout(h);
+    };
+  }, [t, ok, api, store, target]);
+  const x = r?.single;
+  const s = r?.slip;
+  return (
+    <>
+      <div className="bt-kinds">
+        <label className="bt-target">
+          <span className="muted">Total odds</span>
+          <input type="number" min="1.1" step="0.1" value={target} onChange={(e) => setTarget(e.target.value)} aria-invalid={!ok} />
+        </label>
+        {r && <span className="muted">{r.pool} value bets on SportyBet in the next 24 hours, {r.games} games</span>}
+      </div>
+      {!ok ? <p className="az-note">Pick total odds of 1.10 or more.</p>
+        : !r ? <p className="az-note">Finding the best value…</p>
+        : !r.pool ? <p className="az-note">No SportyBet bet is priced above fair in the next 24 hours right now.</p>
+        : (
+          <>
+            <div className="bt-kinds">
+              <b>Best single bet</b>
+              {x && <span className="num">{odd(x.odds)}</span>}
+              {x && !x.near && <span className="muted">the nearest price to {odd(r.target)}</span>}
+              {x && <span className="muted">edge <b className={`num ${tone(x.edge)}`}>{sgn(x.edge)}</b></span>}
+            </div>
+            {x && <SportyCode api={api} url={`${api}/recommend/code?target=${r.target}&which=single`} slip={`single:${x.key}`} pub={pub} />}
+            {x && <RecTable legs={[x]} />}
+            <div className="bt-kinds">
+              <b>Best value slip</b>
+              {s ? <>
+                <span className="num">{odd(s.odds)}</span>
+                <span className="muted">{s.n} {s.n === 1 ? "game" : "games"}</span>
+                <span className="muted">chance <b className="num">{chance(s.p)}</b></span>
+                <span className="muted">edge <b className={`num ${tone(s.edge)}`}>{sgn(s.edge)}</b></span>
+              </> : <span className="muted">no slip of value bets adds up to {odd(r.target)} right now</span>}
+            </div>
+            {s && s.coded && <SportyCode api={api} url={`${api}/recommend/code?target=${r.target}&which=slip`} slip={`slip:${s.legs.map((y) => y.key).join()}`} pub={pub} />}
+            {s && <RecTable legs={s.legs} />}
+          </>
+        )}
     </>
   );
 }
@@ -1167,4 +1260,4 @@ export default function Bets() {
 }
 
 // Shared with the NBA page (Nba.jsx)
-export { Combo, InGame, Rollover, Record, Top, Seg, pick, odd, pct, sgn, tone, kick, naira, ago, chance, BOOK, MODEL };
+export { Combo, InGame, Rollover, Record, Recommend, Top, Seg, pick, odd, pct, sgn, tone, kick, naira, ago, chance, BOOK, MODEL };

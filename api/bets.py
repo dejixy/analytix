@@ -759,6 +759,31 @@ class BetsService:
             self._live_view = (key, await asyncio.to_thread(L.price, self.live_rows, list(self.prematch.values())))
         return {**out, **self._live_view[1]}
 
+    # ── Recommended (the Value bets box): value bets only, for odds you pick ──
+    async def recommend(self, target: float) -> dict:
+        """The best single SportyBet value bet near the odds, and the likeliest slip of them totalling the odds (the
+        next 24 hours; value bets as the box's: Pinnacle's own markets, 2%+ over fair, 3%+ where it's less sure)."""
+        board = await self.board_async(wait=False) if self.books else []
+        now = int(time.time() * 1000)
+        if not self._combos or self._combos[0] is not board:
+            self._combos = (board, {})
+        kept = self._combos[1]
+        key = ("recommend", round(float(target), 2))
+        if key not in kept:
+            sb = self.books.get("sportybet") or {}
+            pool = C.value_pool(board, "sportybet", sb.get("t_ms"), now, now + B.DAY,
+                                lambda x: B.edge_bar(x) if x["market"] in B.CORE else None)
+            kept[key] = await asyncio.to_thread(C.recommend, pool, target)
+        return {**kept[key], "now_ms": now}
+
+    async def recommend_code(self, target: float, which: str = "slip", public: bool = False) -> dict:
+        """The SportyBet booking code for the recommended single bet or slip."""
+        got = await self.recommend(target)
+        x = got["single"]
+        s = got["slip"] if which == "slip" else {"book": "sportybet", "legs": [x], "odds": x["odds"], "last_ms": x["t_ms"]} if x else None
+        out = self._code_job(s)
+        return out if not public else {**out, "why": PUBLIC_WHY if out.get("why") else None}
+
     def code_jobs(self, token: str = "", public: bool = False) -> list[dict]:
         """For the collector: the slips waiting for a code."""
         self._check(token, public)

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { fmtTime } from "./format.js";
-import { Combo, InGame, Rollover, Record, Top, Seg, pick, odd, pct, sgn, tone, kick, naira, ago } from "./Bets.jsx";
+import { Combo, InGame, Rollover, Record, Recommend, Top, Seg, pick, odd, pct, sgn, tone, kick, naira, ago } from "./Bets.jsx";
 
 // The NBA bets page: football's rollover, in-game section, combo builder and value bets, on SportyBet's NBA prices with
 // fair chances from ESPN's pre-game lines (api/nba.py, engine/hoops.py)
@@ -13,10 +13,10 @@ function Value({ d }) {
   const [lo, hi, edge, stake] = d.settings.flat;
   return (
     <section className="panel">
-      <Top title={d.public ? "Value bets" : "Value bets, flat stake"} facts={[`${d.value.length} now`, `odds ${lo}–${hi}`, `edge ${pct(edge)}+`, d.public ? null : `${naira(stake)} a bet`]}>
-        <Seg value={view} set={setView} opts={[["value", "Value"], ["near", `Everything ${lo}–${hi}`]]} />
+      <Top title={d.public ? "Value bets" : "Value bets, flat stake"} facts={view === "rec" ? [] : [`${d.value.length} now`, `odds ${lo}–${hi}`, `edge ${pct(edge)}+`, d.public ? null : `${naira(stake)} a bet`]}>
+        <Seg value={view} set={setView} opts={[["value", "Value"], ["near", `Everything ${lo}–${hi}`], ["rec", "Recommended"]]} />
       </Top>
-      {rows.length ? (
+      {view === "rec" ? <Recommend pub={d.public} api="/api/nba" /> : rows.length ? (
         <div className="az-scroll az-tall"><table className="az-table bt-t">
           <thead><tr><th>Tip-off</th><th>Bet</th><th className="r">Odds</th><th className="r">Fair odds</th><th className="r">Edge</th><th className="r">Chance</th></tr></thead>
           <tbody>
