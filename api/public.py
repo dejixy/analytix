@@ -19,7 +19,8 @@ VIA_PROXY = (b"cf-connecting-ip", b"cf-ray", b"cf-visitor", b"cdn-loop", b"x-for
 OPEN_PATHS = {"/bets", "/api/bets", "/api/bets/combo", "/api/bets/combo/code", "/api/bets/combo/bundle",
               "/api/bets/lane/code", "/api/bets/vet", "/api/bets/vet/code", "/api/bets/live",
               "/nba", "/api/nba", "/api/nba/live", "/api/nba/combo", "/api/nba/combo/bundle", "/api/nba/combo/code",
-              "/api/nba/vet", "/api/nba/vet/code"}
+              "/api/nba/vet", "/api/nba/vet/code", "/api/bets/recommend", "/api/bets/recommend/code", "/api/nba/recommend",
+              "/api/nba/recommend/code"}
 OPEN_PREFIXES = ("/assets/",)
 TOKEN_PATHS = {"/api/bets/odds": ("POST",), "/api/bets/code-jobs": ("GET", "POST"), "/api/bets/vet-jobs": ("GET", "POST"),
                "/api/bets/live": ("POST",), "/api/nba/odds": ("POST",), "/api/nba/live": ("POST",)}   # the collector's, with the token

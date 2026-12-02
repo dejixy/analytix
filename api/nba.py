@@ -245,6 +245,28 @@ class NbaService:
         out = self.rt.bets._code_job(s)
         return out if not public else {**out, "why": "no code right now: try again in a minute" if out.get("why") else None}
 
+    # ── Recommended (the Value bets box) ───────────────────────────────────
+    async def recommend(self, target: float) -> dict:
+        """The best single NBA value bet near the odds and the likeliest slip of them (the next 24 hours; on ESPN's own
+        lines, 2%+ over fair)."""
+        now = int(time.time() * 1000)
+        board = self.board(now)
+        if not self._combos or self._combos[0] is not board:
+            self._combos = (board, {})
+        kept = self._combos[1]
+        key = ("recommend", round(float(target), 2))
+        if key not in kept:
+            pool = C.value_pool(board, "sportybet", self.odds["t_ms"], now, now + B.DAY, lambda x: H.FLAT_EDGE)
+            kept[key] = await asyncio.to_thread(C.recommend, pool, target)
+        return {**kept[key], "now_ms": now}
+
+    async def recommend_code(self, target: float, which: str = "slip", public: bool = False) -> dict:
+        got = await self.recommend(target)
+        x = got["single"]
+        s = got["slip"] if which == "slip" else {"book": "sportybet", "legs": [x], "odds": x["odds"], "last_ms": x["t_ms"]} if x else None
+        out = self.rt.bets._code_job(s)
+        return out if not public else {**out, "why": "no code right now: try again in a minute" if out.get("why") else None}
+
     # ── in-game ────────────────────────────────────────────────────────────
     async def live(self) -> dict:
         now = time.time()
