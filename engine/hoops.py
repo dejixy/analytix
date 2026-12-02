@@ -352,7 +352,7 @@ def clock(live: dict) -> tuple[float, float] | None:
 
 def live_price(rows: list[dict], games: list[dict]) -> dict:
     """SportyBet's live NBA games priced: {"bets": [...] likeliest first, "games", "priced", "left_out": {why: n}}."""
-    bets, left_out, priced = [], {}, 0
+    bets, left_out, priced, seen = [], {}, 0, {}
     rows = [r for r in rows if not simulated(r)]
 
     def skip(why):
@@ -384,23 +384,25 @@ def live_price(rows: list[dict], games: list[dict]) -> dict:
             continue
         priced += 1
         for code, odds in r["odds"].items():
-            if odds < LIVE_ODDS_MIN:
-                continue
             got = chance(code, ln, f, score)
             if not got:
                 continue
             win, void = got
-            if win >= 0.995 or win + void < LIVE_CHANCE:
-                continue
             edge = odds * win + void - 1
+            key = f"{r.get('event') or g['id']}:{code}"
+            seen[key] = {"odds": odds, "edge": edge, "p": win + void, "p_win": win, "p_void": void,     # still offered
+                         "fair_odds": (1 - void) / win if win else None, "minute": round(played), "quarter": live.get("status"),
+                         "score": list(score)}
+            if odds < LIVE_ODDS_MIN or win >= 0.995 or win + void < LIVE_CHANCE:
+                continue
             if not B.ROLL_EDGE <= edge <= B.EDGE_MAX:
                 continue
-            bets.append({"key": f"{r.get('event') or g['id']}:{code}", "home": g["home"], "away": g["away"], "league": "NBA",
+            bets.append({"key": key, "home": g["home"], "away": g["away"], "league": "NBA",
                          "market": code, "odds": odds, "p": win + void, "p_win": win, "p_void": void, "edge": edge,
                          "fair_odds": (1 - void) / win if win else None, "minute": round(played), "length": length,
                          "quarter": live.get("status"), "score": list(score), "sel": (r.get("ids") or {}).get(code)})
     bets.sort(key=lambda x: (-x["p"], -x["edge"]))
-    return {"bets": bets, "games": len(rows), "priced": priced, "left_out": left_out}
+    return {"bets": bets, "games": len(rows), "priced": priced, "left_out": left_out, "seen": seen}
 
 
 def two_way_dec(a, b) -> tuple[float, float] | None:

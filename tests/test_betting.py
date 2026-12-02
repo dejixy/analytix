@@ -1565,3 +1565,20 @@ def test_tonights_also_qualifying_list(monkeypatch):
     assert all(B.rollover_ok(x) for x in also)
     monkeypatch.setattr(AB, "ALSO_UNTIL_MS", t - 1)                                              # after tonight: off
     assert BetsService._also(r, board, t) == []
+
+
+def test_in_game_bets_are_held_on_screen_for_three_minutes():
+    from engine import live as L
+    bet = {"key": "e1:U35", "market": "U35", "odds": 1.80, "edge": -0.015, "p": 0.547, "minute": 10, "score": [0, 0]}
+    shown: dict = {}
+    t = 1_000_000
+    first = L.hold(shown, {"bets": [bet], "seen": {}}, t)
+    assert [x["state"] for x in first] == ["on"]
+    moved = L.hold(shown, {"bets": [], "seen": {"e1:U35": {"odds": 1.75, "edge": -0.043, "p": 0.548, "minute": 11, "score": [0, 0]}}}, t + 30_000)
+    assert moved[0]["state"] == "moved" and moved[0]["odds"] == 1.75 and moved[0]["edge"] == -0.043 and moved[0]["since_ms"] == t
+    off = L.hold(shown, {"bets": [], "seen": {}}, t + 60_000)                            # suspended: not in the feed
+    assert off[0]["state"] == "off" and off[0]["odds"] == 1.80
+    back = L.hold(shown, {"bets": [{**bet, "odds": 1.82}], "seen": {}}, t + 90_000)       # passes again: on
+    assert back[0]["state"] == "on" and back[0]["odds"] == 1.82
+    assert L.hold(shown, {"bets": [], "seen": {}}, t + 90_000 + L.HOLD_MS - 1)[0]["state"] == "off"
+    assert L.hold(shown, {"bets": [], "seen": {}}, t + 90_000 + L.HOLD_MS + 1) == [] and shown == {}   # 3 minutes on: gone

@@ -42,6 +42,7 @@ class NbaService:
         self._board: tuple | None = None
         self._combos: tuple | None = None
         self._live_view: tuple | None = None
+        self._live_shown: dict = {}
         self._tasks: list[asyncio.Task] = []
 
     # ── lifecycle ──────────────────────────────────────────────────────────
@@ -277,7 +278,11 @@ class NbaService:
             return {**out, "bets": [], "games": 0, "priced": 0, "left_out": {}}
         key = (self.live_at, self._v)
         if not self._live_view or self._live_view[0] != key:
-            self._live_view = (key, await asyncio.to_thread(H.live_price, self.live_rows, self.lined()))
+            from engine import live as L
+            got = await asyncio.to_thread(H.live_price, self.live_rows, self.lined())
+            got["bets"] = L.hold(self._live_shown, got, int(self.live_at * 1000))
+            got.pop("seen", None)
+            self._live_view = (key, got)
         return {**out, **self._live_view[1]}
 
 

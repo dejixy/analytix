@@ -111,7 +111,7 @@ def price(rows: list[dict], prematch: list[dict]) -> dict:
     """Every live game priced: {"bets": [...] likeliest first (40%+), "games": n, "priced": n, "left_out": {why: n}}.
     rows: SportyBet's live games (football.parse_live: home, away, t_ms, league, odds, ids, live); simulated games
     aren't counted at all."""
-    bets, left_out, priced = [], {}, 0
+    bets, left_out, priced, seen = [], {}, 0, {}
     rows = [r for r in rows if not simulated(r)]
 
     def skip(why):
@@ -145,19 +145,45 @@ def price(rows: list[dict], prematch: list[dict]) -> dict:
         priced += 1
         low = bool(s.get("intl")) or s.get("league") in B.LOWER_LEAGUES
         for code, odds in r["odds"].items():
-            if odds < LIVE_ODDS_MIN or B.kind(code) not in LIVE_KINDS:
+            if B.kind(code) not in LIVE_KINDS:
                 continue
             win, void = chance(code, grid)
-            if win >= 0.995 or win + void < LIVE_CHANCE:               # already decided, or under 40%
-                continue
             edge = odds * win + void - 1
             bar = LIVE_EDGE_LOW if low else LIVE_EDGE
+            key = f"{r.get('event') or s['id']}:{code}"
+            seen[key] = {"odds": odds, "edge": edge, "p": win + void, "p_win": win, "p_void": void,     # still offered
+                         "fair_odds": (1 - void) / win if win else None, "minute": round(minute), "score": list(score)}
+            if odds < LIVE_ODDS_MIN or win >= 0.995 or win + void < LIVE_CHANCE:      # too short, decided, under 40%
+                continue
             if not bar <= edge <= B.EDGE_MAX:
                 continue
-            bets.append({"key": f"{r.get('event') or s['id']}:{code}", "home": r["home"], "away": r["away"],
+            bets.append({"key": key, "home": r["home"], "away": r["away"],
                          "league": s.get("league_name") or r.get("league", ""), "market": code, "odds": odds,
                          "p": win + void, "p_win": win, "p_void": void, "edge": edge,
                          "fair_odds": (1 - void) / win if win else None, "minute": round(minute), "score": list(score),
                          "kick_ms": r["t_ms"], "sel": (r.get("ids") or {}).get(code), "pre": fair1x2})
     bets.sort(key=lambda x: (-x["p"], -x["edge"]))
-    return {"bets": bets, "games": len(rows), "priced": priced, "left_out": left_out}
+    return {"bets": bets, "games": len(rows), "priced": priced, "left_out": left_out, "seen": seen}
+
+
+HOLD_MS = 3 * 60_000             # a bet that stops passing stays listed this long, greyed, with what changed
+
+
+def hold(shown: dict, out: dict, now_ms: int, hold_ms: int = HOLD_MS) -> list[dict]:
+    """The list the page shows, steady from one 30-second read to the next. A bet that passes now is "on". One that
+    passed in the last 3 minutes but doesn't now stays greyed: "moved" (still offered, at its new odds and edge) or
+    "off" (not offered now: SportyBet suspended it, or the game left the list). After 3 minutes without passing it goes.
+    shown: {key: {"x": the bet as it last passed, "at": when}}, kept by the caller between reads."""
+    on = {x["key"] for x in out["bets"]}
+    for x in out["bets"]:
+        shown[x["key"]] = {"x": x, "at": now_ms}
+    rows = [{**x, "state": "on"} for x in out["bets"]]
+    for k, s in list(shown.items()):
+        if k in on:
+            continue
+        if now_ms - s["at"] > hold_ms:
+            del shown[k]
+            continue
+        cur = (out.get("seen") or {}).get(k)
+        rows.append({**s["x"], **cur, "state": "moved", "since_ms": s["at"]} if cur else {**s["x"], "state": "off", "since_ms": s["at"]})
+    return rows
