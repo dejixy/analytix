@@ -1546,3 +1546,22 @@ def test_recommended_gives_the_best_single_and_a_value_slip(monkeypatch):
     assert asyncio.run(svc.recommend_code(3.0, "slip"))["status"] == "waiting"
     from api.public import OPEN_PATHS
     assert {"/api/bets/recommend", "/api/bets/recommend/code", "/api/nba/recommend", "/api/nba/recommend/code"} <= OPEN_PATHS
+
+
+def test_tonights_also_qualifying_list(monkeypatch):
+    import api.bets as AB
+    monkeypatch.setattr(B, "day_end", lambda now_ms: now_ms + B.DAY)
+    t = int(time.time() * 1000)
+    fair = lambda o: round(0.995 / B.devig({"1": o[0], "X": o[1], "2": o[2]})["1"], 2)          # about fair: qualifies
+    games = [("Arsenal", "Chelsea", 5, (1.35, 5.0, 8.0)), ("Everton", "Fulham", 5, (1.40, 4.6, 7.5)),
+             ("Leeds", "Brighton", 6, (1.38, 4.8, 7.5)), ("Hull", "Watford", 9, (1.30, 5.2, 9.5))]  # Hull: 4 hours later
+    sharp, books = _sporty_games([(h, a, hrs, o, {"1": fair(o)}) for h, a, hrs, o in games], t)
+    board = B.build(books, sharp, [], {}, t)
+    pick = B.rollover_pick(board, t)
+    r = {"today": None, "candidate": pick}
+    monkeypatch.setattr(AB, "ALSO_UNTIL_MS", t + B.DAY)
+    also = BetsService._also(r, board, t)
+    assert pick["home"] == "Arsenal" and [x["home"] for x in also] == ["Leeds", "Everton"]               # same slot, likeliest first
+    assert all(B.rollover_ok(x) for x in also)
+    monkeypatch.setattr(AB, "ALSO_UNTIL_MS", t - 1)                                              # after tonight: off
+    assert BetsService._also(r, board, t) == []
