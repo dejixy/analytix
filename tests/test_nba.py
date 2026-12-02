@@ -94,6 +94,19 @@ def test_board_rollover_and_value_bets(monkeypatch):
     assert next(x for x in board if x["market"] == "BH1P15")["model"] == "points"
     pick = H.rollover_pick(board, now)
     assert pick["home"] == "Boston Celtics" and pick["market"] == "BW1" and H.rollover_ok(pick)
+    win = pick["p"]                                       # a total a point likelier than the Celtics loses (model: -2)...
+    ln = games[0]["line"]
+    lines = {code: H.chance(code, ln)[0] for code in (H.code_total(True, t + 0.5) for t in range(200, 240))}
+    near = min((c for c, p in lines.items() if win < p < win + 0.02 and H.ROLL_MIN <= 1 / p), key=lambda c: abs(lines[c] - win - 0.01))
+    far = min((c for c, p in lines.items() if win + 0.025 < p and H.ROLL_MIN <= 1 / p), key=lambda c: lines[c])
+    extra = lambda code: H.board([{**_rows(now, games)[0], "odds": {code: round(1 / lines[code], 2)},
+                                   "ids": {code: {"event": "nba:1", "market": "225", "specifier": "", "outcome": "12"}}}], games, now, now)
+    b2 = board + extra(near)
+    assert H.rollover_pick(b2, now)["market"] == "BW1"
+    b3 = board + extra(far)                                # ...one 2.5+ points likelier wins
+    got = H.rollover_pick(b3, now)
+    assert got["market"] == far and got["model"] == "points" and H.roll_score(got) == got["p"] - H.ROLL_MODEL_CUT
+    assert not H.rollover_ok({**pick, "market": "BH1M35"})                                   # never a handicap
     assert H.rollover_pick(board, now, after_ms=games[1]["t_ms"]) is None                    # after the last leg: none left
     assert all(not v["model"] and v["edge"] >= H.FLAT_EDGE for v in H.value_bets(board))
     assert real_end(now) > now and real_end(now) - now <= B.DAY
