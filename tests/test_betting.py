@@ -1232,7 +1232,8 @@ def _sporty_games(games, t):
     return sharp, {"sportybet": {"t_ms": t, "rows": rows}}
 
 
-def test_the_vet_flags_games_and_fixes_the_ticket():
+def test_the_vet_flags_games_and_fixes_the_ticket(monkeypatch):
+    monkeypatch.setattr(B, "day_end", lambda now_ms: now_ms + B.DAY)            # swaps up to "midnight", at any hour
     from engine import combos as C
     from engine import vet as V
     t = int(time.time() * 1000)
@@ -1243,8 +1244,9 @@ def test_the_vet_flags_games_and_fixes_the_ticket():
                                   ("Hull", "Watford", 8, (1.30, 5.2, 9.5), {"1": 1.39})], t)
     board = B.build(books, sharp, [], {}, t)
     pool = C.legs(board, "sportybet", t, t, t + 7 * B.DAY)
+    kick = {0: 5, 2: 7, 3: 8, 4: 8}                                       # each game's own kick-off (hours from now)
     leg = lambda i, odds, **k: {"event": f"sr:match:{i}", "market": "1", "specifier": "", "outcome": "1", "odds": odds,
-                                "active": 1, "t_ms": t + 5 * H, "status": "Not start", **k}
+                                "active": 1, "t_ms": t + kick.get(i, 5) * H, "status": "Not start", **k}
     ticket = [leg(0, 1.73), leg(2, 1.15), leg(3, 1.39), leg(4, 1.39), leg(999, 1.5, home="Somewhere", away="Else", market_desc="1X2", desc="Home"),
               leg(998, 2.0, t_ms=t - H, status="H1")]
     got = V.vet(ticket, board, pool, t)
@@ -1271,7 +1273,8 @@ def test_the_vet_flags_games_and_fixes_the_ticket():
                 assert k == x["fix"] or o["bet"]["sel"]["event"] not in taken
 
 
-def test_the_vet_never_offers_a_game_already_on_the_ticket():
+def test_the_vet_never_offers_a_game_already_on_the_ticket(monkeypatch):
+    monkeypatch.setattr(B, "day_end", lambda now_ms: now_ms + B.DAY)
     from engine import combos as C
     from engine import vet as V
     t = int(time.time() * 1000)
@@ -1292,6 +1295,7 @@ def test_the_vet_never_offers_a_game_already_on_the_ticket():
 
 
 def test_the_vet_loads_a_code_through_the_laptop(monkeypatch):
+    monkeypatch.setattr(B, "day_end", lambda now_ms: now_ms + B.DAY)
     import importlib.util
     monkeypatch.setenv("ANALYTIX_BETS_TOKEN", "s3cret")
     t = int(time.time() * 1000)
@@ -1483,3 +1487,22 @@ def test_in_game_through_the_laptop(monkeypatch):
 def L_FRESH_S():
     from engine import live as L
     return L.FRESH_S
+
+
+def test_coppa_italia_is_read_at_once_after_a_restart(tmp_path, monkeypatch):
+    from api.bets import ODDS_API_LEAGUES, espn_slug
+    monkeypatch.setenv("ANALYTIX_ODDS_API_KEY", "k")
+    sharp = tmp_path / "sharp.json"
+    sharp.write_text(json.dumps({"read_ms": NOW, "rows": [], "credits": 300}))          # saved before Coppa Italia was added
+    svc = BetsService(SimpleNamespace(mode="live"), sharp_path=sharp)
+    asked = []
+
+    async def odds_api(sports, what="odds", key=None):
+        asked.append(dict(sports))
+        return {k: [] for k in sports}, 299, []
+    svc.fetch_odds_api = odds_api
+    asyncio.run(svc._sharp_new())
+    assert list(asked[0]) == ["ITC"] and asked[0]["ITC"][1] == "soccer_italy_coppa_italia" and "ITC" in ODDS_API_LEAGUES
+    assert "ITC" in svc._read_leagues and json.loads(sharp.read_text())["leagues"][-1] == "UECL" or "ITC" in json.loads(sharp.read_text())["leagues"]
+    asyncio.run(svc._sharp_new())                                                         # read once: not again
+    assert len(asked) == 1 and espn_slug("ITC") == "ita.coppa_italia" and F.CUP_KEYS["ITC"] == "coppa_italia"

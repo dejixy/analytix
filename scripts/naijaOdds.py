@@ -253,7 +253,8 @@ def bet9ja_extra(bk, extra: list[int], find: bool = False, intl: bool = True) ->
 # ── SportyBet ────────────────────────────────────────────────────────────────
 SPORTY = {"Premier League": 17, "Championship": 18, "League One": 24, "League Two": 25, "LaLiga": 8, "Serie A": 23,
           "Bundesliga": 35, "Ligue 1": 34, "Eredivisie": 37, "Liga Portugal": 238, "Premiership": 36, "Pro League": 38,
-          "Super Lig": 52, "Super League 1": 185, "Champions League": 7, "Europa League": 679, "Conference League": 34480}
+          "Super Lig": 52, "Super League 1": 185, "Champions League": 7, "Europa League": 679, "Conference League": 34480,
+          "Coppa Italia": 328}
 SPORTY_EVENTS = "https://www.sportybet.com/api/ng/factsCenter/pcEvents"
 LIVE_MARKETS = "1,10,11,18,19,20,29"             # in-game: 1X2, double chance, draw no bet, total, each team's total, both score
 SPORTY_LIVE = ("https://www.sportybet.com/api/ng/factsCenter/liveOrPrematchEvents?sportId=sr%3Asport%3A1&marketId="

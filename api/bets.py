@@ -53,14 +53,16 @@ from ingestion import football as F
 
 log = logging.getLogger("analytix.bets")
 LAGOS = ZoneInfo("Africa/Lagos")
-ODDS_API_LEAGUES = ("E0", "E1", "E2", "E3", "SP1", "I1", "D1", "F1", "UCL", "UEL", "UECL")    # read daily; the other six
+FIRST_LEAGUES = ("E0", "E1", "E2", "E3", "SP1", "I1", "D1", "F1", "UCL", "UEL", "UECL")   # read before a save named them
+ODDS_API_LEAGUES = ("E0", "E1", "E2", "E3", "SP1", "I1", "D1", "F1", "UCL", "UEL", "UECL", "ITC")   # read daily; the other six
                                                                   # leagues come from football-data and the pre-kick-off read
 EVERY_S = {"history": 86400, "fixtures": 6 * 3600, "sharp": 86400, "book": 600}
 ROLL_DONE_MS = 115 * 60_000           # a game is over about this long after kick-off
 ROLL_SCORES_S = 900                   # the open rollover leg's league: its scores asked this often (The Odds API)
 ESPN_ROLL_S, ESPN_OTHER_S = 240, 1800 # ESPN's free scoreboards: the rollover leg's league, any other open bet's
 ESPN_SOCCER = {"E0": "eng.1", "E1": "eng.2", "E2": "eng.3", "E3": "eng.4", "SP1": "esp.1", "I1": "ita.1", "D1": "ger.1",
-               "F1": "fra.1", "N1": "ned.1", "P1": "por.1", "SC0": "sco.1", "B1": "bel.1", "T1": "tur.1", "G1": "gre.1"}
+               "F1": "fra.1", "N1": "ned.1", "P1": "por.1", "SC0": "sco.1", "B1": "bel.1", "T1": "tur.1", "G1": "gre.1",
+               "ITC": "ita.coppa_italia"}
 
 
 def espn_slug(league: str) -> str | None:
@@ -123,12 +125,14 @@ class BetsService:
         self._live_view: tuple | None = None
         self.fetch_history, self.fetch_fixtures, self.fetch_odds_api = F.fetch_history, F.fetch_fixtures, F.fetch_odds_api
         self.fetch_sports = F.fetch_sports
+        self._read_leagues: set = set(FIRST_LEAGUES)          # the competitions the saved sharp read covered
         self._load_sharp()
 
     # ── lifecycle ──────────────────────────────────────────────────────────
     async def start(self) -> None:
         if self.rt.mode == "live":
             self._tasks = [asyncio.create_task(self._loop(k), name=f"bets-{k}") for k in EVERY_S]
+            self._tasks.append(asyncio.create_task(self._sharp_new_soon(), name="bets-sharp-new"))
 
     async def stop(self) -> None:
         for t in self._tasks:
@@ -225,8 +229,36 @@ class BetsService:
         if not rows and errors:
             raise RuntimeError("; ".join(errors))
         self.sharp_oa = rows
+        self._read_leagues = set(sports)
         self._changed(sharp=True)
         self._save_sharp(now)
+
+    async def _sharp_new_soon(self) -> None:
+        await asyncio.sleep(60)
+        try:
+            await self._sharp_new()
+        except Exception as exc:                          # noqa: BLE001 - the daily read gets it anyway
+            log.warning("bets: reading the new competitions: %s", scrub(exc))
+
+    async def _sharp_new(self) -> None:
+        """A competition added since the saved sharp read (Coppa Italia, say) is read a minute after a restart, not when
+        the saved read is a day old: one credit for each with games."""
+        if not os.getenv("ANALYTIX_ODDS_API_KEY") or (self.credits is not None and self.credits < MIN_CREDITS):
+            return
+        want = {k: self._sport(k) for k in ODDS_API_LEAGUES if k not in self._read_leagues and self._sport(k)}
+        if not want:
+            return
+        got, left, _errors = await self.fetch_odds_api(want, "odds")
+        self.credits = left if left is not None else self.credits
+        now = int(time.time() * 1000)
+        rows = []
+        for league, events in got.items():
+            rows += F.parse_odds_api(events, league, want[league][0], now, intl=league in self.intl)
+        self.sharp_oa = [r for r in self.sharp_oa if r["league"] not in want] + rows
+        self._read_leagues |= set(want)
+        self._changed(sharp=True)
+        self._save_sharp()
+        log.info("bets: new competitions read: %s (%d games)", ", ".join(sorted(want)), len(rows))
 
     def _sport(self, code: str) -> tuple[str, str] | None:
         """(name, The Odds API sport key) for a league code, a cup or an international competition."""
@@ -406,7 +438,7 @@ class BetsService:
         if read_ms:
             self._sharp_read_ms = read_ms
         keep = {"read_ms": getattr(self, "_sharp_read_ms", None), "rows": self.sharp_oa, "credits": self.credits,
-                "intl": self.intl, "cups": self.cups, "fresh_at": self._fresh_at}
+                "intl": self.intl, "cups": self.cups, "fresh_at": self._fresh_at, "leagues": sorted(self._read_leagues)}
         try:
             self.sharp_path.parent.mkdir(parents=True, exist_ok=True)
             tmp = self.sharp_path.with_suffix(".tmp")
@@ -426,6 +458,7 @@ class BetsService:
         self.intl = {k: tuple(v) for k, v in (got.get("intl") or {}).items()}
         self.cups = {**self.cups, **{k: tuple(v) for k, v in (got.get("cups") or {}).items()}}
         self._fresh_at = {k: int(v) for k, v in (got.get("fresh_at") or {}).items()}
+        self._read_leagues = set(got.get("leagues") or FIRST_LEAGUES)
         self.status["sharp"] = {"ok": True, "at": got["read_ms"], "error": None, "saved": True}
 
     def _load_odds(self) -> dict:
