@@ -1,7 +1,8 @@
 """
 The NBA side of the bets suite: the same rollover, value bets, combo builder and in-game section as football's, on
 SportyBet's NBA prices, with fair chances from ESPN's pre-game lines (free: moneyline, spread and total, from the
-sportsbook ESPN shows, with its margin taken out).
+sportsbook ESPN shows, with its margin taken out). The rollover's legs: a winner, total points or a team's points
+(over/under), the likeliest in the slot, a model-priced line counted 2 points less likely than a winner.
 
 The model. A game's final margin (home minus away, overtime included) and total points are each roughly normal:
 
@@ -37,6 +38,8 @@ CODE = re.compile(r"^B(W[12]|H[12][MP]\d{1,3}|[OU]\d{3,4}|T[12][OU]\d{3,4})$")
 KINDS = ("winner", "spread", "total", "team")
 NIGHT_END_H = 9                  # an NBA night in Lagos runs to 09:00: the US games tip off 00:00-04:30 and end by 07:30
 ROLL_MIN, ROLL_MAX = 1.20, 1.50
+ROLL_KINDS = ("winner", "total", "team")      # the rollover: a winner, or total points or a team's points over/under
+ROLL_MODEL_CUT = 0.02                         # a line priced by the points model counts 2 points less likely
 FLAT_MIN, FLAT_MAX, FLAT_EDGE = 1.20, 1.50, 0.02
 LIVE_MIN, LIVE_MAX = 1.20, 2.00
 LATE_LEFT_MIN = 3.0              # in-game: nothing in the last 3 minutes (fouls, timeouts: the clock isn't the game)
@@ -248,20 +251,26 @@ def night_of(now_ms: int) -> str:
 
 def rollover_ok(x: dict) -> bool:
     """The rollover's rules, as football's: odds 1.20 to 1.50, no worse than 2% under fair, not over 10% above it, fresh
-    prices; and only a game's winner (straight from the moneyline, no model in between)."""
-    return (ROLL_MIN <= x["odds"] <= ROLL_MAX and kind(x["market"]) == "winner" and B.ROLL_EDGE <= x["edge"] <= B.EDGE_MAX
+    prices; on a game's winner, its total points over/under, or a team's points over/under (not the handicaps)."""
+    return (ROLL_MIN <= x["odds"] <= ROLL_MAX and kind(x["market"]) in ROLL_KINDS and B.ROLL_EDGE <= x["edge"] <= B.EDGE_MAX
             and x["odds_age_h"] <= B.ODDS_FRESH_H and x["sharp_age_h"] <= B.SHARP_FRESH_H)
+
+
+def roll_score(x: dict) -> float:
+    """How likely a leg is, as the rollover ranks them: a line priced by the points model (every total at these odds)
+    counts 2 points less than a winner priced straight from the moneyline."""
+    return x["p"] - (ROLL_MODEL_CUT if x.get("model") else 0.0)
 
 
 def rollover_pick(board_: list[dict], now_ms: int, after_ms: int | None = None) -> dict | None:
     """The next leg: of tonight's games (to 09:00 in Lagos) tipping off after the last leg, the earliest qualifying
-    slot (90 minutes), and the likeliest winner in it."""
+    slot (90 minutes), and the likeliest bet in it (roll_score), then the better edge."""
     until = night_end(now_ms)
     c = [x for x in board_ if x["t_ms"] <= until and (after_ms is None or x["t_ms"] > after_ms) and rollover_ok(x)]
     if not c:
         return None
     first = min(x["t_ms"] for x in c)
-    return max((x for x in c if x["t_ms"] <= first + B.ROLL_SLOT), key=lambda x: (x["p"], x["edge"]))
+    return max((x for x in c if x["t_ms"] <= first + B.ROLL_SLOT), key=lambda x: (roll_score(x), x["edge"]))
 
 
 def value_bets(board_: list[dict]) -> list[dict]:
