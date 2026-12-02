@@ -152,7 +152,7 @@ def test_in_game_reads_the_clock_and_prices_live_bets():
     assert got["games"] == 3 and got["priced"] == 1 and set(got["left_out"]) == {
         "SportyBet's live prices disagree with the model (an injury or foul trouble?)", "last 3 minutes"}
     for x in got["bets"]:
-        assert H.LIVE_MIN <= x["odds"] <= H.LIVE_MAX and B.ROLL_EDGE <= x["edge"] <= B.EDGE_MAX and x["quarter"] == "Q3"
+        assert x["odds"] >= H.LIVE_ODDS_MIN and x["p"] >= H.LIVE_CHANCE and B.ROLL_EDGE <= x["edge"] <= B.EDGE_MAX and x["quarter"] == "Q3"
 
 
 def test_the_collector_reads_sportybets_nba():

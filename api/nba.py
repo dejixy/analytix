@@ -249,7 +249,8 @@ class NbaService:
     async def live(self) -> dict:
         now = time.time()
         out = {"fresh": now - self.live_at <= LIVE_FRESH_S, "at_ms": int(self.live_at * 1000) if self.live_at else None,
-               "range": [H.LIVE_MIN, H.LIVE_MAX], "edge": [B.ROLL_EDGE, B.ROLL_EDGE, B.EDGE_MAX], "now_ms": int(now * 1000)}
+               "chance": H.LIVE_CHANCE, "odds_min": H.LIVE_ODDS_MIN, "edge": [B.ROLL_EDGE, B.ROLL_EDGE, B.EDGE_MAX],
+               "now_ms": int(now * 1000)}
         if not out["fresh"]:
             return {**out, "bets": [], "games": 0, "priced": 0, "left_out": {}}
         key = (self.live_at, self._v)

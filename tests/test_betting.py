@@ -1418,10 +1418,13 @@ def test_in_game_prices_live_bets_and_leaves_out_what_the_model_cant_see():
                                "past 85 minutes": 1, "no pre-match Pinnacle price": 1}
     shown = {x["market"]: x for x in got["bets"]}
     for m, x in shown.items():
-        assert L.LIVE_MIN <= x["odds"] <= L.LIVE_MAX and L.LIVE_EDGE <= x["edge"] <= B.EDGE_MAX and x["minute"] == 40 and x["score"] == [1, 0]
+        assert x["odds"] >= L.LIVE_ODDS_MIN and x["p"] >= L.LIVE_CHANCE and L.LIVE_EDGE <= x["edge"] <= B.EDGE_MAX
+        assert x["minute"] == 40 and x["score"] == [1, 0]
         assert abs(x["edge"] - (x["odds"] * x["p_win"] + x["p_void"] - 1)) < 1e-12 and x["sel"]["event"] == "sr:match:7"
     assert "O05" not in shown and "O15" not in shown                                     # decided; 5% under fair
-    assert {m for m in ("1X", "U35", "DNB1") if L.LIVE_MIN <= odds[m] <= L.LIVE_MAX} <= set(shown)
+    assert {m for m in ("1X", "U35", "DNB1") if odds[m] >= L.LIVE_ODDS_MIN and p[m][0] + p[m][1] >= L.LIVE_CHANCE} <= set(shown)
+    assert all(m in shown or odds[m] < L.LIVE_ODDS_MIN or sum(p[m]) < L.LIVE_CHANCE or m in ("O05", "O15")
+               for m in ("1X", "U35", "DNB1"))                                     # nothing else keeps them out
     assert [x["p"] for x in got["bets"]] == sorted((x["p"] for x in got["bets"]), reverse=True)   # likeliest first
     store: dict = {}
     L.keep_prematch(store, [pre, dict(pre2, read_ms=t)], t)                                # read during the game: not kept
