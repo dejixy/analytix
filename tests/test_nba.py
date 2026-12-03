@@ -1,6 +1,7 @@
 """The NBA bets page: ESPN's lines, the points model, the board, the rollover, in-game, the collector and the service."""
 import asyncio
 import importlib.util
+import json
 import time
 from pathlib import Path
 from types import SimpleNamespace
@@ -203,7 +204,7 @@ def test_the_nba_service(tmp_path, monkeypatch):
     with pytest.raises(PermissionError):
         svc.push({"rows": rows}, "wrong")
     got = svc.push({"rows": rows, "book": "sportybet"}, "s3cret")
-    assert got == {"games": 3, "matched": 2}
+    assert (got["games"], got["matched"], got["espn"]) == (3, 2, 0) and len(got["espn_days"]) == 3
     svc.pass_(now)
     assert svc.book.open_pick()["home"] == "Boston Celtics" and svc.book.open_pick()["day"] == H.night_of(now)
     snap = svc.snapshot()
@@ -284,3 +285,70 @@ def test_an_open_bet_settles_when_the_scoreboards_miss_its_game(tmp_path):
     assert svc._chased.keys() == {"401", "400"}
     asyncio.run(svc.chase(now + 60_000))                                # not asked again within 15 minutes
     assert I.parse_game({}, "basketball", "nba") is None
+
+
+def _espn_event(eid, home, away, tip_ms, hs=None, as_=None, done=False, odds=None):
+    return {"id": eid, "name": f"{away} at {home}", "date": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime(tip_ms / 1000)),
+            "links": [{"rel": ["summary"], "href": "x"}], "competitions": [{
+                "date": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime(tip_ms / 1000)), "venue": {"fullName": "Arena"},
+                "competitors": [{"homeAway": "home", "score": hs, "team": {"id": "1", "displayName": home, "logo": "l"}, "leaders": [1] * 50},
+                                {"homeAway": "away", "score": as_, "team": {"id": "2", "displayName": away, "logo": "l"}, "leaders": [1] * 50}],
+                "status": {"type": {"state": "post" if done else "pre", "completed": done, "shortDetail": "Final" if done else "7:00 PM"}},
+                "odds": odds or [], "broadcasts": [{"names": ["TV"]}] * 5}]}
+
+
+def test_the_laptop_sends_espn_and_the_open_pick_settles_at_once(tmp_path):
+    """ESPN turns the server away (403): the laptop reads the scoreboards with SportyBet's prices, the server takes them,
+    settles the 76ers pick there and then, and tells the laptop which days to read next time."""
+    from api.bets import BetsService
+    from api.nba import NbaService
+    from ingestion import intel as I
+    N = _collector()
+    rt = SimpleNamespace(mode="live")
+    rt.bets = BetsService(rt)
+    svc = NbaService(rt, tmp_path / "nba.json")
+    now = int(time.time() * 1000)
+    tip = now - 12 * HR
+    pick = {"key": "nba:401910077:BO2115", "match_id": "nba:401910077", "home": "Philadelphia 76ers", "away": "Denver Nuggets",
+            "t_ms": tip, "market": "BO2115", "book": "sportybet", "odds": 1.24, "p": 0.80, "edge": -0.01}
+    svc.book.add_pick(pick, "2026-12-02", tip - 5 * HR)
+    svc.odds = {"t_ms": now - HR, "rows": []}
+    line = [{"provider": {"name": "DraftKings"}, "overUnder": 228.5, "spread": -4.5, "overOdds": -110, "underOdds": -110,
+             "homeTeamOdds": {"moneyLine": -180, "spreadOdds": -110, "team": {"logo": "l"}},
+             "awayTeamOdds": {"moneyLine": 150, "spreadOdds": -110, "team": {"logo": "l"}}}]
+    raw = {"events": [_espn_event("401910077", "Philadelphia 76ers", "Denver Nuggets", tip, "119", "103", True),
+                      _espn_event("401910099", "Atlanta Hawks", "Philadelphia 76ers", now + 30 * HR, odds=line)]}
+    slim = {"events": [N.espn_slim(ev) for ev in raw["events"]]}
+    full, cut = I.parse_scoreboard(raw, "basketball", "nba"), I.parse_scoreboard(slim, "basketball", "nba")
+    used = lambda g: {**{k: g[k] for k in ("id", "start_ms", "state", "completed", "home_score", "away_score", "odds")},
+                      "teams": (g["home"]["team"]["displayName"], g["away"]["team"]["displayName"])}
+    assert [used(g) for g in full] == [used(g) for g in cut] and cut[1]["odds"]["total"] == 228.5
+    assert len(json.dumps(slim)) < len(json.dumps(raw))
+    day = time.strftime("%Y%m%d", time.gmtime(tip / 1000 - 5 * 3600))
+    reply = svc.push({"book": "sportybet", "rows": None, "espn": {day: slim}}, "", public=False)
+    p = svc.book.picks[0]
+    assert (p["status"], p["score"]) == ("won", "119-103") and svc.book.chain["day"] == 1
+    assert reply["espn"] == 2 and day in reply["espn_days"] and svc.odds["t_ms"] == now - HR   # SportyBet's last prices kept
+    assert svc.games["401910099"]["line"] and svc.status["espn"]["ok"]
+
+    async def blocked(sport, league, date):
+        raise RuntimeError("Client error '403 Forbidden'")
+    svc.fetch_scoreboard = blocked
+    asyncio.run(svc.read_espn())
+    assert svc.status["espn"]["ok"] and svc.status["espn"]["error"] is None          # the laptop's read stands
+
+
+def test_the_laptop_reads_espn_for_the_days_the_server_asks(monkeypatch):
+    N = _collector()
+    sent, read = [], []
+    monkeypatch.setattr(N, "read_nba", lambda s: [{"home": "a"}])
+    monkeypatch.setattr(N, "sporty_session", lambda: None)
+    monkeypatch.setattr(N, "read_espn", lambda days: (read.append(list(days)) or ({d: {"events": []} for d in days}, [])))
+    monkeypatch.setattr(N, "send", lambda args, path, rows, **kw: (sent.append((path, rows, kw)) or json.dumps({"matched": 1, "espn_days": ["20261202"]})))
+    monkeypatch.setattr(N, "_espn_days", [[]])
+    N.nba_once(SimpleNamespace())
+    N.nba_once(SimpleNamespace())
+    assert read == [N.us_days(), ["20261202"]] and sent[0][0] == "/api/nba/odds" and set(sent[0][2]["espn"]) == set(N.us_days())
+    monkeypatch.setattr(N, "read_nba", lambda s: (_ for _ in ()).throw(RuntimeError("SportyBet down")))
+    N.nba_once(SimpleNamespace())
+    assert sent[-1][1] is None and sent[-1][2]["espn"] == {"20261202": {"events": []}}     # ESPN still goes

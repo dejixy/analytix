@@ -38,8 +38,9 @@ and sends it for the bets page's In-game section. --try-live reads it once, prin
 reply to sportybet_live.json.
 
 NBA (the /nba page): with every read of the books it also reads SportyBet's NBA games (winner, handicaps, totals and
-each team's points, overtime included), and with the live football every 30 seconds the NBA games being played.
---try-nba reads both once and prints what was understood.
+each team's points, overtime included) and ESPN's NBA scoreboards (the lines before tip-off, then the results: ESPN
+turns the server away), and with the live football every 30 seconds the NBA games being played. --try-nba reads them
+once and prints what was understood.
 
 The combo builder's other markets (draw no bet, over/under 0.5 to 4.5, each team's goals, both teams to score, a
 result or over x, total corners) are read from SportyBet (markets 11, 18, 19, 20, 29 and 166) and from whatever of them
@@ -718,24 +719,74 @@ def read_nba(session) -> list[dict]:
     return nba_rows(r.json())
 
 
-def send(args, path: str, rows: list[dict]) -> str:
-    body = json.dumps({"book": "sportybet", "rows": rows, "sent_ms": int(time.time() * 1000)}).encode()
+def send(args, path: str, rows: list[dict] | None, **extra) -> str:
+    body = json.dumps({"book": "sportybet", "rows": rows, "sent_ms": int(time.time() * 1000), **extra}).encode()
     req = urllib.request.Request(f"{args.server.rstrip('/')}{path}", data=body, method="POST",
                                  headers={"Content-Type": "application/json", "X-Bets-Token": args.token})
     with urllib.request.urlopen(req, timeout=60) as r:
-        return r.read().decode()[:200]
+        return r.read().decode()
+
+
+ESPN_NBA = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
+_espn_days: list = [[]]                                          # the US days the server asked for last time
+
+
+def us_days() -> list[str]:
+    """Yesterday, today and tomorrow in US time (ESPN's NBA days)."""
+    return [time.strftime("%Y%m%d", time.gmtime(time.time() - 5 * 3600 + k * 86400)) for k in (-1, 0, 1)]
+
+
+def espn_slim(ev: dict) -> dict:
+    """One ESPN game with only what the server reads: teams, score, status and the line."""
+    comp = (ev.get("competitions") or [{}])[0] or {}
+    return {"id": ev.get("id"), "name": ev.get("name"), "date": ev.get("date"),
+            "competitions": [{"date": comp.get("date"), "status": comp.get("status"), "odds": (comp.get("odds") or [])[:1],
+                              "competitors": [{"homeAway": c.get("homeAway"), "score": c.get("score"),
+                                               "team": {k: (c.get("team") or {}).get(k) for k in ("id", "displayName", "abbreviation")}}
+                                              for c in comp.get("competitors") or []]}]}
+
+
+def read_espn(days: list[str]) -> tuple[dict, list[str]]:
+    """ESPN's NBA scoreboards for these US days: ({day: {"events": [...]}}, the days that couldn't be read)."""
+    import requests
+    out, bad = {}, []
+    for d in days[:8]:
+        try:
+            r = requests.get(ESPN_NBA, params={"dates": d}, timeout=30,
+                             headers={"User-Agent": SPORTY_HEADERS["User-Agent"], "Accept": "application/json"})
+            r.raise_for_status()
+            out[d] = {"events": [espn_slim(ev) for ev in r.json().get("events") or []]}
+        except Exception as exc:                                  # noqa: BLE001 - the other days still go
+            bad.append(f"{d} {type(exc).__name__}")
+    return out, bad
 
 
 def nba_once(args) -> None:
-    """With every read of the books: SportyBet's NBA games, for the /nba page."""
+    """With every read of the books: SportyBet's NBA games and ESPN's NBA scoreboards, for the /nba page."""
+    rows = None
     try:
         rows = read_nba(sporty_session())
-        reply = send(args, "/api/nba/odds", rows)
-        print(f"  NBA (SportyBet): {len(rows)} games sent · server: {reply}")
-    except urllib.error.HTTPError as exc:
-        print(f"  NBA (SportyBet): not sent (HTTP {exc.code}" + (": the server is on an older version)" if exc.code in (404, 405) else ")"))
-    except Exception as exc:                                      # noqa: BLE001 - football still goes
+    except Exception as exc:                                      # noqa: BLE001 - ESPN's results still go
         print(f"  NBA (SportyBet): not read ({type(exc).__name__}: {str(exc)[:120]})")
+    espn, bad = read_espn(_espn_days[0] or us_days())
+    if rows is None and not espn:
+        return
+    try:
+        reply = send(args, "/api/nba/odds", rows, espn=espn)
+    except urllib.error.HTTPError as exc:
+        print(f"  NBA: not sent (HTTP {exc.code}" + (": the server is on an older version)" if exc.code in (404, 405) else ")"))
+        return
+    except Exception as exc:                                      # noqa: BLE001 - football still goes
+        print(f"  NBA: not sent ({type(exc).__name__}: {str(exc)[:120]})")
+        return
+    try:
+        js = json.loads(reply)
+    except ValueError:
+        js = {}
+    _espn_days[0] = [str(d) for d in js.get("espn_days") or []]
+    games = sum(len(v["events"]) for v in espn.values())
+    print(f"  NBA: {'SportyBet not read' if rows is None else f'{len(rows)} SportyBet games'}, ESPN {games} games over "
+          f"{len(espn)} days" + (f" (not read: {', '.join(bad)})" if bad else "") + f" · server matched {js.get('matched', '?')}")
 
 
 _nba_said = [""]
@@ -765,7 +816,16 @@ def serve_nba_live(args, session) -> None:
 
 
 def try_nba() -> None:
-    """SportyBet's NBA read once, coming and live, with what was understood printed."""
+    """SportyBet's NBA read once, coming and live, and ESPN's NBA scoreboards, with what was understood printed."""
+    espn, bad = read_espn(us_days())
+    print(f"ESPN: {sum(len(v['events']) for v in espn.values())} NBA games over {len(espn)} days"
+          + (f" (not read: {', '.join(bad)})" if bad else ""))
+    for d, v in espn.items():
+        for ev in v["events"]:
+            c = ev["competitions"][0]
+            t = {x["homeAway"]: x for x in c["competitors"]}
+            if (c.get("status") or {}).get("type", {}).get("completed") and "home" in t and "away" in t:
+                print(f"  final: {t['home']['team']['displayName']} {t['home']['score']}-{t['away']['score']} {t['away']['team']['displayName']}")
     s = sporty_session()
     rows = read_nba(s)
     print(f"{len(rows)} coming NBA games understood")
