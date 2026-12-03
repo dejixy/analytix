@@ -239,3 +239,48 @@ def test_nba_recommended(tmp_path, monkeypatch):
     assert {(x["home"], x["market"]) for x in [r["single"]]} <= {("Cleveland Cavaliers", "BW1"), ("Boston Celtics", "BO2375")}
     assert r["pool"] == 2 and r["slip"] and all(x["edge"] >= H.FLAT_EDGE for x in r["slip"]["legs"])
     assert asyncio.run(svc.recommend_code(1.7, "single"))["status"] == "waiting"
+
+
+def test_an_open_bet_settles_when_the_scoreboards_miss_its_game(tmp_path):
+    """The 76ers v Nuggets total (won 119-103): a scoreboard day that fails doesn't stop the others, the day of an open
+    bet's game is read even out of the three-day window, and a game still not final 3 hours on is asked for by its id."""
+    from api.bets import BetsService
+    from api.nba import NbaService
+    from ingestion import intel as I
+    rt = SimpleNamespace(mode="live")
+    rt.bets = BetsService(rt)
+    svc = NbaService(rt, tmp_path / "nba.json")
+    now = int(time.time() * 1000)
+    tip = now - 6 * HR
+    pick = {"key": "nba:401:BO2115", "match_id": "nba:401", "home": "Philadelphia 76ers", "away": "Denver Nuggets",
+            "t_ms": tip, "market": "BO2115", "book": "sportybet", "odds": 1.24, "p": 0.80, "edge": -0.01}
+    svc.book.add_pick(pick, "2026-12-02", tip - 5 * HR)
+    old = {**pick, "key": "nba:400:BW1", "match_id": "nba:400", "home": "Utah Jazz", "away": "Miami Heat", "t_ms": now - 3 * B.DAY}
+    svc.book.add_flat(old, old["t_ms"] - HR)
+    ev = {"id": "401", "competitions": [{
+        "date": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime(tip / 1000)), "competitors": [{"homeAway": "home", "team": {"displayName": "Philadelphia 76ers"}, "score": "119"},
+                        {"homeAway": "away", "team": {"displayName": "Denver Nuggets"}, "score": "103"}],
+        "status": {"type": {"state": "post", "completed": True}}}]}
+    asked = []
+
+    async def scoreboard(sport, league, date):
+        asked.append(date)
+        if date == time.strftime("%Y%m%d", time.gmtime(time.time() - 5 * 3600 - 86400)):
+            raise RuntimeError("ESPN 503")
+        return []                                                       # the game never shows on a scoreboard
+    svc.fetch_scoreboard = scoreboard
+    asyncio.run(svc.read_espn())
+    assert len(asked) == 4 and time.strftime("%Y%m%d", time.gmtime(old["t_ms"] / 1000 - 5 * 3600)) in asked
+    assert svc.status["espn"]["ok"] and "503" in svc.status["espn"]["error"]
+
+    async def game(sport, league, espn):
+        assert espn in ("401", "400")
+        return I.parse_game({"header": {"id": espn, "competitions": ev["competitions"]}}, sport, league) if espn == "401" else None
+    svc.fetch_game = game
+    asyncio.run(svc.chase(now))
+    svc.pass_(now)
+    p = svc.book.picks[0]
+    assert (p["status"], p["score"]) == ("won", "119-103") and svc.book.chain["day"] == 1
+    assert svc._chased.keys() == {"401", "400"}
+    asyncio.run(svc.chase(now + 60_000))                                # not asked again within 15 minutes
+    assert I.parse_game({}, "basketball", "nba") is None

@@ -200,6 +200,20 @@ async def fetch_scoreboard(sport: str, league: str, date: str | None = None) -> 
     return parse_scoreboard(js, sport, league)
 
 
+def parse_game(js: dict, sport: str, league: str) -> dict | None:
+    """ESPN's page for one game (its summary) → the shape parse_event gives: the header carries the teams, the score
+    and the status."""
+    h = _d(_d(js).get("header"))
+    comp = _first(h.get("competitions"))
+    if not comp or not h.get("id"):
+        return None
+    return parse_event({"id": h.get("id"), "date": comp.get("date") or h.get("date"), "competitions": [comp]}, sport, league)
+
+
+async def fetch_game(sport: str, league: str, event_id: str) -> dict | None:
+    return parse_game(await _get(f"{ESPN}/{sport}/{league}/summary", {"event": event_id}), sport, league)
+
+
 # ── GDELT ───────────────────────────────────────────────────────────────────
 def _gdelt_ms(s: str | None) -> int | None:
     try:
