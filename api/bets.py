@@ -78,7 +78,6 @@ FRESH_FROM_H, FRESH_TO_H, FRESH_EVERY_H = 0.5, 3, 2      # read again 30 min to 
 CODES_AN_HOUR = 30
 PUBLIC_WHY = "no code right now: try again in a minute"
 CODE_WAIT_S = 180            # a code not back from the laptop by then: the collector loop isn't running
-ALSO_UNTIL_MS = 1796274000000   # 3 Dec 2026, 06:00 Lagos: the rollover's "also qualifying" list (asked for one night) is off
 VETS_AN_HOUR = 30            # tickets loaded from SportyBet for the Vet, an hour
 VET_KEEP_S = 1800            # a loaded ticket is kept this long (its odds are SportyBet's at loading)
 BOOKING_CODE = re.compile(r"[A-Z0-9]{4,12}")
@@ -828,21 +827,6 @@ class BetsService:
                 "p_finish": B.chain_odds(p_now, left) if p_now else None, "days_left": left,
                 "history": book.picks[-30:][::-1]}
 
-    @staticmethod
-    def _also(r: dict, board: list[dict], now: int) -> list[dict]:
-        """For 2 December only: the other games that also pass the rollover's rules within 90 minutes of tonight's
-        pick, likeliest first, one bet a game. A list to look at: the pick and the chain don't change."""
-        pick = r["today"] or r["candidate"]
-        if not pick or pick.get("legs") or now >= ALSO_UNTIL_MS:
-            return []
-        best: dict = {}
-        for x in board:
-            if (abs(x["t_ms"] - pick["t_ms"]) <= B.ROLL_SLOT and x["t_ms"] >= now + 10 * 60_000 and x["t_ms"] <= B.day_end(now)
-                    and x["match_id"] != pick.get("match_id") and (x["home"], x["away"]) != (pick["home"], pick["away"])
-                    and B.rollover_ok(x) and (x["match_id"] not in best or x["p"] > best[x["match_id"]]["p"])):
-                best[x["match_id"]] = x
-        return sorted(best.values(), key=lambda x: (-x["p"], -x["edge"]))[:10]
-
     def public(self, board: list[dict] | None = None) -> dict:
         now = int(time.time() * 1000)
         if board is None:
@@ -864,7 +848,7 @@ class BetsService:
                 "next_kick": min((x["t_ms"] for x in board), default=None),
                 "near": [{**x, "rule": B.rule_of(x)} for x in board if B.FLAT_MIN <= x["odds"] <= B.FLAT_MAX and x["market"] != "X"
                          and x["market"] in B.CORE][:40],
-                "rollover": (lambda r: {**r, "also": self._also(r, board, now)})(self._roll_view(self.book, (B.ROLL_MIN, B.ROLL_MAX), board, now, day)),
+                "rollover": self._roll_view(self.book, (B.ROLL_MIN, B.ROLL_MAX), board, now, day),
                 "lanes": [{"key": k, "name": v["name"], **self._roll_view(self.lanes[k], v["range"], board, now, day, slip=True)}
                           for k, v in B.LANES.items()],
                 "record": self.book.record(), "flat_recent": self.book.flat[-40:][::-1], "patterns": pats,

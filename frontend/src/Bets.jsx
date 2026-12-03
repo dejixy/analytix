@@ -246,22 +246,6 @@ function Rollover({ r, pub, s, title = "Today's rollover pick", head = null }) {
               : `Settled: ${r.today.status === "won" ? "won" : "lost"} ${r.today.score || ""}. Nothing else qualifies later today.`)
               : "Best candidate right now: booked on the next pass (every 10 minutes), then fixed. After it settles, the next qualifying game later today follows."}
           </p>
-          {(r.also || []).length > 0 && (
-            <div className="az-scroll az-mid"><table className="az-table bt-t">
-              <thead><tr><th>Also qualifying</th><th>Bet</th><th className="r">Odds</th><th className="r">Chance</th><th className="r">Edge</th></tr></thead>
-              <tbody>
-                {r.also.map((a) => (
-                  <tr key={a.key}>
-                    <td className="muted num">{kick(a.t_ms)}</td>
-                    <td className="bt-name"><b>{pick(a)}</b><span className="muted az-cat">{a.home} v {a.away}</span></td>
-                    <td className="r num">{odd(a.odds)} <span className="muted">{BOOK[a.book] || a.book}</span></td>
-                    <td className="r num">{pct(a.p, 1)}</td>
-                    <td className={`r num ${tone(a.edge)}`}>{sgn(a.edge)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table></div>
-          )}
         </div>
       ) : (
         <>
