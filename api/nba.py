@@ -24,6 +24,7 @@ from engine import vet as V
 log = logging.getLogger("analytix.nba")
 PASS_S = 600                     # booking, settling: every 10 minutes
 ESPN_S, ESPN_BUSY_S = 900, 180
+CHASE_AFTER_H, CHASE_EVERY_S = 3, 900   # a bet still open 3 hours after tip-off: its game asked for by id, every 15 min
 LIVE_FRESH_S = 120
 KEEP_DAYS = 4
 
@@ -38,6 +39,8 @@ class NbaService:
         self.live_at = 0.0
         self.status = {"espn": {"ok": False, "at": None, "error": None}}
         self.fetch_scoreboard = None
+        self.fetch_game = None
+        self._chased: dict[str, int] = {}                      # ESPN id -> when its game was last asked for by id
         self._v = 0
         self._board: tuple | None = None
         self._combos: tuple | None = None
@@ -60,8 +63,14 @@ class NbaService:
     async def _espn_loop(self) -> None:
         await asyncio.sleep(30)
         while True:
-            await self.read_espn()
-            await asyncio.sleep(ESPN_BUSY_S if self._busy() else ESPN_S)
+            wait = ESPN_S
+            try:
+                await self.read_espn()
+                await self.chase()
+                wait = ESPN_BUSY_S if self._busy() else ESPN_S
+            except Exception as exc:                          # noqa: BLE001 - the loop never stops: the next read tries again
+                log.warning("nba ESPN: %s", scrub(exc))
+            await asyncio.sleep(wait)
 
     async def _pass_loop(self) -> None:
         await asyncio.sleep(90)
@@ -78,22 +87,73 @@ class NbaService:
                    or (g["t_ms"] < now and not g.get("completed") and now - g["t_ms"] < 4 * B.HOUR) for g in self.games.values())
 
     # ── ESPN ───────────────────────────────────────────────────────────────
+    def _open_games(self) -> list[dict]:
+        """Every game an open paper bet waits on (a slip's open legs one by one)."""
+        out = []
+        for b in [*self.book.flat, *self.book.picks]:
+            if b["status"] == "open":
+                out += [g for g in b["legs"] if g["status"] == "open"] if b.get("legs") else [b]
+        return out
+
     async def read_espn(self) -> None:
-        """Yesterday's, today's and tomorrow's NBA games (US dates): lines before tip-off, then scores and results."""
+        """Yesterday's, today's and tomorrow's NBA games (US dates), and the day of any game an open bet waits on: lines
+        before tip-off, then scores and results. Each day, and each game in it, on its own: one that fails doesn't keep
+        the others out."""
         from ingestion import intel as I
         fetch = self.fetch_scoreboard or I.fetch_scoreboard
         now = int(time.time() * 1000)
         us = datetime.now(timezone.utc) - timedelta(hours=5)
-        try:
-            for d in (us - timedelta(days=1), us, us + timedelta(days=1)):
-                for g in await fetch("basketball", "nba", d.strftime("%Y%m%d")):
+        days = [(us + timedelta(days=k)).strftime("%Y%m%d") for k in (-1, 0, 1)]
+        for b in self._open_games():
+            d = datetime.fromtimestamp(b["t_ms"] / 1000, timezone.utc) - timedelta(hours=5)
+            if b["t_ms"] > now - KEEP_DAYS * B.DAY and d.strftime("%Y%m%d") not in days:
+                days.append(d.strftime("%Y%m%d"))
+        read, errors = 0, []
+        for d in days:
+            try:
+                games = await fetch("basketball", "nba", d)
+            except Exception as exc:                          # noqa: BLE001 - shown on the page; the next read tries again
+                errors.append(f"{d}: {scrub(exc)[:160]}")
+                continue
+            read += 1
+            for g in games or []:
+                try:
                     self.take(g, now)
-            self.status["espn"] = {"ok": True, "at": now, "error": None}
-        except Exception as exc:                              # noqa: BLE001 - shown on the page; the next read tries again
-            self.status["espn"] = {**self.status["espn"], "ok": False, "error": scrub(exc)[:200]}
+                except Exception as exc:                      # noqa: BLE001 - one odd game doesn't lose the rest
+                    log.info("nba ESPN game %s: %s", g.get("id"), scrub(exc))
+        if errors:
+            log.info("nba ESPN scoreboards: %s", "; ".join(errors))
+        self.status["espn"] = {"ok": read > 0, "at": now if read else self.status["espn"]["at"],
+                               "error": "; ".join(errors)[:200] or None}
         for k in [k for k, g in self.games.items() if g["t_ms"] < now - KEEP_DAYS * B.DAY]:
             del self.games[k]
         self._v += 1
+
+    async def chase(self, now_ms: int | None = None) -> None:
+        """A game an open bet waits on, 3 hours past tip-off and still not final on the scoreboards: asked for by its own
+        ESPN id (the game's page), every 15 minutes until it is."""
+        from ingestion import intel as I
+        fetch = self.fetch_game or I.fetch_game
+        now = now_ms or int(time.time() * 1000)
+        done = self.results()
+        for b in self._open_games():
+            espn = str(b.get("match_id") or b.get("key") or "").split(":")
+            espn = espn[1] if len(espn) > 1 and espn[0] == "nba" else ""
+            if (not espn or not now - KEEP_DAYS * B.DAY < b["t_ms"] < now - CHASE_AFTER_H * B.HOUR
+                    or now - self._chased.get(espn, 0) < CHASE_EVERY_S * 1000
+                    or B.match_fixture(b["home"], b["away"], b["t_ms"], done, within_h=12)):
+                continue
+            self._chased[espn] = now
+            try:
+                g = await fetch("basketball", "nba", espn)
+            except Exception as exc:                          # noqa: BLE001 - asked again in 15 minutes
+                log.info("nba ESPN game %s by id: %s", espn, scrub(exc))
+                continue
+            if g:
+                self.take(g, now)
+                log.info("nba ESPN game %s by id: %s %s-%s %s", espn, g.get("state"), g.get("home_score"), g.get("away_score"),
+                         "final" if g.get("completed") else "not final")
+        self._chased = {k: t for k, t in self._chased.items() if now - t < B.DAY}
 
     def take(self, g: dict, now_ms: int) -> None:
         """One ESPN game in: its line is kept from before tip-off (a read during the game would be ESPN's live line)."""
@@ -140,7 +200,8 @@ class NbaService:
 
     def pass_(self, now_ms: int) -> None:
         """Settle what's finished, book the value bets, and the rollover's next leg once the last has settled."""
-        self.book.settle(self.results())
+        for b in self.book.settle(self.results()):
+            log.info("nba settled %s v %s %s: %s %s", b["home"], b["away"], b["market"], b["status"], b.get("score"))
         board = self.board(now_ms)
         for x in H.value_bets(board):
             self.book.add_flat(x, now_ms)
