@@ -24,6 +24,7 @@ from engine import vet as V
 log = logging.getLogger("analytix.nba")
 PASS_S = 600                     # booking, settling: every 10 minutes
 ESPN_S, ESPN_BUSY_S = 900, 180
+LAPTOP_ESPN_S = 45 * 60          # ESPN's scoreboards as the laptop sent them count as current this long
 CHASE_AFTER_H, CHASE_EVERY_S = 3, 900   # a bet still open 3 hours after tip-off: its game asked for by id, every 15 min
 LIVE_FRESH_S = 120
 KEEP_DAYS = 4
@@ -41,6 +42,7 @@ class NbaService:
         self.fetch_scoreboard = None
         self.fetch_game = None
         self._chased: dict[str, int] = {}                      # ESPN id -> when its game was last asked for by id
+        self._laptop_ms = 0                                    # when the laptop last sent ESPN's scoreboards
         self._v = 0
         self._board: tuple | None = None
         self._combos: tuple | None = None
@@ -95,6 +97,34 @@ class NbaService:
                 out += [g for g in b["legs"] if g["status"] == "open"] if b.get("legs") else [b]
         return out
 
+    def espn_days(self, now_ms: int | None = None) -> list[str]:
+        """The US days to read: yesterday, today and tomorrow, and the day of any game an open bet waits on."""
+        now = now_ms or int(time.time() * 1000)
+        us = datetime.fromtimestamp(now / 1000, timezone.utc) - timedelta(hours=5)
+        days = [(us + timedelta(days=k)).strftime("%Y%m%d") for k in (-1, 0, 1)]
+        for b in self._open_games():
+            d = (datetime.fromtimestamp(b["t_ms"] / 1000, timezone.utc) - timedelta(hours=5)).strftime("%Y%m%d")
+            if b["t_ms"] > now - KEEP_DAYS * B.DAY and d not in days:
+                days.append(d)
+        return days
+
+    def take_espn(self, raw: dict, now_ms: int) -> int:
+        """ESPN's NBA scoreboards as the laptop read them ({US day: scoreboard}): ESPN turns the server away, so the
+        laptop reads them with SportyBet's prices. Lines before tip-off, then scores and results, as the server's own."""
+        from ingestion import intel as I
+        n = 0
+        for d, js in list(raw.items())[:8]:
+            for g in I.parse_scoreboard(js if isinstance(js, dict) else {}, "basketball", "nba"):
+                try:
+                    self.take(g, now_ms)
+                    n += 1
+                except Exception as exc:                      # noqa: BLE001 - one odd game doesn't lose the rest
+                    log.info("nba ESPN game %s from the laptop: %s", g.get("id"), scrub(exc))
+        if n:
+            self._laptop_ms = now_ms
+            self.status["espn"] = {"ok": True, "at": now_ms, "error": None}
+        return n
+
     async def read_espn(self) -> None:
         """Yesterday's, today's and tomorrow's NBA games (US dates), and the day of any game an open bet waits on: lines
         before tip-off, then scores and results. Each day, and each game in it, on its own: one that fails doesn't keep
@@ -102,14 +132,8 @@ class NbaService:
         from ingestion import intel as I
         fetch = self.fetch_scoreboard or I.fetch_scoreboard
         now = int(time.time() * 1000)
-        us = datetime.now(timezone.utc) - timedelta(hours=5)
-        days = [(us + timedelta(days=k)).strftime("%Y%m%d") for k in (-1, 0, 1)]
-        for b in self._open_games():
-            d = datetime.fromtimestamp(b["t_ms"] / 1000, timezone.utc) - timedelta(hours=5)
-            if b["t_ms"] > now - KEEP_DAYS * B.DAY and d.strftime("%Y%m%d") not in days:
-                days.append(d.strftime("%Y%m%d"))
         read, errors = 0, []
-        for d in days:
+        for d in self.espn_days(now):
             try:
                 games = await fetch("basketball", "nba", d)
             except Exception as exc:                          # noqa: BLE001 - shown on the page; the next read tries again
@@ -123,8 +147,9 @@ class NbaService:
                     log.info("nba ESPN game %s: %s", g.get("id"), scrub(exc))
         if errors:
             log.info("nba ESPN scoreboards: %s", "; ".join(errors))
-        self.status["espn"] = {"ok": read > 0, "at": now if read else self.status["espn"]["at"],
-                               "error": "; ".join(errors)[:200] or None}
+        if read or now - self._laptop_ms > LAPTOP_ESPN_S * 1000:       # the laptop's recent read stands for a failed one
+            self.status["espn"] = {"ok": read > 0, "at": now if read else self.status["espn"]["at"],
+                                   "error": "; ".join(errors)[:200] or None}
         for k in [k for k, g in self.games.items() if g["t_ms"] < now - KEEP_DAYS * B.DAY]:
             del self.games[k]
         self._v += 1
@@ -177,12 +202,22 @@ class NbaService:
 
     # ── SportyBet, from the laptop ─────────────────────────────────────────
     def push(self, payload: dict, token: str = "", public: bool = False) -> dict:
-        """The laptop's SportyBet NBA prices, sent with every read of the books."""
+        """The laptop's SportyBet NBA prices and ESPN's NBA scoreboards, sent with every read of the books ("rows" null:
+        SportyBet wasn't read, its last prices stay). The reply tells the laptop which days to read from ESPN next time.
+        A result in what came is settled now, not on the next pass."""
         self.rt.bets._check(token, public)
-        self.odds = {"t_ms": int(time.time() * 1000), "rows": parse(payload)}
+        now = int(time.time() * 1000)
+        if payload.get("rows") is not None:
+            self.odds = {"t_ms": now, "rows": parse(payload)}
+        espn = self.take_espn(payload["espn"], now) if isinstance(payload.get("espn"), dict) else 0
         self._v += 1
-        return {"games": len(self.odds["rows"]), "matched": sum(1 for r in self.odds["rows"]
-                                                               if B.match_fixture(r["home"], r["away"], r["t_ms"], self.lined(), within_h=12))}
+        if espn and self._open_games():
+            try:
+                self.pass_(now)
+            except Exception as exc:                          # noqa: BLE001 - the 10-minute pass tries again
+                log.warning("nba pass: %s", scrub(exc))
+        return {"games": len(self.odds["rows"]), "espn": espn, "espn_days": self.espn_days(now),
+                "matched": sum(1 for r in self.odds["rows"] if B.match_fixture(r["home"], r["away"], r["t_ms"], self.lined(), within_h=12))}
 
     def live_push(self, payload: dict, token: str = "", public: bool = False) -> dict:
         """Every 30 seconds: SportyBet's NBA games being played."""
