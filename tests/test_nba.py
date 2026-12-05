@@ -352,3 +352,40 @@ def test_the_laptop_reads_espn_for_the_days_the_server_asks(monkeypatch):
     monkeypatch.setattr(N, "read_nba", lambda s: (_ for _ in ()).throw(RuntimeError("SportyBet down")))
     N.nba_once(SimpleNamespace())
     assert sent[-1][1] is None and sent[-1][2]["espn"] == {"20261202": {"events": []}}     # ESPN still goes
+
+
+def _leg(key, t_ms, p, odds, market="BW1", model=None, **k):
+    return {"key": key, "match_id": key.rsplit(":", 1)[0], "home": key + " home", "away": key + " away", "t_ms": t_ms,
+            "market": market, "book": "sportybet", "odds": odds, "p": p, "fair_p": p, "edge": odds * p - 1, "model": model,
+            "odds_age_h": 0.2, "sharp_age_h": 1.0, "league": "NBA", **k}
+
+
+def test_the_nba_machine_takes_the_nights_likeliest_and_swaps_before_tip_off(tmp_path, monkeypatch):
+    """Celtics at 1.49 (65.8%) at 01:30 against an 80% total at 03:00: the night's likeliest is booked, not the earliest;
+    an open leg is swapped for one at least a point likelier before it tips off, never after."""
+    from api.bets import BetsService
+    from api.nba import NbaService
+    now = int(time.time() * 1000)
+    monkeypatch.setattr(H, "night_end", lambda now_ms: now_ms + 12 * HR)
+    celtics = _leg("nba:7:BW2", now + 7 * HR, 0.658, 1.49)
+    total = _leg("nba:8:BU2525", now + 8.5 * HR, 0.80, 1.25, market="BU2525", model="points")
+    board = [celtics, total]
+    assert H.rollover_pick([celtics], now)["key"] == celtics["key"]
+    assert H.rollover_pick(board, now)["key"] == total["key"]                # the likeliest of the night, not the earliest
+    rt = SimpleNamespace(mode="live")
+    rt.bets = BetsService(rt)
+    svc = NbaService(rt, tmp_path / "nba.json")
+    svc.board = lambda now_ms: list(board)
+    open_ = svc.book.add_pick(celtics, H.night_of(now), now - HR)           # booked under the earliest-game rule
+    svc.pass_(now)
+    assert open_["status"] == "replaced" and svc.book.open_pick()["key"] == total["key"]
+    assert svc.book.open_pick()["stake"] == open_["stake"] and svc.book.record()["rollover"]["picks"] == 0
+    svc.pass_(now + 60_000)                                                  # it stays: nothing likelier
+    assert svc.book.open_pick()["key"] == total["key"] and len(svc.book.picks) == 2
+    near = _leg("nba:9:BO2105", now + 9 * HR, 0.785, 1.26, market="BO2105")  # 0.5 of a point likelier (no model cut): kept
+    board.append(near)
+    svc.pass_(now + 120_000)
+    assert svc.book.open_pick()["key"] == total["key"]
+    board.append(_leg("nba:10:BW1", now + 9 * HR, 0.84, 1.20))
+    svc.pass_(now + 8.6 * HR)                                               # the open leg has tipped off: it stands
+    assert svc.book.open_pick()["key"] == total["key"]

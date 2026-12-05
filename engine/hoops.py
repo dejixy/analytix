@@ -40,6 +40,7 @@ NIGHT_END_H = 9                  # an NBA night in Lagos runs to 09:00: the US g
 ROLL_MIN, ROLL_MAX = 1.20, 1.50
 ROLL_KINDS = ("winner", "total", "team")      # the rollover: a winner, or total points or a team's points over/under
 ROLL_MODEL_CUT = 0.02                         # a line priced by the points model counts 2 points less likely
+ROLL_SWAP = 0.01                              # an open leg is swapped before tip-off for one at least a point likelier
 FLAT_MIN, FLAT_MAX, FLAT_EDGE = 1.20, 1.50, 0.02
 LIVE_CHANCE, LIVE_ODDS_MIN = 0.40, 1.10      # in-game: bets at least 40% likely, at odds of 1.10 or more
 LATE_LEFT_MIN = 3.0              # in-game: nothing in the last 3 minutes (fouls, timeouts: the clock isn't the game)
@@ -263,14 +264,24 @@ def roll_score(x: dict) -> float:
 
 
 def rollover_pick(board_: list[dict], now_ms: int, after_ms: int | None = None) -> dict | None:
-    """The next leg: of tonight's games (to 09:00 in Lagos) tipping off after the last leg, the earliest qualifying
-    slot (90 minutes), and the likeliest bet in it (roll_score), then the better edge."""
+    """The next leg: of all tonight's games (to 09:00 in Lagos) tipping off after the last leg, the likeliest qualifying
+    bet (roll_score), then the better edge. Not the earliest game, as football's: an NBA leg ends after nearly every
+    other game has tipped off, so a night has one leg, and it should be the night's likeliest."""
     until = night_end(now_ms)
     c = [x for x in board_ if x["t_ms"] <= until and (after_ms is None or x["t_ms"] > after_ms) and rollover_ok(x)]
-    if not c:
+    return max(c, key=lambda x: (roll_score(x), x["edge"])) if c else None
+
+
+def better_leg(open_: dict, board_: list[dict], now_ms: int, after_ms: int | None = None) -> dict | None:
+    """Before the open leg tips off: tonight's likeliest leg if it's at least a point likelier (roll_score) than the
+    open one as priced now (as booked if it's gone from the board), else None."""
+    if open_["t_ms"] <= now_ms:
         return None
-    first = min(x["t_ms"] for x in c)
-    return max((x for x in c if x["t_ms"] <= first + B.ROLL_SLOT), key=lambda x: (roll_score(x), x["edge"]))
+    best = rollover_pick(board_, now_ms, after_ms)
+    if not best or best["key"] == open_["key"]:
+        return None
+    now = next((x for x in board_ if x["key"] == open_["key"]), open_)
+    return best if roll_score(best) >= roll_score(now) + ROLL_SWAP else None
 
 
 def value_bets(board_: list[dict]) -> list[dict]:

@@ -234,13 +234,22 @@ class NbaService:
         return self._board[1]
 
     def pass_(self, now_ms: int) -> None:
-        """Settle what's finished, book the value bets, and the rollover's next leg once the last has settled."""
+        """Settle what's finished, book the value bets, and the rollover's next leg once the last has settled (or a
+        likelier one tonight in place of the open leg, before it tips off)."""
         for b in self.book.settle(self.results()):
             log.info("nba settled %s v %s %s: %s %s", b["home"], b["away"], b["market"], b["status"], b.get("score"))
         board = self.board(now_ms)
         for x in H.value_bets(board):
             self.book.add_flat(x, now_ms)
-        if not self.book.open_pick() and self.book.chain["refills"] <= B.ROLL_REFILLS:
+        open_ = self.book.open_pick()
+        if open_:                                             # a likelier leg tonight: the open one is swapped before tip-off
+            before = next((p for p in reversed(self.book.picks) if p is not open_ and p["status"] not in ("replaced", "open")), None)
+            better = H.better_leg(open_, board, now_ms, before["t_ms"] if before else None)
+            if better and self.book.replace_open(now_ms, lambda p: False):
+                log.info("nba rollover: %s v %s %s swapped for %s v %s %s (likelier)", open_["home"], open_["away"],
+                         open_["market"], better["home"], better["away"], better["market"])
+                self.book.add_pick(better, H.night_of(now_ms), now_ms)
+        elif self.book.chain["refills"] <= B.ROLL_REFILLS:
             last = self.book.last_pick()
             pick = H.rollover_pick(board, now_ms, last["t_ms"] if last else None)
             if pick:
