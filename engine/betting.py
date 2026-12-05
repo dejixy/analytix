@@ -61,6 +61,7 @@ LOWER_LEAGUES = {"E2", "E3", "SC0", "B1", "T1", "G1"}
 FLAT_STAKE = 250
 ROLL_MIN, ROLL_MAX, ROLL_EDGE = 1.20, 1.50, -0.02
 ROLL_START, ROLL_REFILLS, ROLL_TARGET = 5_000, 6, 30
+ROLL_SKIP = frozenset({"E1", "E2", "E3"})   # the Machine leaves out the Championship, League One and League Two
 ODDS_FRESH_H, SHARP_FRESH_H = 2, 24
 SHOW_DAYS, BOOK_DAYS = 7, 3          # games shown up to a week ahead; paper bets booked from three days before kick-off
 SHRINK = 200                      # history moves the chance by (wins - expected) / (n + SHRINK)
@@ -668,34 +669,36 @@ LANES = {"george": {"name": "George Section", "range": (1.90, 2.30)},
          "muiz": {"name": "Muiz Section", "range": (9.80, 10.40)}}
 
 
-def rollover_ok(x: dict, lo: float = ROLL_MIN, hi: float = ROLL_MAX) -> bool:
+def rollover_ok(x: dict, lo: float = ROLL_MIN, hi: float = ROLL_MAX, skip: frozenset = frozenset()) -> bool:
     """The rollover's rules for one bet: odds in its range (1.20-1.50 for the main one), no worse than 2% under fair
     (at least fair in lower leagues, internationals and goals bets), not over 10% above it, fresh Nigerian odds and a
-    fresh sharp price."""
-    return (lo <= x["odds"] <= hi and x["market"] in CORE and x["market"] != "X"
+    fresh sharp price; not in a league it leaves out (skip)."""
+    return (lo <= x["odds"] <= hi and x["market"] in CORE and x["market"] != "X" and x.get("league") not in skip
             and roll_bar(x) <= x["edge"] <= EDGE_MAX and x["odds_age_h"] <= ODDS_FRESH_H and x["sharp_age_h"] <= SHARP_FRESH_H)
 
 
 def rollover_pick(board: list[dict], now_ms: int, until_ms: int | None = None, lo: float = ROLL_MIN,
-                  hi: float = ROLL_MAX) -> dict | None:
+                  hi: float = ROLL_MAX, skip: frozenset = frozenset()) -> dict | None:
     """The next rollover bet, or None if nothing qualifies: of the games kicking off before the end of today (Lagos),
     the earliest qualifying slot, so that as many legs as possible fit in the day; within that slot (90 minutes), the
     most likely."""
     until = day_end(now_ms) if until_ms is None else until_ms
-    c = [x for x in board if x["t_ms"] <= until and rollover_ok(x, lo, hi)]
+    c = [x for x in board if x["t_ms"] <= until and rollover_ok(x, lo, hi, skip)]
     if not c:
         return None
     first = min(x["t_ms"] for x in c)
     return max((x for x in c if x["t_ms"] <= first + ROLL_SLOT), key=lambda x: (x["p"], x["edge"]))
 
 
-def rollover_misses(board: list[dict], now_ms: int, n: int = 3, lo: float = ROLL_MIN, hi: float = ROLL_MAX) -> list[dict]:
+def rollover_misses(board: list[dict], now_ms: int, n: int = 3, lo: float = ROLL_MIN, hi: float = ROLL_MAX,
+                    skip: frozenset = frozenset()) -> list[dict]:
     """When nothing qualifies: the games left today closest to being the rollover pick, each with the tests it fails in
     plain words, fewest failures first."""
     out = []
     until = day_end(now_ms)
     for x in board:
-        if x["market"] == "X" or x["market"] not in CORE or x["t_ms"] > until or not lo * 0.96 <= x["odds"] <= hi * 1.07:
+        if (x["market"] == "X" or x["market"] not in CORE or x["t_ms"] > until or x.get("league") in skip
+                or not lo * 0.96 <= x["odds"] <= hi * 1.07):
             continue
         why = []
         if not lo <= x["odds"] <= hi:
