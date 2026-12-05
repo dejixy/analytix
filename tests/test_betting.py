@@ -1563,3 +1563,28 @@ def test_in_game_bets_are_held_on_screen_for_three_minutes():
     assert back[0]["state"] == "on" and back[0]["odds"] == 1.82
     assert L.hold(shown, {"bets": [], "seen": {}}, t + 90_000 + L.HOLD_MS - 1)[0]["state"] == "off"
     assert L.hold(shown, {"bets": [], "seen": {}}, t + 90_000 + L.HOLD_MS + 1) == [] and shown == {}   # 3 minutes on: gone
+
+
+def test_the_machine_leaves_out_the_championship_league_one_and_league_two(tmp_path):
+    """The main rollover never picks the Championship, League One or League Two; a leg already booked there is replaced
+    before kick-off. George's and Muiz's sections keep their own rules."""
+    t = NOW + 3 * H
+    board = [_row(key="champ", league="E1", league_name="Championship", odds=1.28, edge=0.01, p=0.80, t_ms=t),
+             _row(key="l1", league="E2", league_name="League One", odds=1.28, edge=0.01, p=0.81, t_ms=t),
+             _row(key="l2", league="E3", league_name="League Two", odds=1.28, edge=0.01, p=0.82, t_ms=t),
+             _row(key="liga", league="SP1", league_name="La Liga", home="Madrid", away="Getafe", odds=1.30, edge=0.0, p=0.77, t_ms=t)]
+    assert B.rollover_pick(board, NOW)["key"] == "l2"                          # the rule on its own: likeliest wins
+    assert B.rollover_pick(board, NOW, skip=B.ROLL_SKIP)["key"] == "liga"
+    assert B.rollover_pick(board[:3], NOW, skip=B.ROLL_SKIP) is None
+    assert {m["key"] for m in B.rollover_misses([{**x, "odds": 1.19} for x in board], NOW, skip=B.ROLL_SKIP)} == {"liga"}
+    svc = BetsService(SimpleNamespace(mode="test"))
+    svc.book = B.Book(tmp_path / "b.json")
+    old = svc.book.add_pick({**board[0], "match_id": "champ", "sharp_src": "Pinnacle"}, "2026-12-05", NOW - H)
+    svc._roll(svc.book, (B.ROLL_MIN, B.ROLL_MAX), board, NOW, "2026-12-05")
+    assert old["status"] == "replaced" and svc.book.open_pick()["key"] == "liga"
+    view = svc._roll_view(svc.book, (B.ROLL_MIN, B.ROLL_MAX), board, NOW, "2026-12-05")
+    assert view["today"]["key"] == "liga"
+    started = B.Book(tmp_path / "c.json")                                     # kicked off already: it stands
+    p = started.add_pick({**board[0], "match_id": "champ"}, "2026-12-05", NOW - 5 * H)
+    svc._roll(started, (B.ROLL_MIN, B.ROLL_MAX), board, t + 60_000, "2026-12-05")
+    assert p["status"] == "open"

@@ -320,13 +320,14 @@ class BetsService:
         if slip:
             return C.roll_slip(board, dict(self.books), now, lo, hi)
         last = book.last_pick()
-        return B.rollover_pick([x for x in board if not last or x["t_ms"] > last["t_ms"]], now, lo=lo, hi=hi)
+        return B.rollover_pick([x for x in board if not last or x["t_ms"] > last["t_ms"]], now, lo=lo, hi=hi, skip=B.ROLL_SKIP)
 
     def _roll(self, book: B.Book, rng: tuple, board: list[dict], now: int, day: str, slip: bool = False) -> None:
         """One rollover's next leg: an open leg booked under another odds range (or as a single game where a slip is
         wanted) is replaced before kick-off; once the last leg has settled, the next one."""
         lo, hi = rng
-        gone = book.replace_open(now, lambda p: lo <= p["odds"] <= hi and bool(p.get("legs")) == slip)
+        gone = book.replace_open(now, lambda p: lo <= p["odds"] <= hi and bool(p.get("legs")) == slip
+                                 and (slip or p.get("league") not in B.ROLL_SKIP))
         if gone:
             log.info("bets rollover: %s v %s at %.2f replaced under the new rules", gone["home"], gone["away"], gone["odds"])
         if not book.open_pick():
@@ -822,7 +823,8 @@ class BetsService:
         left = B.ROLL_TARGET - chain["day"]
         return {"today": today, "candidate": candidate, "chain": chain, "target": B.ROLL_TARGET, "range": [lo, hi],
                 "today_legs": len(todays), "today_won": sum(1 for p in todays if p["status"] == "won"),
-                "misses": B.rollover_misses(board, now, lo=lo, hi=hi) if not (today or candidate or slip) else [], "slip": slip,
+                "misses": B.rollover_misses(board, now, lo=lo, hi=hi, skip=B.ROLL_SKIP) if not (today or candidate or slip) else [],
+                "slip": slip,
                 "refills_max": B.ROLL_REFILLS, "start": B.ROLL_START,
                 "p_finish": B.chain_odds(p_now, left) if p_now else None, "days_left": left,
                 "history": book.picks[-30:][::-1]}
