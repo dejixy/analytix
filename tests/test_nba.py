@@ -361,29 +361,41 @@ def _leg(key, t_ms, p, odds, market="BW1", model=None, **k):
 
 
 def test_the_nba_machine_takes_the_nights_likeliest_and_swaps_before_tip_off(tmp_path, monkeypatch):
-    """Celtics at 1.49 (65.8%) at 01:30 against an 80% total at 03:00: the night's likeliest is booked, not the earliest;
-    an open leg is swapped for one at least a point likelier before it tips off, never after."""
+    """Celtics at 1.49 (65.8%) at 01:30, a 72% winner at 02:00 and an 80% total at 03:00: never under 70%, the night's
+    likeliest is booked, not the earliest; an open leg is withdrawn before tip-off if under 70%, swapped for one at least
+    a point likelier, and never touched once it has tipped off."""
     from api.bets import BetsService
     from api.nba import NbaService
     now = int(time.time() * 1000)
     monkeypatch.setattr(H, "night_end", lambda now_ms: now_ms + 12 * HR)
     celtics = _leg("nba:7:BW2", now + 7 * HR, 0.658, 1.49)
+    knicks = _leg("nba:6:BW1", now + 7.5 * HR, 0.72, 1.37)
     total = _leg("nba:8:BU2525", now + 8.5 * HR, 0.80, 1.25, market="BU2525", model="points")
-    board = [celtics, total]
-    assert H.rollover_pick([celtics], now)["key"] == celtics["key"]
-    assert H.rollover_pick(board, now)["key"] == total["key"]                # the likeliest of the night, not the earliest
-    rt = SimpleNamespace(mode="live")
-    rt.bets = BetsService(rt)
-    svc = NbaService(rt, tmp_path / "nba.json")
-    svc.board = lambda now_ms: list(board)
-    open_ = svc.book.add_pick(celtics, H.night_of(now), now - HR)           # booked under the earliest-game rule
+    assert H.rollover_pick([celtics], now) is None and not H.rollover_ok(celtics)          # under 70%: never a leg
+    assert H.rollover_pick([celtics, knicks], now)["key"] == knicks["key"]
+    assert H.rollover_pick([celtics, knicks, total], now)["key"] == total["key"]          # the likeliest, not the earliest
+
+    def service(board):
+        rt = SimpleNamespace(mode="live")
+        rt.bets = BetsService(rt)
+        svc = NbaService(rt, tmp_path / f"nba{len(board)}.json")
+        svc.board = lambda now_ms: list(board)
+        return svc
+
+    svc = service([celtics])                                                 # booked before the floor, nothing else tonight
+    old = svc.book.add_pick(celtics, H.night_of(now), now - HR)
     svc.pass_(now)
-    assert open_["status"] == "replaced" and svc.book.open_pick()["key"] == total["key"]
-    assert svc.book.open_pick()["stake"] == open_["stake"] and svc.book.record()["rollover"]["picks"] == 0
-    svc.pass_(now + 60_000)                                                  # it stays: nothing likelier
-    assert svc.book.open_pick()["key"] == total["key"] and len(svc.book.picks) == 2
-    near = _leg("nba:9:BO2105", now + 9 * HR, 0.785, 1.26, market="BO2105")  # 0.5 of a point likelier (no model cut): kept
-    board.append(near)
+    assert old["status"] == "replaced" and svc.book.open_pick() is None and svc.book.record()["rollover"]["picks"] == 0
+    board = [celtics, knicks]
+    svc = service(board)
+    old = svc.book.add_pick(celtics, H.night_of(now), now - HR)
+    svc.pass_(now)
+    assert old["status"] == "replaced" and svc.book.open_pick()["key"] == knicks["key"]
+    board.append(total)                                                      # 78% as ranked vs 72%: swapped
+    svc.pass_(now + 60_000)
+    assert svc.book.open_pick()["key"] == total["key"] and svc.book.open_pick()["stake"] == old["stake"]
+    assert [p["status"] for p in svc.book.picks] == ["replaced", "replaced", "open"] and svc.book.record()["rollover"]["picks"] == 0
+    board.append(_leg("nba:9:BO2105", now + 9 * HR, 0.785, 1.26, market="BO2105"))   # half a point likelier: kept
     svc.pass_(now + 120_000)
     assert svc.book.open_pick()["key"] == total["key"]
     board.append(_leg("nba:10:BW1", now + 9 * HR, 0.84, 1.20))

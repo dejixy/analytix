@@ -234,14 +234,20 @@ class NbaService:
         return self._board[1]
 
     def pass_(self, now_ms: int) -> None:
-        """Settle what's finished, book the value bets, and the rollover's next leg once the last has settled (or a
-        likelier one tonight in place of the open leg, before it tips off)."""
+        """Settle what's finished, book the value bets, and the rollover's next leg once the last has settled. Before the
+        open leg tips off: withdrawn if it's under the 70% floor, swapped if tonight has one a point likelier."""
         for b in self.book.settle(self.results()):
             log.info("nba settled %s v %s %s: %s %s", b["home"], b["away"], b["market"], b["status"], b.get("score"))
         board = self.board(now_ms)
         for x in H.value_bets(board):
             self.book.add_flat(x, now_ms)
         open_ = self.book.open_pick()
+        if open_:                                             # under the 70% floor as priced now: withdrawn before tip-off
+            cur = next((x for x in board if x["key"] == open_["key"]), open_)
+            if cur["p"] < H.ROLL_CHANCE and self.book.replace_open(now_ms, lambda p: False):
+                log.info("nba rollover: %s v %s %s withdrawn (%.1f%%, under the %.0f%% floor)", open_["home"], open_["away"],
+                         open_["market"], cur["p"] * 100, H.ROLL_CHANCE * 100)
+                open_ = None
         if open_:                                             # a likelier leg tonight: the open one is swapped before tip-off
             before = next((p for p in reversed(self.book.picks) if p is not open_ and p["status"] not in ("replaced", "open")), None)
             better = H.better_leg(open_, board, now_ms, before["t_ms"] if before else None)

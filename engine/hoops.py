@@ -40,6 +40,7 @@ NIGHT_END_H = 9                  # an NBA night in Lagos runs to 09:00: the US g
 ROLL_MIN, ROLL_MAX = 1.20, 1.50
 ROLL_KINDS = ("winner", "total", "team")      # the rollover: a winner, or total points or a team's points over/under
 ROLL_MODEL_CUT = 0.02                         # a line priced by the points model counts 2 points less likely
+ROLL_CHANCE = 0.70                            # no leg under 70% to win: a night with none is skipped
 ROLL_SWAP = 0.01                              # an open leg is swapped before tip-off for one at least a point likelier
 FLAT_MIN, FLAT_MAX, FLAT_EDGE = 1.20, 1.50, 0.02
 LIVE_CHANCE, LIVE_ODDS_MIN = 0.40, 1.10      # in-game: bets at least 40% likely, at odds of 1.10 or more
@@ -252,8 +253,9 @@ def night_of(now_ms: int) -> str:
 
 def rollover_ok(x: dict) -> bool:
     """The rollover's rules, as football's: odds 1.20 to 1.50, no worse than 2% under fair, not over 10% above it, fresh
-    prices; on a game's winner, its total points over/under, or a team's points over/under (not the handicaps)."""
-    return (ROLL_MIN <= x["odds"] <= ROLL_MAX and kind(x["market"]) in ROLL_KINDS and B.ROLL_EDGE <= x["edge"] <= B.EDGE_MAX
+    prices; on a game's winner, its total points over/under, or a team's points over/under (not the handicaps); and at
+    least 70% to win."""
+    return (ROLL_MIN <= x["odds"] <= ROLL_MAX and x["p"] >= ROLL_CHANCE and kind(x["market"]) in ROLL_KINDS and B.ROLL_EDGE <= x["edge"] <= B.EDGE_MAX
             and x["odds_age_h"] <= B.ODDS_FRESH_H and x["sharp_age_h"] <= B.SHARP_FRESH_H)
 
 
