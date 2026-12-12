@@ -1588,3 +1588,23 @@ def test_the_machine_leaves_out_the_championship_league_one_and_league_two(tmp_p
     p = started.add_pick({**board[0], "match_id": "champ"}, "2026-12-05", NOW - 5 * H)
     svc._roll(started, (B.ROLL_MIN, B.ROLL_MAX), board, t + 60_000, "2026-12-05")
     assert p["status"] == "open"
+
+
+def test_the_machine_takes_no_leg_under_70_percent(tmp_path):
+    """Stuttgart at 1.49 (67.6%) at 15:30 never qualifies for the Machine; Villarreal or draw (81%) at 16:15 does. An open
+    leg under 70% is replaced before kick-off. George's section keeps its own rules."""
+    stuttgart = _row(key="stu", league="D1", league_name="Bundesliga", home="Stuttgart", away="Union Berlin", market="1",
+                     odds=1.49, p=0.676, edge=0.007, t_ms=NOW + 2 * H)
+    villarreal = _row(key="vil", league="SP1", league_name="La Liga", home="Villarreal", away="Rayo", market="1X",
+                      odds=1.23, p=0.81, edge=-0.003, t_ms=NOW + 2.75 * H)
+    early = _row(key="early", league="I1", odds=1.48, p=0.66, edge=-0.01, t_ms=NOW + 0.5 * H)
+    board = [early, stuttgart, villarreal]
+    assert B.rollover_pick(board, NOW)["key"] == "stu"                       # without the floor: the earliest slot's likeliest
+    assert B.rollover_pick(board, NOW, floor=B.ROLL_CHANCE)["key"] == "vil"
+    assert any("68% to win, needs 70%+" in w for m in B.rollover_misses([stuttgart], NOW, floor=B.ROLL_CHANCE) for w in m["why"])
+    svc = BetsService(SimpleNamespace(mode="test"))
+    svc.book = B.Book(tmp_path / "b.json")
+    old = svc.book.add_pick({**stuttgart, "match_id": "stu"}, "2026-12-12", NOW - H)
+    svc._roll(svc.book, (B.ROLL_MIN, B.ROLL_MAX), board, NOW, "2026-12-12")
+    assert old["status"] == "replaced" and svc.book.open_pick()["key"] == "vil"
+    assert B.rollover_ok({**stuttgart, "odds": 2.0, "edge": 0.0}, 1.90, 2.30)  # a lane's rule has no floor
