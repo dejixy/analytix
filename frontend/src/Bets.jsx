@@ -250,7 +250,7 @@ function Rollover({ r, pub, s, title = "Today's rollover pick", head = null }) {
       ) : (
         <>
           <p className="az-note">{r.slip ? `No slip lands between ${odd(rng[0])} and ${odd(rng[1])} right now from games later today, each priced no worse than 2% under fair, with fresh odds${pub ? "" : " from your laptop"}.`
-            : <>Nothing qualifies right now: odds {odd(rng[0])}–{odd(rng[1])}, kick-off later today, priced no worse than 2% under fair, with fresh odds{pub ? "" : " from your laptop"}.{(r.misses || []).length ? " Closest:" : ""}</>}</p>
+            : <>Nothing qualifies right now: odds {odd(rng[0])}–{odd(rng[1])}, kick-off later today, priced no worse than 2% under fair, at least 70% to win, with fresh odds{pub ? "" : " from your laptop"}.{(r.misses || []).length ? " Closest:" : ""}</>}</p>
           {(r.misses || []).length > 0 && (
             <ul className="bt-why">
               {r.misses.map((m) => (
