@@ -401,3 +401,36 @@ def test_the_nba_machine_takes_the_nights_likeliest_and_swaps_before_tip_off(tmp
     board.append(_leg("nba:10:BW1", now + 9 * HR, 0.84, 1.20))
     svc.pass_(now + 8.6 * HR)                                               # the open leg has tipped off: it stands
     assert svc.book.open_pick()["key"] == total["key"]
+
+
+def test_an_nba_leg_whose_line_sportybet_dropped_is_replaced(tmp_path, monkeypatch):
+    """Over 218.5 on Jazz v Nuggets, gone from SportyBet (its lowest Over now 223.5): withdrawn before tip-off and the
+    night's likeliest qualifying leg booked; not while SportyBet's read is old (laptop off) or the game has left the list."""
+    from api.bets import BetsService
+    from api.nba import NbaService
+    now = int(time.time() * 1000)
+    monkeypatch.setattr(H, "night_end", lambda now_ms: now_ms + 12 * HR)
+    jazz = _leg("nba:20:BO2185", now + 6 * HR, 0.83, 1.24, market="BO2185", model="points")
+    other = _leg("nba:21:BU2305", now + 5 * HR, 0.79, 1.27, market="BU2305", model="points")
+    rt = SimpleNamespace(mode="live")
+    rt.bets = BetsService(rt)
+
+    def service(odds_age_ms, rows):
+        svc = NbaService(rt, tmp_path / f"nba{len(list(tmp_path.iterdir()))}.json")
+        svc.board = lambda now_ms: [other]
+        svc.odds = {"t_ms": now - odds_age_ms, "rows": rows}
+        return svc, svc.book.add_pick(jazz, H.night_of(now), now - HR)
+
+    row = {"home": jazz["home"], "away": jazz["away"], "t_ms": jazz["t_ms"], "odds": {"BO2235": 1.26, "BU2235": 3.89}}
+    svc, leg = service(20 * 60_000, [row])
+    svc.pass_(now)
+    assert leg["status"] == "replaced" and svc.book.open_pick()["key"] == other["key"]
+    svc, leg = service(3 * HR, [row])                                       # the laptop's read is 3 hours old: kept
+    svc.pass_(now)
+    assert leg["status"] == "open"
+    svc, leg = service(20 * 60_000, [])                                     # the game has left SportyBet's list: kept
+    svc.pass_(now)
+    assert leg["status"] == "open"
+    svc, leg = service(20 * 60_000, [{**row, "odds": {**row["odds"], "BO2185": 1.24}}])   # still offered: kept
+    svc.pass_(now)
+    assert leg["status"] == "open"

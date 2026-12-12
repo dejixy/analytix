@@ -24,6 +24,7 @@ from engine import vet as V
 log = logging.getLogger("analytix.nba")
 PASS_S = 600                     # booking, settling: every 10 minutes
 ESPN_S, ESPN_BUSY_S = 900, 180
+OFFER_FRESH_S = 60 * 60          # SportyBet's last read counts for "still offered" this long
 LAPTOP_ESPN_S = 45 * 60          # ESPN's scoreboards as the laptop sent them count as current this long
 CHASE_AFTER_H, CHASE_EVERY_S = 3, 900   # a bet still open 3 hours after tip-off: its game asked for by id, every 15 min
 LIVE_FRESH_S = 120
@@ -235,18 +236,20 @@ class NbaService:
 
     def pass_(self, now_ms: int) -> None:
         """Settle what's finished, book the value bets, and the rollover's next leg once the last has settled. Before the
-        open leg tips off: withdrawn if it's under the 70% floor, swapped if tonight has one a point likelier."""
+        open leg tips off: withdrawn if it's under the 70% floor or SportyBet no longer offers its line (the night's
+        likeliest qualifying leg is booked instead), swapped if tonight has one a point likelier."""
         for b in self.book.settle(self.results()):
             log.info("nba settled %s v %s %s: %s %s", b["home"], b["away"], b["market"], b["status"], b.get("score"))
         board = self.board(now_ms)
         for x in H.value_bets(board):
             self.book.add_flat(x, now_ms)
         open_ = self.book.open_pick()
-        if open_:                                             # under the 70% floor as priced now: withdrawn before tip-off
+        if open_:                                             # under 70% as priced now, or its line gone: withdrawn before tip-off
             cur = next((x for x in board if x["key"] == open_["key"]), open_)
-            if cur["p"] < H.ROLL_CHANCE and self.book.replace_open(now_ms, lambda p: False):
-                log.info("nba rollover: %s v %s %s withdrawn (%.1f%%, under the %.0f%% floor)", open_["home"], open_["away"],
-                         open_["market"], cur["p"] * 100, H.ROLL_CHANCE * 100)
+            why = (f"{cur['p']:.1%}, under the {H.ROLL_CHANCE:.0%} floor" if cur["p"] < H.ROLL_CHANCE
+                   else "its line is no longer on SportyBet" if self._not_offered(open_, now_ms) else None)
+            if why and self.book.replace_open(now_ms, lambda p: False):
+                log.info("nba rollover: %s v %s %s withdrawn (%s)", open_["home"], open_["away"], open_["market"], why)
                 open_ = None
         if open_:                                             # a likelier leg tonight: the open one is swapped before tip-off
             before = next((p for p in reversed(self.book.picks) if p is not open_ and p["status"] not in ("replaced", "open")), None)
@@ -261,6 +264,14 @@ class NbaService:
             if pick:
                 self.book.add_pick(pick, H.night_of(now_ms), now_ms)
         self.book.save()
+
+    def _not_offered(self, leg: dict, now_ms: int) -> bool:
+        """SportyBet's last read (under an hour old) has the leg's game but no longer its line: it can't be placed. Not when
+        the read is older (the laptop is off) or the game has left the list."""
+        if not self.odds["t_ms"] or now_ms - self.odds["t_ms"] > OFFER_FRESH_S * 1000:
+            return False
+        g = B.match_fixture(leg["home"], leg["away"], leg["t_ms"], self.odds["rows"], within_h=3)
+        return bool(g) and leg["market"] not in g["odds"]
 
     def _roll_view(self, now: int, public: bool) -> dict:
         night = H.night_of(now)
