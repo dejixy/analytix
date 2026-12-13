@@ -216,12 +216,12 @@ function SlipLeg({ x, r, c, pub }) {
 function Rollover({ r, pub, s, title = "Today's rollover pick", head = null }) {
   const c = r.chain;
   const x = r.today || r.candidate;
-  const used = c.refills >= r.refills_max + 1;
+  const used = r.refills_max != null && c.refills >= r.refills_max + 1;
   const rng = r.range || s?.roll || [1.2, 1.5];
   return (
     <section className="panel">
       <Top title={title} facts={[r.today_legs ? `${r.today_won} won today` : null,
-        ...(pub ? [] : [`chain ${c.n}`, `win ${c.day} of ${r.target}`, `refills ${c.refills} of ${r.refills_max}`])]}>{head}</Top>
+        ...(pub ? [] : [`chain ${c.n}`, `win ${c.day} of ${r.target}`, r.refills_max != null ? `refills ${c.refills} of ${r.refills_max}` : `refills ${c.refills}`])]}>{head}</Top>
       {x && x.legs ? <SlipLeg x={x} r={r} c={c} pub={pub} /> : x ? (
         <div className="bt-pick">
           <div className="bt-pick-top">

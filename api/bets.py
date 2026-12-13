@@ -88,7 +88,8 @@ class BetsService:
         self.rt = runtime
         self.sharp_path = Path(sharp_path) if sharp_path else None
         self.book = B.Book(path)
-        self.lanes = {k: B.Book(Path(path).with_name(f"bets_{k}.json") if path else None) for k in B.LANES}   # friends' rollovers
+        self.lanes = {k: B.Book(Path(path).with_name(f"bets_{k}.json") if path else None, refills_max=None)  # friends'
+                      for k in B.LANES}                                                     # rollovers: never stop
         self.odds_path = Path(odds_path) if odds_path else None
         self.books: dict[str, dict] = self._load_odds()
         self.history: list[dict] = []
@@ -816,7 +817,7 @@ class BetsService:
         todays = [p for p in book.picks if p["day"] == day and p["status"] != "replaced"]
         open_pick = book.open_pick()
         candidate = None
-        if not open_pick and book.chain["refills"] <= B.ROLL_REFILLS:
+        if not open_pick and book.can_roll():
             candidate = self._next(book, rng, board, now, slip)
         today = open_pick or (todays[-1] if todays and not candidate else None)
         chain = book.chain
@@ -826,7 +827,7 @@ class BetsService:
                 "today_legs": len(todays), "today_won": sum(1 for p in todays if p["status"] == "won"),
                 "misses": B.rollover_misses(board, now, lo=lo, hi=hi, skip=B.ROLL_SKIP, floor=B.ROLL_CHANCE) if not (today or candidate or slip) else [],
                 "slip": slip,
-                "refills_max": B.ROLL_REFILLS, "start": B.ROLL_START,
+                "refills_max": book.refills_max, "start": B.ROLL_START,
                 "p_finish": B.chain_odds(p_now, left) if p_now else None, "days_left": left,
                 "history": book.picks[-30:][::-1]}
 

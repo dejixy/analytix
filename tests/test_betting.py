@@ -1608,3 +1608,19 @@ def test_the_machine_takes_no_leg_under_70_percent(tmp_path):
     svc._roll(svc.book, (B.ROLL_MIN, B.ROLL_MAX), board, NOW, "2026-12-12")
     assert old["status"] == "replaced" and svc.book.open_pick()["key"] == "vil"
     assert B.rollover_ok({**stuttgart, "odds": 2.0, "edge": 0.0}, 1.90, 2.30)  # a lane's rule has no floor
+
+
+def test_george_and_muiz_never_stop_while_the_machine_keeps_its_six_refills(tmp_path):
+    """George's and Muiz's chains book a slip however many refills they've used; the main rollover still stops after
+    its sixth refill is lost."""
+    svc = BetsService(SimpleNamespace(mode="test"))
+    assert svc.book.refills_max == B.ROLL_REFILLS and all(lane.refills_max is None for lane in svc.lanes.values())
+    t = NOW + 3 * H
+    x = _row(key="a", odds=1.30, p=0.80, edge=0.01, t_ms=t)
+    main, lane = B.Book(tmp_path / "m.json"), B.Book(tmp_path / "g.json", refills_max=None)
+    for book in (main, lane):
+        book.chain["refills"] = B.ROLL_REFILLS + 3                           # 9 chains lost
+    assert not main.can_roll() and main.add_pick(x, "2026-12-13", NOW) is None
+    assert lane.can_roll() and lane.add_pick(x, "2026-12-13", NOW)["stake"] == B.ROLL_START
+    lane.save()
+    assert B.Book(tmp_path / "g.json", refills_max=None).open_pick()["key"] == "a"
