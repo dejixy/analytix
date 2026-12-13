@@ -735,8 +735,9 @@ def chain_odds(p: float, days: int) -> float:
 class Book:
     """Flat value bets and the rollover chain, followed to their results. Kept in a JSON file."""
 
-    def __init__(self, path: Path | None = None):
+    def __init__(self, path: Path | None = None, refills_max: int | None = ROLL_REFILLS):
         self.path = Path(path) if path else None
+        self.refills_max = refills_max              # None: the chain never stops (George's and Muiz's)
         self.flat: list[dict] = []
         self.picks: list[dict] = []                 # as many a day as fit: {day, bet, chain, leg, stake, status, ...}
         self.chain = {"n": 1, "balance": float(ROLL_START), "day": 0, "refills": 0, "best": 0}
@@ -804,7 +805,7 @@ class Book:
         last = self.last_pick()
         if last and not x.get("legs") and x["t_ms"] <= last["t_ms"]:
             return None
-        if self.chain["refills"] > ROLL_REFILLS:
+        if not self.can_roll():
             return None
         p = {**self._slim(x), "day": day, "placed_ms": now_ms, "chain": self.chain["n"], "leg": self.chain["day"] + 1,
              "stake": round(self.chain["balance"], 2), "status": "open"}
@@ -850,6 +851,10 @@ class Book:
                     if q:
                         b["clv"] = b["odds"] * q - 1
         return done
+
+    def can_roll(self) -> bool:
+        """Whether the chain may book another leg: not once its refills are used up (none for a chain that never stops)."""
+        return self.refills_max is None or self.chain["refills"] <= self.refills_max
 
     def _roll(self, p: dict, won: bool) -> None:
         c = self.chain
