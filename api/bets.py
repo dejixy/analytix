@@ -72,7 +72,9 @@ def espn_slug(league: str) -> str | None:
     k = (league or "").lower()
     return ("uefa.champions" if "champs_league" in k or k == "ucl" else "uefa.europa.conf" if "conference" in k or k == "uecl"
             else "uefa.europa" if "europa_league" in k or k == "uel" else None)
-MIN_CREDITS = 40
+MIN_CREDITS = 1                # the daily price read runs until the month's credits are gone
+RESULTS_MIN_CREDITS = 40       # results from The Odds API only above this: the last credits go on prices
+LOW_CREDITS = 100              # below this the daily read leaves out what the Machine can't pick (E1-E3, internationals)
 FRESH_MIN_CREDITS = 100        # the pre-kick-off reads stop here, keeping the rest of the month for the daily read
 FRESH_FROM_H, FRESH_TO_H, FRESH_EVERY_H = 0.5, 3, 2      # read again 30 min to 3 h before kick-off, a league every 2 h
 CODES_AN_HOUR = 30
@@ -211,7 +213,7 @@ class BetsService:
 
     async def _sharp(self) -> None:
         if self.credits is not None and self.credits < MIN_CREDITS:
-            raise RuntimeError(f"only {self.credits} credits left this month; using football-data's prices until it resets")
+            raise RuntimeError("no credits left this month; using football-data's prices until it resets on the 1st")
         try:
             listed = await self.fetch_sports()                # free: no credits
             self.intl, self.cups = F.intl_sports(listed), F.club_cups(listed)
@@ -219,8 +221,10 @@ class BetsService:
             if "no key" in str(exc):
                 raise
             log.warning("bets: the list of competitions: %s", scrub(exc))
-        sports = {k: self._sport(k) for k in ODDS_API_LEAGUES}
-        sports.update(self.intl)
+        low = self.credits is not None and self.credits < LOW_CREDITS
+        sports = {k: self._sport(k) for k in ODDS_API_LEAGUES if not (low and k in B.ROLL_SKIP)}
+        if not low:
+            sports.update(self.intl)
         got, left, errors = await self.fetch_odds_api(sports, "odds")
         self.credits = left if left is not None else self.credits
         now = int(time.time() * 1000)
@@ -380,7 +384,7 @@ class BetsService:
         if open_:
             results += await self._espn(open_, roll, now)
             open_ = [b for b in open_ if not B.match_fixture(b["home"], b["away"], b["t_ms"], results, within_h=30)]
-        if open_ and os.getenv("ANALYTIX_ODDS_API_KEY") and (self.credits is None or self.credits >= MIN_CREDITS // 2):
+        if open_ and os.getenv("ANALYTIX_ODDS_API_KEY") and (self.credits is None or self.credits >= RESULTS_MIN_CREDITS):
             sport = lambda k: self._sport(k) or ((k, k) if k.startswith("soccer_") else None)
             leagues = {b["league"] for b in open_ if sport(b["league"])
                        and time.time() - self._scores_at.get(b["league"], 0) > (ROLL_SCORES_S if b["league"] in roll else 3600)}
