@@ -1608,3 +1608,28 @@ def test_the_machine_takes_no_leg_under_70_percent(tmp_path):
     svc._roll(svc.book, (B.ROLL_MIN, B.ROLL_MAX), board, NOW, "2026-12-12")
     assert old["status"] == "replaced" and svc.book.open_pick()["key"] == "vil"
     assert B.rollover_ok({**stuttgart, "odds": 2.0, "edge": 0.0}, 1.90, 2.30)  # a lane's rule has no floor
+
+
+def test_the_last_credits_go_on_prices_not_results():
+    """With 20 credits left the daily price read still runs, leaving out what the Machine can't pick; The Odds API's
+    results wait for 40+ credits; with none left the read stops."""
+    import api.bets as AB
+    svc = BetsService(SimpleNamespace(mode="test"))
+    asked = []
+
+    async def sports():
+        return []
+
+    async def odds(want, what):
+        asked.append(sorted(want))
+        return {}, 11, ["no games"]
+    svc.fetch_sports, svc.fetch_odds_api = sports, odds
+    svc._sport = lambda k: (k, k)
+    svc.credits = 20
+    with pytest.raises(RuntimeError):                                       # no games came back: the read reports it
+        asyncio.run(svc._sharp())
+    assert asked and not set(asked[0]) & B.ROLL_SKIP and "E0" in asked[0] and svc.credits == 11
+    svc.credits = 0
+    with pytest.raises(RuntimeError, match="no credits left"):
+        asyncio.run(svc._sharp())
+    assert len(asked) == 1 and AB.RESULTS_MIN_CREDITS == 40
