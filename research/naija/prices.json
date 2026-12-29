@@ -906,6 +906,32 @@
    "type": "FACT",
    "via": "Grok",
    "note": "Daily Trust survey, reported in Hausa"
+  },
+  {
+   "item": "eggs",
+   "state": "Kogi",
+   "level": "retail",
+   "low": 6000,
+   "high": 6500,
+   "unit": "crate",
+   "date": "2026-11-03",
+   "src": "vanguard-feed-3states",
+   "type": "CLAIM",
+   "via": "Duet"
+  },
+  {
+   "item": "eggs",
+   "state": "Lagos",
+   "market": "Ijora Olopa",
+   "level": "retail",
+   "low": 5800,
+   "high": 6200,
+   "unit": "crate",
+   "date": "2026-11-02",
+   "src": "thesun-poultry-shut",
+   "type": "CLAIM",
+   "via": "Duet",
+   "note": "small and large crates"
   }
  ]
 }
