@@ -2,8 +2,8 @@
 The public link: what someone opening Analytix through Cloudflare (deploy/analytix-link.service) may see.
 
 The app listens only on the server itself. The SSH tunnel reaches it as localhost and sees everything. A request that
-came through Cloudflare carries Cloudflare's headers and the link's own host name, and sees only the bets page: the
-page, its read-only data (GET /api/bets, /api/bets/combo and /api/bets/combo/code) and the built assets. "/" goes to
+came through Cloudflare carries Cloudflare's headers and the link's own host name, and sees only the bets pages and
+Naija (/naija, read-only research): the page, its read-only data (GET /api/bets, /api/bets/combo and /api/bets/combo/code) and the built assets. "/" goes to
 the page; everything else is a 404 and a websocket is closed, so the terminal, the Analyzer, settings and alerts stay
 private.
 
@@ -20,7 +20,7 @@ OPEN_PATHS = {"/bets", "/api/bets", "/api/bets/combo", "/api/bets/combo/code", "
               "/api/bets/lane/code", "/api/bets/vet", "/api/bets/vet/code", "/api/bets/live",
               "/nba", "/api/nba", "/api/nba/live", "/api/nba/combo", "/api/nba/combo/bundle", "/api/nba/combo/code",
               "/api/nba/vet", "/api/nba/vet/code", "/api/bets/recommend", "/api/bets/recommend/code", "/api/nba/recommend",
-              "/api/nba/recommend/code"}
+              "/api/nba/recommend/code", "/naija", "/api/naija"}
 OPEN_PREFIXES = ("/assets/",)
 TOKEN_PATHS = {"/api/bets/odds": ("POST",), "/api/bets/code-jobs": ("GET", "POST"), "/api/bets/vet-jobs": ("GET", "POST"),
                "/api/bets/live": ("POST",), "/api/nba/odds": ("POST",), "/api/nba/live": ("POST",)}   # the collector's, with the token
