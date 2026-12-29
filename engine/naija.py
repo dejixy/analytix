@@ -321,7 +321,7 @@ def sector_view(sid: str, s: dict, raw: dict, today: date) -> dict:
     sources = []
     for i, k in enumerate(order):
         src = raw["sources"][k]
-        sources.append({"n": i + 1, "id": k, "title": src.get("title"), "by": src.get("by"), "url": src.get("url"),
+        sources.append({"n": i + 1, "id": k, "title": src.get("title"), "by": src.get("by"), "url": src.get("url"), "via": src.get("via"),
                         "when": date_label(src.get("published")), "age": age(src.get("published"), today)})
     checked = age(s.get("checked"), today)
     return {"id": sid, "name": s.get("name", sid), "line": s.get("line", ""), "verdict": s.get("verdict") or {},
