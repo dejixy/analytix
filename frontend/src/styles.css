@@ -1654,3 +1654,60 @@ kbd {
 .term .sc-curve .sc-now { fill: none; stroke: var(--t-green); stroke-width: 2; }
 .term .az-table td.up, .term .az-table b.up { color: var(--t-green); }
 .term .az-table td.down, .term .az-table b.down { color: var(--t-red); }
+
+/* Naija (/naija): sector cards, the state tile map and the gaps; green for edges and cheap states, red for risks
+   and dear ones, white for everything else */
+.term .nj-line { margin: 0; padding: 10px 12px 0; font-size: 12.5px; color: var(--t-ink2); font-family: var(--t-sans); max-width: 92ch; }
+.term .nj-verdict { display: grid; gap: 2px; padding: 10px 12px 4px; font-family: var(--t-sans); max-width: 92ch; }
+.term .nj-verdict b { font-size: 17px; font-weight: 600; color: var(--t-ink); }
+.term .nj-verdict b.up { color: var(--t-green); }
+.term .nj-verdict b.down { color: var(--t-red); }
+.term .nj-verdict span { font-size: 12.5px; color: var(--t-ink2); line-height: 1.55; }
+.term .nj-sec { padding: 10px 12px 2px; border-top: 1px solid var(--t-line); margin-top: 8px; }
+.term .nj-sec h3 { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; color: var(--t-ink); font-family: var(--t-sans); }
+.term .nj-edge h3::before { content: "+ "; color: var(--t-green); }
+.term .nj-risk h3::before { content: "− "; color: var(--t-red); }
+.term .nj-sec ul { margin: 0 0 6px; padding-left: 18px; display: grid; gap: 5px; font-size: 12.5px; line-height: 1.55;
+  color: var(--t-ink); font-family: var(--t-sans); max-width: 92ch; }
+.term .nj-sec li.nj-reading { color: var(--t-ink2); }
+.term .nj-refs { margin-left: 2px; font-size: 9.5px; font-family: var(--mono); }
+.term .nj-refs a { color: var(--t-ink2); text-decoration: none; margin-left: 2px; }
+.term .nj-refs a:hover { color: var(--t-ink); }
+.term .nj-math { margin: 4px 0 8px 18px; padding: 6px 0 6px 12px; border-left: 1px solid var(--t-strong); display: grid; gap: 4px;
+  font-family: var(--mono); font-size: 12.5px; color: var(--t-ink); }
+.term .nj-math-line { display: flex; align-items: center; flex-wrap: wrap; gap: 0 4px; white-space: pre-wrap; }
+.term .nj-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: 11px; line-height: 1.15; margin: 0 2px; }
+.term .nj-frac span:first-child { border-bottom: 1px solid var(--t-ink2); padding: 0 3px; }
+.term .nj-frac span:last-child { padding: 0 3px; }
+.term .nj-sources { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 4px; font-size: 11.5px; font-family: var(--t-sans); }
+.term .nj-sources li { display: flex; gap: 8px; align-items: baseline; }
+.term .nj-sources li:target { background: var(--t-head); }
+.term .nj-sources a { color: var(--t-ink); text-decoration: none; border-bottom: 1px dotted var(--t-strong); }
+.term .nj-n { font-family: var(--mono); color: var(--t-mute); min-width: 16px; text-align: right; }
+.term .nj-list { display: grid; }
+.term .nj-row { display: grid; gap: 1px; text-align: left; padding: 9px 12px; background: none; border: 0; border-bottom: 1px solid var(--t-line);
+  font-family: var(--t-sans); font-size: 12px; color: var(--t-ink2); cursor: pointer; }
+.term .nj-row b { color: var(--t-ink); font-weight: 600; font-size: 12.5px; }
+.term .nj-row .up { color: var(--t-green); }
+.term .nj-row .down { color: var(--t-red); }
+.term .nj-row.on { background: var(--t-head); box-shadow: inset 2px 0 0 var(--t-ink); }
+.term .nj-planned { margin: 0; padding: 10px 12px 12px; font-size: 12px; line-height: 1.6; color: var(--t-ink2); font-family: var(--t-sans); }
+.term .nj-mapwrap { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 14px; padding: 10px 12px 12px; align-items: start; }
+@media (max-width: 800px) { .term .nj-mapwrap { grid-template-columns: minmax(0, 1fr); } }
+.term .nj-map { display: grid; gap: 3px; }
+.term .nj-tile { aspect-ratio: 1.1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0;
+  background: var(--t-panel); border: 1px solid var(--t-line); color: var(--t-mute); font: inherit; font-size: 10px; cursor: default; min-width: 0; }
+.term .nj-tile.has { border-color: var(--t-strong); color: var(--t-ink); cursor: pointer; }
+.term .nj-tile.has.stale { color: var(--t-ink2); }
+.term .nj-tile.on { outline: 1px solid var(--t-ink); outline-offset: -1px; }
+.term .nj-code { font-weight: 600; letter-spacing: 0.03em; }
+.term .nj-px { font-size: 9.5px; }
+.term .nj-pick { font-size: 12.5px; line-height: 1.6; font-family: var(--t-sans); }
+.term .nj-pick p { margin: 0 0 6px; }
+.term .nj-reports { margin: 0; padding-left: 16px; display: grid; gap: 4px; font-size: 12px; color: var(--t-ink); }
+.term .nj-pick a { color: var(--t-ink); border-bottom: 1px dotted var(--t-strong); text-decoration: none; }
+.term .nj-back { margin-top: 6px; background: none; border: 0; padding: 0; color: var(--t-ink2); font: inherit; font-size: 12px; cursor: pointer; }
+.term .nj-back:hover { color: var(--t-ink); }
+.term .nj-click { cursor: pointer; }
+.term .nj-click:hover td { background: var(--t-head); }
+.term .nj-problems { margin: 0; padding: 10px 12px 12px 30px; display: grid; gap: 4px; font-size: 12px; color: var(--t-ink2); }

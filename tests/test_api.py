@@ -137,6 +137,15 @@ def test_the_public_link_sees_the_bets_page_only(client):
     assert client.get("/api/bets", headers={"host": "localhost:8001"}).json()["public"] is False
 
 
+def test_naija_is_open_on_the_public_link_without_its_housekeeping(client):
+    cf = {"cf-connecting-ip": "203.0.113.9", "host": "quiet-river.trycloudflare.com"}
+    pub = client.get("/api/naija", headers=cf)
+    assert pub.status_code == 200 and pub.json()["public"] is True and pub.json()["problems"] == []
+    assert pub.json()["sectors"] and pub.json()["states"]
+    local = client.get("/api/naija", headers={"host": "localhost:8001"}).json()
+    assert local["public"] is False and "problems" in local
+
+
 def test_scrub():
     from api.public import scrub
     assert scrub("Client error for url 'https://api.the-odds-api.com/v4/sports?apiKey=abc123&x=1'") == \

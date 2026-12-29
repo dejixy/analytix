@@ -17,6 +17,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
+from api.naija import router as naija_router
 from api.public import CacheHeaders, PublicGate
 from api.routes import router as rest_router
 from api.runtime import Runtime
@@ -44,6 +45,7 @@ def create_app(mode: str = MODE, replay_file: Path = REPLAY_FILE, speed: float =
     app.add_middleware(PublicGate)                                # outermost: the public link sees the bets page only
     app.include_router(rest_router)
     app.include_router(ws_router)
+    app.include_router(naija_router)
     if serve_frontend and FRONTEND_DIST.exists():
         @app.get("/terminal", include_in_schema=False)
         async def terminal():
@@ -68,6 +70,11 @@ def create_app(mode: str = MODE, replay_file: Path = REPLAY_FILE, speed: float =
         @app.get("/sentiment", include_in_schema=False)
         async def sentiment_page():
             """Sentiment Check: the same build."""
+            return FileResponse(FRONTEND_DIST / "index.html")
+
+        @app.get("/naija", include_in_schema=False)
+        async def naija_page():
+            """Naija, where Nigeria's money moves: the same build."""
             return FileResponse(FRONTEND_DIST / "index.html")
 
         app.mount("/", StaticFiles(directory=FRONTEND_DIST, html=True), name="frontend")
