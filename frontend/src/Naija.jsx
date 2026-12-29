@@ -93,7 +93,7 @@ function Card({ s }) {
             <li key={src.n} id={`src-${s.id}-${src.n}`}>
               <span className="nj-n">{src.n}</span>
               <span><a href={src.url} target="_blank" rel="noreferrer">{src.title}</a>
-                <span className="muted"> · {src.by} · {src.when}{src.age.days != null ? ` · ${src.age.label}` : ""}</span>
+                <span className="muted"> · {src.by} · {src.when}{src.age.days != null ? ` · ${src.age.label}` : ""}{src.via ? ` · found by ${src.via}` : ""}</span>
                 {src.age.old && <span className="down"> · old</span>}</span>
             </li>
           ))}

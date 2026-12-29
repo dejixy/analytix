@@ -1,5 +1,8 @@
 {
-  "order": ["grain-storage"],
+  "order": [
+    "onions",
+    "grain-storage"
+  ],
   "planned": [
     "Poultry and feed",
     "Rice milling",

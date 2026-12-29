@@ -1,0 +1,295 @@
+{
+  "id": "onions",
+  "name": "Onion storage and trading",
+  "line": "Buying onions at the northern harvest, storing them through the lean months, and selling them to southern wholesalers.",
+  "checked": "2026-12-30",
+  "verdict": {
+    "tone": "careful",
+    "word": "Only as a storage business",
+    "text": "Worth it in 2027 only as a small storage-timing business, in a rented aerated store. Buying in the north and selling in the south the same week earns about what the truck costs. Holding stock from April to the June–October lean months is where the money is, and traditional sheds lose half the stock."
+  },
+  "items": [
+    "onions"
+  ],
+  "sections": [
+    {
+      "title": "Who pays, and why they need you",
+      "points": [
+        {
+          "text": "Southern wholesalers. Mile 12 in Lagos takes 10 to 15 trucks of about 260 bags a day, a trader said in 2025.",
+          "src": [
+            "dailytrust-lagos-markets"
+          ]
+        },
+        {
+          "text": "Ghanaian traders buy more than 50 trucks of Nigerian onions a week.",
+          "src": [
+            "thisday-ghana-24jul"
+          ]
+        },
+        {
+          "text": "The South-East paid the most per kg in NBS's April 2026 table: ₦1,735.53 a kg on average, against ₦911.40 in the North-Central.",
+          "src": [
+            "thisday-nbs-apr"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "What's happening now",
+      "points": [
+        {
+          "text": "Prices crashed in December, from ₦300,000–400,000 a bag to ₦100,000–120,000, after a big off-season harvest in Sokoto.",
+          "src": [
+            "thisday-onion-crash-23dec",
+            "vanguard-bulk-buying"
+          ]
+        },
+        {
+          "text": "At Mile 12, newly harvested onions sold for ₦150,000 a bag and older stored onions for ₦180,000, and the older ones are getting scarce.",
+          "src": [
+            "vanguard-bulk-buying"
+          ]
+        },
+        {
+          "text": "More than 51% of the onions stored between April and October 2026 were lost, the onion growers' association says.",
+          "src": [
+            "foodbusinessmea-onion"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Edge: hold from the harvest to the lean months",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "A 120kg bag went from about ₦30,000 in April to ₦300,000 in October 2026, a tenfold rise.",
+          "src": [
+            "ecofin-onion-2dec"
+          ]
+        },
+        {
+          "text": "In Lagos the price rose from ₦75,000 in June to ₦105,000 in July.",
+          "src": [
+            "nairametrics-onion-jul"
+          ]
+        },
+        {
+          "text": "In an improved aerated store in Kano, only 2 of 30 bags spoiled over six months.",
+          "src": [
+            "saa-aaost-2023"
+          ]
+        }
+      ],
+      "math": [
+        "Cost of 100 bags, held 4 months = ₦6,523,900",
+        "Bags left after a 10% loss = 90",
+        "Break-even = [[₦6,523,900/90]]",
+        "Break-even = ₦72,488 a bag",
+        "Profit if sold at July's ₦105,000 = ₦2,926,100"
+      ],
+      "after": [
+        {
+          "text": "The ₦6.52M covers buying at ₦30,000 a bag, trucking at ₦30,000 a bag, market fees, a store keeper and four months' interest at 33.14%. In a traditional hut only about 35 of the 100 bags survive, so the break-even jumps to ₦135,719 a bag: a loss at July prices.",
+          "reading": true
+        },
+        {
+          "text": "October 2026's ₦320,000 was a flood-year spike. July is the safer base case.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "No edge: north to south in the same week",
+      "kind": "risk",
+      "points": [
+        {
+          "text": "In November and December a bag sold for about ₦120,000 in the north and ₦150,000 in the south.",
+          "src": [
+            "vanguard-bulk-buying"
+          ]
+        },
+        {
+          "text": "Trucking a bag from the north to Lagos costs ₦25,000 to ₦30,000.",
+          "src": [
+            "freshplaza-onion-sep",
+            "kaluaja-onions"
+          ]
+        }
+      ],
+      "math": [
+        "Gap = ₦150,000 − ₦120,000",
+        "Gap = ₦30,000 a bag",
+        "Left after trucking = ₦0 to ₦5,000 a bag, before levies"
+      ]
+    },
+    {
+      "title": "Open question: a full lorry or by the bag",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "A haulage index models a full 30-tonne lorry from Dawanau in Kano to Lagos at ₦44,687 a tonne. It's a model, not a quote.",
+          "src": [
+            "lokoja-haulage"
+          ]
+        },
+        {
+          "text": "Trucking grain from Kano to Lagos cost about ₦70,000 a tonne in March 2026.",
+          "src": [
+            "sbm-jollof-mar"
+          ]
+        }
+      ],
+      "math": [
+        "By the bag = ₦25,000 to ₦30,000",
+        "Full lorry, per 100kg bag = [[₦44,687/10]]",
+        "Full lorry, per 100kg bag = ₦4,469"
+      ],
+      "after": [
+        {
+          "text": "If a full onion lorry really costs near that, trucking stops being the biggest cost line. But a full lorry needs about 300 bags, and onions may need ventilated loading. Get a real quote before counting on it.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "What kills it",
+      "kind": "risk",
+      "points": [
+        {
+          "text": "Rot in storage: 30% to 50% of the onion harvest is lost every year.",
+          "src": [
+            "nairametrics-boa-storage"
+          ]
+        },
+        {
+          "text": "Price crashes: the December off-season harvest cut prices by about two thirds in two months. Anyone who bought late in the rise took the fall.",
+          "src": [
+            "thisday-onion-crash-23dec"
+          ]
+        },
+        {
+          "text": "Checkpoints: food trucks pay ₦1,000 to ₦5,000 at each of dozens of stops.",
+          "src": [
+            "naijaagronet-checkpoints"
+          ]
+        },
+        {
+          "text": "Banditry: 16 of Sokoto's 23 local government areas are affected, and some farm communities are asked for ₦4 million to ₦6 million.",
+          "src": [
+            "leadership-sokoto-bandits"
+          ]
+        },
+        {
+          "text": "Export standoffs: a Ghana blockade cost Nigerian traders about ₦1 billion in 2026.",
+          "src": [
+            "thisday-ghana-10aug"
+          ]
+        },
+        {
+          "text": "Fire: one blaze in Goronyo, Sokoto burned 2,275 bags in traditional huts, worth ₦56.8 million.",
+          "src": [
+            "agroclimate-fire"
+          ]
+        },
+        {
+          "text": "Expensive money: the banks' average maximum lending rate was 33.14% in October 2026.",
+          "src": [
+            "thisday-mlr-oct"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Where to buy and sell",
+      "points": [
+        {
+          "text": "Kano and Sokoto each grow about 40% of the crop, Kaduna about 20%.",
+          "src": [
+            "wageningen-onion-2024"
+          ]
+        },
+        {
+          "text": "Kano has 61 aerated stores of about 10 tonnes each, run with farmer groups.",
+          "src": [
+            "nigeriainfo-danamale"
+          ]
+        },
+        {
+          "text": "Sokoto has a second harvest in November and December, and Aliero in Kebbi from late December to January.",
+          "src": [
+            "foodbusinessmea-onion"
+          ]
+        },
+        {
+          "text": "Sell into the South-East if you can reach buyers there: it paid the highest kg prices in NBS's April 2026 table.",
+          "src": [
+            "thisday-nbs-apr"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The best way in",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "In March–April 2027, rent space in a cooperative aerated store in Kano (one charged farmers ₦20,000 to ₦40,000 a season), buy 100 to 150 bags at harvest, and sell in two or three lots between June and August to one southern wholesaler.",
+          "src": [
+            "nigeriainfo-danamale"
+          ]
+        },
+        {
+          "text": "Track your own loss rate and price per bag. Build your own store only in 2028, and only if losses stayed near 10% and you sold above about ₦72,500 a bag.",
+          "reading": true
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Harvest price in the north, April",
+      "value": 30000,
+      "unit": "₦ a bag",
+      "date": "2026-04",
+      "src": "vanguard-bulk-buying",
+      "about": true
+    },
+    {
+      "label": "Lagos bag price, July",
+      "value": 105000,
+      "unit": "₦ a bag",
+      "date": "2026-07",
+      "src": "nairametrics-onion-jul"
+    },
+    {
+      "label": "Mile 12, 100kg bag, October",
+      "value": 320000,
+      "unit": "₦ a bag",
+      "date": "2026-10",
+      "src": "kaluaja-onions"
+    },
+    {
+      "label": "Stored onions lost, April to October (more than)",
+      "value": 51,
+      "unit": "% of stored onions",
+      "date": "2026-10",
+      "src": "foodbusinessmea-onion"
+    },
+    {
+      "label": "Diesel, behind trucking costs",
+      "value": 1548,
+      "unit": "₦ a litre",
+      "date": "2026-12",
+      "src": "lokoja-haulage"
+    },
+    {
+      "label": "Banks' average maximum lending rate",
+      "value": 33.14,
+      "unit": "% a year",
+      "date": "2026-10",
+      "src": "thisday-mlr-oct"
+    }
+  ]
+}
