@@ -55,6 +55,10 @@
   "lpg": {
    "name": "Cooking gas",
    "show": "kg"
+  },
+  "palm_oil": {
+   "name": "Palm oil",
+   "show": "25 litres"
   }
  },
  "prices": [
@@ -841,6 +845,67 @@
    "type": "FACT",
    "via": "grok-g1",
    "note": "micro-retailers"
+  },
+  {
+   "item": "palm_oil",
+   "state": "Ebonyi",
+   "level": "market",
+   "low": 40000,
+   "high": 45000,
+   "unit": "25 litres",
+   "date": "2026-12-11",
+   "src": "gazette-palm-crash",
+   "type": "FACT",
+   "via": "Duet"
+  },
+  {
+   "item": "palm_oil",
+   "state": "Enugu",
+   "level": "market",
+   "low": 31000,
+   "high": 34000,
+   "unit": "25 litres",
+   "date": "2026-12-11",
+   "src": "gazette-palm-crash",
+   "type": "FACT",
+   "via": "Duet"
+  },
+  {
+   "item": "palm_oil",
+   "state": "Anambra",
+   "level": "market",
+   "low": 28000,
+   "high": 33000,
+   "unit": "25 litres",
+   "date": "2026-12-11",
+   "src": "gazette-palm-crash",
+   "type": "FACT",
+   "via": "Duet"
+  },
+  {
+   "item": "palm_oil",
+   "state": "Lagos",
+   "market": "Mushin, Daleko, Mile 12, Oyingbo",
+   "level": "market",
+   "value": 47000,
+   "unit": "25 litres",
+   "date": "2026-10",
+   "src": "nairametrics-lagos-oct",
+   "type": "FACT",
+   "via": "Duet"
+  },
+  {
+   "item": "rice_local",
+   "state": "Katsina",
+   "level": "retail",
+   "low": 71000,
+   "high": 74000,
+   "unit": "50kg bag",
+   "date": "2026-12-12",
+   "src": "dclhausa-rice-katsina",
+   "type": "FACT",
+   "via": "Grok",
+   "note": "Daily Trust survey, reported in Hausa"
   }
  ]
 }
