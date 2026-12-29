@@ -11,7 +11,8 @@ const naira = (v) => (v == null ? "-" : `₦${Math.round(v).toLocaleString("en-N
 const nairaDp = (v) => (v == null ? "-" : `₦${v.toLocaleString("en-NG", { maximumFractionDigits: v < 1000 ? 2 : 0 })}`);
 const short = (v) => (v == null ? "" : v >= 1e6 ? `₦${(v / 1e6).toFixed(v >= 1e7 ? 0 : 1)}M` : v >= 1e3 ? `₦${(v / 1e3).toFixed(v >= 1e5 ? 0 : 1)}k` : `₦${Math.round(v)}`);
 const pct = (x) => (x == null ? "-" : `${x >= 0 ? "+" : "−"}${Math.abs(x * 100).toFixed(x !== 0 && Math.abs(x) < 0.1 ? 1 : 0)}%`);
-const value = (n) => (n.unit?.startsWith("₦") ? `${n.about ? "about " : ""}${nairaDp(n.value)} ${n.unit.slice(2)}` : `${n.about ? "about " : ""}${n.value}${n.unit?.startsWith("%") ? "" : " "}${n.unit}`);
+const value = (n) => (n.unit?.startsWith("₦") ? `${n.about ? "about " : ""}${nairaDp(n.value)} ${n.unit.slice(2)}`
+  : n.unit?.startsWith("US$") ? `${n.about ? "about " : ""}US$${n.value.toLocaleString("en-US")} ${n.unit.slice(4)}` : `${n.about ? "about " : ""}${n.value}${n.unit?.startsWith("%") ? "" : " "}${n.unit}`);
 
 const Seg = ({ value: v, set, opts }) => (
   <span className="az-seg" role="group">
