@@ -1,0 +1,309 @@
+{
+  "id": "poultry",
+  "name": "Poultry and feed",
+  "line": "Raising broilers for city markets, timed for the festive months, and mixing your own feed.",
+  "checked": "2026-12-30",
+  "verdict": {
+    "tone": "good",
+    "word": "Yes: small broilers, your own money",
+    "text": "Worth entering in 2027 as a small, self-funded broiler grower in the Ogun–Oyo–Lagos corridor, with batches timed to sell in December. Add your own feed mixing once two or three batches prove the numbers. Layers and a feed mill are poorer first steps, and bank money at 33% would wipe out the margin."
+  },
+  "items": [
+    "broiler",
+    "eggs"
+  ],
+  "sections": [
+    {
+      "title": "Who pays, and why they need you",
+      "points": [
+        {
+          "text": "City buyers, above all at Christmas: in parts of Lagos a 2–3 kg broiler sold for ₦25,000–30,000 in December 2026, against ₦15,000–20,000 a year earlier.",
+          "src": [
+            "agronigeria-yuletide-chicks"
+          ]
+        },
+        {
+          "text": "Live-bird retailers: in Abuja they buy 4–5 week birds from farms at ₦5,500–6,000 and resell them at ₦7,500–10,000.",
+          "src": [
+            "freedomonline-abuja-chicken"
+          ]
+        },
+        {
+          "text": "Frozen poultry imports are banned.",
+          "src": [
+            "thisday-import-ban"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "What's happening now",
+      "points": [
+        {
+          "text": "Feed is about 70% of what it costs to raise a bird.",
+          "src": [
+            "legit-maize-50k"
+          ]
+        },
+        {
+          "text": "Maize, the main feed grain, went from ₦28,000 to ₦50,000 a 100kg bag between September and early December 2026.",
+          "src": [
+            "ukragro-maize-80"
+          ]
+        },
+        {
+          "text": "A 25kg bag of branded feed went from ₦16,000–18,000 to ₦21,600–23,000 in some Lagos markets.",
+          "src": [
+            "legit-maize-50k"
+          ]
+        },
+        {
+          "text": "Farms are shrinking: only 15–25% of poultry association members in Ekiti are at full capacity, and Ondo farmers are cutting flocks of 1,000 to about 500.",
+          "src": [
+            "thesun-poultry-shut"
+          ]
+        },
+        {
+          "text": "Chicks are scarce: some Lagos farmers waited six months for their orders to arrive.",
+          "src": [
+            "agronigeria-yuletide-chicks"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Edge: one batch of 1,000 broilers",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "An Abuja farmer put the cost of raising a broiler to six weeks at ₦6,800–7,000, and six-week birds sold for ₦10,000–12,000 at Lugbe market in December.",
+          "src": [
+            "freedomonline-abuja-chicken"
+          ]
+        },
+        {
+          "text": "Chicks from the big hatchery brands cost ₦77,500–85,800 a carton of 50.",
+          "src": [
+            "farmpays-chicks"
+          ]
+        }
+      ],
+      "math": [
+        "Cost per batch = ₦7,116,500",
+        "Birds sold after 7% deaths = 930",
+        "Revenue at ₦10,000 a bird = ₦9,300,000",
+        "Profit = ₦9,300,000 − ₦7,116,500",
+        "Profit = ₦2,183,500 a batch",
+        "Cash to start = ₦8,379,000",
+        "Payback = [[₦8,379,000/₦2,183,500]]",
+        "Payback = about 4 batches, or 8 months"
+      ],
+      "after": [
+        {
+          "text": "The cost is mostly chicks (₦1.55M for 1,000) and feed (₦4.45M for 160 bags). The weak point is how much feed a bird eats: about 4 kg in one plan, 6.9 kg in another. At 6.9 kg the profit falls to about ₦290,000 a batch. At ₦8,500 a bird with 10% deaths it's ₦533,500.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "Edge: sell in Lagos at Christmas",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "Live broilers fetched ₦4,500–5,000 a kg in Kogi in November.",
+          "src": [
+            "vanguard-feed-3states"
+          ]
+        },
+        {
+          "text": "In parts of Lagos a 2–3 kg bird sold for ₦25,000–30,000 in December.",
+          "src": [
+            "freedomonline-abuja-chicken"
+          ]
+        }
+      ],
+      "math": [
+        "Lagos per kg = [[₦27,500/2.5 kg]]",
+        "Lagos per kg = ₦11,000",
+        "Kogi per kg = ₦4,750"
+      ],
+      "after": [
+        {
+          "text": "Taking the middle of each range, Lagos paid more than twice as much per kg at Christmas. It's one association's figure in a festive month, so plan on the ₦10,000 base case and treat December in Lagos as the upside. Book chicks months ahead so a batch is ready for it.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "Edge: mix your own feed",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "A farm mixing its own feed put the cost at ₦12,800 a bag, against ₦15,500–25,800 for branded bags.",
+          "src": [
+            "legit-feed-fall",
+            "freedomonline-abuja-chicken"
+          ]
+        },
+        {
+          "text": "Most poultry farmers are already switching to homemade feed, the USDA says.",
+          "src": [
+            "usda-gain-grain-2026"
+          ]
+        },
+        {
+          "text": "Maize is cheapest at harvest: ₦28,000 a 100kg bag in September 2026.",
+          "src": [
+            "ukragro-maize-80"
+          ]
+        },
+        {
+          "text": "This is where the grain storage card joins in: maize bought at harvest and stored cleanly is the cheapest feed there is. The big winners do exactly that, at scale.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "What kills it",
+      "kind": "risk",
+      "points": [
+        {
+          "text": "Feed prices: maize rose 78.6% in about three months in late 2026.",
+          "src": [
+            "ukragro-maize-80"
+          ]
+        },
+        {
+          "text": "Bird flu: more than 2.53 million birds in 497 flocks hit since December 2020, and the 2026 outbreaks fell hardest on the North.",
+          "src": [
+            "livestocktrend-birdflu",
+            "allafrica-birdflu-north"
+          ]
+        },
+        {
+          "text": "Bad chicks: an Akure farmer lost 50 of 150 pullets.",
+          "src": [
+            "dailytrust-hatcheries"
+          ]
+        },
+        {
+          "text": "Expensive money: one farm's CEO puts his margin at about 15% a cycle, against 20–25% for a bank loan.",
+          "src": [
+            "nairametrics-rhyss"
+          ]
+        },
+        {
+          "text": "Buyers cut back when prices rise: an Ado-Ekiti seller went from about 100 birds a day to 30.",
+          "src": [
+            "thesun-poultry-shut"
+          ]
+        },
+        {
+          "text": "Diesel for generators: ₦1,380–1,400 a litre in December.",
+          "src": [
+            "legit-diesel-17dec"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Who's winning and who's shrinking",
+      "points": [
+        {
+          "text": "Integrators that own chicks, feed and grain: Olam Agri started a $70 million feed mill in Delta in November 2026, with storage for 125,000 tonnes of grain, opening in 2027.",
+          "src": [
+            "investorsking-olam"
+          ]
+        },
+        {
+          "text": "Big hatchery brands charge more than twice the cheapest brand for broiler chicks: ₦77,500–85,800 a carton against ₦34,300.",
+          "src": [
+            "farmpays-chicks"
+          ]
+        },
+        {
+          "text": "Farms that buy both chicks and feed at market prices are shrinking: Rhyss Farms runs at about half its capacity.",
+          "src": [
+            "nairametrics-rhyss"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Where to produce and sell",
+      "points": [
+        {
+          "text": "Produce in Ogun or Oyo and sell into Lagos. The hatcheries are in Ibadan, Awe and Ota, and Lagos paid the highest prices found.",
+          "reading": true
+        },
+        {
+          "text": "Ogun is building a processing plant for 5,000 birds a day.",
+          "src": [
+            "guardian-ogun-poultry"
+          ]
+        },
+        {
+          "text": "Lagos gives farmers in Agege and Alimosho a 25% feed subsidy (announced December 2025).",
+          "src": [
+            "legit-lagos-feed-subsidy"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The best way in",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "Run 500–1,000-bird broiler batches in Ogun or Oyo for the Lagos market, with your own money. Book chicks months ahead so a batch sells in December, and start mixing your own feed from harvest-bought maize once two or three batches have proved your numbers. Skip layers for now: pullets can take six months to arrive and four to five more months to lay.",
+          "reading": true
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Maize, 100kg bag",
+      "value": 50000,
+      "unit": "₦ a bag",
+      "date": "2026-12-02",
+      "src": "ukragro-maize-80",
+      "about": true
+    },
+    {
+      "label": "Branded feed, 25kg bag, Lagos (top)",
+      "value": 23000,
+      "unit": "₦ a bag",
+      "date": "2026-12-16",
+      "src": "legit-maize-50k"
+    },
+    {
+      "label": "Broiler chicks, big brands",
+      "value": 77500,
+      "unit": "₦ a carton of 50",
+      "date": "2026-12-24",
+      "src": "farmpays-chicks"
+    },
+    {
+      "label": "6-week broiler, Lugbe, Abuja (low end)",
+      "value": 10000,
+      "unit": "₦ a bird",
+      "date": "2026-12-21",
+      "src": "freedomonline-abuja-chicken"
+    },
+    {
+      "label": "Egg crate, NBS national average",
+      "value": 6127.62,
+      "unit": "₦ a crate",
+      "date": "2026-03",
+      "src": "nairametrics-nbs-eggs"
+    },
+    {
+      "label": "Banks' average maximum lending rate",
+      "value": 33.14,
+      "unit": "% a year",
+      "date": "2026-10",
+      "src": "thisday-mlr-oct"
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 {
   "order": [
+    "poultry",
     "onions",
-    "palm-oil",
-    "grain-storage"
+    "grain-storage",
+    "palm-oil"
   ],
   "planned": [
-    "Poultry and feed",
     "Rice milling",
     "Cold chain for perishables",
     "Solar and backup power",
