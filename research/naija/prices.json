@@ -59,6 +59,21 @@
   "palm_oil": {
    "name": "Palm oil",
    "show": "25 litres"
+  },
+  "block_9in": {
+   "name": "Block, 9-inch",
+   "show": "block",
+   "note": "hollow sandcrete; mostly tracker and ad prices"
+  },
+  "block_6in": {
+   "name": "Block, 6-inch",
+   "show": "block",
+   "note": "hollow sandcrete; mostly tracker and ad prices"
+  },
+  "sharp_sand": {
+   "name": "Sharp sand",
+   "show": "20-tonne tipper",
+   "note": "delivered; tracker prices"
   }
  },
  "prices": [
@@ -932,6 +947,311 @@
    "type": "CLAIM",
    "via": "Duet",
    "note": "small and large crates"
+  },
+  {
+   "item": "cement",
+   "state": "FCT",
+   "market": "Abuja, delivered",
+   "level": "retail",
+   "value": 13000,
+   "unit": "50kg bag",
+   "date": "2026-12-18",
+   "src": "buildocrat-cement",
+   "type": "CLAIM",
+   "via": "Duet",
+   "note": "Dangote 3X"
+  },
+  {
+   "item": "cement",
+   "state": "FCT",
+   "market": "Abuja, delivered",
+   "level": "retail",
+   "value": 12700,
+   "unit": "50kg bag",
+   "date": "2026-12-18",
+   "src": "buildocrat-cement",
+   "type": "CLAIM",
+   "via": "Duet",
+   "note": "BUA"
+  },
+  {
+   "item": "cement",
+   "state": "FCT",
+   "market": "Abuja, delivered",
+   "level": "retail",
+   "value": 12900,
+   "unit": "50kg bag",
+   "date": "2026-12-18",
+   "src": "buildocrat-cement",
+   "type": "CLAIM",
+   "via": "Duet",
+   "note": "HBM Elephant"
+  },
+  {
+   "item": "cement",
+   "state": "Lagos",
+   "level": "retail",
+   "low": 11500,
+   "high": 13550,
+   "unit": "50kg bag",
+   "date": "2026-12-01",
+   "src": "legit-cement-dec",
+   "type": "CLAIM",
+   "via": "Duet"
+  },
+  {
+   "item": "cement",
+   "state": "FCT",
+   "market": "Abuja",
+   "level": "retail",
+   "low": 11800,
+   "high": 15000,
+   "unit": "50kg bag",
+   "date": "2026-12-01",
+   "src": "legit-cement-dec",
+   "type": "CLAIM",
+   "via": "Duet"
+  },
+  {
+   "item": "cement",
+   "state": "Kano",
+   "level": "retail",
+   "low": 12800,
+   "high": 14000,
+   "unit": "50kg bag",
+   "date": "2026-12-01",
+   "src": "legit-cement-dec",
+   "type": "CLAIM",
+   "via": "Duet"
+  },
+  {
+   "item": "cement",
+   "state": "Oyo",
+   "market": "Ibadan",
+   "level": "retail",
+   "low": 10550,
+   "high": 15000,
+   "unit": "50kg bag",
+   "date": "2026-12-01",
+   "src": "legit-cement-dec",
+   "type": "CLAIM",
+   "via": "Duet"
+  },
+  {
+   "item": "cement",
+   "state": "Enugu",
+   "level": "retail",
+   "value": 12500,
+   "unit": "50kg bag",
+   "date": "2026-12-26",
+   "src": "nigeriabuildingcost",
+   "type": "CLAIM",
+   "via": "Duet",
+   "note": "Dangote"
+  },
+  {
+   "item": "block_9in",
+   "state": "Lagos",
+   "level": "retail",
+   "low": 750,
+   "high": 1100,
+   "unit": "block",
+   "date": "2026-12-09",
+   "src": "tibu-blocks",
+   "type": "CLAIM",
+   "via": "Duet"
+  },
+  {
+   "item": "block_9in",
+   "state": "FCT",
+   "market": "Abuja",
+   "level": "retail",
+   "value": 825,
+   "unit": "block",
+   "date": "2026-12-09",
+   "src": "tibu-blocks",
+   "type": "CLAIM",
+   "via": "Duet"
+  },
+  {
+   "item": "block_9in",
+   "state": "Kano",
+   "level": "retail",
+   "value": 800,
+   "unit": "block",
+   "date": "2026-12-09",
+   "src": "tibu-blocks",
+   "type": "CLAIM",
+   "via": "Duet"
+  },
+  {
+   "item": "block_9in",
+   "state": "Enugu",
+   "level": "retail",
+   "value": 950,
+   "unit": "block",
+   "date": "2026-12-26",
+   "src": "nigeriabuildingcost",
+   "type": "CLAIM",
+   "via": "Duet"
+  },
+  {
+   "item": "block_9in",
+   "state": "Oyo",
+   "market": "Ibadan",
+   "level": "retail",
+   "low": 800,
+   "high": 950,
+   "unit": "block",
+   "date": "2026-12-30",
+   "src": "jiji-ibadan-blocks",
+   "type": "CLAIM",
+   "via": "Duet",
+   "note": "sellers' asking prices"
+  },
+  {
+   "item": "block_6in",
+   "state": "Lagos",
+   "level": "retail",
+   "low": 600,
+   "high": 900,
+   "unit": "block",
+   "date": "2026-12-09",
+   "src": "tibu-blocks",
+   "type": "CLAIM",
+   "via": "Duet"
+  },
+  {
+   "item": "block_6in",
+   "state": "FCT",
+   "market": "Abuja",
+   "level": "retail",
+   "value": 700,
+   "unit": "block",
+   "date": "2026-12-09",
+   "src": "tibu-blocks",
+   "type": "CLAIM",
+   "via": "Duet"
+  },
+  {
+   "item": "block_6in",
+   "state": "Kano",
+   "level": "retail",
+   "value": 650,
+   "unit": "block",
+   "date": "2026-12-09",
+   "src": "tibu-blocks",
+   "type": "CLAIM",
+   "via": "Duet"
+  },
+  {
+   "item": "block_6in",
+   "state": "Enugu",
+   "level": "retail",
+   "value": 550,
+   "unit": "block",
+   "date": "2026-12-26",
+   "src": "nigeriabuildingcost",
+   "type": "CLAIM",
+   "via": "Duet"
+  },
+  {
+   "item": "block_6in",
+   "state": "Oyo",
+   "market": "Ibadan",
+   "level": "retail",
+   "value": 700,
+   "unit": "block",
+   "date": "2026-12-30",
+   "src": "jiji-ibadan-blocks",
+   "type": "CLAIM",
+   "via": "Duet",
+   "note": "seller's asking price"
+  },
+  {
+   "item": "sharp_sand",
+   "state": "Lagos",
+   "level": "retail",
+   "low": 180000,
+   "high": 350000,
+   "unit": "20-tonne tipper",
+   "date": "2026-08",
+   "src": "amapha-sand",
+   "type": "CLAIM",
+   "via": "Duet"
+  },
+  {
+   "item": "sharp_sand",
+   "state": "FCT",
+   "level": "retail",
+   "low": 200000,
+   "high": 380000,
+   "unit": "20-tonne tipper",
+   "date": "2026-08",
+   "src": "amapha-sand",
+   "type": "CLAIM",
+   "via": "Duet"
+  },
+  {
+   "item": "sharp_sand",
+   "state": "Rivers",
+   "level": "retail",
+   "low": 170000,
+   "high": 320000,
+   "unit": "20-tonne tipper",
+   "date": "2026-08",
+   "src": "amapha-sand",
+   "type": "CLAIM",
+   "via": "Duet"
+  },
+  {
+   "item": "sharp_sand",
+   "state": "Ogun",
+   "level": "retail",
+   "low": 170000,
+   "high": 300000,
+   "unit": "20-tonne tipper",
+   "date": "2026-08",
+   "src": "amapha-sand",
+   "type": "CLAIM",
+   "via": "Duet"
+  },
+  {
+   "item": "sharp_sand",
+   "state": "Oyo",
+   "level": "retail",
+   "low": 160000,
+   "high": 290000,
+   "unit": "20-tonne tipper",
+   "date": "2026-08",
+   "src": "amapha-sand",
+   "type": "CLAIM",
+   "via": "Duet"
+  },
+  {
+   "item": "sharp_sand",
+   "state": "Kano",
+   "level": "retail",
+   "low": 220000,
+   "high": 400000,
+   "unit": "20-tonne tipper",
+   "date": "2026-08",
+   "src": "amapha-sand",
+   "type": "CLAIM",
+   "via": "Duet"
+  },
+  {
+   "item": "sharp_sand",
+   "state": "Oyo",
+   "market": "Ibadan",
+   "level": "retail",
+   "low": 100000,
+   "high": 200000,
+   "unit": "20-tonne tipper",
+   "date": "2026-11",
+   "src": "finelib-ibadan",
+   "type": "CLAIM",
+   "via": "Duet"
   }
  ]
 }

@@ -1,0 +1,310 @@
+{
+  "id": "building-materials",
+  "name": "Building materials (blocks and cement)",
+  "line": "Making sandcrete blocks in a small yard, or distributing and retailing cement.",
+  "checked": "2026-12-30",
+  "verdict": {
+    "tone": "careful",
+    "word": "Quality blocks only; cement no",
+    "text": "Cement distribution is a no for a small operator: the plant keeps the margin, a retailer keeps ₦300–700 a bag, it's cash and carry, and a new HBM distributorship needs ₦250M. Block making is a yes, small, but only as a quality-block business, and only if a two-week yard survey shows tested blocks fetch ₦900 or more."
+  },
+  "items": [
+    "block_9in",
+    "cement",
+    "sharp_sand",
+    "block_6in"
+  ],
+  "sections": [
+    {
+      "title": "Who pays, and why they need you",
+      "points": [
+        {
+          "text": "Government projects lead demand: CardinalStone expects public infrastructure to stay the main driver, naming the Lagos–Calabar Coastal Highway and Sokoto–Badagry among others.",
+          "src": [
+            "cemnet-cardinalstone"
+          ]
+        },
+        {
+          "text": "Private building is weak, held back by incomes and the cost of loans.",
+          "src": [
+            "cemnet-cardinalstone"
+          ]
+        },
+        {
+          "text": "Lagos is cracking down on bad buildings: 827 sites sealed and 3,181 notices in 12 months.",
+          "src": [
+            "guardian-lagos-seals"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "What's happening now",
+      "points": [
+        {
+          "text": "Nigeria uses about 32–33 million tonnes of cement a year. The big three sold 4.4% more in the first nine months of 2026 but raised their prices 15–23%.",
+          "src": [
+            "cemnet-cardinalstone"
+          ]
+        },
+        {
+          "text": "A 50kg bag went from ₦9,300–9,700 in January 2026 to ₦13,000–15,000 in some places by July.",
+          "src": [
+            "spglobal-cement-probe"
+          ]
+        },
+        {
+          "text": "In December a bag sold for ₦11,500–13,550 in Lagos.",
+          "src": [
+            "legit-cement-dec"
+          ]
+        },
+        {
+          "text": "Sharp sand went from ₦40,000–80,000 a tipper in 2025 to ₦170,000–350,000.",
+          "src": [
+            "guardian-sand-price"
+          ]
+        },
+        {
+          "text": "The CBN's cement activity index stood at 63.4 in December; above 50 means growth.",
+          "src": [
+            "cbn-pmi-dec"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Where the margin sits",
+      "points": [
+        {
+          "text": "At the plant: Dangote's Nigerian business turned 59.8% of its revenue into operating profit (EBITDA) in January–September 2026, and BUA's gross margin was 57%.",
+          "src": [
+            "dangote-9m-2026",
+            "nairametrics-bua-9m"
+          ]
+        },
+        {
+          "text": "A cement retailer keeps about ₦300–700 a bag.",
+          "src": [
+            "leadership-cement-retail"
+          ]
+        },
+        {
+          "text": "Dangote sells only cash and carry, and a new HBM distributor needs at least ₦250M of working capital and a 500 m² warehouse.",
+          "src": [
+            "dangote-distributors",
+            "legit-hbm-distributors"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "A small block yard's month in Lagos",
+      "points": [
+        {
+          "text": "A good 9-inch block should come out at 20–25 a bag of cement. Only 3% of 32 Kaduna yards met that.",
+          "src": [
+            "wilson-2024-blocks"
+          ]
+        },
+        {
+          "text": "9-inch hollow blocks sell for ₦750–1,100 in Lagos.",
+          "src": [
+            "tibu-blocks"
+          ]
+        }
+      ],
+      "math": [
+        "Cement per good block = [[₦11,500/25]]",
+        "Cement per good block = ₦460",
+        "Sand ₦318 + labour ₦40 + diesel ₦19",
+        "Cost per good block = ₦837",
+        "Margin at ₦900 = ₦63 a block",
+        "Profit = ₦63 × 24,000 blocks − ₦250,000",
+        "Profit = ₦1,262,000 a month (1,000 blocks a day)"
+      ],
+      "after": [
+        {
+          "text": "Duet's sums, re-checked. A weak block (35 a bag) costs about ₦679 and clears ₦1.45M a month even at ₦750, which is why so many yards stretch the cement. But it competes with every cheap yard and carries legal risk now that Lagos is sealing sites.",
+          "reading": true
+        },
+        {
+          "text": "Cement decides it: at ₦13,550 a bag instead of ₦11,500, the good block loses ₦19 each at ₦900. Starting costs about ₦12.5M (₦7.45M of equipment plus six days of inputs), paid back in about 10 months at 1,000 blocks a day, or 20 months at 500.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "Edge: make blocks in Ibadan or on the Ogun border",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "Ibadan has cheaper cement (from ₦10,550 a bag) and sand (₦100,000–200,000 a 20-tonne tipper) than Lagos.",
+          "src": [
+            "legit-cement-dec",
+            "finelib-ibadan"
+          ]
+        },
+        {
+          "text": "Sellers in Ibadan ask ₦800–950 for a 9-inch block.",
+          "src": [
+            "jiji-ibadan-blocks"
+          ]
+        }
+      ],
+      "math": [
+        "Cost per good block, Ibadan = ₦661",
+        "Margin at ₦900 = ₦239 a block"
+      ],
+      "after": [
+        {
+          "text": "That uses the bottom of Ibadan's cement range. At Lagos's ₦11,500 cement the Ibadan block costs about ₦699, still a ₦201 margin, because the sand is cheaper. Both rest on tracker prices, so check them in person.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "Edge: blocks that pass a strength test",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "Stone-dust 9-inch blocks sell for ₦1,100–1,500 in Lagos, about ₦350–400 more than ordinary sandcrete.",
+          "src": [
+            "tibu-blocks"
+          ]
+        },
+        {
+          "text": "The national standard sets a 50mm minimum web for 9-inch load-bearing blocks.",
+          "src": [
+            "onodagu-2026-blocks"
+          ]
+        },
+        {
+          "text": "Nobody publishes what buyers pay for a block with a lab certificate. That premium is the edge to test.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "What kills it",
+      "kind": "risk",
+      "points": [
+        {
+          "text": "Cement swings: the 2026 rise added ₦132–228 of cement to each good block (Duet's sum), more than the whole ₦63 margin at ₦900.",
+          "src": [
+            "spglobal-cement-probe"
+          ]
+        },
+        {
+          "text": "Sand: Lagos's own sand is running out around Ajah and is being pumped 10–12 km from Ikorodu.",
+          "src": [
+            "channels-lagos-sand"
+          ]
+        },
+        {
+          "text": "Expensive money: borrowing the ₦12.5M start-up at 33.14% costs about ₦344,000 a month, over a quarter of the good-block profit.",
+          "src": [
+            "thisday-mlr-oct"
+          ]
+        },
+        {
+          "text": "The block makers' own association says rising costs threaten its members and is asking for soft loans.",
+          "src": [
+            "tribune-nabmon"
+          ]
+        },
+        {
+          "text": "How builders pay block makers (cash, deposit or credit) isn't published anywhere.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "Who's winning",
+      "points": [
+        {
+          "text": "The cement makers: Dangote has about 60% of the market, and BUA made ₦463.1bn profit after tax on ₦1.09trn of revenue in nine months.",
+          "src": [
+            "cemnet-huaxin",
+            "nairametrics-bua-9m"
+          ]
+        },
+        {
+          "text": "No block-making firm publishes its size, so the block trade's winners are unknown.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "Where to make and sell",
+      "points": [
+        {
+          "text": "Make blocks on the Ogun side of the Lagos border (Mowe, Ibafo) or in Ibadan, and sell into Lagos, where Lekki, Ikoyi and the Lekki–Epe estates pay the most.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "The number nobody publishes",
+      "points": [
+        {
+          "text": "How many 9-inch blocks Lagos and Ogun yards really get from a bag, and what each yield sells for. Collect it in two weeks: visit 20 yards in Ikorodu, Alimosho, Ajah and Mowe as a buyer of 500 blocks, count bags and blocks in one batch, and take 3 blocks from each to a lab for a strength test.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "The best way in",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "If tested blocks fetch ₦900 or more, start one ₦3M-class machine yard in Mowe/Ibafo or Ibadan. Sell to estate developers with a lab certificate for each batch, buy cement by the trailer, cure for 7 days, and fund it from savings.",
+          "reading": true
+        },
+        {
+          "text": "Keep it small through the 2027 election: construction may slow in the second and third quarters of 2027.",
+          "src": [
+            "cemnet-cardinalstone"
+          ]
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Cement, 50kg bag, Lagos (high end)",
+      "value": 13550,
+      "unit": "₦ a bag",
+      "date": "2026-12-01",
+      "src": "legit-cement-dec"
+    },
+    {
+      "label": "9-inch block, Lagos (low end)",
+      "value": 750,
+      "unit": "₦ a block",
+      "date": "2026-12-09",
+      "src": "tibu-blocks"
+    },
+    {
+      "label": "Sharp sand, 20-tonne tipper, Lagos (high end)",
+      "value": 350000,
+      "unit": "₦ a tipper",
+      "date": "2026-08",
+      "src": "amapha-sand"
+    },
+    {
+      "label": "CBN cement activity index",
+      "value": 63.4,
+      "unit": "points (above 50 = growth)",
+      "date": "2026-12-21",
+      "src": "cbn-pmi-dec"
+    },
+    {
+      "label": "Banks' average maximum lending rate",
+      "value": 33.14,
+      "unit": "% a year",
+      "date": "2026-10",
+      "src": "thisday-mlr-oct"
+    }
+  ]
+}

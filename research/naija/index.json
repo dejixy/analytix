@@ -2,15 +2,21 @@
   "order": [
     "poultry",
     "onions",
+    "building-materials",
     "grain-storage",
     "palm-oil"
   ],
   "planned": [
-    "Rice milling",
-    "Cold chain for perishables",
+    "Cooking gas (LPG) retail",
     "Solar and backup power",
-    "Haulage",
-    "Pharmacy distribution",
-    "Building materials"
+    "Oil and gas services",
+    "Cold chain for perishables",
+    "Fish farming",
+    "Rice milling",
+    "Farm exports (sesame, cashew, ginger)",
+    "Haulage and logistics",
+    "Pharmacy and drug distribution",
+    "Sachet and bottled water",
+    "Cassava processing"
   ]
 }
