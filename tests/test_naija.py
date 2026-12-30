@@ -137,3 +137,24 @@ def test_check_names_a_money_map_number_with_no_source_or_date():
     assert any("pool: no date" in p for p in problems)
     assert any("a chain row with no step" in p for p in problems)
     assert any("what people are doing: a point with no source" in p for p in problems)
+
+
+def test_each_step_keeps_its_price_less_the_step_befores():
+    """With every step's selling price for the same unit, a step keeps the gap to the step before, as a share of the
+    end price; the big players carry their numbers and sources."""
+    f = lambda v, u, **kw: {"value": v, "unit": u, "date": "2026-12", "src": "a", **kw}
+    card = {"name": "Gas", "checked": "2026-12-20", "split_note": "One kg. Lagos.",
+            "chain": [{"step": "Maker", "price": f(1100, "₦ a kg")}, {"step": "Depot", "price": {"low": 1190, "high": 1210,
+                       "unit": "₦ a kg", "date": "2026-12", "src": "a"}}, {"step": "Shop", "price": f(1600, "₦ a kg")}],
+            "majors": [{"name": "Big Co", "step": "Depot", "size": f(20000, "tonnes"), "src": ["b"]}]}
+    raw = _raw([], sectors={"gas": card})
+    assert N.check(raw) == []
+    m = N.build(raw, TODAY)["sectors"][0]["money"]
+    maker, depot, shop = m["chain"]
+    assert maker["keeps"]["value"] == 1100 and not maker["keeps"]["calc"]
+    assert depot["keeps"]["value"] == 100 and depot["keeps"]["calc"] and shop["keeps"]["value"] == 400
+    assert shop["keeps_share"] == 0.25 and m["split"]["final"]["value"] == 1600
+    assert m["majors"][0]["size"]["value"] == 20000 and m["majors"][0]["refs"]
+    card["majors"].append({"size": {"value": 1, "unit": "t", "src": "a"}})
+    problems = N.check(_raw([], sectors={"gas": card}))
+    assert any("a big player with no name" in p for p in problems) and any("no date" in p for p in problems)

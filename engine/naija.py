@@ -188,6 +188,13 @@ def check(raw: dict) -> list[str]:
             if not row.get("step"):
                 out.append(f"sector {sid}: a chain row with no step")
             facts += [(f"chain {row.get('step')!r} {k}", row[k]) for k in CHAIN_FACTS if isinstance(row.get(k), dict)]
+        for m in s.get("majors", []):
+            if not m.get("name"):
+                out.append(f"sector {sid}: a big player with no name")
+            facts += [(f"big player {m.get('name')!r} {k}", m[k]) for k in MAJOR_FACTS if isinstance(m.get(k), dict)]
+            for k in m.get("src", []):
+                if k not in src:
+                    out.append(f"sector {sid}: source {k!r} not in sources.json")
         for where, f in facts:
             if f.get("src") not in src:
                 out.append(f"sector {sid}, {where}: source {f.get('src')!r} not in sources.json")
@@ -318,7 +325,8 @@ def gaps(raw: dict, today: date) -> list[dict]:
 
 
 # ── sector cards ───────────────────────────────────────────────────────────────
-CHAIN_FACTS = ("players", "revenue", "margin", "profit")
+CHAIN_FACTS = ("players", "price", "revenue", "margin", "profit")
+MAJOR_FACTS = ("size", "revenue", "profit", "share")
 
 
 def _naira(unit) -> bool:
@@ -326,14 +334,15 @@ def _naira(unit) -> bool:
 
 
 def money_map(s: dict, num, today: date) -> dict:
-    """The pool and the chain, facts first. A step's profit is worked out from its revenue and a % margin when no
+    """The pool, the chain and the big players, facts first. When the steps give their selling price for the same unit,
+    each step keeps its price less the step before's, and its share of the end price is given. A step's profit is worked out from its revenue and a % margin when no
     source gives it, and the profit each business takes home from the step's profit and how many share it; both are
     marked as our own sums. Each step's share of the chain's profit is given when 2+ steps have a naira profit."""
     def fv(f, label=None):
         if not isinstance(f, dict):
             return None
         return {"label": label or f.get("label"), "value": _mid(f), "low": f.get("low"), "high": f.get("high"),
-                "unit": f.get("unit"), "about": bool(f.get("about")), "calc": False, "note": f.get("note"),
+                "unit": f.get("unit"), "about": bool(f.get("about")), "calc": bool(f.get("calc")), "note": f.get("note"),
                 "when": date_label(f.get("date")), "age": age(f.get("date"), today), "refs": num([f.get("src")])}
 
     pool = [v for v in (fv(f) for f in s.get("pool", [])) if v]
@@ -352,12 +361,30 @@ def money_map(s: dict, num, today: date) -> dict:
             row["each"] = {**prof, "value": prof["value"] / n["value"], "low": None, "high": None, "calc": True,
                            "note": "profit ÷ how many"}
         rows.append(row)
+    # how the money moves: each step's price for the same unit; a step keeps its price less the step before's
+    priced = [r for r in rows if r["price"] and _naira(r["price"]["unit"])]
+    same = priced and all(r["price"]["unit"] == priced[0]["price"]["unit"] for r in priced)
+    final = priced[-1]["price"]["value"] if same and len(priced) >= 2 else None
+    prev = None
+    for r in rows:
+        r["keeps"] = r["keeps_share"] = None
+        if final and r in priced:
+            keep = r["price"]["value"] - (prev or 0)
+            r["keeps"] = {**r["price"], "value": keep, "low": None, "high": None, "calc": prev is not None,
+                          "note": "its price less the step before's" if prev is not None else "its price"}
+            r["keeps_share"] = keep / final
+            prev = r["price"]["value"]
+    split = {"final": priced[-1]["price"] if final else None, "note": s.get("split_note")} if final else None
+    majors = []
+    for mj in s.get("majors", []):
+        majors.append({"name": mj.get("name", ""), "step": mj.get("step", ""), "what": mj.get("what", ""),
+                       **{k: fv(mj.get(k)) for k in MAJOR_FACTS}, "refs": num(mj.get("src"))})
     profits = [r["profit"]["value"] for r in rows if r["profit"] and _naira(r["profit"]["unit"])]
     total = sum(profits) if len(profits) >= 2 else None
     for r in rows:
         r["share"] = (r["profit"]["value"] / total) if total and r["profit"] and _naira(r["profit"]["unit"]) else None
     doing = [{"text": p.get("text", ""), "reading": bool(p.get("reading")), "refs": num(p.get("src"))} for p in s.get("doing", [])]
-    return {"pool": pool, "chain": rows, "chain_profit": total, "doing": doing}
+    return {"pool": pool, "chain": rows, "chain_profit": total, "split": split, "majors": majors, "doing": doing}
 
 def sector_view(sid: str, s: dict, raw: dict, today: date) -> dict:
     """A card with its sources numbered in the order they first appear, each with its age."""

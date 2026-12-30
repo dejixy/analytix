@@ -1,13 +1,13 @@
 {
   "order": [
     "poultry",
+    "lpg",
     "onions",
     "building-materials",
     "grain-storage",
     "palm-oil"
   ],
   "planned": [
-    "Cooking gas (LPG) retail",
     "Solar and backup power",
     "Oil and gas services",
     "Cold chain for perishables",

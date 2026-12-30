@@ -1,0 +1,752 @@
+{
+  "id": "lpg",
+  "code": "LPG",
+  "name": "Cooking gas (LPG) retail",
+  "line": "Selling cooking gas to homes and food sellers: a refilling plant, or a licensed cylinder-swap and delivery shop.",
+  "checked": "2026-12-30",
+  "verdict": {
+    "tone": "careful",
+    "word": "A licensed swap shop, not a plant",
+    "text": "Worth entering in 2027 as a small licensed cylinder-swap and delivery shop on the Ogun side of the Lagos border or in outer Ikorodu, for about ₦5.9M. A 5-tonne plant needs about ₦66M, pays back in about 50 months at 500 kg a day, and loses money selling to shops at December's bulk price. Count real daily sales near your site first: no one publishes them."
+  },
+  "items": [
+    "lpg"
+  ],
+  "pool": [
+    {
+      "value": 1788500,
+      "unit": "tonnes a year",
+      "date": "2026-11",
+      "src": "thisday-lpg-zero-imports",
+      "label": "Used a year",
+      "calc": true,
+      "note": "4,900 tonnes a day in November × 365"
+    },
+    {
+      "value": 2505491765000,
+      "unit": "₦ a year",
+      "date": "2026-11",
+      "src": "thisday-lpg-zero-imports",
+      "label": "Spent a year",
+      "calc": true,
+      "about": true,
+      "note": "at the regulator's Lagos price of ₦1,400.89 a kg; shops charge more"
+    },
+    {
+      "value": 23.2,
+      "unit": "% of homes",
+      "date": "2024-11",
+      "src": "thecable-nbs-cooking",
+      "label": "Homes cooking mainly with gas",
+      "note": "51.7% in the South-West (NBS, 2023/24)"
+    },
+    {
+      "value": 100,
+      "unit": "% of supply",
+      "date": "2026-11",
+      "src": "thewill-lpg-stock",
+      "label": "Made in Nigeria, November",
+      "note": "none imported; 15.4% imported over the 13 months to November"
+    }
+  ],
+  "split_note": "One kg in Lagos, December 2026, from Dangote's gantry to a household. The depot step is the gap between the gantry and Lagos depot prices; depots also buy from NLNG and imports.",
+  "chain": [
+    {
+      "step": "Producers",
+      "who": "NLNG and Seplat 38.7%, other gas plants 32.0%, Dangote 29.3% of November supply",
+      "price": {
+        "value": 1100,
+        "unit": "₦ a kg",
+        "date": "2026-12-10",
+        "src": "legit-dangote-lpg-1100",
+        "note": "Dangote's gantry price from 10 December"
+      }
+    },
+    {
+      "step": "Depots and terminals",
+      "who": "Navgas, Nipco, Techno Oil, Ardova, AA Rano and others in Lagos",
+      "price": {
+        "low": 1190,
+        "high": 1210,
+        "unit": "₦ a kg",
+        "date": "2026-12-11",
+        "src": "legit-lpg-dec11",
+        "note": "Lagos depot quotes"
+      },
+      "margin": {
+        "low": 360,
+        "high": 700,
+        "unit": "₦ a kg",
+        "date": "2026-06",
+        "src": "thisday-nlng-markup",
+        "calc": true,
+        "note": "gross, over NLNG's ₦800–₦900 at the mid-2026 peak; ships and storage come out of it"
+      }
+    },
+    {
+      "step": "Refilling plants",
+      "who": "skid plants selling to walk-in buyers and to shops",
+      "players": {
+        "value": 4456,
+        "unit": "refill points",
+        "date": "2026-12-03",
+        "src": "vanguard-ncrp",
+        "note": "licensed refill points planned under the cylinder programme; over 600 LPG operators in Ogun alone"
+      },
+      "price": {
+        "value": 1250,
+        "unit": "₦ a kg",
+        "date": "2026-12-07",
+        "src": "parrot-lpg-dec8",
+        "note": "what a shop paid a plant on 7 December"
+      },
+      "margin": {
+        "low": 200,
+        "high": 360,
+        "unit": "₦ a kg",
+        "date": "2026-10-05",
+        "src": "legit-lpg-oct5",
+        "calc": true,
+        "note": "walk-in sales in Lagos, before haulage; ₦40 on bulk sales to shops in December"
+      }
+    },
+    {
+      "step": "Shops and delivery",
+      "who": "neighbourhood gas shops, delivery riders",
+      "price": {
+        "low": 1500,
+        "high": 1700,
+        "unit": "₦ a kg",
+        "date": "2026-12-08",
+        "src": "parrot-lpg-dec8",
+        "note": "Lagos and Ogun, 7–8 December"
+      },
+      "margin": {
+        "low": 250,
+        "high": 450,
+        "unit": "₦ a kg",
+        "date": "2026-12-08",
+        "src": "parrot-lpg-dec8",
+        "calc": true,
+        "note": "₦1,500–₦1,700 less ₦1,250; the retailers' chairman puts the floor at ₦1,400"
+      }
+    }
+  ],
+  "majors": [
+    {
+      "name": "NLNG",
+      "step": "Producer",
+      "what": "Sells LPG to terminal owners; Train 7 aims to add 500,000–750,000 tonnes a year for Nigeria by the end of 2027",
+      "share": {
+        "value": 38.7,
+        "unit": "% of supply",
+        "date": "2026-11",
+        "src": "thewill-lpg-stock",
+        "note": "with Seplat"
+      },
+      "src": [
+        "leadership-nlng-train7"
+      ]
+    },
+    {
+      "name": "Dangote refinery",
+      "step": "Producer",
+      "what": "The cheapest listed price since October",
+      "size": {
+        "value": 1499,
+        "unit": "tonnes a day",
+        "date": "2026-11",
+        "src": "thisday-lpg-zero-imports"
+      },
+      "share": {
+        "value": 29.3,
+        "unit": "% of supply",
+        "date": "2026-11",
+        "src": "thewill-lpg-stock"
+      }
+    },
+    {
+      "name": "NIPCO",
+      "step": "Depots, trucks, plants",
+      "what": "About 70 gas skids and 200+ trucks; profit is 0.62% of revenue across all its fuels",
+      "size": {
+        "value": 11500,
+        "unit": "tonnes of storage",
+        "date": "2026-12-30",
+        "src": "nipco-lpg",
+        "about": true,
+        "note": "11,500+ on its own page; 19,500 in a July report"
+      },
+      "revenue": {
+        "value": 1979000000000,
+        "unit": "₦ a year",
+        "date": "2025-12",
+        "src": "premiumnews-nipco",
+        "note": "FY 2025, all fuels, no LPG split"
+      },
+      "profit": {
+        "value": 12227000000,
+        "unit": "₦ a year",
+        "date": "2025-12",
+        "src": "premiumnews-nipco",
+        "note": "after tax, FY 2025, all fuels"
+      }
+    },
+    {
+      "name": "Ardova",
+      "step": "Depot",
+      "what": "Buys whole cargoes and sells from its own stations",
+      "size": {
+        "value": 20000,
+        "unit": "tonnes of storage",
+        "date": "2026-09-22",
+        "src": "lpgng-depot-list"
+      }
+    },
+    {
+      "name": "AA Rano",
+      "step": "Depot",
+      "what": "Buys whole cargoes and sells from its own stations",
+      "size": {
+        "value": 20000,
+        "unit": "tonnes of storage",
+        "date": "2026-09-22",
+        "src": "lpgng-depot-list"
+      }
+    },
+    {
+      "name": "Better Gas",
+      "step": "Swap network",
+      "what": "Fills cylinders centrally and swaps them through small shops, with no swap fee",
+      "size": {
+        "value": 50,
+        "unit": "exchange points",
+        "date": "2026-08-08",
+        "src": "bettergas-swap",
+        "note": "50+ in Abuja, Nasarawa and Niger"
+      }
+    },
+    {
+      "name": "Eco Gas",
+      "step": "Distributor",
+      "what": "A local distributor that grew in the South-West, in LPG since 2015",
+      "size": {
+        "value": 160,
+        "unit": "staff",
+        "date": "2026-11-12",
+        "src": "peoplesvoice-ecogas",
+        "about": true
+      }
+    },
+    {
+      "name": "CooC Gas",
+      "step": "Delivery",
+      "what": "Delivery in 30 minutes to an hour in Abeokuta",
+      "size": {
+        "value": 5000,
+        "unit": "customers",
+        "date": "2026-12-30",
+        "src": "coocgas",
+        "note": "5,000+, its own claim"
+      }
+    }
+  ],
+  "doing": [
+    {
+      "text": "Big marketers run chains of their own: NIPCO has about 70 gas skids, 200+ trucks and 11,500+ tonnes of storage.",
+      "src": [
+        "nipco-lpg"
+      ]
+    },
+    {
+      "text": "Swap networks fill cylinders in one place and swap them through small shops: Better Gas has 50+ exchange points in Abuja, Nasarawa and Niger.",
+      "src": [
+        "bettergas-swap"
+      ]
+    },
+    {
+      "text": "Delivery businesses bring the cylinder to the door: CooC Gas in Abeokuta claims 5,000+ customers and 30–60 minute delivery.",
+      "src": [
+        "coocgas"
+      ]
+    },
+    {
+      "text": "Small plants sell to walk-in buyers at about ₦1,350 a kg in Lagos (October) and to neighbourhood shops at about ₦1,250 (December).",
+      "src": [
+        "legit-lpg-oct5",
+        "parrot-lpg-dec8"
+      ]
+    },
+    {
+      "text": "Neighbourhood shops buy at about ₦1,250 a kg and sell at ₦1,500–₦1,700 in Lagos and Ogun (December).",
+      "src": [
+        "parrot-lpg-dec8"
+      ]
+    },
+    {
+      "text": "Some shops decant gas from one cylinder into another, which is banned: 19 were shut in two weeks in Delta in February 2025.",
+      "src": [
+        "legit-delta-shut"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "title": "Who pays, and why they need you",
+      "points": [
+        {
+          "text": "Nigeria used about 4,900 tonnes a day in November, 124.9% of the regulator's projection, and none of it was imported.",
+          "src": [
+            "thisday-lpg-zero-imports"
+          ]
+        },
+        {
+          "text": "23.2% of homes cook mainly with gas, against 51.7% in the South-West (NBS, 2023/24).",
+          "src": [
+            "thecable-nbs-cooking"
+          ]
+        },
+        {
+          "text": "Demand drops when prices jump: it fell nearly 23% to 123,000 tonnes in June 2026.",
+          "src": [
+            "legit-lpg-argus"
+          ]
+        },
+        {
+          "text": "Buyers are refilling smaller amounts, and switching to gas costs a home ₦30,000–₦40,000 for a cylinder and fittings.",
+          "src": [
+            "leadership-lpg-dec14",
+            "parrot-lpg-dec8"
+          ]
+        },
+        {
+          "text": "The government wants 5 million more homes on gas by 2030. It gave out 27,000 filled cylinders each in Kano and Akwa Ibom, and named Lagos as next.",
+          "src": [
+            "thisday-nglpp",
+            "legit-lpg-fg-plan"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "What's happening now",
+      "points": [
+        {
+          "text": "Dangote supplied 29.3% of the gas in November, up from 15.1% in September. It raised its gantry price 10% to ₦1,100 a kg on 10 December.",
+          "src": [
+            "thewill-lpg-stock",
+            "legit-dangote-lpg-1100"
+          ]
+        },
+        {
+          "text": "Lagos depots list ₦1,130–₦1,175 a kg against Dangote's ₦1,090 on a price-tracker site (viewed 30 December).",
+          "src": [
+            "niglpgas-depots"
+          ]
+        },
+        {
+          "text": "Prices swing fast: Lagos depots asked ₦1,445 a kg on 8 November and ₦1,270 by 24 November.",
+          "src": [
+            "legit-lpg-nov8",
+            "legit-lpg-nov24"
+          ]
+        },
+        {
+          "text": "The country held 13.8 days of stock in November, against a 30-day rule.",
+          "src": [
+            "thisday-lpg-zero-imports"
+          ]
+        },
+        {
+          "text": "From June 2027 only registered cylinders with the programme's quality mark may be sold or refilled. By October, 1.28 million were registered, of 17 million or more in use.",
+          "src": [
+            "vanguard-ncrp"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "Where the margin sits",
+      "points": [
+        {
+          "text": "Depots made ₦360–₦700 a kg gross over NLNG's price at the mid-2026 peak, before ships and storage.",
+          "src": [
+            "thisday-nlng-markup"
+          ]
+        },
+        {
+          "text": "A Lagos plant selling to walk-in buyers at ₦1,350 kept ₦200 a kg on Nipco gas and ₦360 on Dangote gas in October, before haulage.",
+          "src": [
+            "legit-lpg-oct5"
+          ]
+        },
+        {
+          "text": "Selling in bulk to shops kept ₦40 a kg in December, less than the ₦50 haulage.",
+          "src": [
+            "parrot-lpg-dec8",
+            "legit-lpg-dec8"
+          ]
+        },
+        {
+          "text": "Shops kept ₦250–₦450 a kg in December.",
+          "src": [
+            "parrot-lpg-dec8"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "A small plant's month: 5 tonnes, Lagos",
+      "points": [
+        {
+          "text": "A worked example puts a whole 5-tonne plant at ₦60M: skid ₦30M, land and works ₦12M, approvals ₦5M, generator ₦4.5M, first gas ₦4.5M, fire safety ₦4M. Running costs are ₦650,000 a month.",
+          "src": [
+            "pryme-lpg-plant"
+          ]
+        },
+        {
+          "text": "Haulage is about ₦50 a kg (₦250,000 for 5 tonnes, a 2025 figure).",
+          "src": [
+            "naijalpg-profit"
+          ]
+        }
+      ],
+      "math": [
+        "Start-up = ₦55,500,000 + 2 × 4,500 kg × ₦1,190",
+        "Start-up = ₦66,210,000",
+        "Margin per kg = ₦1,350 − ₦1,150 − ₦50 haulage − ₦11.50 lost",
+        "Margin per kg = ₦138.50",
+        "Profit = ₦138.50 × 500 kg × 30 − ₦750,000",
+        "Profit = ₦1,327,500 a month",
+        "Payback = [[₦66,210,000/₦1,327,500]]",
+        "Payback = about 50 months"
+      ],
+      "after": [
+        {
+          "text": "Sold in bulk to shops at December's ₦1,250 against a ₦1,210 depot price, each kg loses ₦22.10 after haulage and losses.",
+          "src": [
+            "parrot-lpg-dec8",
+            "legit-lpg-dec8"
+          ]
+        },
+        {
+          "text": "At today's ₦1,140 depot price it must average ₦1,251.40 a kg to break even at 500 kg a day, so walk-in buyers carry all the profit.",
+          "src": [
+            "niglpgas-depots"
+          ]
+        },
+        {
+          "text": "On Dangote gas the payback drops to about 18 months at 500 kg a day, but a 5-tonne plant can't take a 20-tonne truck alone.",
+          "src": [
+            "legit-lpg-oct5"
+          ]
+        },
+        {
+          "text": "The example has no loan. Borrowing for one 20-tonne truck at 33.14% for 40 days costs about ₦828,000, or ₦41.40 a kg.",
+          "src": [
+            "thisday-mlr-oct"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "A swap-and-delivery shop's month",
+      "points": [
+        {
+          "text": "A Category D licence covers up to 500 kg, or 40 cylinders of 12.5 kg, and allows swapping only, no decanting. Plants have been told not to load gas for unlicensed shops.",
+          "src": [
+            "pryme-lpg-licences",
+            "pryme-lpg-retail"
+          ]
+        },
+        {
+          "text": "A new 12.5 kg cylinder costs about ₦45,000. A 200cc delivery bike costs ₦800,000–₦1.5M new.",
+          "src": [
+            "pryme-lpg-retail"
+          ]
+        }
+      ],
+      "math": [
+        "Start-up = 60 cylinders + a 200cc bike + rent + licence + 500 kg of gas",
+        "Start-up = ₦5,911,000",
+        "Profit = ₦200 × 100 kg × 26 days − ₦350,000",
+        "Profit = ₦170,000 a month",
+        "At 200 kg a day = ₦690,000 a month",
+        "Payback = [[₦5,911,000/₦690,000]]",
+        "Payback = 8.6 months"
+      ],
+      "after": [
+        {
+          "text": "It breaks even at 67 kg a day on a ₦200 margin, and at 90 kg a day on ₦150.",
+          "src": [
+            "parrot-lpg-dec8"
+          ]
+        },
+        {
+          "text": "The ₦1,250 buying price is for gas. What a plant charges for filled, sealed cylinders isn't published.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "Who's winning and who's losing",
+      "points": [
+        {
+          "text": "The winners own storage, trucks or many small points, so one price swing doesn't sink them: NIPCO, Ardova and AA Rano each hold thousands of tonnes.",
+          "src": [
+            "nipco-lpg",
+            "lpgng-depot-list"
+          ]
+        },
+        {
+          "text": "NIPCO made ₦12.2bn after tax on ₦1.98 trillion of revenue across all its fuels in 2025: 0.62%.",
+          "src": [
+            "premiumnews-nipco"
+          ]
+        },
+        {
+          "text": "SCAAB Gas in Akure paid ₦28M for 20 tonnes, then had to sell when the same load cost ₦22M: ₦6M down on one truck.",
+          "src": [
+            "premiumtimes-lpg-jul"
+          ]
+        },
+        {
+          "text": "Small plants without scale say sudden price changes cause “huge losses” (May 2026).",
+          "src": [
+            "lpgng-chaos"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "Where to start",
+      "points": [
+        {
+          "text": "On the Ogun side of the Lagos border, one report found ₦1,900 a kg at Magboro and ₦1,400 at Arepo the same day (September).",
+          "src": [
+            "leadership-lpg-sep23"
+          ]
+        },
+        {
+          "text": "A price-tracker site put a 12.5 kg refill at ₦23,750 in Ijede, outer Ikorodu, the highest in the country in November.",
+          "src": [
+            "legit-lpg-tracker-nov"
+          ]
+        },
+        {
+          "text": "Ibadan paid about the same as Lagos in November: ₦1,411.50 against ₦1,400.89 a kg.",
+          "src": [
+            "thisday-lpg-zero-imports"
+          ]
+        },
+        {
+          "text": "Lagos, the FCT and Oyo are first for the cylinder programme, in early 2027.",
+          "src": [
+            "vanguard-ncrp"
+          ]
+        },
+        {
+          "text": "Kano paid ₦124 a kg more than Lagos in November, but has no working LPG depot.",
+          "src": [
+            "thisday-lpg-zero-imports",
+            "lpgng-depot-list"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "The number nobody publishes",
+      "points": [
+        {
+          "text": "How many kg a plant or shop within 3 km of your site sells on an ordinary day, and how much of that is walk-in. Sit by three plants and five shops in each of two areas for a weekday and a Saturday, count cylinders by size, and check the count against how often the gas truck comes.",
+          "reading": true
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "Edge: Dangote gas",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "Dangote was ₦180–₦190 a kg cheaper than Lagos depots in October (₦980 against ₦1,160–₦1,170).",
+          "src": [
+            "legit-lpg-oct11"
+          ]
+        },
+        {
+          "text": "The gap is now ₦40–₦85, so it shrinks when depots cut prices.",
+          "src": [
+            "niglpgas-depots"
+          ]
+        },
+        {
+          "text": "A small operator gets it by buying from a plant that loads at Dangote, or by sharing one 20-tonne truck between four 5-tonne plants. Many depots sell only from 10 tonnes.",
+          "src": [
+            "lpgng-chaos"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "Edge: a licensed swap shop before June 2027",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "Decanting is banned and the regulator pushes the drop-and-pick swap model.",
+          "src": [
+            "lpgng-ogun-crackdown"
+          ]
+        },
+        {
+          "text": "From June 2027 only registered cylinders may be refilled. A shop that already uses registered cylinders should gain on shops that can't, if the rule is enforced.",
+          "src": [
+            "vanguard-ncrp"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "Edge: price pockets inside one state",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "Neighbouring towns on the Lagos–Ibadan road were ₦500 a kg apart on the same day.",
+          "src": [
+            "leadership-lpg-sep23"
+          ]
+        },
+        {
+          "text": "The street matters more than the state: Ogun had the lowest average 12.5 kg price in April, yet Magboro paid ₦1,900 a kg in September.",
+          "reading": true
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "What kills it",
+      "kind": "risk",
+      "points": [
+        {
+          "text": "A price drop on gas you hold: a truck bought at the 8 November peak was worth ₦3.5M less 16 days later.",
+          "src": [
+            "legit-lpg-nov8",
+            "legit-lpg-nov24"
+          ]
+        },
+        {
+          "text": "Fire: the NIPCO plant fire at Festac on 19 December burnt 42 cars, and a tanker fire at Awoyaya on 20 November killed one man.",
+          "src": [
+            "pmnews-festac-fire",
+            "dailytrust-awoyaya"
+          ]
+        },
+        {
+          "text": "Price wars: at Mowe in May, plants kept ₦15 a kg selling in bulk.",
+          "src": [
+            "lpgng-chaos"
+          ]
+        },
+        {
+          "text": "Crowding: over 600 LPG operators in Ogun.",
+          "src": [
+            "lpgng-ogun-crackdown"
+          ]
+        },
+        {
+          "text": "The cylinder rule could cost shops money from June 2027, and what registration costs isn't published.",
+          "src": [
+            "vanguard-ncrp"
+          ]
+        },
+        {
+          "text": "Thin stock: 13.8 days in November means shortages can come fast.",
+          "src": [
+            "thisday-lpg-zero-imports"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "The best way in",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "Open a Category D swap shop with one delivery bike on the Ogun side of the Lagos border (Mowe, Magboro or Ifo) or in outer Ikorodu. Buy filled, sealed cylinders from one licensed plant that loads at Dangote, and never decant. About ₦5.9M with the first gas. Go ahead only if a count shows room for 100 kg a day at ₦200 a kg or more, and stop if you're under 70 kg a day by the fourth month.",
+          "reading": true
+        }
+      ],
+      "math": [],
+      "after": []
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Lagos depot price, middle of five",
+      "value": 1140,
+      "unit": "₦ a kg",
+      "date": "2026-12-30",
+      "src": "niglpgas-depots"
+    },
+    {
+      "label": "Dangote gantry price",
+      "value": 1100,
+      "unit": "₦ a kg",
+      "date": "2026-12-10",
+      "src": "legit-dangote-lpg-1100"
+    },
+    {
+      "label": "Lagos retail price (regulator)",
+      "value": 1400.89,
+      "unit": "₦ a kg",
+      "date": "2026-11",
+      "src": "thisday-lpg-zero-imports"
+    },
+    {
+      "label": "Gas used a day, Nigeria",
+      "value": 4.9,
+      "unit": "thousand tonnes",
+      "date": "2026-11",
+      "src": "thisday-lpg-zero-imports"
+    },
+    {
+      "label": "Days of stock",
+      "value": 13.8,
+      "unit": "days",
+      "date": "2026-11",
+      "src": "thisday-lpg-zero-imports"
+    },
+    {
+      "label": "Registered cylinders",
+      "value": 1.28,
+      "unit": "million",
+      "date": "2026-10-28",
+      "src": "vanguard-ncrp"
+    },
+    {
+      "label": "Banks' average maximum lending rate",
+      "value": 33.14,
+      "unit": "% a year",
+      "date": "2026-10",
+      "src": "thisday-mlr-oct"
+    }
+  ]
+}

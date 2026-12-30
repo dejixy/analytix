@@ -767,5 +767,278 @@
     "url": "https://tribuneonlineng.com/association-seeks-governments-support-for-block-moulding-industry/",
     "published": "2026-11-06",
     "via": "Duet"
+  },
+  "thisday-lpg-zero-imports": {
+    "title": "Nigeria records zero cooking gas imports amid high prices",
+    "by": "ThisDay (NMDPRA figures)",
+    "url": "https://www.thisdaylive.com/2026/12/28/nigeria-records-zero-cooking-gas-imports-amid-high-prices/",
+    "published": "2026-12-28",
+    "via": "Duet"
+  },
+  "nmdpra-factsheet-nov26": {
+    "title": "Downstream monthly factsheet, November 2026",
+    "by": "NMDPRA",
+    "url": "https://alps.blob.core.windows.net/nmdprawebsite/Statistics/Upload-ce23c9cd-b85f-47b0-b416-fb3541f042a9.pdf",
+    "published": "2026-12",
+    "via": "Duet"
+  },
+  "thewill-lpg-stock": {
+    "title": "Zero LPG imports, 13.8 days of stock: why cooking gas stays costly",
+    "by": "TheWillNews (NMDPRA figures)",
+    "url": "https://thewillnews.com/zero-lpg-imports-13-8-days-of-stock-why-cooking-gas-stays-costly/",
+    "published": "2026-12-24",
+    "via": "Duet"
+  },
+  "thecable-nbs-cooking": {
+    "title": "65% of Nigerian households rely on traditional cooking methods, says NBS",
+    "by": "TheCable (NBS survey)",
+    "url": "https://www.thecable.ng/65-of-nigerian-households-rely-on-traditional-cooking-methods-says-nbs/",
+    "published": "2024-11-23",
+    "via": "Duet"
+  },
+  "legit-lpg-argus": {
+    "title": "Nigeria cooking gas prices drop 10% as supply crunch pushes imports to 46,000 tonnes",
+    "by": "Legit (Argus figures)",
+    "url": "https://www.legit.ng/business-economy/industry/1731361-nigeria-cooking-gas-prices-drop-10-supply-crunch-pushes-imports-46000-tonnes/",
+    "published": "2026-09-17",
+    "via": "Duet"
+  },
+  "parrot-lpg-dec8": {
+    "title": "Gas hikes: retailers blame imports, Dangote queues",
+    "by": "Parrot Nigeria (Punch market check)",
+    "url": "https://parrotnigeria.com/2026/12/08/gas-hikes-retailers-blame-imports-dangote-queues/",
+    "published": "2026-12-08",
+    "via": "Duet"
+  },
+  "leadership-lpg-dec14": {
+    "title": "Cooking gas buyers cut back as prices rise",
+    "by": "Leadership via AllAfrica",
+    "url": "https://allafrica.com/stories/202612140394.html",
+    "published": "2026-12-14",
+    "via": "Duet"
+  },
+  "thisday-nglpp": {
+    "title": "FG targets 5m households for national grassroots LPG penetration programme",
+    "by": "ThisDay",
+    "url": "https://www.thisdaylive.com/2026/08/24/fg-targets-5m-households-for-national-grassroots-lpg-penetration-programme-nglpp/",
+    "published": "2026-08-24",
+    "via": "Duet"
+  },
+  "legit-lpg-fg-plan": {
+    "title": "FG announces major cooking gas distribution plan for Nigerian households",
+    "by": "Legit",
+    "url": "https://www.legit.ng/business-economy/industry/1746687-fg-announces-major-cooking-gas-distribution-plan-nigerian-households/",
+    "published": "2026-12-14",
+    "via": "Duet"
+  },
+  "legit-dangote-lpg-1100": {
+    "title": "Dangote raises LPG price by 10% to N1,100/kg",
+    "by": "Legit",
+    "url": "https://www.legit.ng/business-economy/energy/1745912-dangote-raises-lpg-price-by-10-n1100-kg-cooking-gas-depot-rates-face-fresh-hike/",
+    "published": "2026-12-10",
+    "via": "Duet"
+  },
+  "niglpgas-depots": {
+    "title": "Depot price watch",
+    "by": "Nig LP Gas (price-tracker site)",
+    "url": "https://niglpgas.com/DepotPriceWatch.aspx",
+    "published": null,
+    "via": "Duet"
+  },
+  "legit-lpg-oct5": {
+    "title": "New cooking gas price update: depots, retailers release prices nationwide",
+    "by": "Legit (Petroleumprice.ng figures)",
+    "url": "https://www.legit.ng/business-economy/energy/1734287-new-cooking-gas-price-update-depots-retailers-release-prices-nationwide/",
+    "published": "2026-10-05",
+    "via": "Duet"
+  },
+  "legit-lpg-dec8": {
+    "title": "Relief: marketers reduce cooking gas prices, Dangote rate cheapest",
+    "by": "Legit",
+    "url": "https://www.legit.ng/business-economy/energy/1745510-relief-marketers-reduce-cooking-gas-prices-dangote-rate-cheapest/",
+    "published": "2026-12-08",
+    "via": "Duet"
+  },
+  "legit-lpg-nov8": {
+    "title": "Cooking gas prices rise as Dangote, depots announce rates",
+    "by": "Legit",
+    "url": "https://legit.ng/1740248-cooking-gas-prices-rise-dangote-depots-announce-rates.html",
+    "published": "2026-11-08",
+    "via": "Duet"
+  },
+  "legit-lpg-nov24": {
+    "title": "Dangote refinery slashes cooking gas price to N1,000/kg, dealers adjust rates",
+    "by": "Legit",
+    "url": "https://www.legit.ng/business-economy/energy/1743547-dangote-refinery-slashes-cooking-gas-price-n1000kg-dealers-adjust-rates/",
+    "published": "2026-11-24",
+    "via": "Duet"
+  },
+  "legit-lpg-oct11": {
+    "title": "New cooking gas prices emerge at depots nationwide, Dangote's rate cheapest",
+    "by": "Legit",
+    "url": "https://www.legit.ng/business-economy/energy/1735556-new-cooking-gas-prices-emerge-depots-nationwide-dangotes-rate-cheapest/",
+    "published": "2026-10-11",
+    "via": "Duet"
+  },
+  "vanguard-ncrp": {
+    "title": "Beyond COP31: what the National Cylinder Recirculation Programme means for Nigerian households",
+    "by": "Vanguard",
+    "url": "https://www.vanguardngr.com/2026/12/beyond-cop31-what-the-national-cylinder-recirculation-programme-means-for-nigerian-households/",
+    "published": "2026-12-03",
+    "via": "Duet"
+  },
+  "pryme-lpg-licences": {
+    "title": "LPG gas plant licences in Nigeria",
+    "by": "Pryme (business guide)",
+    "url": "https://www.mypryme.com/blog/lpg-gas-plant-licences-nigeria",
+    "published": "2026-10-19",
+    "via": "Duet"
+  },
+  "pryme-lpg-retail": {
+    "title": "Cooking gas retail business cost",
+    "by": "Pryme (business guide)",
+    "url": "https://www.mypryme.com/blog/cooking-gas-retail-business-cost",
+    "published": "2026-10-19",
+    "via": "Duet"
+  },
+  "pryme-lpg-plant": {
+    "title": "LPG gas plant mini station cost",
+    "by": "Pryme (business guide)",
+    "url": "https://www.mypryme.com/blog/lpg-gas-plant-mini-station-cost",
+    "published": "2026-10-19",
+    "via": "Duet"
+  },
+  "naijalpg-profit": {
+    "title": "How much profit can you make from a gas plant",
+    "by": "Naija LPG (plant builder's blog)",
+    "url": "https://www.naijalpg.com.ng/2025/10/how-much-profit-can-you-make-from.html",
+    "published": "2025-10-21",
+    "via": "Duet"
+  },
+  "nipco-lpg": {
+    "title": "LPG division",
+    "by": "NIPCO (company page)",
+    "url": "https://nipcoplc.com/lpg-division.html",
+    "published": null,
+    "via": "Duet"
+  },
+  "premiumnews-nipco": {
+    "title": "NIPCO posts N1.98trn revenue",
+    "by": "Premium News (company results)",
+    "url": "https://premiumnewsng.com/2026/07/14/nipco-posts-n1-98-trn-revenue/",
+    "published": "2026-07-14",
+    "via": "Duet"
+  },
+  "bettergas-swap": {
+    "title": "Gas cylinder exchange service",
+    "by": "Better Gas (company page)",
+    "url": "https://bettergas.com/gas-cylinder-exchange-service/",
+    "published": "2026-08-08",
+    "via": "Duet"
+  },
+  "coocgas": {
+    "title": "CooC Gas home page",
+    "by": "CooC Gas (company page)",
+    "url": "https://coocgas.com/",
+    "published": null,
+    "via": "Duet"
+  },
+  "premiumtimes-lpg-jul": {
+    "title": "Cooking gas sellers sell at a loss as prices fall",
+    "by": "Premium Times via AllAfrica",
+    "url": "https://allafrica.com/stories/202607100246.html",
+    "published": "2026-07-10",
+    "via": "Duet"
+  },
+  "lpgng-chaos": {
+    "title": "Nigeria's LPG market in chaos as rising prices and fierce competition squeeze marketers",
+    "by": "LPG in Nigeria",
+    "url": "https://lpginnigeria.com/details/nigerias-lpg-market-in-chaos-as-rising-prices-and-fierce-competition-squeeze-marketers",
+    "published": "2026-05-19",
+    "via": "Duet"
+  },
+  "lpgng-ogun-crackdown": {
+    "title": "NMDPRA cracks down on unsafe LPG practices: what retailers need to know",
+    "by": "LPG in Nigeria (NMDPRA Ogun)",
+    "url": "https://lpginnigeria.com/details/nmdpra-cracks-down-on-unsafe-lpg-practices-what-retailers-need-to-know",
+    "published": "2026-04-03",
+    "via": "Duet"
+  },
+  "legit-delta-shut": {
+    "title": "FG shuts gas outlets as price of 5kg changes",
+    "by": "Legit (NMDPRA)",
+    "url": "https://www.legit.ng/business-economy/industry/1639081-fg-shuts-gas-outlets-price-5kg-change/",
+    "published": "2025-02",
+    "via": "Duet"
+  },
+  "pmnews-festac-fire": {
+    "title": "Three injured as fire guts gas plant in Lagos",
+    "by": "PM News",
+    "url": "https://pmnewsnigeria.com/2026/12/19/three-injured-as-fire-guts-gas-plant-in-lagos/",
+    "published": "2026-12-19",
+    "via": "Duet"
+  },
+  "dailytrust-awoyaya": {
+    "title": "1 dead as fire destroys LPG tanker, filling station in Lagos",
+    "by": "Daily Trust",
+    "url": "https://dailytrust.com/1-dead-as-fire-destroys-lpg-tanker-filling-station-in-lagos/",
+    "published": "2026-11-23",
+    "via": "Duet"
+  },
+  "leadership-lpg-sep23": {
+    "title": "After brief respite, consumers face fresh cooking gas price increase",
+    "by": "Leadership",
+    "url": "https://leadership.ng/after-brief-respite-consumers-face-fresh-cooking-gas-price-increase/",
+    "published": "2026-09-23",
+    "via": "Duet"
+  },
+  "legit-lpg-tracker-nov": {
+    "title": "Dealers increase cooking gas prices, residents share rates",
+    "by": "Legit (LPGnigeria tracker)",
+    "url": "https://www.legit.ng/business-economy/energy/1745115-dealers-increase-cooking-gas-prices-residents-share-rates/",
+    "published": "2026-11",
+    "via": "Duet"
+  },
+  "ica-lpg-permit": {
+    "title": "How to obtain a LPG cooking gas plant installation permit in Nigeria (2026)",
+    "by": "ICA (consultancy)",
+    "url": "https://ica.ng/how-to-obtain-a-lpg-cooking-gas-plant-installation-permit-in-nigeria-2026-complete-guide/",
+    "published": "2026-05-06",
+    "via": "Duet"
+  },
+  "thisday-nlng-markup": {
+    "title": "NLNG: how cooking gas offtakers profiteered, earned N1,600/kg markup",
+    "by": "ThisDay",
+    "url": "https://www.thisdaylive.com/2026/08/04/nlng-how-cooking-gas-offtakers-profiteered-earned-n1600-kg-markup/",
+    "published": "2026-08-04",
+    "via": "Duet"
+  },
+  "legit-lpg-dec11": {
+    "title": "Dangote refinery, depots release cooking gas prices as Christmas approaches",
+    "by": "Legit (depot quotes)",
+    "url": "https://www.legit.ng/business-economy/energy/1746090-dangote-refinery-depots-release-cooking-gas-prices-christmas-approaches/",
+    "published": "2026-12-11",
+    "via": "Duet"
+  },
+  "lpgng-depot-list": {
+    "title": "Updated list of LPG depots and terminals in Nigeria",
+    "by": "LPG in Nigeria",
+    "url": "https://www.lpginnigeria.com/details/updated-list-of-lpg-depots-and-terminals-in-nigeria",
+    "published": "2026-09-22",
+    "via": "Duet"
+  },
+  "peoplesvoice-ecogas": {
+    "title": "Ecogas LPG firm raises alarm over diversion and theft",
+    "by": "The People's Voice",
+    "url": "https://www.thepeoplesvoice.com.ng/2026/11/ecogas-lpg-firm-raises-alarm-over.html",
+    "published": "2026-11-12",
+    "via": "Duet"
+  },
+  "leadership-nlng-train7": {
+    "title": "NLNG Train 7 to boost Nigeria's gas exports, LPG supply from 2027",
+    "by": "Leadership",
+    "url": "https://leadership.ng/nlng-train-7-to-boost-nigerias-gas-exports-lpg-supply-from-2027/",
+    "published": "2026-09-16",
+    "via": "Duet"
   }
 }

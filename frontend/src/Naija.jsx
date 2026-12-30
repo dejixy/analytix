@@ -27,7 +27,8 @@ const big = (f) => {
 };
 const parts = (f) => {
   const t = big(f);
-  if (!t || f.unit?.startsWith("%")) return [t, ""];
+  if (!t) return [t, ""];
+  if (f.unit?.startsWith("%")) return [t.slice(0, t.indexOf("%") + 1), f.unit.slice(1).trim()];
   const m = t.match(/^((?:about )?₦?[^ ]+)(?: (.*))?$/);
   return m ? [m[1], m[2] || ""] : [t, ""];
 };
@@ -99,72 +100,131 @@ function Cell({ f, sid }) {
 // one hue, light to strong by share; dark text on the strong segments, white on the light ones
 const splitTone = (k) => ({ background: `rgba(47, 196, 147, ${0.22 + 0.78 * k})`, color: k > 0.55 ? "#04110c" : "var(--t-ink)" });
 
-// ── how the money works: the pool, the chain, who keeps the profit, what people are doing ─────────────────────
+// ── how the money works: the pool, where each naira goes, the chain, the big players, what people are doing ───
+const CHAIN_COLS = [
+  ["players", "How many"], ["price", "Sells at"], ["keeps", "Keeps"], ["margin", "Margin"],
+  ["revenue", "Money in a year"], ["profit", "Profit a year"], ["each", "Profit each"],
+];
+const MAJOR_COLS = [["size", "Size"], ["revenue", "Revenue a year"], ["profit", "Profit a year"], ["share", "Share"]];
+const pctOf = (x) => `${Math.round(x * 100)}%`;
+
+function Split({ m }) {
+  const rows = m.chain.filter((r) => r.keeps_share != null);
+  if (!m.split || rows.length < 2) return null;
+  const top = Math.max(...rows.map((r) => r.keeps_share));
+  const [label] = (m.split.note || "").split(/(?<=\.)\s/);
+  return (
+    <div className="nj-cut">
+      <div className="nj-cut-top">
+        <span className="nj-k">Where each naira goes</span>
+        <span className="muted" title={m.split.note || ""}>{label}</span>
+        <span className="nj-cut-end"><span className="muted">buyer pays </span><Big f={m.split.final} /></span>
+      </div>
+      <div className="nj-cut-bar" role="img" aria-label="Each step's slice of the end price">
+        {rows.map((r, i) => (
+          <span key={i} style={{ flexGrow: r.keeps_share, ...splitTone(r.keeps_share / top) }}
+            title={`${r.step}: ${big(r.keeps)} (${pctOf(r.keeps_share)})`}>
+            {r.keeps_share > 0.1 ? `${r.step} ${pctOf(r.keeps_share)}` : ""}
+          </span>
+        ))}
+      </div>
+      <div className="nj-cut-legend">
+        {rows.map((r, i) => (
+          <span key={i}><b className="num">{pctOf(r.keeps_share)}</b> {r.step} <span className="muted num">{big(r.keeps)}</span></span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function MoneyWorks({ m, sid }) {
-  const empty = !m.pool.length && !m.chain.length && !m.doing.length;
+  const empty = !m.pool.length && !m.chain.length && !m.doing.length && !m.majors.length;
   const shares = m.chain.filter((r) => r.share);
   const eaches = m.chain.filter((r) => r.each).map((r) => r.each.value);
-  const topEach = eaches.length > 1 ? Math.max(...eaches) : null;
+  const keeps = m.chain.slice(1).filter((r) => r.keeps_share != null).map((r) => r.keeps_share);
+  const isTop = (r, i) => (eaches.length > 1 ? r.each?.value === Math.max(...eaches)
+    : keeps.length > 1 && i > 0 && r.keeps_share === Math.max(...keeps));
+  const cols = CHAIN_COLS.filter(([k]) => m.chain.some((r) => r[k]));
+  const mcols = MAJOR_COLS.filter(([k]) => m.majors.some((r) => r[k]));
   return (
     <div className="nj-block">
       <Stage n={1}>How the money works</Stage>
-      {empty && <p className="nj-none nj-pad">The pool, the chain and who keeps the profit: being researched.</p>}
+      {empty && <p className="nj-none nj-pad">The pool, who gets each naira and the big players: being researched.</p>}
       {m.pool.length > 0 && (
         <div className="nj-pool">
           {m.pool.map((f, i) => (
             <div key={i} className="nj-stat">
               <span className="nj-k">{f.label}</span>
-              <span><Big f={f} /><Refs refs={f.refs} sid={sid} /></span>
+              <span><Big f={f} />{f.calc && <span className="muted"> sum</span>}<Refs refs={f.refs} sid={sid} /></span>
               <span className="muted">{[f.note, f.when].filter(Boolean).join(" · ")}</span>
             </div>
           ))}
         </div>
       )}
+      <Split m={m} />
       {m.chain.length > 0 && (
         <>
           <div className="nj-flow" aria-label="The chain, step by step">
-            {m.chain.map((r, i) => (
-              <div key={i} className={`nj-node ${topEach != null && r.each?.value === topEach ? "top" : ""}`}>
-                <span className="nj-node-l">
-                  <span className="nj-node-i num">{pad2(i + 1)}</span>
-                  <b className="nj-node-step">{r.step}</b>
-                  <span className="muted">{r.players ? big(r.players) : "how many: not found"}</span>
-                </span>
-                <span className="nj-node-r">
-                  <span className="nj-k">profit each</span>
-                  <span className="nj-node-v">{r.each ? <Big f={r.each} /> : <b className="num">–</b>}</span>
-                  {r.share != null && <span className="muted num">{Math.round(r.share * 100)}% of the profit</span>}
-                </span>
-              </div>
-            ))}
+            {m.chain.map((r, i) => {
+              const [k, f, sub] = r.each ? ["profit each", r.each, r.share != null ? `${pctOf(r.share)} of the profit` : ""]
+                : r.keeps && i > 0 ? ["keeps", r.keeps, `${pctOf(r.keeps_share)} of the end price`]
+                : r.price ? ["sells at", r.price, r.keeps_share != null ? `${pctOf(r.keeps_share)} of the end price` : ""]
+                : r.margin ? ["margin", r.margin, ""] : ["profit each", null, ""];
+              return (
+                <div key={i} className={`nj-node ${isTop(r, i) ? "top" : ""}`}>
+                  <span className="nj-node-l">
+                    <span className="nj-node-i num">{pad2(i + 1)}</span>
+                    <b className="nj-node-step">{r.step}</b>
+                    <span className="muted">{r.players ? big(r.players) : r.who || "how many: not found"}</span>
+                  </span>
+                  <span className="nj-node-r">
+                    <span className="nj-k">{k}</span>
+                    <span className="nj-node-v">{f ? <Big f={f} /> : <b className="num">–</b>}</span>
+                    {sub && <span className="muted num">{sub}</span>}
+                  </span>
+                </div>
+              );
+            })}
           </div>
           {shares.length > 1 && (
             <div className="nj-split" role="img" aria-label="Who keeps the chain's profit">
               {shares.map((r, i) => (
                 <span key={i} style={{ flexGrow: r.share, ...splitTone(r.share / Math.max(...shares.map((x) => x.share))) }}
-                  title={`${r.step}: ${Math.round(r.share * 100)}% of the chain's profit`}>
-                  {r.share > 0.14 ? `${r.step} ${Math.round(r.share * 100)}%` : ""}
+                  title={`${r.step}: ${pctOf(r.share)} of the chain's profit`}>
+                  {r.share > 0.14 ? `${r.step} ${pctOf(r.share)}` : ""}
                 </span>
               ))}
             </div>
           )}
           <div className="az-scroll"><table className="az-table nj-chain">
-            <thead><tr><th>Step</th><th className="r">How many</th><th className="r">Money in a year</th><th className="r">Margin</th>
-              <th className="r">Profit a year</th><th className="r">Profit each</th></tr></thead>
+            <thead><tr><th>Step</th>{cols.map(([k, t]) => <th key={k} className="r">{t}</th>)}</tr></thead>
             <tbody>
               {m.chain.map((r, i) => (
                 <tr key={i}>
                   <td><span className="num muted">{pad2(i + 1)} </span><b>{r.step}</b>{r.who && <span className="muted az-cat">{r.who}</span>}</td>
-                  <td className="r"><Cell f={r.players} sid={sid} /></td>
-                  <td className="r"><Cell f={r.revenue} sid={sid} /></td>
-                  <td className="r"><Cell f={r.margin} sid={sid} /></td>
-                  <td className="r"><Cell f={r.profit} sid={sid} /></td>
-                  <td className="r"><Cell f={r.each} sid={sid} /></td>
+                  {cols.map(([k]) => <td key={k} className="r"><Cell f={r[k]} sid={sid} /></td>)}
                 </tr>
               ))}
             </tbody>
           </table></div>
         </>
+      )}
+      {m.majors.length > 0 && (
+        <div className="nj-sec">
+          <h3>The big players</h3>
+          <div className="az-scroll nj-boxed"><table className="az-table nj-chain nj-majors">
+            <thead><tr><th>Who</th>{mcols.map(([k, t]) => <th key={k} className="r">{t}</th>)}</tr></thead>
+            <tbody>
+              {m.majors.map((r, i) => (
+                <tr key={i}>
+                  <td className="nj-who"><b>{r.name}</b><Refs refs={r.refs} sid={sid} /><span className="nj-step"> {r.step}</span>
+                    {r.what && <span className="muted az-cat nj-what">{r.what}</span>}</td>
+                  {mcols.map(([k]) => <td key={k} className="r">{r[k] ? <Cell f={r[k]} sid={sid} /> : <span className="nj-none">–</span>}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table></div>
+        </div>
       )}
       {m.doing.length > 0 && (
         <div className="nj-sec">

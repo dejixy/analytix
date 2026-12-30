@@ -1847,3 +1847,19 @@ kbd {
   .term .nj-ladder-pt circle + circle { r: 7px; }
   .term .nj-ladder-pt circle + circle.on { r: 9px; }
 }
+.term .nj-cut { margin: 4px 14px 12px; }
+.term .nj-cut-top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 6px; font-size: 11.5px; }
+.term .nj-cut-end { margin-left: auto; }
+.term .nj-cut-end b { font: 600 16px var(--mono); color: var(--t-ink); }
+.term .nj-cut-bar { display: flex; gap: 2px; height: 26px; }
+.term .nj-cut-bar span { display: flex; align-items: center; padding: 0 8px; white-space: nowrap; overflow: hidden; min-width: 3px; border-radius: 1px; font: 600 11px var(--mono); }
+.term .nj-cut-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 7px; font-size: 11.5px; color: var(--t-ink2); }
+.term .nj-cut-legend b { color: var(--t-ink); font-size: 11.5px; }
+.term .nj-boxed { border: 1px solid var(--t-line); }
+.term .nj-what { max-width: 46ch; white-space: normal; line-height: 1.4; }
+.term .nj-majors td.nj-who { min-width: 280px; white-space: normal; }
+.term .nj-step { font-size: 10.5px; color: var(--t-green); letter-spacing: 0.02em; }
+.term .nj-what { max-width: 52ch; }
+.term .nj-chain td.r { white-space: normal; min-width: 96px; }
+.term .nj-chain th.r { white-space: normal; }
+.term .nj-majors td.nj-who { min-width: 230px; }
