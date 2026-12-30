@@ -15,7 +15,8 @@ const big = (f) => {
   if (!f || f.value == null) return null;
   const v = f.value, u = f.unit || "";
   const one = (x) => (x >= 1e12 ? `${(x / 1e12).toFixed(x >= 1e13 ? 1 : 2)}tn` : x >= 1e9 ? `${(x / 1e9).toFixed(x >= 1e11 ? 0 : 1)}bn`
-    : x >= 1e6 ? `${(x / 1e6).toFixed(x >= 1e8 ? 0 : 1)}M` : Math.round(x).toLocaleString("en-NG")).replace(/\.0(tn|bn|M)$/, "$1");
+    : x >= 1e6 ? `${(x / 1e6).toFixed(x >= 1e8 ? 0 : 1)}M` : x < 100 && !Number.isInteger(x) ? String(+x.toFixed(2))
+    : Math.round(x).toLocaleString("en-NG")).replace(/\.0(tn|bn|M)$/, "$1");
   const range = f.low != null && f.high != null;
   if (u.startsWith("₦") || u.startsWith("US$")) {
     const sym = u.startsWith("₦") ? "₦" : "$";
@@ -104,24 +105,24 @@ const splitTone = (k) => ({ background: `rgba(47, 196, 147, ${0.22 + 0.78 * k})`
 // ── how the money works: the pool, where each naira goes, the chain, the big players, what people are doing ───
 const CHAIN_COLS = [
   ["players", "How many"], ["price", "Sells at"], ["keeps", "Keeps"], ["margin", "Margin"],
-  ["revenue", "Money in a year"], ["profit", "Profit a year"], ["each", "Profit each"],
+  ["revenue", "Money in"], ["profit", "Profit"], ["each", "Profit each"],
 ];
-const MAJOR_COLS = [["size", "Size"], ["revenue", "Revenue a year"], ["profit", "Profit a year"], ["share", "Share"]];
+const MAJOR_COLS = [["size", "Size"], ["revenue", "Revenue"], ["profit", "Profit"], ["share", "Share"]];
 const pctOf = (x) => `${Math.round(x * 100)}%`;
 
 function Split({ m }) {
-  const rows = m.chain.filter((r) => r.keeps_share != null);
+  const rows = m.split?.rows || [];
   if (!m.split || rows.length < 2) return null;
   const top = Math.max(...rows.map((r) => r.keeps_share));
   const [label] = (m.split.note || "").split(/(?<=\.)\s/);
   return (
     <div className="nj-cut">
       <div className="nj-cut-top">
-        <span className="nj-k">Where each naira goes</span>
+        <span className="nj-k">{m.split.title || "Where each naira goes"}</span>
         <span className="muted" title={m.split.note || ""}>{label}</span>
-        <span className="nj-cut-end"><span className="muted">buyer pays </span><Big f={m.split.final} /></span>
+        <span className="nj-cut-end"><span className="muted">{m.split.end || "buyer pays"} </span><Big f={m.split.final} /></span>
       </div>
-      <div className="nj-cut-bar" role="img" aria-label="Each step's slice of the end price">
+      <div className="nj-cut-bar" role="img" aria-label="Each part's slice of the total">
         {rows.map((r, i) => (
           <span key={i} style={{ flexGrow: r.keeps_share, ...splitTone(r.keeps_share / top) }}
             title={`${r.step}: ${big(r.keeps)} (${pctOf(r.keeps_share)})`}>
@@ -141,9 +142,10 @@ function Split({ m }) {
 function MoneyWorks({ m, sid }) {
   const empty = !m.pool.length && !m.chain.length && !m.doing.length && !m.majors.length;
   const shares = m.chain.filter((r) => r.share);
-  const eaches = m.chain.filter((r) => r.each).map((r) => r.each.value);
+  const withEach = m.chain.filter((r) => r.each);
+  const eaches = new Set(withEach.map((r) => r.each.unit)).size === 1 ? withEach.map((r) => r.each.value) : [];
   const keeps = m.chain.slice(1).filter((r) => r.keeps_share != null).map((r) => r.keeps_share);
-  const isTop = (r, i) => (eaches.length > 1 ? r.each?.value === Math.max(...eaches)
+  const isTop = (r, i) => (eaches.length > 1 ? r.each?.value === Math.max(...eaches) : withEach.length > 1 ? false
     : keeps.length > 1 && i > 0 && r.keeps_share === Math.max(...keeps));
   const cols = CHAIN_COLS.filter(([k]) => m.chain.some((r) => r[k]));
   const mcols = MAJOR_COLS.filter(([k]) => m.majors.some((r) => r[k]));
