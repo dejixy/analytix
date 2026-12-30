@@ -1040,5 +1040,488 @@
     "url": "https://leadership.ng/nlng-train-7-to-boost-nigerias-gas-exports-lpg-supply-from-2027/",
     "published": "2026-09-16",
     "via": "Duet"
+  },
+  "nairametrics-solar-q3": {
+    "title": "Nigeria spends N247.67 billion importing solar panels, China supplies 93%",
+    "by": "Nairametrics (NBS trade data)",
+    "url": "https://nairametrics.com/2026/12/10/nigeria-spends-n247-67-billion-importing-solar-panels-china-supplies-93/",
+    "published": "2026-12-10",
+    "via": "Duet"
+  },
+  "riotimes-solar-q2": {
+    "title": "Nigeria solar panel imports, third quarter 2026",
+    "by": "Rio Times (NBS tables)",
+    "url": "https://www.riotimesonline.com/nigeria-solar-panel-imports-third-quarter-2026",
+    "published": "2026-12",
+    "via": "Duet"
+  },
+  "ratecaptain-solar-2025": {
+    "title": "Solar panel imports surge to 2.9 million units worth N435bn in 2025",
+    "by": "RateCaptain (NBS figures)",
+    "url": "https://ratecaptain.com/solar-panel-imports-surge-to-2-9-million-units-worth-n435bn-in-2025-as-power-outages-persist/",
+    "published": "2026-03",
+    "via": "Duet"
+  },
+  "dne-china-panels": {
+    "title": "Nigeria's supply from China jumps to 2.8GW",
+    "by": "DNE Africa via now.solar (Ember customs data)",
+    "url": "https://now.solar/2026/12/26/solar-panels-in-africa-nigerias-supply-from-china-jumps-to-2-8gw-dne-africa/",
+    "published": "2026-12-26",
+    "via": "Duet"
+  },
+  "innovillage-batteries": {
+    "title": "Nigeria, Africa's top buyer of Chinese batteries, may pay more after 1 January 2027",
+    "by": "Innovation Village (China customs data)",
+    "url": "https://innovation-village.com/nigeria-africas-top-buyer-of-chinese-batteries-may-pay-more-after-1-january-2027/",
+    "published": "2026-12",
+    "via": "Duet"
+  },
+  "agusto-renewables": {
+    "title": "2026 renewable energy industry report",
+    "by": "Agusto & Co (research firm)",
+    "url": "https://www.agustoresearch.com/report/2026-renewable-energy-industry-report/",
+    "published": null,
+    "via": "Duet"
+  },
+  "gogla-market-2026": {
+    "title": "Global off-grid solar market report 2026",
+    "by": "GOGLA (member sales data)",
+    "url": "https://gogla.org/wp-content/uploads/2026/06/GOGLA_Global-Off-Grid-Solar-Market-Report_2026_DEF3.pdf",
+    "published": "2026-06",
+    "via": "Duet"
+  },
+  "gogla-solar-generator": {
+    "title": "Solar and the generator economy",
+    "by": "GOGLA (ZE-Gen survey)",
+    "url": "https://gogla.org/wp-content/uploads/2026/07/GOGLA-Solar-Generator_July_2026_Final.pdf",
+    "published": "2026-07",
+    "via": "Duet"
+  },
+  "bizdaily-generator-economy": {
+    "title": "Nigeria's generator economy and the solar power shift",
+    "by": "Business Times",
+    "url": "https://thebusinesstimesng.com/nigeria-generator-economy-solar-power-shift/",
+    "published": "2026-08-20",
+    "via": "Duet"
+  },
+  "nairametrics-offgrid-study": {
+    "title": "Off-grid solar cuts Nigerian households' energy costs by 76%, study finds",
+    "by": "Nairametrics (Genesis Analytics study, part-paid by Sun King)",
+    "url": "https://nairametrics.com/2026/12/02/off-grid-solar-cuts-nigerian-households-energy-costs-by-76-study-finds/",
+    "published": "2026-12-02",
+    "via": "Duet"
+  },
+  "leadership-petrol-nov": {
+    "title": "Petrol consumption hits 101% of benchmark as festive season nears",
+    "by": "Leadership (NMDPRA figures)",
+    "url": "https://leadership.ng/petrol-consumption-hits-101-of-benchmark-as-festive-season-nears/",
+    "published": "2026-12",
+    "via": "Duet"
+  },
+  "legit-diesel-dec11": {
+    "title": "Diesel prices crash as depot owners slash rates by N50",
+    "by": "Legit (depot survey)",
+    "url": "https://legit.ng/business-economy/energy/1746130-diesel-prices-crash-depot-owners-slash-rates-by-n50-undercut-dangote-refinery",
+    "published": "2026-12-11",
+    "via": "Duet"
+  },
+  "solarupdate-infolink": {
+    "title": "Solar module prices hold at US$0.114/W outside China",
+    "by": "Solar Update (InfoLink survey)",
+    "url": "https://solar-update.com/solar-module-prices-hold-at-usd-0-114-w-outside-china-as-cell-and-wafer-prices-slip-infoli/",
+    "published": "2026-12-16",
+    "via": "Duet"
+  },
+  "oridy-import": {
+    "title": "Importing solar batteries to Nigeria",
+    "by": "Oridy (battery seller)",
+    "url": "https://oridy.net/import-solar-batteries-nigeria/",
+    "published": "2026-08-13",
+    "via": "Duet"
+  },
+  "jiji-ojo-panels": {
+    "title": "Solar panels in Ojo",
+    "by": "Jiji (listings site)",
+    "url": "https://jiji.ng/ojo/272-solar-panels",
+    "published": null,
+    "via": "Duet"
+  },
+  "jiji-ojo-inverter-jc": {
+    "title": "Solar inverter hybrid 5kVA 48V J C",
+    "by": "Jiji (listing)",
+    "url": "https://jiji.ng/ojo/power-equipments/solar-inverter-hybrid-5kva-48v-j-c-rpHbXPVOaWncbK7vIxfrik8U.html",
+    "published": null,
+    "via": "Duet"
+  },
+  "jiji-ojo-lithium": {
+    "title": "Lithium deep-cycle batteries in Ojo",
+    "by": "Jiji (listings site)",
+    "url": "https://jiji.ng/ojo/272-deep-cycle-batteries/lithium",
+    "published": null,
+    "via": "Duet"
+  },
+  "jiji-abuja-5kva": {
+    "title": "5kVA solar products in Abuja",
+    "by": "Jiji (listings site)",
+    "url": "https://jiji.ng/abuja/solar-energy-products/5kva",
+    "published": null,
+    "via": "Duet"
+  },
+  "jiji-ibadan-5kva": {
+    "title": "5kVA solar systems in Ibadan",
+    "by": "Jiji (listings site)",
+    "url": "https://jiji.ng/ibadan/272-solar-complete-power-systems/5kva",
+    "published": null,
+    "via": "Duet"
+  },
+  "jiji-kano-inverter": {
+    "title": "5kVA hybrid 48V inverter, Kano",
+    "by": "Jiji (listing)",
+    "url": "https://jiji.ng/kano-municipal/power-equipments/5kva-hybrid-48v-inverter-wfN8Kf8hsKUBAWDPWengxAoK.html",
+    "published": null,
+    "via": "Duet"
+  },
+  "jiji-ibadan-panel": {
+    "title": "550 watts solar panels, Ibadan",
+    "by": "Jiji (listing)",
+    "url": "https://jiji.ng/ibadan/power-equipments/550watts-solar-panels-fy4S0lDu4VfQiplXHyqOFeIn.html",
+    "published": null,
+    "via": "Duet"
+  },
+  "jiji-kano-systems": {
+    "title": "Solar power systems in Kano",
+    "by": "Jiji (listings site)",
+    "url": "https://jiji.ng/kano/272-solar-complete-power-systems",
+    "published": null,
+    "via": "Duet"
+  },
+  "jiji-ph-batteries": {
+    "title": "Inverters and backup batteries in Port Harcourt",
+    "by": "Jiji (listings site)",
+    "url": "https://jiji.ng/port-harcourt/297-inverters-backup-batteries",
+    "published": null,
+    "via": "Duet"
+  },
+  "jiji-ibadan-batteries": {
+    "title": "Deep-cycle batteries in Ibadan",
+    "by": "Jiji (listings site)",
+    "url": "https://jiji.ng/ibadan/272-deep-cycle-batteries",
+    "published": null,
+    "via": "Duet"
+  },
+  "jiji-kano-batteries": {
+    "title": "Solar inverter batteries in Kano",
+    "by": "Jiji (listings site)",
+    "url": "https://jiji.ng/kano/297-inverter-batteries/solar",
+    "published": null,
+    "via": "Duet"
+  },
+  "jiji-ibadan-kit": {
+    "title": "6kVA hybrid inverter system with 10kWh lithium battery and 8 panels",
+    "by": "Jiji (Zictech Electric listing)",
+    "url": "https://jiji.ng/ibadan/power-equipments/5-5kva-hybrid-inverter-system-with-10kwh-lithium-battery-d7a7qUxButVxtLZtieUs6rDm.html",
+    "published": null,
+    "via": "Duet"
+  },
+  "pvpro-prices-dec": {
+    "title": "Solar panel, inverter and battery prices in Lagos, December 2026",
+    "by": "PVPRO (seller)",
+    "url": "https://pvpro.com.ng/solar-panel-inverter-battery-prices-lagos-december-2026/",
+    "published": "2026-12-01",
+    "via": "Duet"
+  },
+  "pvpro-package-dec": {
+    "title": "Solar installation package prices in Lagos, December 2026",
+    "by": "PVPRO (seller)",
+    "url": "https://pvpro.com.ng/solar-installation-package-prices-lagos-december-2026/",
+    "published": "2026-12-01",
+    "via": "Duet"
+  },
+  "nairametrics-naira-dec30": {
+    "title": "Naira hits three-week high of N1,390 as late December rally holds",
+    "by": "Nairametrics",
+    "url": "https://nairametrics.com/2026/12/30/naira-hits-three-week-high-of-n1390-as-late-december-rally-holds/",
+    "published": "2026-12-30",
+    "via": "Duet"
+  },
+  "exportgenius-batteries": {
+    "title": "Nigeria importers of battery",
+    "by": "Export Genius (trade-data aggregator)",
+    "url": "https://www.exportgenius.in/nigeria-importers-of-battery",
+    "published": "2025-06",
+    "via": "Duet"
+  },
+  "technext-synafare": {
+    "title": "Synafare: electric bikes from solar",
+    "by": "Technext",
+    "url": "https://technext24.com/news/synafare-electric-bikes-from-solar/",
+    "published": "2026-12-18",
+    "via": "Duet"
+  },
+  "chinatechbite-alaba": {
+    "title": "A Chinese woman selling solar panels",
+    "by": "China Tech Bite (trader interviews)",
+    "url": "https://chinatechbite.substack.com/p/a-chinese-woman-selling-solar-panels",
+    "published": null,
+    "via": "Duet"
+  },
+  "ember-africa-solar": {
+    "title": "The take-off in African solar that official statistics can't yet see",
+    "by": "Ember",
+    "url": "https://ember-energy.org/app/uploads/2026/08/Report-PDF-The-take-off-in-African-solar-that-official-statistics-cant-yet-see.pdf",
+    "published": "2026-08",
+    "via": "Duet"
+  },
+  "musskart-installer": {
+    "title": "How to start a solar installation business in Nigeria",
+    "by": "Musskart (software seller)",
+    "url": "https://musskart.com/how-to-start-a-solar-installation-business-in-nigeria.html",
+    "published": "2026-09-22",
+    "via": "Duet"
+  },
+  "bizwatch-sunking": {
+    "title": "Distributed solar critical to Nigeria's 70m unelectrified people",
+    "by": "BizWatch Nigeria (Sun King figures)",
+    "url": "https://bizwatchnigeria.ng/distributed-solar-critical-to-nigerias-70m-unelectrified-people/",
+    "published": "2026-09-12",
+    "via": "Duet"
+  },
+  "launchbase-arnergy": {
+    "title": "Nigeria's Arnergy raises $18m to scale solar lease plans",
+    "by": "Launch Base Africa",
+    "url": "https://launchbaseafrica.com/2025/04/14/nigerias-arnergy-raises-18m-to-scale-solar-lease-plans-as-fuel-and-grid-costs-soar/",
+    "published": "2025-04-14",
+    "via": "Duet"
+  },
+  "parrot-daystar": {
+    "title": "Shell exits Daystar at $36m, four years after $130m buyout",
+    "by": "Parrot Nigeria",
+    "url": "https://parrotnigeria.com/2026/12/01/shell-exits-daystar-at-36m-four-years-after-130m-buyout/",
+    "published": "2026-12-01",
+    "via": "Duet"
+  },
+  "nnepie-offgrid": {
+    "title": "Nigeria's off-grid solar moment: the $2.5 billion market",
+    "by": "NNEPIE",
+    "url": "https://www.nnepie.com/nigerias-off-grid-solar-moment-the-2-5-billion-market-the-policy-reset-and-what-smart-investors-are-watching-in-mid-2026/",
+    "published": "2026-06",
+    "via": "Duet"
+  },
+  "ifc-havenhill": {
+    "title": "Havenhill DARES",
+    "by": "IFC (project disclosure)",
+    "url": "https://disclosures.ifc.org/project-detail/ESRS/50117/havenhill-dares",
+    "published": "2025-10-29",
+    "via": "Duet"
+  },
+  "energaia-developers": {
+    "title": "Mini-grid developers in Nigeria",
+    "by": "Energaia (consultancy)",
+    "url": "https://energaia-institute.com/news/mini-grid-developers-in-nigeria",
+    "published": "2026-04",
+    "via": "Duet"
+  },
+  "launchbase-cleantech-fund": {
+    "title": "Meet the first companies tapping Nigeria's landmark $200m cleantech fund",
+    "by": "Launch Base Africa",
+    "url": "https://launchbaseafrica.com/2025/11/07/from-media-giant-to-family-business-meet-the-first-companies-tapping-nigerias-landmark-200m-cleantech-fund/",
+    "published": "2025-11-07",
+    "via": "Duet"
+  },
+  "primetimes-rea": {
+    "title": "From 67 to 1,000: REA sets new mini-grid ambition for Nigeria",
+    "by": "Prime Times (World Bank figures)",
+    "url": "https://primetimes.com.ng/2026/12/from-67-to-1000-rea-sets-new-mini-grid-ambition-for-nigeria/",
+    "published": "2026-12",
+    "via": "Duet"
+  },
+  "bboxx-profile": {
+    "title": "Bboxx company profile",
+    "by": "Bboxx (company)",
+    "url": "https://eunigeriabusinessforum.com/wp-content/uploads/2026/05/Bboxx-Company-Profile.pdf",
+    "published": "2026-05",
+    "via": "Duet"
+  },
+  "realoptimist-sunfi": {
+    "title": "SunFi: a managed solar marketplace in Nigeria",
+    "by": "Realistic Optimist (SunFi interview)",
+    "url": "https://www.realisticoptimist.io/sunfi-managed-solar-marketplace-in-nigeria/",
+    "published": "2025-05-01",
+    "via": "Duet"
+  },
+  "weetracker-grid": {
+    "title": "Nigeria's grid collapse and the solar battery start-ups",
+    "by": "WeeTracker",
+    "url": "https://weetracker.com/2026/12/18/nigeria-grid-collapse-solar-battery-startups/",
+    "published": "2026-12-18",
+    "via": "Duet"
+  },
+  "techpoint-solar": {
+    "title": "Top solar companies in Nigeria",
+    "by": "Techpoint Africa",
+    "url": "https://techpoint.africa/guide/top-solar-companies-nigeria/",
+    "published": null,
+    "via": "Duet"
+  },
+  "sunking-easybuy": {
+    "title": "How does EasyBuy work in Nigeria",
+    "by": "Sun King (company)",
+    "url": "https://ng.sunking.com/blog/how-does-easybuy-work-in-nigeria/",
+    "published": "2026-11-24",
+    "via": "Duet"
+  },
+  "sess-sunking": {
+    "title": "Sun King solar prices",
+    "by": "Solar Energy Supply Stores (seller site)",
+    "url": "https://solarenergysupplystores.com/sunking-solar/",
+    "published": "2026-10",
+    "via": "Duet"
+  },
+  "sunfi-smes": {
+    "title": "Pay small small: solar financing for Nigerian SMEs",
+    "by": "SunFi (company)",
+    "url": "https://www.sunfi.co/learn/pay-small-small-solar-financing-for-nigerian-smes",
+    "published": "2026-07-02",
+    "via": "Duet"
+  },
+  "bta-synafare": {
+    "title": "Nigerian solar installers could earn more from equipment sales as Synafare offers up to N100 million in financing",
+    "by": "Business Tech Africa",
+    "url": "https://www.businesstechafrica.co.za/article/nigerian-solar-installers-could-earn-more-from-equipment-sales-as-synafare-offers-up-to-100-million-in-financing",
+    "published": "2026-11",
+    "via": "Duet"
+  },
+  "eneronix-hybrid": {
+    "title": "Hybrid solar system price in Nigeria",
+    "by": "Eneronix (seller)",
+    "url": "https://eneronix.com/hybrid-solar-system-price-in-nigeria/",
+    "published": "2026-10-24",
+    "via": "Duet"
+  },
+  "buildocrat-5kva": {
+    "title": "5kVA hybrid solar system rate",
+    "by": "Buildocrat (rate site)",
+    "url": "https://rates.buildocrat.store/rates/f32-5kva-hybrid-solar-system-8x550w-5kva-inverter-10kwh-life/",
+    "published": "2026-12-18",
+    "via": "Duet"
+  },
+  "zeus-solar-yield": {
+    "title": "Solar yield in Nigeria",
+    "by": "Zeus (Global Solar Atlas figures)",
+    "url": "https://zeus.africa/nigeria/",
+    "published": "2026-04",
+    "via": "Duet"
+  },
+  "aidapay-tariff": {
+    "title": "Electricity tariff 2027: Band B and 150kWh",
+    "by": "AidaPay (bill-payment site)",
+    "url": "https://aidapay.ng/articles/electricity-tariff-2027-band-b-150kwh",
+    "published": "2026-11-24",
+    "via": "Duet"
+  },
+  "factcheckhub-subsidy": {
+    "title": "What the 2027 electricity subsidy phase-out means for Nigerians",
+    "by": "FactCheckHub",
+    "url": "https://factcheckhub.com/explainer-what-2027-electricity-subsidy-phase-out-means-for-nigerians/",
+    "published": "2026-07-31",
+    "via": "Duet"
+  },
+  "billsguide-tariffs": {
+    "title": "Electricity rates",
+    "by": "BillsGuide (price site citing NERC)",
+    "url": "https://www.billsguide.ng/electricity-rates",
+    "published": "2026-04",
+    "via": "Duet"
+  },
+  "thisday-lagos-technicians": {
+    "title": "Lagos solar boom faces skills gap as only 58% of technicians trained",
+    "by": "ThisDay (De Montfort and ACRC study)",
+    "url": "https://www.thisdaylive.com/2026/09/01/lagos-solar-boom-faces-skills-gap-as-only-58-technicians-trained/",
+    "published": "2026-09-01",
+    "via": "Duet"
+  },
+  "drsolar-fake": {
+    "title": "How to know a fake solar battery in Nigeria",
+    "by": "Dr Solar (battery seller)",
+    "url": "https://www.getdrsolar.com/blog/how-to-know-fake-solar-battery-nigeria",
+    "published": "2026-06",
+    "via": "Duet"
+  },
+  "solarbuilders-cost": {
+    "title": "Solar cost in Nigeria 2026",
+    "by": "Solar Builders (seller)",
+    "url": "https://solarbuildersng.com/blog/solar-cost-nigeria-2026",
+    "published": "2026-10",
+    "via": "Duet"
+  },
+  "electronintel-landed": {
+    "title": "A landed-cost breakdown of solar",
+    "by": "Electron Intel",
+    "url": "https://electronintel.substack.com/p/a-landed-cost-breakdown-of-solar",
+    "published": "2026-07-16",
+    "via": "Duet"
+  },
+  "thecable-panel-ban": {
+    "title": "FG backtracks on proposed solar panel import ban",
+    "by": "TheCable via now.solar",
+    "url": "https://now.solar/2026/10/13/icymi-fg-backtracks-on-proposed-solar-panel-import-ban-thecable/",
+    "published": "2026-10-13",
+    "via": "Duet"
+  },
+  "businesspost-fccpc-alaba": {
+    "title": "FCCPC seals premises of solar battery importer at Alaba International Market",
+    "by": "Business Post",
+    "url": "https://businesspost.ng/general/fccpc-seals-premises-of-solar-battery-importer-at-alaba-international-market/",
+    "published": "2026-06-10",
+    "via": "Duet"
+  },
+  "energygrowth-payg": {
+    "title": "Off-grid solar's poverty premium",
+    "by": "Energy for Growth Hub",
+    "url": "https://energyforgrowth.org/article/off-grid-solars-poverty-premium/",
+    "published": null,
+    "via": "Duet"
+  },
+  "businessam-discos": {
+    "title": "N247.67bn solar boom puts Nigeria's discos under pressure",
+    "by": "Business A.M. (NERC figures)",
+    "url": "https://businessamlive.com/%E2%82%A6247-67bn-solar-boom-puts-nigerias-discos-under-pressure/",
+    "published": "2026-12",
+    "via": "Duet"
+  },
+  "solarcompass-prices": {
+    "title": "Solar prices",
+    "by": "SolarCompass (price site)",
+    "url": "https://solarcompass.co/prices/",
+    "published": "2026-12-12",
+    "via": "Duet"
+  },
+  "parrot-solar-ifo": {
+    "title": "Solar uptake tests discos' revenue model as grid supply falters",
+    "by": "Parrot Nigeria",
+    "url": "https://parrotnigeria.com/2026/11/03/solar-uptake-tests-discos-revenue-model-as-grid-supply-falters/",
+    "published": "2026-11-03",
+    "via": "Duet"
+  },
+  "nbs-energy-survey": {
+    "title": "Nigeria energy survey",
+    "by": "NBS (via ECOWAS)",
+    "url": "https://eis.ecowas.int/assets/front/medias/doc/media_20241108210603.pdf",
+    "published": "2024-11",
+    "via": "Duet"
+  },
+  "nemsa-fees": {
+    "title": "NEMSA chargeable fees",
+    "by": "NEMSA",
+    "url": "https://nemsa.gov.ng/wp-content/uploads/2022/11/NEMSA_Chargeable_Fees.pdf",
+    "published": "2022-04-14",
+    "via": "Duet"
+  },
+  "glimsource-nemsa": {
+    "title": "NEMSA's safety guidelines for rooftop solar PV installations",
+    "by": "Glimsource (legal blog)",
+    "url": "https://glimsource.com/nemsas-safety-guidelines-for-rooftop-solar-pv-installations-what-developers-contractors-and-property-owners-need-to-know/",
+    "published": "2026-05-20",
+    "via": "Duet"
   }
 }

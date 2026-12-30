@@ -15,11 +15,12 @@ const big = (f) => {
   if (!f || f.value == null) return null;
   const v = f.value, u = f.unit || "";
   const one = (x) => (x >= 1e12 ? `${(x / 1e12).toFixed(x >= 1e13 ? 1 : 2)}tn` : x >= 1e9 ? `${(x / 1e9).toFixed(x >= 1e11 ? 0 : 1)}bn`
-    : x >= 1e6 ? `${(x / 1e6).toFixed(x >= 1e8 ? 0 : 1)}M` : Math.round(x).toLocaleString("en-NG"));
+    : x >= 1e6 ? `${(x / 1e6).toFixed(x >= 1e8 ? 0 : 1)}M` : Math.round(x).toLocaleString("en-NG")).replace(/\.0(tn|bn|M)$/, "$1");
   const range = f.low != null && f.high != null;
-  if (u.startsWith("₦")) {
-    const rest = u.slice(1).trim();
-    const n = range ? `₦${one(f.low)}–${one(f.high)}` : `₦${one(v)}`;
+  if (u.startsWith("₦") || u.startsWith("US$")) {
+    const sym = u.startsWith("₦") ? "₦" : "$";
+    const rest = u.slice(sym === "₦" ? 1 : 3).trim();
+    const n = range ? `${sym}${one(f.low)}–${one(f.high)}` : `${sym}${one(v)}`;
     return `${f.about ? "about " : ""}${n}${rest ? ` ${rest}` : ""}`;
   }
   if (u.startsWith("%")) return `${range ? `${f.low}–${f.high}` : v}${u}`;
@@ -29,7 +30,7 @@ const parts = (f) => {
   const t = big(f);
   if (!t) return [t, ""];
   if (f.unit?.startsWith("%")) return [t.slice(0, t.indexOf("%") + 1), f.unit.slice(1).trim()];
-  const m = t.match(/^((?:about )?₦?[^ ]+)(?: (.*))?$/);
+  const m = t.match(/^((?:about )?[^ ]+)(?: (.*))?$/);
   return m ? [m[1], m[2] || ""] : [t, ""];
 };
 const Big = ({ f }) => {

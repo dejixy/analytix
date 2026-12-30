@@ -1,0 +1,781 @@
+{
+  "id": "solar",
+  "code": "SOLR",
+  "name": "Solar and backup power",
+  "line": "Fitting solar, inverters and batteries for homes, shops and clinics, or selling the parts, leasing systems or building mini-grids.",
+  "checked": "2026-12-30",
+  "verdict": {
+    "tone": "good",
+    "word": "Yes, as an installer for all-day generator users",
+    "text": "Worth entering small in 2027 as an installer for shops, clinics, small schools and offices that run a generator all day, in outer Lagos and on the Ogun edge. Start on ₦2M–₦4M, take a 70% deposit and buy per job at Ojo. Not as a shop, an importer, your own leases or a mini-grid. The margin rests on asking prices: a 10% price cut takes more than half of it, so check what real installers keep first."
+  },
+  "items": [
+    "battery_10kwh",
+    "inverter_5kva",
+    "panel_550w"
+  ],
+  "pool": [
+    {
+      "value": 460830000000,
+      "unit": "₦",
+      "date": "2026-09",
+      "src": "nairametrics-solar-q3",
+      "label": "Panels imported, April to September",
+      "calc": true,
+      "note": "₦213.16bn in Q2 and ₦247.67bn in Q3, against ₦435.52bn in all of 2025"
+    },
+    {
+      "value": 753500000,
+      "unit": "US$",
+      "date": "2026-10",
+      "src": "innovillage-batteries",
+      "label": "Lithium batteries from China, January to October",
+      "note": "all uses, not only solar; more than the panels"
+    },
+    {
+      "low": 22000000,
+      "high": 26000000,
+      "unit": "generators",
+      "date": "2026-07",
+      "src": "gogla-solar-generator",
+      "label": "Generators in use",
+      "note": "4.5 million in Lagos alone"
+    },
+    {
+      "value": 2440000000,
+      "unit": "US$ a year",
+      "date": "2026-07",
+      "src": "gogla-solar-generator",
+      "label": "Homes' generator fuel",
+      "calc": true,
+      "note": "16.8M homes × $12.1 a month × 12; the totals usually quoted run to $8bn–$14bn"
+    }
+  ],
+  "split_note": "One 5kW system with a 10kWh lithium battery and eight panels, fitted in a Lagos home, December 2026. The installer's slice pays for cables, mounts, labour and delivery as well as profit, and brands differ between steps.",
+  "chain": [
+    {
+      "step": "Chinese factories",
+      "who": "panels at $0.114 a watt, a 5kW inverter about $275, a 10kWh battery about $994",
+      "price": {
+        "value": 2535196,
+        "unit": "₦ a system",
+        "date": "2026-12",
+        "src": "solarupdate-infolink",
+        "calc": true,
+        "note": "factory dollar prices at ₦1,382 to the dollar"
+      }
+    },
+    {
+      "step": "Freight, duty and clearing",
+      "who": "shipping, port and clearing agents",
+      "price": {
+        "value": 3004207,
+        "unit": "₦ a system",
+        "date": "2026-08-13",
+        "src": "oridy-import",
+        "calc": true,
+        "note": "factory price plus 18.5%, the middle of 15–22%"
+      }
+    },
+    {
+      "step": "Importers and Ojo dealers",
+      "who": "Alaba and Ojo traders",
+      "players": {
+        "value": 802,
+        "unit": "battery importers",
+        "date": "2025-06",
+        "src": "exportgenius-batteries",
+        "note": "of every kind, not only solar"
+      },
+      "price": {
+        "value": 3070667,
+        "unit": "₦ a system",
+        "date": "2026-12-30",
+        "src": "jiji-ojo-lithium",
+        "calc": true,
+        "note": "Ojo asking prices: panels ₦115,000 for 600W, inverter ₦520,000, battery ₦1,600,000"
+      },
+      "margin": {
+        "value": 33.7,
+        "unit": "% gross",
+        "date": "2026-08-13",
+        "src": "oridy-import",
+        "note": "one seller's model for branded 5kWh batteries"
+      }
+    },
+    {
+      "step": "Shops",
+      "who": "about 5,000 shops of all kinds at Alaba, many selling solar",
+      "price": {
+        "value": 3515880,
+        "unit": "₦ a system",
+        "date": "2026-12-01",
+        "src": "pvpro-prices-dec",
+        "calc": true,
+        "note": "Lagos shop prices for the same sizes"
+      },
+      "margin": {
+        "value": 14.5,
+        "unit": "% gross",
+        "date": "2026-12-01",
+        "src": "pvpro-prices-dec",
+        "calc": true,
+        "note": "₦445,213 on ₦3,070,667 of goods"
+      }
+    },
+    {
+      "step": "Installers",
+      "who": "370 new solar companies registered in 2025, against 56 in 2019",
+      "price": {
+        "value": 4705533,
+        "unit": "₦ a system",
+        "date": "2026-12-01",
+        "src": "pvpro-package-dec",
+        "note": "a fitted 5kW package in Lagos"
+      },
+      "margin": {
+        "low": 15,
+        "high": 30,
+        "unit": "% gross",
+        "date": "2026-09-22",
+        "src": "musskart-installer",
+        "note": "on equipment plus labour, a software seller's claim"
+      }
+    }
+  ],
+  "majors": [
+    {
+      "name": "Sun King",
+      "step": "Pay-as-you-go",
+      "what": "147 shops and 18,000+ agents; grew from about 3,000 to about 100,000 units a month. Sells 2.2–30kVA systems on weekly payments with a remote lock",
+      "size": {
+        "value": 100000,
+        "unit": "units a month",
+        "date": "2026-09-12",
+        "src": "bizwatch-sunking",
+        "about": true
+      }
+    },
+    {
+      "name": "Arnergy",
+      "step": "Leases to homes and firms",
+      "what": "About 1,800 systems in 35 states; leases are 75% of sales, up from 30–40%; raised an $18M Series B",
+      "size": {
+        "value": 9,
+        "unit": "MWp",
+        "date": "2025-04-14",
+        "src": "launchbase-arnergy"
+      }
+    },
+    {
+      "name": "Starsight",
+      "step": "Solar for businesses",
+      "what": "547 commercial sites; a $15M loan from British International Investment in March 2026",
+      "size": {
+        "value": 227,
+        "unit": "MW, group",
+        "date": "2026-06",
+        "src": "nnepie-offgrid"
+      }
+    },
+    {
+      "name": "Daystar Power",
+      "step": "Solar for factories",
+      "what": "Shell agreed to sell it, reportedly for $36M against the $130M it paid; it reached about 150 MW against a 400 MW goal",
+      "size": {
+        "value": 150,
+        "unit": "MW in five countries",
+        "date": "2026-12-01",
+        "src": "parrot-daystar",
+        "about": true
+      }
+    },
+    {
+      "name": "Bboxx Nigeria",
+      "step": "Pay-as-you-go",
+      "what": "400 agents in 24 states; says it collects 95% of the cash due",
+      "size": {
+        "value": 25,
+        "unit": "outlets",
+        "date": "2026-05",
+        "src": "bboxx-profile"
+      }
+    },
+    {
+      "name": "SunFi",
+      "step": "Finance marketplace",
+      "what": "Matches buyers, installers and finance; asks a 30–35% deposit",
+      "size": {
+        "value": 1500,
+        "unit": "systems",
+        "date": "2025-05-01",
+        "src": "realoptimist-sunfi",
+        "note": "1,500+, about 4 MW"
+      }
+    },
+    {
+      "name": "Synafare",
+      "step": "Credit and stock for installers",
+      "what": "Lends to 2,000+ installers and distributors in 19 states, at 3.5–5% a month",
+      "size": {
+        "value": 10300000,
+        "unit": "US$ of orders in 2026",
+        "date": "2026-12-18",
+        "src": "weetracker-grid",
+        "note": "up from $1.1M"
+      }
+    },
+    {
+      "name": "Havenhill",
+      "step": "Mini-grids",
+      "what": "2.7 MW, 20,340 connections, 80 staff; a loan of up to $16.8M proposed",
+      "size": {
+        "value": 35,
+        "unit": "mini-grids",
+        "date": "2025-10-29",
+        "src": "ifc-havenhill"
+      }
+    },
+    {
+      "name": "Darway Coast",
+      "step": "Mini-grids",
+      "what": "63 more planned, averaging $1.31M a site; a $25M loan",
+      "size": {
+        "value": 20,
+        "unit": "mini-grids",
+        "date": "2026-04",
+        "src": "energaia-developers"
+      }
+    },
+    {
+      "name": "REA and DARES",
+      "step": "Public grants",
+      "what": "$700M committed by the World Bank, $115.66M paid out; no grid-linked mini-grids running against a goal of 116",
+      "size": {
+        "value": 67,
+        "unit": "mini-grids running",
+        "date": "2026-12",
+        "src": "primetimes-rea"
+      }
+    }
+  ],
+  "doing": [
+    {
+      "text": "Fitting systems for homes and shops: Wavetra claims 2,500+ installs since 2016, and Zictech Electric in Ibadan lists a 6kVA, 10kWh, eight-panel kit at ₦4.45M.",
+      "src": [
+        "techpoint-solar",
+        "jiji-ibadan-kit"
+      ]
+    },
+    {
+      "text": "Importing and wholesaling: one Chinese brand's distributor plans about 100 containers a year and sells for cash only.",
+      "src": [
+        "chinatechbite-alaba"
+      ]
+    },
+    {
+      "text": "Selling on instalments: Sun King takes 80 weekly payments and locks the system if one is missed; Bboxx has 25 outlets and 400 agents.",
+      "src": [
+        "sunking-easybuy",
+        "bboxx-profile"
+      ]
+    },
+    {
+      "text": "Lending to installers and selling them stock: Synafare's orders grew from $1.1M to $10.3M in 2026.",
+      "src": [
+        "weetracker-grid"
+      ]
+    },
+    {
+      "text": "Building mini-grids with grants: Havenhill runs 35, with 2.7 MW.",
+      "src": [
+        "ifc-havenhill"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "title": "Who pays, and why they need you",
+      "points": [
+        {
+          "text": "Nigeria runs 22 million to 26 million generators, about 4.5 million of them in Lagos.",
+          "src": [
+            "gogla-solar-generator",
+            "bizdaily-generator-economy"
+          ]
+        },
+        {
+          "text": "Petrol averaged ₦1,366.67 a litre in November, and Lagos depots sold diesel at ₦1,485 on 11 December.",
+          "src": [
+            "leadership-petrol-nov",
+            "legit-diesel-dec11"
+          ]
+        },
+        {
+          "text": "A business running a petrol generator 10 hours a day spends ₦570,000–₦787,500 a month, by one seller's count (April).",
+          "src": [
+            "eneronix-hybrid"
+          ]
+        },
+        {
+          "text": "One Lagos hospital's generator cost ₦5,000 a day, about ₦1.8M a year. Its 3.5kW solar unit cost ₦1.6M cash. About 34,000 small clinics run 2.8–4.8 kVA generators.",
+          "src": [
+            "gogla-solar-generator"
+          ]
+        },
+        {
+          "text": "Homes that dropped their generator saved ₦36,400 a month, in a study part-paid by Sun King.",
+          "src": [
+            "nairametrics-offgrid-study"
+          ]
+        },
+        {
+          "text": "The grid failed four times in 2026, and power billed by the discos fell 9.9% in Q2 to 5,812 GWh.",
+          "src": [
+            "weetracker-grid",
+            "businessam-discos"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "What's happening now",
+      "points": [
+        {
+          "text": "China shipped 2.8 GW of panels to Nigeria in the first 11 months of 2026, worth $315M, against $142M a year earlier.",
+          "src": [
+            "dne-china-panels"
+          ]
+        },
+        {
+          "text": "China sold Nigeria $66.2M of lithium batteries in October alone, against $38.3M in October 2025.",
+          "src": [
+            "innovillage-batteries"
+          ]
+        },
+        {
+          "text": "China's export tax refund on batteries ends on 1 January 2027, and forecasters expect most batteries to cost 6–9% more.",
+          "src": [
+            "innovillage-batteries"
+          ]
+        },
+        {
+          "text": "The government dropped its plan to ban panel imports in October.",
+          "src": [
+            "thecable-panel-ban"
+          ]
+        },
+        {
+          "text": "No Band A tariff rise is planned for 2027, but the government aims to end the power subsidy in 2027, which could lift Bands B to E.",
+          "src": [
+            "aidapay-tariff",
+            "factcheckhub-subsidy"
+          ]
+        },
+        {
+          "text": "370 new solar companies registered in 2025, almost seven times 2019's 56.",
+          "src": [
+            "ember-africa-solar"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "Where the margin sits",
+      "points": [
+        {
+          "text": "About ₦64 of every ₦100 a Lagos home pays goes to the factories in China and to freight, duty and clearing.",
+          "src": [
+            "solarupdate-infolink",
+            "oridy-import"
+          ]
+        },
+        {
+          "text": "The importer and Ojo dealer keep about ₦1 of every ₦100. As shipping costs move from 15% to 22%, that slice swings from about ₦3 to below zero.",
+          "src": [
+            "oridy-import",
+            "jiji-ojo-lithium"
+          ]
+        },
+        {
+          "text": "A Lagos shop adds about ₦445,000 on ₦3.07M of goods, 14.5%.",
+          "src": [
+            "pvpro-prices-dec"
+          ]
+        },
+        {
+          "text": "The installer's step adds ₦25 of every ₦100, the biggest slice added in Nigeria, but it also pays for cables, mounts and labour.",
+          "src": [
+            "pvpro-package-dec"
+          ]
+        },
+        {
+          "text": "Lease-to-own buyers pay 65% more than cash: ₦6,278,650 over 80 weeks for Sun King's 5kVA, against ₦3,799,500.",
+          "src": [
+            "sess-sunking"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "An installer's month",
+      "points": [
+        {
+          "text": "One 6kVA, 10kWh, eight-panel system is listed at ₦4,450,000 in Ibadan. The parts cost ₦3,070,667 at Ojo, mounts and cables ₦344,000, labour ₦160,000 and transport ₦40,000.",
+          "src": [
+            "jiji-ibadan-kit",
+            "buildocrat-5kva",
+            "eneronix-hybrid"
+          ]
+        }
+      ],
+      "math": [
+        "Kept on one job = ₦4,450,000 − ₦3,070,667 − ₦344,000 − ₦160,000 − ₦40,000",
+        "Kept on one job = ₦835,333",
+        "After 3% set aside for free repairs = ₦835,333 − ₦133,500",
+        "After 3% set aside for free repairs = ₦701,833",
+        "Two jobs a month = 2 × ₦701,833 − ₦600,000 fixed costs",
+        "Two jobs a month = ₦803,666"
+      ],
+      "after": [
+        {
+          "text": "At a 10% lower price each job keeps ₦270,183, two jobs lose ₦59,634, and it takes 2.2 jobs a month to cover costs.",
+          "src": [
+            "jiji-ibadan-kit"
+          ]
+        },
+        {
+          "text": "The ₦600,000 of fixed costs, the repair fund and the transport are assumptions, and the listing may not include fitting. How many jobs a small installer really gets a month isn't published.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "Against the grid",
+      "points": [
+        {
+          "text": "Lagos panels make 3.63 kWh per kW a day, and Band A costs ₦209.50 a kWh almost everywhere.",
+          "src": [
+            "zeus-solar-yield",
+            "billsguide-tariffs"
+          ]
+        }
+      ],
+      "math": [
+        "Yearly output = 4.96 kW × 3.63 kWh × 365",
+        "Yearly output = 6,572 kWh",
+        "Worth at Band A = 6,572 × ₦209.50",
+        "Worth at Band A = ₦1,376,786 a year",
+        "Payback = [[₦4,705,533/₦1,376,786]]",
+        "Payback = 3.4 years"
+      ],
+      "after": [
+        {
+          "text": "At Band B's ₦62.48 a kWh it takes 11.5 years. Against ₦570,000 of petrol a month it takes about 8 months, if solar replaces all of it, which it rarely does.",
+          "src": [
+            "aidapay-tariff",
+            "eneronix-hybrid"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "A lease run by a small operator",
+      "points": [
+        {
+          "text": "With a 30% deposit, 12 monthly payments at 5% a month and the rest borrowed at 3.5% a month, a customer who pays everything leaves ₦1.69M after a year.",
+          "src": [
+            "sunfi-smes",
+            "bta-synafare"
+          ]
+        },
+        {
+          "text": "One who stops after three payments costs about ₦1.96M, more than one good lease earns. The same system sold for cash keeps ₦835,333 at once.",
+          "src": [
+            "sunfi-smes"
+          ]
+        },
+        {
+          "text": "No Nigerian default rate is published. Worldwide, about half of pay-as-you-go customers were written off or more than 30 days late (2023).",
+          "src": [
+            "energygrowth-payg"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "Who's winning and who's struggling",
+      "points": [
+        {
+          "text": "The winners control payment or credit: Sun King grew to about 100,000 units a month, and Synafare grew its orders nine-fold by lending to installers instead of competing with them.",
+          "src": [
+            "bizwatch-sunking",
+            "weetracker-grid"
+          ]
+        },
+        {
+          "text": "Arnergy moved from cash sales to leases, which are now 75% of its sales.",
+          "src": [
+            "launchbase-arnergy"
+          ]
+        },
+        {
+          "text": "Shell is selling Daystar, reportedly for $36M after paying $130M, with about 150 MW against a 400 MW goal.",
+          "src": [
+            "parrot-daystar"
+          ]
+        },
+        {
+          "text": "In June the consumer regulator sealed a major Alaba battery importer over one defective battery.",
+          "src": [
+            "businesspost-fccpc-alaba"
+          ]
+        },
+        {
+          "text": "No grid-linked mini-grid under DARES was running by September, against a goal of 116.",
+          "src": [
+            "primetimes-rea"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "Where to start",
+      "points": [
+        {
+          "text": "Prices barely differ by city: the cheapest 5kVA 48V inverters list at ₦440,000–₦500,000 in Ojo, Abuja, Ibadan and Kano.",
+          "src": [
+            "jiji-ojo-inverter-jc",
+            "jiji-abuja-5kva",
+            "jiji-ibadan-5kva",
+            "jiji-kano-inverter"
+          ]
+        },
+        {
+          "text": "Outer Lagos (Ikorodu, Alimosho, the Badagry road, Epe) has the most generators on record and parts close by at Ojo.",
+          "src": [
+            "bizdaily-generator-economy"
+          ]
+        },
+        {
+          "text": "On the Ogun edge, buyers already ask for instalments: one Ifo resident is paying over six months.",
+          "src": [
+            "parrot-solar-ifo"
+          ]
+        },
+        {
+          "text": "In Oyo, about 11.6% of homes used solar in 2024 (NBS survey, read off a chart).",
+          "src": [
+            "nbs-energy-survey"
+          ]
+        },
+        {
+          "text": "Kano gets 28% more sun than Lagos (4.65 against 3.63 kWh per kW a day) but is far from Lagos stock. Enugu's cheaper Band A, ₦160, weakens the case there.",
+          "src": [
+            "zeus-solar-yield",
+            "billsguide-tariffs"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "The number nobody publishes",
+      "points": [
+        {
+          "text": "How many naira an installer keeps on one finished 5kVA job after 12 months of free call-backs. Get 10 written quotes for the same job, price the same parts at 10 Ojo shops, and ask 12 installers with two years' work for their last five jobs and what broke in year one. Go ahead if the middle installer keeps ₦400,000 or more a job and finishes three or more a month; stop below ₦250,000.",
+          "reading": true
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "Edge: customers who burn fuel all day",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "Against a ₦570,000 monthly petrol bill a ₦4.7M system pays back in about 8 months; against Band A power it takes 3.4 years.",
+          "src": [
+            "eneronix-hybrid",
+            "pvpro-package-dec"
+          ]
+        },
+        {
+          "text": "About 34,000 small clinics run generators, and one Lagos hospital spent ₦1.8M a year on fuel.",
+          "src": [
+            "gogla-solar-generator"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "Edge: proof of quality",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "Only 58% of Lagos technicians surveyed had any solar training.",
+          "src": [
+            "thisday-lagos-technicians"
+          ]
+        },
+        {
+          "text": "One battery seller says 30–40% of open-market batteries are fake or overstated, though it names no source. A technician found a pack with no battery management system in September.",
+          "src": [
+            "drsolar-fake"
+          ]
+        },
+        {
+          "text": "Only NEMSA-certified contractors may fit rooftop solar. The company certificate costs ₦100,000, then ₦50,000 a year, and needs a qualified engineer on staff.",
+          "src": [
+            "glimsource-nemsa",
+            "nemsa-fees"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "Edge: deposits pay for the parts",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "Parts and fittings are 77% of a ₦4.45M job. With a 70% deposit you put in about ₦300,000 until the balance is paid; with 50% you put in ₦1.19M.",
+          "src": [
+            "jiji-ibadan-kit"
+          ]
+        },
+        {
+          "text": "Send buyers who want to pay slowly to a finance firm such as SunFi, which takes 30–35% down.",
+          "src": [
+            "sunfi-smes"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "What kills it",
+      "kind": "risk",
+      "points": [
+        {
+          "text": "Customers who stop paying: a lease that stops after three payments costs about ₦1.96M.",
+          "src": [
+            "sunfi-smes",
+            "energygrowth-payg"
+          ]
+        },
+        {
+          "text": "Bad batteries: replacing one 10kWh battery costs about ₦1.6M.",
+          "src": [
+            "jiji-ojo-lithium"
+          ]
+        },
+        {
+          "text": "Price cutting: the same 5kVA, 10kWh size is quoted from ₦4.65M to ₦8.5M, and a 10% cut takes 53% of a job's gross profit.",
+          "src": [
+            "solarbuilders-cost"
+          ]
+        },
+        {
+          "text": "Credit: dealer and installer credit costs 3.5%, usually 4–5%, a month.",
+          "src": [
+            "bta-synafare"
+          ]
+        },
+        {
+          "text": "Duty and VAT, if the waiver ends: about ₦326,000 a system at 5% duty and 7.5% VAT.",
+          "src": [
+            "electronintel-landed"
+          ]
+        },
+        {
+          "text": "China's battery refund ends on 1 January: ₦69,000–₦124,000 more a 10kWh battery if factory prices rise 5–9%.",
+          "src": [
+            "innovillage-batteries"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "The best way in",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "Fit 3.5kVA to 5kVA lithium systems for shops, clinics, small schools and offices that run a generator all day, in outer Lagos and on the Ogun edge. Take a 70% deposit and buy per job at Ojo, holding no stock. Test every battery and give the customer the result in writing. Get NEMSA certified or partner with an engineer who is. Send slow payers to a finance firm, and sell a yearly service visit with every job. Hire full time only once three jobs a month hold for three months.",
+          "reading": true
+        }
+      ],
+      "math": [],
+      "after": []
+    }
+  ],
+  "numbers": [
+    {
+      "label": "China's lithium battery sales to Nigeria",
+      "value": 66.2,
+      "unit": "US$ million a month",
+      "date": "2026-10",
+      "src": "innovillage-batteries"
+    },
+    {
+      "label": "Solar panel imports",
+      "value": 247.67,
+      "unit": "₦ billion a quarter",
+      "date": "2026-09",
+      "src": "nairametrics-solar-q3"
+    },
+    {
+      "label": "Petrol pump price, average",
+      "value": 1366.67,
+      "unit": "₦ a litre",
+      "date": "2026-11",
+      "src": "leadership-petrol-nov"
+    },
+    {
+      "label": "Power billed by the discos",
+      "value": 5812.31,
+      "unit": "GWh a quarter",
+      "date": "2026-06",
+      "src": "businessam-discos"
+    },
+    {
+      "label": "Lithium battery shop price, middle",
+      "value": 186000,
+      "unit": "₦ a kWh",
+      "date": "2026-12-12",
+      "src": "solarcompass-prices"
+    },
+    {
+      "label": "Band A tariff",
+      "value": 209.5,
+      "unit": "₦ a kWh",
+      "date": "2026-11-24",
+      "src": "aidapay-tariff"
+    },
+    {
+      "label": "Naira, official market",
+      "value": 1390,
+      "unit": "₦ to the dollar",
+      "date": "2026-12-29",
+      "src": "nairametrics-naira-dec30"
+    }
+  ]
+}

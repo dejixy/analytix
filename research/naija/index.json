@@ -2,13 +2,13 @@
   "order": [
     "poultry",
     "lpg",
+    "solar",
     "onions",
     "building-materials",
     "grain-storage",
     "palm-oil"
   ],
   "planned": [
-    "Solar and backup power",
     "Oil and gas services",
     "Cold chain for perishables",
     "Fish farming",
