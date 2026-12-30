@@ -74,6 +74,18 @@
       "name": "Sharp sand",
       "show": "20-tonne tipper",
       "note": "delivered; tracker prices"
+    },
+    "inverter_5kva": {
+      "name": "5kVA hybrid inverter",
+      "show": "5kVA inverter"
+    },
+    "battery_10kwh": {
+      "name": "10kWh lithium battery",
+      "show": "10kWh battery"
+    },
+    "panel_550w": {
+      "name": "550W solar panel",
+      "show": "550W panel"
     }
   },
   "prices": [
@@ -1410,6 +1422,182 @@
       "type": "CLAIM",
       "via": "duet-lpg",
       "note": "the dearest of seven depots listed that day"
+    },
+    {
+      "item": "inverter_5kva",
+      "state": "Lagos",
+      "market": "Ojo",
+      "level": "market",
+      "value": 440000,
+      "unit": "5kVA inverter",
+      "date": "2026-12-30",
+      "src": "jiji-ojo-inverter-jc",
+      "type": "CLAIM",
+      "via": "duet-solar",
+      "note": "48V, JC brand; asking price on a listings site, seen 30 Dec 2026"
+    },
+    {
+      "item": "inverter_5kva",
+      "state": "FCT",
+      "market": "Asokoro",
+      "level": "market",
+      "value": 480000,
+      "unit": "5kVA inverter",
+      "date": "2026-12-30",
+      "src": "jiji-abuja-5kva",
+      "type": "CLAIM",
+      "via": "duet-solar",
+      "note": "48V, Yohako; asking price on a listings site, seen 30 Dec 2026"
+    },
+    {
+      "item": "inverter_5kva",
+      "state": "Oyo",
+      "market": "Ibadan",
+      "level": "market",
+      "value": 490000,
+      "unit": "5kVA inverter",
+      "date": "2026-12-30",
+      "src": "jiji-ibadan-5kva",
+      "type": "CLAIM",
+      "via": "duet-solar",
+      "note": "48V, Must; asking price on a listings site, seen 30 Dec 2026"
+    },
+    {
+      "item": "inverter_5kva",
+      "state": "Kano",
+      "market": "Kano Municipal",
+      "level": "market",
+      "value": 500000,
+      "unit": "5kVA inverter",
+      "date": "2026-12-30",
+      "src": "jiji-kano-inverter",
+      "type": "CLAIM",
+      "via": "duet-solar",
+      "note": "48V, Zumaco Solar; asking price on a listings site, seen 30 Dec 2026"
+    },
+    {
+      "item": "inverter_5kva",
+      "state": "Lagos",
+      "level": "retail",
+      "value": 571576,
+      "unit": "5kVA inverter",
+      "date": "2026-12-01",
+      "src": "pvpro-prices-dec",
+      "type": "CLAIM",
+      "via": "duet-solar",
+      "note": "Axpert VM II 5kW 48V, shop price"
+    },
+    {
+      "item": "battery_10kwh",
+      "state": "Lagos",
+      "market": "Ojo",
+      "level": "market",
+      "value": 1600000,
+      "low": 1400000,
+      "high": 1850000,
+      "unit": "10kWh battery",
+      "date": "2026-12-30",
+      "src": "jiji-ojo-lithium",
+      "type": "CLAIM",
+      "via": "duet-solar",
+      "note": "48V, middle of five listings; asking price on a listings site, seen 30 Dec 2026"
+    },
+    {
+      "item": "battery_10kwh",
+      "state": "Rivers",
+      "market": "Port Harcourt",
+      "level": "market",
+      "low": 1650000,
+      "high": 1850000,
+      "unit": "10kWh battery",
+      "date": "2026-12-30",
+      "src": "jiji-ph-batteries",
+      "type": "CLAIM",
+      "via": "duet-solar",
+      "note": "asking price on a listings site, seen 30 Dec 2026"
+    },
+    {
+      "item": "battery_10kwh",
+      "state": "Oyo",
+      "market": "Ibadan",
+      "level": "market",
+      "value": 1620000,
+      "low": 1450000,
+      "high": 1750000,
+      "unit": "10kWh battery",
+      "date": "2026-12-30",
+      "src": "jiji-ibadan-batteries",
+      "type": "CLAIM",
+      "via": "duet-solar",
+      "note": "48V; asking price on a listings site, seen 30 Dec 2026"
+    },
+    {
+      "item": "battery_10kwh",
+      "state": "Kano",
+      "market": "Kano Municipal, Ajingi",
+      "level": "market",
+      "low": 1330000,
+      "high": 1550000,
+      "unit": "10kWh battery",
+      "date": "2026-12-30",
+      "src": "jiji-kano-batteries",
+      "type": "CLAIM",
+      "via": "duet-solar",
+      "note": "48V; asking price on a listings site, seen 30 Dec 2026"
+    },
+    {
+      "item": "battery_10kwh",
+      "state": "Lagos",
+      "level": "retail",
+      "value": 1872311.5,
+      "unit": "10kWh battery",
+      "date": "2026-12-01",
+      "src": "pvpro-prices-dec",
+      "type": "CLAIM",
+      "via": "duet-solar",
+      "note": "10kWh 48V, shop price"
+    },
+    {
+      "item": "panel_550w",
+      "state": "Lagos",
+      "market": "Ojo",
+      "level": "market",
+      "value": 115000,
+      "low": 112000,
+      "high": 120000,
+      "unit": "550W panel",
+      "date": "2026-12-30",
+      "src": "jiji-ojo-panels",
+      "type": "CLAIM",
+      "via": "duet-solar",
+      "note": "Jinko bifacial; asking price on a listings site, seen 30 Dec 2026"
+    },
+    {
+      "item": "panel_550w",
+      "state": "Oyo",
+      "market": "Ibadan",
+      "level": "market",
+      "value": 140000,
+      "unit": "550W panel",
+      "date": "2026-12-30",
+      "src": "jiji-ibadan-panel",
+      "type": "CLAIM",
+      "via": "duet-solar",
+      "note": "Zico Solar; asking price on a listings site, seen 30 Dec 2026"
+    },
+    {
+      "item": "panel_550w",
+      "state": "Kano",
+      "market": "Garum Mallam",
+      "level": "market",
+      "low": 130000,
+      "high": 135000,
+      "unit": "550W panel",
+      "date": "2026-12-30",
+      "src": "jiji-kano-systems",
+      "type": "CLAIM",
+      "via": "duet-solar",
+      "note": "asking price on a listings site, seen 30 Dec 2026"
     }
   ]
 }
