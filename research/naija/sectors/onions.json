@@ -1,5 +1,6 @@
 {
   "id": "onions",
+  "code": "ONIO",
   "name": "Onion storage and trading",
   "line": "Buying onions at the northern harvest, storing them through the lean months, and selling them to southern wholesalers.",
   "checked": "2026-12-30",
