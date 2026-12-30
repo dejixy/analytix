@@ -16,7 +16,7 @@ const big = (f) => {
   const v = f.value, u = f.unit || "";
   const one = (x) => (x >= 1e12 ? `${(x / 1e12).toFixed(x >= 1e13 ? 1 : 2)}tn` : x >= 1e9 ? `${(x / 1e9).toFixed(x >= 1e11 ? 0 : 1)}bn`
     : x >= 1e6 ? `${(x / 1e6).toFixed(x >= 1e8 ? 0 : 1)}M` : x < 100 && !Number.isInteger(x) ? String(+x.toFixed(2))
-    : Math.round(x).toLocaleString("en-NG")).replace(/\.0(tn|bn|M)$/, "$1");
+    : Math.round(x).toLocaleString("en-NG")).replace(/(\.\d*?)0+(tn|bn|M)$/, "$1$2").replace(/\.(tn|bn|M)$/, "$1");
   const range = f.low != null && f.high != null;
   if (u.startsWith("₦") || u.startsWith("US$")) {
     const sym = u.startsWith("₦") ? "₦" : "$";

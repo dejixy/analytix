@@ -2076,5 +2076,404 @@
     "url": "https://nigeriapropertycentre.com/for-rent/commercial/rivers/port-harcourt/trans-amadi/3604936-office-space",
     "published": "2026-08-04",
     "via": "Duet"
+  },
+  "nairametrics-otaccwa": {
+    "title": "OTACCWA: Nigeria recorded N5 trillion post-harvest losses in 2025",
+    "by": "Nairametrics (OTACCWA, the cold chain trade group)",
+    "url": "https://nairametrics.com/2026/02/23/otaccwa-nigeria-recorded-n5-trillion-post-harvest-losses-in-2025/",
+    "published": "2026-02-23",
+    "via": "Duet"
+  },
+  "msu-tomato-loss": {
+    "title": "Tomato loss at the farm",
+    "by": "Michigan State University (survey of 800 farms)",
+    "url": "https://www.canr.msu.edu/fsg/projects/Research-Supporting-African-MSMEs-to-Provide-Safe-and-Nutritious-Food/RSM2SNF_Tomato%20Loss.pdf",
+    "published": null,
+    "via": "Duet"
+  },
+  "ifpri-2410": {
+    "title": "Cooled transport of tomatoes from the north (discussion paper 2410)",
+    "by": "IFPRI (field trial)",
+    "url": "https://cgspace.cgiar.org/server/api/core/bitstreams/9bd21029-71d4-4882-90fe-8c6b2921567f/content",
+    "published": "2024-03",
+    "via": "Duet"
+  },
+  "ifpri-2409": {
+    "title": "Cold storage and traders' waste in north-east markets (discussion paper 2409)",
+    "by": "IFPRI (field study)",
+    "url": "https://cgspace.cgiar.org/server/api/core/bitstreams/0312b8b2-bf1b-47fa-befa-651cd916f547/content",
+    "published": "2022-12",
+    "via": "Duet"
+  },
+  "newscrackers-fish": {
+    "title": "N25 trillion fish economy, $866 million import bill",
+    "by": "Newscrackers (maritime institute head, UN trade data)",
+    "url": "https://newscrackersng.com/%E2%82%A625-trillion-fish-economy-866-million-import-bill-nigerias-untapped-seafood-opportunity/",
+    "published": null,
+    "via": "Duet"
+  },
+  "journalng-fish-q2": {
+    "title": "NBS says fish import bill fell 15% in second quarter",
+    "by": "Journal Nigeria (NBS)",
+    "url": "https://thejournalnigeria.com/nbs-says-fish-import-bill-fell-15-in-second-quarter/",
+    "published": "2026-09",
+    "via": "Duet"
+  },
+  "vanguard-fish-q2": {
+    "title": "Fish import bill drops 14% to N167bn in Q2'26: NBS",
+    "by": "Vanguard (NBS)",
+    "url": "https://www.vanguardngr.com/2026/09/fish-import-bill-drops-14-to-n167bn-in-q226-nbs/",
+    "published": "2026-09",
+    "via": "Duet"
+  },
+  "csr-fish-deficit": {
+    "title": "Nigeria's 2.2 million tonne fish deficit",
+    "by": "CSR Reporters (minister)",
+    "url": "https://csrreporters.com/nigerias-2-2-million-tonne-fish-deficit-the-opportunities-and-challenges-behind-the-food-security-gap/",
+    "published": "2026-11",
+    "via": "Duet"
+  },
+  "arketdata-tomato": {
+    "title": "Tomato (round) prices",
+    "by": "ArketData (price tracker)",
+    "url": "https://arketdata.com/prices/tomato-round",
+    "published": "2026-12-21",
+    "via": "Duet"
+  },
+  "ghanamma-coldchain-gap": {
+    "title": "Nigeria's cold chain gap turns fresh produce into losses",
+    "by": "BusinessDay via Ghanamma",
+    "url": "https://www.ghanamma.com/2026/10/21/nigerias-cold-chain-gap-turns-fresh-produce-into-losses/",
+    "published": "2026-10-21",
+    "via": "Duet"
+  },
+  "ghanamma-protein": {
+    "title": "Meat becomes luxury as Lagos households switch to cheaper protein",
+    "by": "Ghanamma (market check)",
+    "url": "https://www.ghanamma.com/2026/11/01/meat-becomes-luxury-as-lagos-households-switch-to-cheaper-protein/",
+    "published": "2026-11-01",
+    "via": "Duet"
+  },
+  "mitsolve-coldhubs": {
+    "title": "ColdHubs",
+    "by": "MIT Solve (company's prize entry)",
+    "url": "https://solve.mit.edu/solutions/31462",
+    "published": null,
+    "via": "Duet"
+  },
+  "kano-tomato-study": {
+    "title": "Effects of post-harvest losses on profitability of fresh tomato production and marketing in Kano State",
+    "by": "Kano field study",
+    "url": "https://www.academia.edu/61464717/Effects_of_Post_Harvest_Losses_on_Profitability_of_Fresh_Tomato_Solanum_lycopersicum_Production_and_Marketing_in_Kano_State_Nigeria",
+    "published": null,
+    "via": "Duet"
+  },
+  "abj-fish-marketing": {
+    "title": "Value addition and profitability in fish marketing: evidence from south-west Nigeria",
+    "by": "AB Journals (field survey)",
+    "url": "https://abjournals.org/ajafs/9/1/value-addition-and-profitability-in-fish-marketing-evidence-from-southwest-nigeria.pdf",
+    "published": null,
+    "via": "Duet"
+  },
+  "exportgenius-fish": {
+    "title": "Nigeria importers of frozen fish",
+    "by": "Export Genius (trade-data aggregator)",
+    "url": "https://www.exportgenius.in/nigeria-importers-of-frozen-fish",
+    "published": "2025-06",
+    "via": "Duet"
+  },
+  "primlaks-food": {
+    "title": "Primlaks food division",
+    "by": "Primlaks (company)",
+    "url": "https://www.primlaks.com/food.php",
+    "published": null,
+    "via": "Duet"
+  },
+  "primlaks-intra": {
+    "title": "Intra Fisheries Nigeria Limited",
+    "by": "Primlaks (company)",
+    "url": "https://www.primlaks.com/intra_fisheries_nigeria_limited.php",
+    "published": null,
+    "via": "Duet"
+  },
+  "marketinside-cic": {
+    "title": "Compagnie Industrielle et Commerciale",
+    "by": "Market Inside (trade-data site)",
+    "url": "https://www.marketinsidedata.com/en/company/compagnie-industrielle-et/d6281b781264d4482c99aa18cff6cbce",
+    "published": "2025-06",
+    "via": "Duet"
+  },
+  "stallion-fish": {
+    "title": "Frozen fish",
+    "by": "Stallion Group (company)",
+    "url": "https://stalliongroup.com/fish/frozen-fish/",
+    "published": null,
+    "via": "Duet"
+  },
+  "iir-coldhubs-2024": {
+    "title": "Cooling as a service in Nigeria: ColdHubs 2024 impact report",
+    "by": "IIR (company report)",
+    "url": "https://iifiir.org/en/news/cooling-as-a-service-in-nigeria-coldhubs-2024-impact-report",
+    "published": null,
+    "via": "Duet"
+  },
+  "brands-coldhubs": {
+    "title": "Cooling the harvest: how Nnaemeka Ikegwuonu built Africa's largest solar cold chain network",
+    "by": "Brands.ng",
+    "url": "https://brands.ng/cooling-the-harvest-how-nnaemeka-ikegwuonu-built-africas-largest-solar-cold-chain-network/",
+    "published": "2026-09-04",
+    "via": "Duet"
+  },
+  "techmoran-koolboks": {
+    "title": "TLG Capital backs Koolboks with debt to expand solar freezer sales",
+    "by": "TechMoran",
+    "url": "https://techmoran.com/2026/11/09/tlg-capital-backs-koolboks-with-debt-to-expand-solar-freezer-sales/",
+    "published": "2026-11-09",
+    "via": "Duet"
+  },
+  "thisday-ecotutu": {
+    "title": "Ecotutu, Lange and Grant partner on cold storage to reduce food waste",
+    "by": "ThisDay",
+    "url": "https://www.thisdaylive.com/2026/10/27/ecotutu-lange-and-grant-partner-on-cold-storage-to-reduce-food-waste/",
+    "published": "2026-10-27",
+    "via": "Duet"
+  },
+  "solarcool-count": {
+    "title": "How Solarcool is making cold storage affordable for African traders",
+    "by": "Solarcool (company)",
+    "url": "https://solarcool.com.ng/ending-food-loss-one-day-at-a-time-how-solarcool-is-making-cold-storage-affordable-for-african-traders/",
+    "published": "2026-10-08",
+    "via": "Duet"
+  },
+  "e4a-coldchain": {
+    "title": "Assessment of the cold chain market in Nigeria",
+    "by": "Efficiency for Access (named study)",
+    "url": "https://efficiencyforaccess.org/wp-content/uploads/Assessment-of-the-Cold-Chain-Market-in-Nigeria_2023-03-06-153037_xild.pdf",
+    "published": "2023-03",
+    "via": "Duet"
+  },
+  "shore-delifrost": {
+    "title": "Sahel Capital invests in Nigerian cold chain firm Delifrost",
+    "by": "Shore Africa",
+    "url": "https://shore.africa/2026/01/20/sahel-capital-invests-nigeria-cold-chain-delifrost/",
+    "published": "2026-01-20",
+    "via": "Duet"
+  },
+  "parrot-mile12-imota": {
+    "title": "How Lagos' N4.2bn Mile 12 market relocation project collapsed",
+    "by": "Parrot Nigeria",
+    "url": "https://parrotnigeria.com/2026/12/30/how-lagos-n4-2bn-mile-12-market-relocation-project-collapsed/",
+    "published": "2026-12-30",
+    "via": "Duet"
+  },
+  "pmnews-epe-hub": {
+    "title": "Lagos food logistics hub 70% complete",
+    "by": "P.M. News",
+    "url": "https://pmnewsnigeria.com/2026/10/30/lagos-food-logistics-hub-70-complete-first-phase-expected-in-december/",
+    "published": "2026-10-30",
+    "via": "Duet"
+  },
+  "vanguard-cold-gap": {
+    "title": "Nigeria's 11m-tonne cold storage gap exposes food supply weakness",
+    "by": "Vanguard",
+    "url": "https://www.vanguardngr.com/2026/10/nigerias-11m-tonne-cold-storage-gap-exposes-food-supply-weakness/amp/",
+    "published": "2026-10-21",
+    "via": "Duet"
+  },
+  "swiftpos-frozen": {
+    "title": "How to start a frozen food business in Nigeria",
+    "by": "SwiftPOS (guide)",
+    "url": "https://swiftpos.ng/blog/how-to-start-a-frozen-food-business-in-nigeria-a-step-by-step-guide/",
+    "published": "2026-10-24",
+    "via": "Duet"
+  },
+  "parrot-frozen-blackouts": {
+    "title": "Manufacturers, frozen food dealers groan as blackouts persist",
+    "by": "Parrot Nigeria",
+    "url": "https://parrotnigeria.com/2026/11/21/manufacturers-frozen-food-dealers-groan-as-blackouts-persist/",
+    "published": "2026-11-21",
+    "via": "Duet"
+  },
+  "sess-freezers": {
+    "title": "Solar refrigerator and freezer prices in Nigeria",
+    "by": "Solar Energy Supply Stores (seller site)",
+    "url": "https://solarenergysupplystores.com/solar-refrigerator-freezer-price-in-nigeria/",
+    "published": "2026-10",
+    "via": "Duet"
+  },
+  "businessday-solar-food": {
+    "title": "How solar power is fighting Nigeria's billion-naira food waste crisis",
+    "by": "BusinessDay",
+    "url": "https://businessday.ng/energy/power/article/how-solar-power-is-fighting-nigerias-billion-naira-food-waste-crisis/",
+    "published": "2026-10",
+    "via": "Duet"
+  },
+  "abujacity-solar-cold": {
+    "title": "Solar cold storage in Abuja",
+    "by": "Abuja City (city guide)",
+    "url": "https://www.abujacity.com/post/cop31-solar-cold-storage-abuja",
+    "published": "2026-11-18",
+    "via": "Duet"
+  },
+  "jiji-reefer-hire": {
+    "title": "Cooling refrigerated van truck hire, Alimosho",
+    "by": "Jiji (listing)",
+    "url": "https://jiji.ng/alimosho/rental-services/cooling-refrigerated-van-truck-hire-rental-services-4Y58NWxruEsw6u7nGbiORZVu.html",
+    "published": null,
+    "via": "Duet"
+  },
+  "elorents-reefer": {
+    "title": "Refrigerated truck hire services, Lagos",
+    "by": "Elorents (hire site)",
+    "url": "https://vehicle.elorents.com/product/refrigerated-truck-hire-services-lagos/",
+    "published": null,
+    "via": "Duet"
+  },
+  "mediaroom-bulk": {
+    "title": "Election spending and corporate bulk buying push prices higher",
+    "by": "Media Room Hub (market check)",
+    "url": "https://www.mediaroomhub.com/election-spending-and-corporate-bulk-buying-push-prices-higher",
+    "published": "2026-12-21",
+    "via": "Duet"
+  },
+  "jiji-lagos-frozen": {
+    "title": "Frozen food in Lagos",
+    "by": "Jiji (listings site)",
+    "url": "https://jiji.ng/lagos/287-frozen-food",
+    "published": null,
+    "via": "Duet"
+  },
+  "jiji-ibadan-fish": {
+    "title": "Fish in Ibadan",
+    "by": "Jiji (listings site)",
+    "url": "https://jiji.ng/ibadan/287-fish",
+    "published": null,
+    "via": "Duet"
+  },
+  "jiji-abuja-frozen": {
+    "title": "Frozen food in Abuja",
+    "by": "Jiji (listings site)",
+    "url": "https://jiji.ng/abuja/287-frozen-food",
+    "published": null,
+    "via": "Duet"
+  },
+  "jiji-cbd-frozen": {
+    "title": "Frozen food, Central Business District, Abuja",
+    "by": "Jiji (listings site)",
+    "url": "https://jiji.ng/central-business-district/287-frozen-food",
+    "published": null,
+    "via": "Duet"
+  },
+  "jiji-ph-frozen": {
+    "title": "Frozen food in Port Harcourt",
+    "by": "Jiji (listings site)",
+    "url": "https://jiji.ng/port-harcourt/287-frozen-food",
+    "published": null,
+    "via": "Duet"
+  },
+  "ofin-coldroom": {
+    "title": "Cold room prices in Nigeria 2025",
+    "by": "Ofin Global (seller)",
+    "url": "https://ofinglobalng.com/cold-room-prices-in-nigeria-2025-cost-breakdown-by-capacity-type-and-power-setup/",
+    "published": "2025-10",
+    "via": "Duet"
+  },
+  "links-solar-coldroom": {
+    "title": "Solar for cold room",
+    "by": "Links Energies (seller)",
+    "url": "https://linksenergies.com/solar-for-cold-room/",
+    "published": "2026-10",
+    "via": "Duet"
+  },
+  "mypryme-frozen": {
+    "title": "Frozen foods shop start-up cost",
+    "by": "Pryme (business guide)",
+    "url": "https://www.mypryme.com/blog/frozen-foods-shop-startup-cost",
+    "published": "2026-10-19",
+    "via": "Duet"
+  },
+  "jiji-reefer-trucks": {
+    "title": "Refrigerator trucks for sale",
+    "by": "Jiji (listings site)",
+    "url": "https://jiji.ng/31-refrigerator-truck",
+    "published": null,
+    "via": "Duet"
+  },
+  "ifpri-coldhubs-case": {
+    "title": "ColdHubs case study",
+    "by": "IFPRI (field study, 2021)",
+    "url": "https://coldhubs.com/wp-content/uploads/2025/07/IFPRI-Case-Study-ColdHubs.pdf",
+    "published": null,
+    "via": "Duet"
+  },
+  "fij-mile12-levies": {
+    "title": "Mile 12 traders' daily levies",
+    "by": "FIJ (newspaper count of receipts)",
+    "url": "https://fij.ng/article/revealed-mile-12-traders-daily-levies-amount-to-little-but-market-chair-jibril-shehu-usman-somehow-owns-billion-naira-assets/",
+    "published": "2026-09-29",
+    "via": "Duet"
+  },
+  "infrasol-diesel": {
+    "title": "Diesel price in Nigeria",
+    "by": "Infrasol (price page)",
+    "url": "https://www.infrasoltechnologies.com/diesel-price-nigeria",
+    "published": "2026-12-06",
+    "via": "Duet"
+  },
+  "thesun-frozen-blackouts": {
+    "title": "No light, no business: how blackouts are killing Nigeria's frozen food trade",
+    "by": "The Sun",
+    "url": "https://thesun.ng/no-light-no-business-how-blackouts-are-killing-nigerias-frozen-food-trade/",
+    "published": "2026-12-05",
+    "via": "Duet"
+  },
+  "vanguard-coldroom-study": {
+    "title": "Cold rooms effective but high cost, poor power limit use: study",
+    "by": "Vanguard (storage institute study)",
+    "url": "https://www.vanguardngr.com/2026/09/cold-rooms-effective-but-high-cost-poor-power-limit-use-study/",
+    "published": "2026-09",
+    "via": "Duet"
+  },
+  "techpoint-golemon": {
+    "title": "GoLemon shuts down operations",
+    "by": "Techpoint Africa",
+    "url": "https://techpoint.africa/insight/golemon-shuts-down-operations/",
+    "published": "2026-07-30",
+    "via": "Duet"
+  },
+  "nafdac-frozen-retail": {
+    "title": "Guidance for frozen and sea food retail operators",
+    "by": "NAFDAC",
+    "url": "https://nafdac.gov.ng/wp-content/uploads/Files/Resources/Guidelines/FOOD/Retail-Group-Guidance-Document-For-Frozen-And-Sea-Foods-Retail-Operators_Global-Listing.pdf",
+    "published": null,
+    "via": "Duet"
+  },
+  "techeconomy-naira": {
+    "title": "Dollar to naira exchange rate today, 28 December 2026",
+    "by": "TechEconomy (CBN rate)",
+    "url": "https://techeconomy.ng/dollar-to-naira-exchange-rate-today-december-28-2026",
+    "published": "2026-12-28",
+    "via": "Duet"
+  },
+  "brandspur-grid": {
+    "title": "Grid collapses cost businesses",
+    "by": "Brand Spur",
+    "url": "https://brandspurng.com/2026/12/18/grid-collapses-cost-businesses/",
+    "published": "2026-12-18",
+    "via": "Duet"
+  },
+  "rea-dares-window": {
+    "title": "SBF and PUE launch",
+    "by": "Rural Electrification Agency",
+    "url": "https://nep.rea.gov.ng/posts/SBF-and-PUE-Launch.html",
+    "published": "2025-12",
+    "via": "Duet"
+  },
+  "dailytrust-tomato-jun": {
+    "title": "Why tomato price continues to rise",
+    "by": "Daily Trust",
+    "url": "https://dailytrust.com/why-tomato-price-continues-to-rise/",
+    "published": "2026-06-20",
+    "via": "Duet"
   }
 }

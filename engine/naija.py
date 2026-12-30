@@ -100,13 +100,13 @@ def age(s, today: date) -> dict:
 
 # ── units and places ───────────────────────────────────────────────────────────
 def kg_of(unit: str) -> float | None:
-    """Kilograms in a unit: "kg" 1, "tonne" 1000, "100kg bag" 100, "102kg bag" 102; None for crates, litres..."""
+    """Kilograms in a unit: "kg" 1, "tonne" 1000, "100kg bag" 100, "20kg carton" 20; None for crates, litres..."""
     u = (unit or "").strip().lower()
     if u in ("kg", "1kg"):
         return 1.0
     if u in ("tonne", "ton", "t", "metric tonne"):
         return 1000.0
-    m = re.fullmatch(r"(\d+(?:\.\d+)?)\s*kg(?: bag| sack)?", u)
+    m = re.fullmatch(r"(\d+(?:\.\d+)?)\s*kg(?: bag| sack| carton)?", u)
     return float(m[1]) if m else None
 
 

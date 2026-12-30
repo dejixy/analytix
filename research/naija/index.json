@@ -4,13 +4,13 @@
     "lpg",
     "solar",
     "oil-services",
+    "cold-chain",
     "onions",
     "building-materials",
     "grain-storage",
     "palm-oil"
   ],
   "planned": [
-    "Cold chain for perishables",
     "Fish farming",
     "Rice milling",
     "Farm exports (sesame, cashew, ginger)",
