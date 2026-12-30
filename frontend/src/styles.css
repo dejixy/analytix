@@ -1675,12 +1675,6 @@ kbd {
 .nj .up { color: var(--t-green); }
 .nj .down { color: var(--t-red); }
 
-/* the tape: every item's middle price, its cheapest and its dearest state */
-.nj > .term-tape { margin: 0; }
-.term .nj-tape-item { background: none; border: 0; border-right: 1px solid var(--t-line); color: var(--t-ink); font: 500 11.5px var(--mono); cursor: pointer; }
-.term .nj-tape-item:hover { background: var(--t-head); }
-.term .nj-tape-item b { color: var(--t-ink2); font-weight: 600; }
-
 /* the card */
 .term .nj-line { margin: 0; padding: 12px 14px 2px; font-size: 13px; line-height: 1.55; color: var(--t-ink); max-width: 92ch; }
 .term .nj-block { padding: 2px 0 6px; }

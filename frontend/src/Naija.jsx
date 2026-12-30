@@ -344,41 +344,6 @@ function Sectors({ d, sel, setSel }) {
   );
 }
 
-// Every item's spread on one line: the middle state, the cheapest and the dearest, in the states priced this month
-function tape(d) {
-  const code = Object.fromEntries(d.states.map((s) => [s.name, s.code]));
-  return d.items.map((it) => {
-    const byLevel = d.prices[it.id] || {};
-    const lv = Object.keys(byLevel).sort((a, b) => Object.keys(byLevel[b]).length - Object.keys(byLevel[a]).length)[0];
-    if (!lv) return null;
-    const all = Object.entries(byLevel[lv]);
-    const fresh = all.filter(([, c]) => c.coloured);
-    const use = fresh.length >= 2 ? fresh : all;
-    const lo = use.reduce((a, b) => (b[1].value < a[1].value ? b : a));
-    const hi = use.reduce((a, b) => (b[1].value > a[1].value ? b : a));
-    return { it, lv, mid: median(use.map(([, c]) => c.value)), lo: [code[lo[0]], lo[1].value], hi: [code[hi[0]], hi[1].value], n: use.length };
-  }).filter(Boolean);
-}
-
-function Tape({ d, onPick }) {
-  const rows = tape(d);
-  const row = rows.map((r) => (
-    <button key={r.it.id} className="term-tape-item nj-tape-item" onClick={() => onPick(r.it.id)} title={`${r.it.name}, ${r.lv} price, a ${r.it.show}`}>
-      <b>{r.it.name.toUpperCase()}</b>
-      <span className="num">{short(r.mid)}</span>
-      {r.n > 1 && <><span className="up num">{r.lo[0]} {short(r.lo[1])}</span><span className="down num">{r.hi[0]} {short(r.hi[1])}</span></>}
-    </button>
-  ));
-  return (
-    <div className="term-tape" aria-label="Prices">
-      <div className="term-tape-track">
-        <div className="term-tape-group">{row}</div>
-        <div className="term-tape-group" aria-hidden="true">{row}</div>
-      </div>
-    </div>
-  );
-}
-
 // Every priced state on one line, cheapest to dearest, with the middle state marked
 function Ladder({ rows, pick, setTile, codeOf }) {
   if (rows.length < 2) return null;
@@ -592,10 +557,6 @@ export default function Naija() {
     return () => window.removeEventListener("keydown", onKey);
   });
   const mapItem = item || sel?.items?.[0] || d?.items[0]?.id;
-  const toMap = (id) => {
-    setItem(id);
-    document.getElementById("p-MAP")?.scrollIntoView({ behavior: "smooth" });
-  };
   return (
     <div className="app term az nj">
       <header className="topbar">
@@ -615,7 +576,6 @@ export default function Naija() {
       {!d && <div className="term-boot" role="status"><div>&gt; {error || "reading the research"}<span className="cursor" aria-hidden="true" /></div></div>}
       {d && (
         <>
-          <Tape d={d} onPick={toMap} />
           <div className="term-grid">
             <div className="tw-4 term-col"><Sectors d={d} sel={sel} setSel={pick} /></div>
             <div className="tw-8">{sel ? <Card s={sel} /> : <section className="panel"><p className="nj-none nj-pad">No sector researched yet.</p></section>}</div>
