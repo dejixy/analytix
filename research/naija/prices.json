@@ -86,6 +86,11 @@
     "panel_550w": {
       "name": "550W solar panel",
       "show": "550W panel"
+    },
+    "frozen_fish": {
+      "name": "Frozen fish (Titus)",
+      "show": "kg",
+      "note": "mackerel; cartons converted at their stated weight"
     }
   },
   "prices": [
@@ -1598,6 +1603,123 @@
       "type": "CLAIM",
       "via": "duet-solar",
       "note": "asking price on a listings site, seen 30 Dec 2026"
+    },
+    {
+      "item": "tomatoes",
+      "state": "Kano",
+      "market": "Dawanau",
+      "level": "retail",
+      "value": 34000,
+      "unit": "big basket",
+      "date": "2026-12-21",
+      "src": "arketdata-tomato",
+      "type": "CLAIM",
+      "via": "duet-cold",
+      "note": "round tomatoes, price tracker"
+    },
+    {
+      "item": "tomatoes",
+      "state": "Lagos",
+      "market": "Mushin",
+      "level": "retail",
+      "value": 68000,
+      "unit": "big basket",
+      "date": "2026-12-21",
+      "src": "arketdata-tomato",
+      "type": "CLAIM",
+      "via": "duet-cold",
+      "note": "round tomatoes, price tracker"
+    },
+    {
+      "item": "tomatoes",
+      "state": "FCT",
+      "market": "Lugbe",
+      "level": "retail",
+      "value": 65000,
+      "unit": "big basket",
+      "date": "2026-12-21",
+      "src": "arketdata-tomato",
+      "type": "CLAIM",
+      "via": "duet-cold",
+      "note": "round tomatoes, price tracker"
+    },
+    {
+      "item": "frozen_chicken",
+      "state": "FCT",
+      "market": "Kado",
+      "level": "retail",
+      "value": 5250,
+      "unit": "kg",
+      "date": "2026-12-30",
+      "src": "jiji-cbd-frozen",
+      "type": "CLAIM",
+      "via": "duet-cold",
+      "note": "₦52,000 a carton; asking price on a listings site, seen 30 Dec 2026"
+    },
+    {
+      "item": "frozen_chicken",
+      "state": "Rivers",
+      "market": "Port Harcourt",
+      "level": "retail",
+      "value": 4500,
+      "unit": "kg",
+      "date": "2026-12-30",
+      "src": "jiji-ph-frozen",
+      "type": "CLAIM",
+      "via": "duet-cold",
+      "note": "asking price on a listings site, seen 30 Dec 2026"
+    },
+    {
+      "item": "frozen_fish",
+      "state": "Lagos",
+      "market": "Kosofe",
+      "level": "market",
+      "value": 170000,
+      "unit": "20kg carton",
+      "date": "2026-12-30",
+      "src": "jiji-lagos-frozen",
+      "type": "CLAIM",
+      "via": "duet-cold",
+      "note": "Titus by the 20 kg carton; asking price on a listings site, seen 30 Dec 2026"
+    },
+    {
+      "item": "frozen_fish",
+      "state": "FCT",
+      "market": "Kado",
+      "level": "market",
+      "value": 197000,
+      "unit": "20kg carton",
+      "date": "2026-12-30",
+      "src": "jiji-abuja-frozen",
+      "type": "CLAIM",
+      "via": "duet-cold",
+      "note": "Titus by the 20 kg carton; asking price on a listings site, seen 30 Dec 2026"
+    },
+    {
+      "item": "frozen_fish",
+      "state": "Oyo",
+      "market": "Elebu Oja, Ibadan",
+      "level": "retail",
+      "value": 11000,
+      "unit": "kg",
+      "date": "2026-12-30",
+      "src": "jiji-ibadan-fish",
+      "type": "CLAIM",
+      "via": "duet-cold",
+      "note": "Titus, loose; asking price on a listings site, seen 30 Dec 2026"
+    },
+    {
+      "item": "frozen_fish",
+      "state": "Lagos",
+      "market": "Mushin, Daleko, Mile 12, Oyingbo",
+      "level": "retail",
+      "value": 9000,
+      "unit": "kg",
+      "date": "2026-10",
+      "src": "nairametrics-lagos-oct",
+      "type": "FACT",
+      "via": "duet-cold",
+      "note": "four-market average"
     }
   ]
 }

@@ -1,0 +1,786 @@
+{
+  "id": "cold-chain",
+  "code": "COLD",
+  "name": "Cold chain for perishables",
+  "line": "Keeping food cold between farm, port and plate: market cold rooms rented by the crate, refrigerated trucks, and frozen fish and chicken depots.",
+  "checked": "2026-12-30",
+  "verdict": {
+    "tone": "careful",
+    "word": "A frozen fish depot, not a cold room",
+    "text": "Don't build a pay-per-crate cold room with your own money: about ₦22.9M, and 8.9 years to pay back at the 53% use measured in markets. Hire a refrigerated truck by the job rather than buying one. The way in is a small frozen fish depot in Ibadan, or Abeokuta second, for about ₦4.27M: buy by the carton in Lagos and sell by the kilo. It pays back in about a year at three cartons a day with ₦10,000 kept on each, and loses money at ₦5,000. Count two real shops' cartons a day first."
+  },
+  "items": [
+    "frozen_fish",
+    "tomatoes",
+    "frozen_chicken"
+  ],
+  "pool": [
+    {
+      "value": 866000000.0,
+      "unit": "US$ a year",
+      "date": "2025-12",
+      "src": "newscrackers-fish",
+      "label": "Frozen fish imports",
+      "note": "up from $606M in 2023; Nigeria needs 3.6M tonnes of fish a year and produces 1.4M"
+    },
+    {
+      "value": 167910000000.0,
+      "unit": "₦ a quarter",
+      "date": "2026-06",
+      "src": "journalng-fish-q2",
+      "label": "Fish imports, April to June 2026",
+      "note": "blue whiting ₦96.93bn, herring ₦62.74bn"
+    },
+    {
+      "low": 3500000000000.0,
+      "high": 5000000000000.0,
+      "unit": "₦ a year",
+      "date": "2025-12",
+      "src": "nairametrics-otaccwa",
+      "label": "Food lost after harvest",
+      "note": "the cold chain trade group's claim; a survey of 800 tomato farms found only 0.3% lost at the farm itself"
+    },
+    {
+      "value": 300000,
+      "unit": "cubic metres",
+      "date": "2018-12",
+      "src": "e4a-coldchain",
+      "label": "Cold storage counted",
+      "note": "200,000 of it in Lagos; fish importers hold about 70%"
+    }
+  ],
+  "shares": {
+    "title": "Where each naira goes",
+    "end": "Mushin buyer pays",
+    "note": "One big basket of round tomatoes on 21 December 2026, from Kano's Dawanau market to a buyer in Mushin, Lagos. The Kano-to-Mile 12 gap is about what trucking alone cost in May, so traders were probably buying below the Kano market price.",
+    "total": {
+      "value": 68000,
+      "unit": "₦ a big basket",
+      "date": "2026-12-21",
+      "src": "arketdata-tomato"
+    },
+    "parts": [
+      {
+        "label": "Kano market price",
+        "value": 34000,
+        "unit": "₦ a big basket",
+        "date": "2026-12-21",
+        "src": "arketdata-tomato"
+      },
+      {
+        "label": "Kano to Mile 12, everything",
+        "value": 6000,
+        "unit": "₦ a big basket",
+        "date": "2026-12-21",
+        "src": "mediaroom-bulk",
+        "calc": true,
+        "note": "₦40,000 at Mile 12 less ₦34,000 in Kano"
+      },
+      {
+        "label": "Mile 12 to Mushin, everything",
+        "value": 28000,
+        "unit": "₦ a big basket",
+        "date": "2026-12-21",
+        "src": "arketdata-tomato",
+        "calc": true,
+        "note": "₦68,000 in Mushin less ₦40,000 at Mile 12"
+      }
+    ]
+  },
+  "chain": [
+    {
+      "step": "Tomato farmers",
+      "who": "₦486,080 a hectare before fixed costs, Kano study",
+      "margin": {
+        "value": 65.3,
+        "unit": "% gross",
+        "date": "2018-12",
+        "src": "kano-tomato-study",
+        "calc": true
+      }
+    },
+    {
+      "step": "Aggregators and wholesalers",
+      "who": "bought at ₦26.08 a kg and sold at ₦41.76, Kano study",
+      "margin": {
+        "value": 37.6,
+        "unit": "% gross",
+        "date": "2018-12",
+        "src": "kano-tomato-study",
+        "calc": true
+      }
+    },
+    {
+      "step": "Refrigerated truckers",
+      "who": "counts run from under 1,000 to 3,700; the trade group says 25,000 are needed",
+      "players": {
+        "value": 2000,
+        "unit": "refrigerated trucks at most",
+        "date": "2026-10-21",
+        "src": "ghanamma-coldchain-gap",
+        "about": true
+      }
+    },
+    {
+      "step": "Frozen fish importers",
+      "who": "they paid $866M for imports in 2025; big importers hold about 70% of all cold storage",
+      "players": {
+        "value": 55,
+        "unit": "active importers",
+        "date": "2025-06",
+        "src": "exportgenius-fish"
+      }
+    },
+    {
+      "step": "Market cold-room operators",
+      "who": "ColdHubs only, the one operator with public accounts; it had 58 rooms by 2024",
+      "players": {
+        "value": 24,
+        "unit": "rooms (ColdHubs, 2019)",
+        "date": "2019-12",
+        "src": "mitsolve-coldhubs"
+      },
+      "revenue": {
+        "value": 237674,
+        "unit": "US$ a year",
+        "date": "2019-12",
+        "src": "mitsolve-coldhubs"
+      },
+      "margin": {
+        "value": 53.9,
+        "unit": "% net",
+        "date": "2019-12",
+        "src": "mitsolve-coldhubs",
+        "calc": true,
+        "note": "leaves out the cost of the rooms; grants and prizes helped"
+      },
+      "profit": {
+        "value": 128134,
+        "unit": "US$ a year",
+        "date": "2019-12",
+        "src": "mitsolve-coldhubs"
+      }
+    },
+    {
+      "step": "Tomato retailers",
+      "who": "bought at ₦46.88 a kg and sold at ₦55.74, Kano study",
+      "margin": {
+        "value": 15.9,
+        "unit": "% gross",
+        "date": "2018-12",
+        "src": "kano-tomato-study",
+        "calc": true
+      }
+    },
+    {
+      "step": "Frozen fish retailers",
+      "who": "₦2,500 kept on ₦12,000 of sales, south-west study",
+      "margin": {
+        "value": 20.8,
+        "unit": "% of sales",
+        "date": "2025-12",
+        "src": "abj-fish-marketing",
+        "calc": true
+      }
+    }
+  ],
+  "majors": [
+    {
+      "name": "Primlaks",
+      "step": "Imports and distributes frozen fish",
+      "what": "Owns the fish as well as the cold",
+      "size": {
+        "value": 20000,
+        "unit": "tonnes of cold storage",
+        "date": "2026-12-30",
+        "src": "primlaks-food",
+        "about": true,
+        "note": "close to 20,000, its own claim"
+      },
+      "share": {
+        "value": 25,
+        "unit": "% of the big importers' storage",
+        "date": "2020-12",
+        "src": "e4a-coldchain",
+        "calc": true,
+        "note": "20,000 of about 80,000 tonnes, different years"
+      }
+    },
+    {
+      "name": "Intra Fisheries",
+      "step": "Cold stores, fish distribution",
+      "what": "Listed on Primlaks' site",
+      "size": {
+        "value": 4800,
+        "unit": "tonnes of storage in Lagos",
+        "date": "2026-12-30",
+        "src": "primlaks-intra"
+      }
+    },
+    {
+      "name": "CIC",
+      "step": "Imports frozen fish",
+      "what": "240 shipments in a year; the figure is what it paid for imports, not its sales",
+      "size": {
+        "value": 88390000.0,
+        "unit": "US$ of fish imports in a year",
+        "date": "2025-06",
+        "src": "marketinside-cic"
+      },
+      "share": {
+        "value": 10.2,
+        "unit": "% of fish imports",
+        "date": "2025-06",
+        "src": "marketinside-cic",
+        "calc": true,
+        "note": "of $866M; 55% on another site's smaller total"
+      }
+    },
+    {
+      "name": "Stallion Group",
+      "step": "Imports fish, farms tilapia",
+      "what": "Farms and imports together",
+      "size": {
+        "value": 3500,
+        "unit": "tonnes",
+        "date": "2026-12-30",
+        "src": "stallion-fish"
+      }
+    },
+    {
+      "name": "ColdHubs",
+      "step": "Pay-per-crate solar rooms",
+      "what": "10 refrigerated trucks and 11,100 users; more than $4M raised, mostly grants and prizes",
+      "size": {
+        "value": 58,
+        "unit": "solar cold rooms",
+        "date": "2024-12",
+        "src": "iir-coldhubs-2024"
+      },
+      "revenue": {
+        "value": 237674,
+        "unit": "US$ a year",
+        "date": "2019-12",
+        "src": "mitsolve-coldhubs",
+        "note": "2019"
+      },
+      "profit": {
+        "value": 128134,
+        "unit": "US$ a year",
+        "date": "2019-12",
+        "src": "mitsolve-coldhubs",
+        "note": "2019, net"
+      }
+    },
+    {
+      "name": "Koolboks",
+      "step": "Solar freezers on instalments",
+      "what": "Raised an $11M Series A in 2025 and ₦2bn in 2026, plus debt from TLG",
+      "size": {
+        "value": 15000,
+        "unit": "freezers sold",
+        "date": "2026-11-09",
+        "src": "techmoran-koolboks",
+        "note": "more than 15,000"
+      }
+    },
+    {
+      "name": "Ecotutu",
+      "step": "Solar rooms: sale, lease, pay-per-crate",
+      "what": "Hubs at Mile 12 and Ajah; ₦250–₦300 a crate a day in Lagos",
+      "size": {
+        "value": 10,
+        "unit": "states",
+        "date": "2026-10-27",
+        "src": "thisday-ecotutu"
+      }
+    },
+    {
+      "name": "Kennie-O (KCCL)",
+      "step": "Refrigerated trucks",
+      "what": "Serves 10 large Lagos markets and 6 retail outlets",
+      "size": {
+        "value": 15000,
+        "unit": "tonnes moved",
+        "date": "2023-03",
+        "src": "e4a-coldchain"
+      }
+    },
+    {
+      "name": "Solarcool",
+      "step": "Solar rooms in markets",
+      "what": "500+ users a day, against a target of 300 rooms by 2026",
+      "size": {
+        "value": 5,
+        "unit": "rooms",
+        "date": "2026-10-08",
+        "src": "solarcool-count"
+      }
+    },
+    {
+      "name": "Lagos food hub, Epe",
+      "step": "Public project",
+      "what": "Cold storage, warehouses and processing; 70% complete in October, first phase now due in March 2027",
+      "src": [
+        "pmnews-epe-hub",
+        "parrot-mile12-imota"
+      ]
+    }
+  ],
+  "doing": [
+    {
+      "text": "Importing frozen fish, storing it and selling cartons: Primlaks holds close to 20,000 tonnes of storage, and CIC brought in $88M of fish in a year.",
+      "src": [
+        "primlaks-food",
+        "marketinside-cic"
+      ]
+    },
+    {
+      "text": "Freezer shops buying cartons and selling cartons and kilos: ₦1,000–₦5,000 kept a carton on resale, more by the kilo. One Abeokuta cold room burns 120 litres of diesel a day.",
+      "src": [
+        "swiftpos-frozen",
+        "parrot-frozen-blackouts"
+      ]
+    },
+    {
+      "text": "Selling the freezer itself on instalments: Koolboks has sold more than 15,000; a 208-litre solar freezer lists at ₦1,034,000, or ₦44,957 a month.",
+      "src": [
+        "techmoran-koolboks",
+        "sess-freezers"
+      ]
+    },
+    {
+      "text": "Renting space by the crate in a solar cold room for ₦200–₦300 a day: ColdHubs (58 rooms), Ecotutu (10 states), Solarcool (5 rooms).",
+      "src": [
+        "brands-coldhubs",
+        "abujacity-solar-cold",
+        "solarcool-count"
+      ]
+    },
+    {
+      "text": "Hiring out refrigerated trucks: ₦300,000 a job or ₦400,000 a day on the two public Lagos prices.",
+      "src": [
+        "jiji-reefer-hire",
+        "elorents-reefer"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "title": "Who pays, and why they need you",
+      "points": [
+        {
+          "text": "Nigeria needs about 3.6 million tonnes of fish a year and produces about 1.4 million, so it imports: $866M of frozen fish in 2025, up from $606M in 2023.",
+          "src": [
+            "csr-fish-deficit",
+            "newscrackers-fish"
+          ]
+        },
+        {
+          "text": "Fish imports were ₦167.91bn in April to June 2026, most of it blue whiting (panla, ₦96.93bn) and herring (shawa, ₦62.74bn).",
+          "src": [
+            "journalng-fish-q2",
+            "vanguard-fish-q2"
+          ]
+        },
+        {
+          "text": "Food lost after harvest is put at 30–40 million tonnes, worth ₦3.5–₦5tn, in 2025, but that's the trade group's claim. Measured: 12–19.4% of tomato crates trucked from the north arrive bad.",
+          "src": [
+            "nairametrics-otaccwa",
+            "ifpri-2410"
+          ]
+        },
+        {
+          "text": "Market traders without cold storage wasted 17.9% of their stock, against 8.3% for traders who used it (north-east, 2022).",
+          "src": [
+            "ifpri-2409"
+          ]
+        },
+        {
+          "text": "Frozen chicken sold at ₦51,000–₦54,000 a carton in Lagos in December, about ₦5,400 a kilo.",
+          "src": [
+            "mediaroom-bulk"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "What's happening now",
+      "points": [
+        {
+          "text": "Power is the big cost: one Abeokuta cold room buys at least 120 litres of diesel a day at ₦1,820, and a grid-run room in Awka gets bills of ₦700,000–₦800,000 a month.",
+          "src": [
+            "parrot-frozen-blackouts",
+            "thesun-frozen-blackouts"
+          ]
+        },
+        {
+          "text": "The grid collapsed twice, on 16 and 17 December.",
+          "src": [
+            "brandspur-grid"
+          ]
+        },
+        {
+          "text": "Lagos's food hub at Epe, with cold storage, was 70% complete in October; its first phase slipped from December to March 2027. The ₦4.2bn plan to move Mile 12 to Imota collapsed.",
+          "src": [
+            "pmnews-epe-hub",
+            "parrot-mile12-imota"
+          ]
+        },
+        {
+          "text": "A 20,000-tonne onion store is being built in Sokoto.",
+          "src": [
+            "vanguard-cold-gap"
+          ]
+        },
+        {
+          "text": "The government's DARES programme has funded solar cold rooms, but its last window closed on 16 January 2026.",
+          "src": [
+            "rea-dares-window"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "Where the money and the rot go",
+      "points": [
+        {
+          "text": "Of every ₦100 a Mushin buyer paid for tomatoes on 21 December, ₦50 was the Kano market price, ₦8.82 went on getting to Mile 12, and ₦41.18 on the last short trip inside Lagos.",
+          "src": [
+            "arketdata-tomato",
+            "mediaroom-bulk"
+          ]
+        },
+        {
+          "text": "In June, rot took ₦7.85 of every ₦100 by IFPRI's measured arrivals, or ₦19.94 by one farmer's count of 20 baskets lost in 100.",
+          "src": [
+            "ifpri-2410",
+            "ghanamma-coldchain-gap"
+          ]
+        },
+        {
+          "text": "An Oyingbo trader paid ₦90,000 for a carton of Titus and sold it at ₦5,000 a kilo. If the carton holds 20 kg, the retailer keeps ₦10 of every ₦100.",
+          "src": [
+            "ghanamma-protein"
+          ]
+        },
+        {
+          "text": "Lagos tomatoes swung from ₦30,000 a big basket in January to ₦65,000 in April and back to ₦40,000 in December. Holding a basket three weeks in a ₦250 room costs ₦13,125, and that would have paid in only 2 of 11 months.",
+          "src": [
+            "nairametrics-xmas-lagos",
+            "brands-coldhubs"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "A solar cold room's year",
+      "points": [
+        {
+          "text": "A 150-crate room costs ₦22,887,700 to open: the room ₦8.7M plus VAT, solar ₦9.39M, crates, fitting and three months of costs. It costs ₦4,684,890 a year to run, with two attendants, market space, a battery fund and repairs.",
+          "src": [
+            "ofin-coldroom",
+            "links-solar-coldroom"
+          ]
+        },
+        {
+          "text": "Rooms in seven northern markets were 15% to 89% full, 53% on average (2021).",
+          "src": [
+            "ifpri-coldhubs-case"
+          ]
+        }
+      ],
+      "math": [
+        "Full year = 150 crates × ₦250 × 365",
+        "Full year = ₦13,687,500",
+        "At 53% full = ₦7,254,375 − ₦4,684,890 costs",
+        "At 53% full = ₦2,569,485 a year",
+        "Payback = [[₦22,887,700/₦2,569,485]]",
+        "Payback = 8.9 years"
+      ],
+      "after": [
+        {
+          "text": "It covers its costs only above 34% full, 51 crates a day. At the emptiest market's 15% it loses ₦2.63M a year.",
+          "src": [
+            "ifpri-coldhubs-case"
+          ]
+        },
+        {
+          "text": "To pay back in three years it would need ₦424 a crate a day, against the ₦200–₦300 operators charge. A 40% grant cuts the payback to 6.1 years; borrowing half at 33.14% costs ₦3.79M a year, more than the profit.",
+          "src": [
+            "thisday-mlr-oct"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "A refrigerated truck's month",
+      "points": [
+        {
+          "text": "A used Mercedes 814 refrigerated truck lists at ₦45.8M, and ₦48.9M puts it on the road with papers and three months of fixed costs. Fixed costs are ₦525,333 a month: driver, helper, tyres and cooling unit service.",
+          "src": [
+            "jiji-reefer-trucks"
+          ]
+        }
+      ],
+      "math": [
+        "One Lagos–Ibadan round trip = ₦127,472 diesel + ₦13,000 levies",
+        "One Lagos–Ibadan round trip = ₦140,472",
+        "8 paid trips = 8 × (₦300,000 − ₦140,472) − ₦525,333",
+        "8 paid trips = ₦750,887 a month",
+        "A year = 12 × ₦750,887",
+        "A year = ₦9,010,644",
+        "Payback = [[₦48,876,000/₦9,010,644]]",
+        "Payback = 5.4 years"
+      ],
+      "after": [
+        {
+          "text": "At 12 trips a month it pays back in 2.9 years, and at 4 trips in 36 years. The ₦300,000 and ₦400,000 hire prices are two Lagos adverts, and nobody publishes how many trips a small owner gets.",
+          "src": [
+            "jiji-reefer-hire",
+            "elorents-reefer",
+            "infrasol-diesel",
+            "fij-mile12-levies"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "A frozen fish depot in Ibadan",
+      "points": [
+        {
+          "text": "Freezers, a generator, wiring, a scale, rent and fittings come to ₦2.65M. It costs ₦422,975 a month to run: rent ₦50,000, one worker ₦80,000, power ₦222,975 and bringing cartons from Lagos ₦70,000.",
+          "src": [
+            "mypryme-frozen"
+          ]
+        }
+      ],
+      "math": [
+        "Start-up = ₦2,650,000 + 18 cartons × ₦90,000",
+        "Start-up = ₦4,270,000",
+        "Profit = 3 cartons × 26 days × ₦10,000 − ₦422,975",
+        "Profit = ₦357,025 a month",
+        "Payback = [[₦4,270,000/₦357,025]]",
+        "Payback = 12 months"
+      ],
+      "after": [
+        {
+          "text": "Keeping only ₦5,000 a carton, the top of one guide's range for resale, three a day loses ₦32,975 a month. At ₦10,000 kept it needs 43 cartons a month to cover costs.",
+          "src": [
+            "swiftpos-frozen"
+          ]
+        },
+        {
+          "text": "One long outage can sink it: losing ₦750,000 of stock wipes out what it keeps on 75 cartons.",
+          "src": [
+            "parrot-frozen-blackouts"
+          ]
+        },
+        {
+          "text": "The ₦10,000 margin comes from one trader whose carton size isn't known, and no one publishes how many cartons a small shop sells.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "Who's winning and who failed",
+      "points": [
+        {
+          "text": "The winners sell fish or sell freezers: Koolboks has sold more than 15,000 solar freezers on instalments, so the shop owner carries the risk of an empty freezer.",
+          "src": [
+            "techmoran-koolboks"
+          ]
+        },
+        {
+          "text": "ColdHubs grew from 24 rooms in 2019 to 58 in 2024, helped by more than $4M of mostly grant and prize money.",
+          "src": [
+            "brands-coldhubs"
+          ]
+        },
+        {
+          "text": "Mile 12's six-tonne solar room was too small for the traders who wanted it, while elsewhere a storage institute's study found people praise cold rooms more than they use them.",
+          "src": [
+            "vanguard-coldroom-study"
+          ]
+        },
+        {
+          "text": "Solarcool has 5 rooms against a target of 300 by 2026, and GoLemon, a Lagos online grocer, closed when it couldn't raise more money.",
+          "src": [
+            "solarcool-count",
+            "techpoint-golemon"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "Where to start",
+      "points": [
+        {
+          "text": "Ibadan for frozen fish by the kilo: Titus listed at ₦11,000 a kilo there against ₦8,500 a kilo by the 20 kg carton in Lagos on the same day, and Oyo fish sellers without freezers already pay for cold space.",
+          "src": [
+            "jiji-ibadan-fish",
+            "jiji-lagos-frozen"
+          ]
+        },
+        {
+          "text": "Abeokuta second: a cold room there spent more than ₦10M on diesel in two months, so cheaper power is an edge.",
+          "src": [
+            "parrot-frozen-blackouts"
+          ]
+        },
+        {
+          "text": "Mile 12 for a crate room has proven demand, but ColdHubs, Ecotutu and Net Zero are already there, and one van paid ₦13,000 in levies on a trip.",
+          "src": [
+            "vanguard-coldroom-study",
+            "fij-mile12-levies"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "The number nobody publishes",
+      "points": [
+        {
+          "text": "How many cartons a small frozen fish shop sells a day, and what it keeps on each after the trip from Lagos. Stand near two shops in Ibadan for a full day each and count the cartons they open; ask what they paid at Ijora or Kosofe and what a kilo sells for. Three cartons a day with ₦10,000 kept is a business; one a day isn't. For cold rooms, count crates paid for against crates held at four South-West rooms, once in the glut and once when tomatoes are dear.",
+          "reading": true
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "Edge: buy by the carton in Lagos, sell by the kilo in Ibadan",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "On the same day's listings, the kilo price in Ibadan beat the Lagos carton price by 22–28% of sales: Titus ₦8,500 against ₦11,000, herring ₦2,650 against ₦3,700, croaker ₦4,500 against ₦5,900, hake ₦3,750 against ₦4,800.",
+          "src": [
+            "jiji-lagos-frozen",
+            "jiji-ibadan-fish"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "Edge: cooled trucks get a better price",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "In a field trial, cooled tomatoes from Jos and Gombe sold for ₦23,021 a crate in the south, against ₦15,198 from an ordinary truck. But only 2% of traders use cooled trucks, and the trial paid part of the fuel.",
+          "src": [
+            "ifpri-2410"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "What kills it",
+      "kind": "risk",
+      "points": [
+        {
+          "text": "Power: running even a small room on diesel all year costs about ₦36.8M, while a full 150-crate room can't earn more than ₦13.7M at ₦250 a crate.",
+          "src": [
+            "parrot-frozen-blackouts",
+            "ofin-coldroom"
+          ]
+        },
+        {
+          "text": "Traders who don't come: rooms ran from 15% to 89% full.",
+          "src": [
+            "ifpri-coldhubs-case"
+          ]
+        },
+        {
+          "text": "Outages that spoil stock: one transformer fault cost a dealer over ₦1.5M, and a used compressor costs about ₦800,000 to replace.",
+          "src": [
+            "thesun-frozen-blackouts"
+          ]
+        },
+        {
+          "text": "A weaker naira: fish and most cooling kit are imported, so each 10% fall adds about ₦1.8M to a room's equipment price.",
+          "src": [
+            "techeconomy-naira"
+          ]
+        },
+        {
+          "text": "Rules: NAFDAC's guide covers all frozen and sea food retail outlets, with a ₦10,000 inspection fee per outlet, though agents say small shops don't need it. Ask the state office first.",
+          "src": [
+            "nafdac-frozen-retail"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "The best way in",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "Before spending anything, count cartons a day and naira kept at two small frozen fish shops in Ibadan, with the carton weights and that week's Lagos price. Go ahead only if both sell three or more a day and you'd keep ₦10,000 or more each after the trip. Then open a depot for about ₦4.27M, buying by the carton in Lagos and selling by the kilo for cash. Hire refrigerated trucks by the job until your own loads can fill one. Only build a cold room with a grant for at least 40% of the equipment and a market agreement that keeps it more than half full.",
+          "reading": true
+        }
+      ],
+      "math": [],
+      "after": []
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Diesel at Dangote's refinery",
+      "value": 1380,
+      "unit": "₦ a litre",
+      "date": "2026-12-17",
+      "src": "legit-diesel-17dec"
+    },
+    {
+      "label": "Titus in Lagos markets",
+      "value": 9000,
+      "unit": "₦ a kg",
+      "date": "2026-10",
+      "src": "nairametrics-lagos-oct"
+    },
+    {
+      "label": "Tomatoes in Lagos markets",
+      "value": 40000,
+      "unit": "₦ a big basket",
+      "date": "2026-12-15",
+      "src": "nairametrics-xmas-lagos"
+    },
+    {
+      "label": "Fish import bill",
+      "value": 167.91,
+      "unit": "₦ billion a quarter",
+      "date": "2026-06",
+      "src": "journalng-fish-q2"
+    },
+    {
+      "label": "Naira, official market",
+      "value": 1396.5,
+      "unit": "₦ to the dollar",
+      "date": "2026-12-24",
+      "src": "techeconomy-naira"
+    },
+    {
+      "label": "Grid collapses in December",
+      "value": 2,
+      "unit": "collapses",
+      "date": "2026-12-18",
+      "src": "brandspur-grid"
+    }
+  ]
+}
