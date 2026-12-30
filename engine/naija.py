@@ -6,8 +6,11 @@ research files in research/naija; api/naija.py serves them.
     prices.json         prices by state: item, state, market, level, value, unit, date, source. A price is only ever
                         compared with prices at the same level (farm gate, market, wholesale, retail, exchange), so a
                         Lagos retail price never sits against a Kano market price
-    sectors/<id>.json   one card per sector: a verdict, sections of points (each with its sources, or marked as our
-                        own reading), worked sums, and the numbers to watch
+    sectors/<id>.json   one card per sector. First how the money works, facts only: the pool (what is spent a year,
+                        the profit in it, how many share it), the chain (each step's businesses, money in, margin,
+                        profit, and the profit each business takes home) and what people are actually doing. Then
+                        sections of points (each with its sources, or marked as our own reading), worked sums, the
+                        verdict and the numbers to watch
     index.json          the order of the cards, and the sectors still being researched
 
 Every number shown carries its source and its age. check() lists anything that breaks those rules, so a research file
@@ -180,6 +183,24 @@ def check(raw: dict) -> list[str]:
                 for k in pt.get("src", []):
                     if k not in src:
                         out.append(f"sector {sid}: source {k!r} not in sources.json")
+        facts = [("pool", f) for f in s.get("pool", [])]
+        for row in s.get("chain", []):
+            if not row.get("step"):
+                out.append(f"sector {sid}: a chain row with no step")
+            facts += [(f"chain {row.get('step')!r} {k}", row[k]) for k in CHAIN_FACTS if isinstance(row.get(k), dict)]
+        for where, f in facts:
+            if f.get("src") not in src:
+                out.append(f"sector {sid}, {where}: source {f.get('src')!r} not in sources.json")
+            if not parse_date(f.get("date")):
+                out.append(f"sector {sid}, {where}: no date")
+            if _mid(f) is None:
+                out.append(f"sector {sid}, {where}: no value")
+        for p in s.get("doing", []):
+            if not p.get("reading") and not p.get("src"):
+                out.append(f"sector {sid}, what people are doing: a point with no source")
+            for k in p.get("src", []):
+                if k not in src:
+                    out.append(f"sector {sid}: source {k!r} not in sources.json")
         for n in s.get("numbers", []):
             if n.get("src") not in src:
                 out.append(f"sector {sid}, number {n.get('label')!r}: source {n.get('src')!r} not in sources.json")
@@ -297,6 +318,47 @@ def gaps(raw: dict, today: date) -> list[dict]:
 
 
 # ── sector cards ───────────────────────────────────────────────────────────────
+CHAIN_FACTS = ("players", "revenue", "margin", "profit")
+
+
+def _naira(unit) -> bool:
+    return isinstance(unit, str) and unit.startswith("₦")
+
+
+def money_map(s: dict, num, today: date) -> dict:
+    """The pool and the chain, facts first. A step's profit is worked out from its revenue and a % margin when no
+    source gives it, and the profit each business takes home from the step's profit and how many share it; both are
+    marked as our own sums. Each step's share of the chain's profit is given when 2+ steps have a naira profit."""
+    def fv(f, label=None):
+        if not isinstance(f, dict):
+            return None
+        return {"label": label or f.get("label"), "value": _mid(f), "low": f.get("low"), "high": f.get("high"),
+                "unit": f.get("unit"), "about": bool(f.get("about")), "calc": False, "note": f.get("note"),
+                "when": date_label(f.get("date")), "age": age(f.get("date"), today), "refs": num([f.get("src")])}
+
+    pool = [v for v in (fv(f) for f in s.get("pool", [])) if v]
+    rows = []
+    for r in s.get("chain", []):
+        row = {"step": r.get("step", ""), "who": r.get("who", ""), "note": r.get("note")}
+        for k in CHAIN_FACTS:
+            row[k] = fv(r.get(k))
+        rev, mar = row["revenue"], row["margin"]
+        if not row["profit"] and rev and mar and _naira(rev["unit"]) and (mar["unit"] or "").startswith("%"):
+            row["profit"] = {**rev, "value": rev["value"] * mar["value"] / 100, "low": None, "high": None,
+                             "calc": True, "note": "money in × margin"}
+        prof, n = row["profit"], row["players"]
+        row["each"] = None
+        if prof and n and _naira(prof["unit"]) and n["value"]:
+            row["each"] = {**prof, "value": prof["value"] / n["value"], "low": None, "high": None, "calc": True,
+                           "note": "profit ÷ how many"}
+        rows.append(row)
+    profits = [r["profit"]["value"] for r in rows if r["profit"] and _naira(r["profit"]["unit"])]
+    total = sum(profits) if len(profits) >= 2 else None
+    for r in rows:
+        r["share"] = (r["profit"]["value"] / total) if total and r["profit"] and _naira(r["profit"]["unit"]) else None
+    doing = [{"text": p.get("text", ""), "reading": bool(p.get("reading")), "refs": num(p.get("src"))} for p in s.get("doing", [])]
+    return {"pool": pool, "chain": rows, "chain_profit": total, "doing": doing}
+
 def sector_view(sid: str, s: dict, raw: dict, today: date) -> dict:
     """A card with its sources numbered in the order they first appear, each with its age."""
     order: list[str] = []
@@ -313,6 +375,7 @@ def sector_view(sid: str, s: dict, raw: dict, today: date) -> dict:
     def pt(p):
         return {"text": p.get("text", ""), "reading": bool(p.get("reading")), "refs": num(p.get("src"))}
 
+    money = money_map(s, num, today)                     # numbered first: it opens the card
     sections = [{"title": sec.get("title", ""), "kind": sec.get("kind", ""), "points": [pt(p) for p in sec.get("points", [])],
                  "math": sec.get("math", []), "after": [pt(p) for p in sec.get("after", [])]} for sec in s.get("sections", [])]
     numbers = [{"label": n.get("label"), "value": n.get("value"), "unit": n.get("unit"), "about": bool(n.get("about")),
@@ -324,10 +387,11 @@ def sector_view(sid: str, s: dict, raw: dict, today: date) -> dict:
         sources.append({"n": i + 1, "id": k, "title": src.get("title"), "by": src.get("by"), "url": src.get("url"), "via": src.get("via"),
                         "when": date_label(src.get("published")), "age": age(src.get("published"), today)})
     checked = age(s.get("checked"), today)
-    return {"id": sid, "name": s.get("name", sid), "line": s.get("line", ""), "verdict": s.get("verdict") or {},
+    return {"id": sid, "code": s.get("code") or "".join(c for c in sid if c.isalpha())[:4].upper(),
+            "name": s.get("name", sid), "line": s.get("line", ""), "verdict": s.get("verdict") or {},
             "checked": s.get("checked"), "checked_when": date_label(s.get("checked")), "checked_age": checked,
             "recheck": checked["days"] is not None and checked["days"] > RECHECK_DAYS,
-            "items": s.get("items", []), "sections": sections, "numbers": numbers, "sources": sources}
+            "items": s.get("items", []), "money": money, "sections": sections, "numbers": numbers, "sources": sources}
 
 
 def build(raw: dict, today: date) -> dict:

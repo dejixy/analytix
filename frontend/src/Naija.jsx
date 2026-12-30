@@ -10,22 +10,60 @@ const TONE = { good: "up", bad: "down", careful: "" };
 const naira = (v) => (v == null ? "-" : `₦${Math.round(v).toLocaleString("en-NG")}`);
 const nairaDp = (v) => (v == null ? "-" : `₦${v.toLocaleString("en-NG", { maximumFractionDigits: v < 1000 ? 2 : 0 })}`);
 const short = (v) => (v == null ? "" : v >= 1e6 ? `₦${(v / 1e6).toFixed(v >= 1e7 ? 0 : 1)}M` : v >= 1e3 ? `₦${(v / 1e3).toFixed(v >= 1e5 ? 0 : 1)}k` : `₦${Math.round(v)}`);
+// ₦4.20tn, ₦950bn, ₦12.5M, ₦7,652 a bird; counts as 12,400 farms
+const big = (f) => {
+  if (!f || f.value == null) return null;
+  const v = f.value, u = f.unit || "";
+  const one = (x) => (x >= 1e12 ? `${(x / 1e12).toFixed(x >= 1e13 ? 1 : 2)}tn` : x >= 1e9 ? `${(x / 1e9).toFixed(x >= 1e11 ? 0 : 1)}bn`
+    : x >= 1e6 ? `${(x / 1e6).toFixed(x >= 1e8 ? 0 : 1)}M` : Math.round(x).toLocaleString("en-NG"));
+  const range = f.low != null && f.high != null;
+  if (u.startsWith("₦")) {
+    const rest = u.slice(1).trim();
+    const n = range ? `₦${one(f.low)}–${one(f.high)}` : `₦${one(v)}`;
+    return `${f.about ? "about " : ""}${n}${rest ? ` ${rest}` : ""}`;
+  }
+  if (u.startsWith("%")) return `${range ? `${f.low}–${f.high}` : v}${u}`;
+  return `${f.about ? "about " : ""}${range ? `${one(f.low)}–${one(f.high)}` : one(v)}${u ? ` ${u}` : ""}`;
+};
+const parts = (f) => {
+  const t = big(f);
+  if (!t || f.unit?.startsWith("%")) return [t, ""];
+  const m = t.match(/^((?:about )?₦?[^ ]+)(?: (.*))?$/);
+  return m ? [m[1], m[2] || ""] : [t, ""];
+};
+const Big = ({ f }) => {
+  const [n, u] = parts(f);
+  return <>{<b className="num">{n}</b>}{u && <span className="nj-unit">{u}</span>}</>;
+};
 const pct = (x) => (x == null ? "-" : `${x >= 0 ? "+" : "−"}${Math.abs(x * 100).toFixed(x !== 0 && Math.abs(x) < 0.1 ? 1 : 0)}%`);
 const value = (n) => (n.unit?.startsWith("₦") ? `${n.about ? "about " : ""}${nairaDp(n.value)} ${n.unit.slice(2)}`
   : n.unit?.startsWith("US$") ? `${n.about ? "about " : ""}US$${n.value.toLocaleString("en-US")} ${n.unit.slice(4)}` : `${n.about ? "about " : ""}${n.value}${n.unit?.startsWith("%") ? "" : " "}${n.unit}`);
+
+const viaName = (v) => (!v ? null : /grok/i.test(v) ? "Grok" : /duet/i.test(v) ? "Duet" : v);
+const pad2 = (i) => String(i).padStart(2, "0");
+const median = (xs) => {
+  const v = [...xs].sort((a, b) => a - b), m = Math.floor(v.length / 2);
+  return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+};
 
 const Seg = ({ value: v, set, opts }) => (
   <span className="az-seg" role="group">
     {opts.map(([k, label]) => <button key={k} className={v === k ? "on" : ""} aria-pressed={v === k} onClick={() => set(k)}>{label}</button>)}
   </span>
 );
-const Top = ({ title, facts = [], children }) => (
-  <div className="az-top">
-    <h2>{title}</h2>
+
+// The terminal's panel bar: a green code, the title, controls, then key / value segments on the right
+const Head = ({ code, title, meta = [], children }) => (
+  <div className="nj-head">
+    <h2><span className="nj-code">{code}</span>{title}</h2>
     {children}
-    <span className="az-facts">{facts.filter(Boolean).map((f, i) => <span key={i}>{f}</span>)}</span>
+    {meta.filter(Boolean).length > 0 && (
+      <dl className="nj-meta">{meta.filter(Boolean).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    )}
   </div>
 );
+
+const Stage = ({ n, children }) => <div className="nj-stage"><span className="num">{pad2(n)}</span>{children}</div>;
 
 // "33.14% × [[6/12]]": the [[a/b]] part drawn as a fraction
 function MathLine({ s }) {
@@ -48,29 +86,141 @@ function Point({ p, sid }) {
   return <li className={p.reading ? "nj-reading" : ""}>{p.text}<Refs refs={p.refs} sid={sid} /></li>;
 }
 
-function Card({ s }) {
-  const v = s.verdict || {};
+function Cell({ f, sid }) {
+  const v = big(f);
+  if (!v) return <span className="nj-none">not found yet</span>;
   return (
-    <section className="panel nj-card">
-      <Top title={s.name} facts={[`researched ${s.checked_when}`, s.recheck ? "due a recheck" : null]} />
-      <p className="nj-line">{s.line}</p>
-      {v.word && (
-        <div className="nj-verdict">
-          <b className={TONE[v.tone] || ""}>{v.word}</b>
-          <span>{v.text}</span>
+    <span title={[f.note, f.when, f.calc ? "our sum" : ""].filter(Boolean).join(" · ")}>
+      <b className="num">{v}</b>{f.calc ? <span className="muted"> sum</span> : null}<Refs refs={f.refs} sid={sid} />
+    </span>
+  );
+}
+
+// one hue, light to strong by share; dark text on the strong segments, white on the light ones
+const splitTone = (k) => ({ background: `rgba(47, 196, 147, ${0.22 + 0.78 * k})`, color: k > 0.55 ? "#04110c" : "var(--t-ink)" });
+
+// ── how the money works: the pool, the chain, who keeps the profit, what people are doing ─────────────────────
+function MoneyWorks({ m, sid }) {
+  const empty = !m.pool.length && !m.chain.length && !m.doing.length;
+  const shares = m.chain.filter((r) => r.share);
+  const eaches = m.chain.filter((r) => r.each).map((r) => r.each.value);
+  const topEach = eaches.length > 1 ? Math.max(...eaches) : null;
+  return (
+    <div className="nj-block">
+      <Stage n={1}>How the money works</Stage>
+      {empty && <p className="nj-none nj-pad">The pool, the chain and who keeps the profit: being researched.</p>}
+      {m.pool.length > 0 && (
+        <div className="nj-pool">
+          {m.pool.map((f, i) => (
+            <div key={i} className="nj-stat">
+              <span className="nj-k">{f.label}</span>
+              <span><Big f={f} /><Refs refs={f.refs} sid={sid} /></span>
+              <span className="muted">{[f.note, f.when].filter(Boolean).join(" · ")}</span>
+            </div>
+          ))}
         </div>
       )}
-      {s.sections.map((sec, i) => (
-        <div key={i} className={`nj-sec ${sec.kind === "edge" ? "nj-edge" : sec.kind === "risk" ? "nj-risk" : ""}`}>
-          <h3>{sec.title}</h3>
-          {sec.points.length > 0 && <ul>{sec.points.map((p, j) => <Point key={j} p={p} sid={s.id} />)}</ul>}
-          {sec.math.length > 0 && <div className="nj-math">{sec.math.map((m, j) => <MathLine key={j} s={m} />)}</div>}
-          {sec.after.length > 0 && <ul>{sec.after.map((p, j) => <Point key={j} p={p} sid={s.id} />)}</ul>}
-        </div>
-      ))}
-      {s.numbers.length > 0 && (
+      {m.chain.length > 0 && (
+        <>
+          <div className="nj-flow" aria-label="The chain, step by step">
+            {m.chain.map((r, i) => (
+              <div key={i} className={`nj-node ${topEach != null && r.each?.value === topEach ? "top" : ""}`}>
+                <span className="nj-node-l">
+                  <span className="nj-node-i num">{pad2(i + 1)}</span>
+                  <b className="nj-node-step">{r.step}</b>
+                  <span className="muted">{r.players ? big(r.players) : "how many: not found"}</span>
+                </span>
+                <span className="nj-node-r">
+                  <span className="nj-k">profit each</span>
+                  <span className="nj-node-v">{r.each ? <Big f={r.each} /> : <b className="num">–</b>}</span>
+                  {r.share != null && <span className="muted num">{Math.round(r.share * 100)}% of the profit</span>}
+                </span>
+              </div>
+            ))}
+          </div>
+          {shares.length > 1 && (
+            <div className="nj-split" role="img" aria-label="Who keeps the chain's profit">
+              {shares.map((r, i) => (
+                <span key={i} style={{ flexGrow: r.share, ...splitTone(r.share / Math.max(...shares.map((x) => x.share))) }}
+                  title={`${r.step}: ${Math.round(r.share * 100)}% of the chain's profit`}>
+                  {r.share > 0.14 ? `${r.step} ${Math.round(r.share * 100)}%` : ""}
+                </span>
+              ))}
+            </div>
+          )}
+          <div className="az-scroll"><table className="az-table nj-chain">
+            <thead><tr><th>Step</th><th className="r">How many</th><th className="r">Money in a year</th><th className="r">Margin</th>
+              <th className="r">Profit a year</th><th className="r">Profit each</th></tr></thead>
+            <tbody>
+              {m.chain.map((r, i) => (
+                <tr key={i}>
+                  <td><span className="num muted">{pad2(i + 1)} </span><b>{r.step}</b>{r.who && <span className="muted az-cat">{r.who}</span>}</td>
+                  <td className="r"><Cell f={r.players} sid={sid} /></td>
+                  <td className="r"><Cell f={r.revenue} sid={sid} /></td>
+                  <td className="r"><Cell f={r.margin} sid={sid} /></td>
+                  <td className="r"><Cell f={r.profit} sid={sid} /></td>
+                  <td className="r"><Cell f={r.each} sid={sid} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table></div>
+        </>
+      )}
+      {m.doing.length > 0 && (
         <div className="nj-sec">
-          <h3>Numbers to watch</h3>
+          <h3>What people are doing now</h3>
+          <ol className="nj-doing">{m.doing.map((p, j) => <Point key={j} p={p} sid={sid} />)}</ol>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Section({ sec, sid }) {
+  const kind = sec.kind === "edge" ? "nj-edge" : sec.kind === "risk" ? "nj-risk" : "";
+  return (
+    <div className={`nj-sec ${kind}`}>
+      <h3>{sec.title}</h3>
+      {sec.points.length > 0 && <ul>{sec.points.map((p, j) => <Point key={j} p={p} sid={sid} />)}</ul>}
+      {sec.math.length > 0 && <div className="nj-math">{sec.math.map((m, j) => <MathLine key={j} s={m} />)}</div>}
+      {sec.after.length > 0 && <ul>{sec.after.map((p, j) => <Point key={j} p={p} sid={sid} />)}</ul>}
+    </div>
+  );
+}
+
+function Card({ s }) {
+  const v = s.verdict || {};
+  const facts = s.sections.filter((x) => !x.kind);
+  const edges = s.sections.filter((x) => x.kind === "edge");
+  const risks = s.sections.filter((x) => x.kind === "risk");
+  return (
+    <section className="panel nj-card" id="p-CARD">
+      <Head code={s.code} title={s.name} meta={[["researched", s.checked_when], ["sources", s.sources.length],
+        s.recheck ? ["status", <span key="r" className="down">due a recheck</span>] : null]} />
+      <p className="nj-line">{s.line}</p>
+      <MoneyWorks m={s.money} sid={s.id} />
+      {facts.length > 0 && (
+        <div className="nj-block">
+          <Stage n={2}>What's going on</Stage>
+          {facts.map((sec, i) => <Section key={i} sec={sec} sid={s.id} />)}
+        </div>
+      )}
+      <div className="nj-block">
+        <Stage n={3}>Our read</Stage>
+        {v.word && (
+          <div className={`nj-read ${v.tone || ""}`}>
+            <b>{v.word}</b>
+            <span>{v.text}</span>
+          </div>
+        )}
+        <div className="nj-two">
+          {edges.length > 0 && <div>{edges.map((sec, i) => <Section key={i} sec={sec} sid={s.id} />)}</div>}
+          {risks.length > 0 && <div>{risks.map((sec, i) => <Section key={i} sec={sec} sid={s.id} />)}</div>}
+        </div>
+      </div>
+      {s.numbers.length > 0 && (
+        <div className="nj-block">
+          <Stage n={4}>Numbers to watch</Stage>
           <div className="az-scroll"><table className="az-table">
             <thead><tr><th>What</th><th className="r">Latest</th><th>When</th><th>Age</th><th /></tr></thead>
             <tbody>
@@ -79,7 +229,10 @@ function Card({ s }) {
                   <td>{n.label}</td>
                   <td className="r num"><b>{value(n)}</b></td>
                   <td className="muted">{n.when}</td>
-                  <td className={n.age.old ? "down" : "muted"}>{n.age.old ? `${n.age.label}, old` : n.age.label}</td>
+                  <td className={n.age.old ? "down" : "muted"}>
+                    <span className="nj-age"><i className={n.age.old ? "old" : ""} style={{ width: `${Math.min(100, ((n.age.days || 0) / 182) * 100)}%` }} /></span>
+                    {n.age.old ? `${n.age.label}, old` : n.age.label}
+                  </td>
                   <td><Refs refs={n.refs} sid={s.id} /></td>
                 </tr>
               ))}
@@ -87,14 +240,14 @@ function Card({ s }) {
           </table></div>
         </div>
       )}
-      <div className="nj-sec">
-        <h3>Sources</h3>
+      <div className="nj-block">
+        <Stage n={5}>Sources</Stage>
         <ol className="nj-sources">
           {s.sources.map((src) => (
             <li key={src.n} id={`src-${s.id}-${src.n}`}>
-              <span className="nj-n">{src.n}</span>
+              <span className="nj-n num">{src.n}</span>
               <span><a href={src.url} target="_blank" rel="noreferrer">{src.title}</a>
-                <span className="muted"> · {src.by} · {src.when}{src.age.days != null ? ` · ${src.age.label}` : ""}{src.via ? ` · found by ${src.via}` : ""}</span>
+                <span className="muted"> · {src.by} · {src.when}{src.age.days != null ? ` · ${src.age.label}` : ""}{src.via ? ` · found by ${viaName(src.via)}` : ""}</span>
                 {src.age.old && <span className="down"> · old</span>}</span>
             </li>
           ))}
@@ -107,18 +260,92 @@ function Card({ s }) {
 function Sectors({ d, sel, setSel }) {
   return (
     <section className="panel">
-      <Top title="Sectors" facts={[`${d.sectors.length} researched`]} />
+      <Head code="SECT" title="Sectors" meta={[["researched", d.sectors.length], ["queued", d.planned.length]]} />
       <div className="nj-list">
-        {d.sectors.map((s) => (
-          <button key={s.id} className={`nj-row ${sel?.id === s.id ? "on" : ""}`} onClick={() => setSel(s.id)}>
-            <b>{s.name}</b>
-            <span className={TONE[s.verdict?.tone] || ""}>{s.verdict?.word || ""}</span>
-            <span className="muted">{s.checked_age.label === "today" ? "researched today" : `researched ${s.checked_age.label.replace(" old", " ago")}`}</span>
+        {d.sectors.map((s, i) => (
+          <button key={s.id} className={`nj-row ${sel?.id === s.id ? "on" : ""}`} onClick={() => setSel(s.id)} title={i < 9 ? `Key ${i + 1}` : ""}>
+            <span className="nj-idx num">{pad2(i + 1)}</span>
+            <span className="nj-row-main">
+              <b>{s.name}</b>
+              <span className={TONE[s.verdict?.tone] || ""}>{s.verdict?.word || ""}</span>
+            </span>
+            <span className="nj-row-side num">{s.code}<span className="muted">{s.checked_age.label === "today" ? "today" : s.checked_age.label.replace(" old", "")}</span></span>
           </button>
         ))}
       </div>
-      {d.planned.length > 0 && <p className="nj-planned"><span className="muted">Being researched: </span>{d.planned.join(" · ")}</p>}
+      {d.planned.length > 0 && (
+        <div className="nj-queue">
+          <span className="nj-k">Queue</span>
+          <ol>{d.planned.map((p, i) => <li key={p}><span className="num">{pad2(d.sectors.length + i + 1)}</span>{p}</li>)}</ol>
+        </div>
+      )}
     </section>
+  );
+}
+
+// Every item's spread on one line: the middle state, the cheapest and the dearest, in the states priced this month
+function tape(d) {
+  const code = Object.fromEntries(d.states.map((s) => [s.name, s.code]));
+  return d.items.map((it) => {
+    const byLevel = d.prices[it.id] || {};
+    const lv = Object.keys(byLevel).sort((a, b) => Object.keys(byLevel[b]).length - Object.keys(byLevel[a]).length)[0];
+    if (!lv) return null;
+    const all = Object.entries(byLevel[lv]);
+    const fresh = all.filter(([, c]) => c.coloured);
+    const use = fresh.length >= 2 ? fresh : all;
+    const lo = use.reduce((a, b) => (b[1].value < a[1].value ? b : a));
+    const hi = use.reduce((a, b) => (b[1].value > a[1].value ? b : a));
+    return { it, lv, mid: median(use.map(([, c]) => c.value)), lo: [code[lo[0]], lo[1].value], hi: [code[hi[0]], hi[1].value], n: use.length };
+  }).filter(Boolean);
+}
+
+function Tape({ d, onPick }) {
+  const rows = tape(d);
+  const row = rows.map((r) => (
+    <button key={r.it.id} className="term-tape-item nj-tape-item" onClick={() => onPick(r.it.id)} title={`${r.it.name}, ${r.lv} price, a ${r.it.show}`}>
+      <b>{r.it.name.toUpperCase()}</b>
+      <span className="num">{short(r.mid)}</span>
+      {r.n > 1 && <><span className="up num">{r.lo[0]} {short(r.lo[1])}</span><span className="down num">{r.hi[0]} {short(r.hi[1])}</span></>}
+    </button>
+  ));
+  return (
+    <div className="term-tape" aria-label="Prices">
+      <div className="term-tape-track">
+        <div className="term-tape-group">{row}</div>
+        <div className="term-tape-group" aria-hidden="true">{row}</div>
+      </div>
+    </div>
+  );
+}
+
+// Every priced state on one line, cheapest to dearest, with the middle state marked
+function Ladder({ rows, pick, setTile, codeOf }) {
+  if (rows.length < 2) return null;
+  const W = 640, pad = 22, y = 30;
+  const lo = rows[0][1].value, hi = rows[rows.length - 1][1].value;
+  const fresh = rows.filter(([, c]) => c.coloured);
+  const mid = fresh.length >= 2 ? median(fresh.map(([, c]) => c.value)) : null;
+  const x = (v) => pad + (hi === lo ? 0.5 : (v - lo) / (hi - lo)) * (W - 2 * pad);
+  return (
+    <svg viewBox={`0 0 ${W} 56`} className="nj-ladder" role="img" aria-label="Every priced state, cheapest to dearest">
+      <line x1={pad} x2={W - pad} y1={y} y2={y} className="nj-ladder-axis" />
+      {mid != null && (
+        <>
+          <line x1={x(mid)} x2={x(mid)} y1={y - 11} y2={y + 11} className="nj-ladder-mid" />
+          <text x={Math.min(W - pad - 40, Math.max(pad + 40, x(mid)))} y={11} textAnchor="middle" className="nj-ladder-t">middle {short(mid)}</text>
+        </>
+      )}
+      {rows.map(([st, c]) => (
+        <g key={st} className="nj-ladder-pt" onClick={() => setTile(pick === st ? null : st)}>
+          <circle cx={x(c.value)} cy={y} r={11} fill="transparent" />
+          <circle cx={x(c.value)} cy={y} r={pick === st ? 6.5 : 4.5}
+            className={`${!c.coloured ? "stale" : c.tone === "cheap" ? "cheap" : c.tone === "dear" ? "dear" : "mid"} ${pick === st ? "on" : ""}`} />
+          <title>{`${st}: ${naira(c.value)}, ${c.when}`}</title>
+        </g>
+      ))}
+      <text x={pad} y={52} className="nj-ladder-t">{codeOf(rows[0][0])} {short(lo)}</text>
+      <text x={W - pad} y={52} textAnchor="end" className="nj-ladder-t">{codeOf(rows[rows.length - 1][0])} {short(hi)}</text>
+    </svg>
   );
 }
 
@@ -128,47 +355,56 @@ function StateMap({ d, item, setItem }) {
   const levels = d.levels.filter((l) => byLevel[l]);
   const [level, setLevel] = useState(null);
   const [tile, setTile] = useState(null);
-  const lv = levels.includes(level) ? level : levels.sort((a, b) => Object.keys(byLevel[b]).length - Object.keys(byLevel[a]).length)[0];
+  const lv = levels.includes(level) ? level : [...levels].sort((a, b) => Object.keys(byLevel[b]).length - Object.keys(byLevel[a]).length)[0];
   const cells = (lv && byLevel[lv]) || {};
   const rows = Object.entries(cells).sort((a, b) => a[1].value - b[1].value);
   const pickState = tile && cells[tile] ? tile : null;
+  const codeOf = (n) => d.states.find((s) => s.name === n)?.code || n;
   const cols = 8, nRows = Math.max(...d.states.map((s) => s.row)) + 1;
   return (
-    <section className="panel">
-      <Top title="Prices by state" facts={[it ? `a ${it.show}` : null, it?.note, `${rows.length} of 37 states priced`]}>
-        {d.items.length > 1 && <Seg value={it?.id} set={(k) => { setItem(k); setTile(null); }} opts={d.items.map((x) => [x.id, x.name])} />}
-        {levels.length > 1 && <Seg value={lv} set={(k) => { setLevel(k); setTile(null); }} opts={levels.map((l) => [l, l])} />}
-      </Top>
+    <section className="panel" id="p-MAP">
+      <Head code="MAP" title="Prices by state" meta={[it ? ["unit", `a ${it.show}`] : null, ["priced", `${rows.length} of 37`],
+        ["key", <span key="k"><span className="up">■</span> cheaper <span className="down">■</span> dearer</span>]]}>
+        <span className="nj-ctrl">
+          {d.items.length > 1 && <Seg value={it?.id} set={(k) => { setItem(k); setTile(null); }} opts={d.items.map((x) => [x.id, x.name])} />}
+          {levels.length > 1 && <Seg value={lv} set={(k) => { setLevel(k); setTile(null); }} opts={levels.map((l) => [l, l])} />}
+        </span>
+      </Head>
       <div className="nj-mapwrap">
         <div className="nj-map" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${nRows}, auto)` }}>
           {d.states.map((s) => {
             const c = cells[s.name];
             const a = c?.coloured ? Math.min(1, Math.abs(c.vs_median) / 0.3) : 0;
-            const bg = c?.tone === "cheap" ? `rgba(47,196,147,${0.12 + 0.38 * a})` : c?.tone === "dear" ? `rgba(224,84,94,${0.12 + 0.38 * a})` : undefined;
+            const bg = c?.tone === "cheap" ? `rgba(47,196,147,${0.1 + 0.4 * a})` : c?.tone === "dear" ? `rgba(224,84,94,${0.1 + 0.4 * a})` : undefined;
             return (
-              <button key={s.code} className={`nj-tile ${c ? "has" : ""} ${c && !c.coloured ? "stale" : ""} ${pickState === s.name ? "on" : ""}`}
+              <button key={s.code} className={`nj-tile ${c ? "has" : ""} ${c && !c.coloured ? "stale" : ""} ${pickState === s.name ? "on" : ""} ${c?.tone || ""}`}
                 style={{ gridRow: s.row + 1, gridColumn: s.col + 1, background: bg }} title={s.name}
                 onClick={() => setTile(c && pickState !== s.name ? s.name : null)} disabled={!c}>
-                <span className="nj-code">{s.code}</span>
+                <span className="nj-code-t">{s.code}</span>
                 {c && <span className="nj-px num">{short(c.value)}</span>}
               </button>
             );
           })}
         </div>
         <div className="nj-side">
+          <Ladder rows={rows} pick={pickState} setTile={setTile} codeOf={codeOf} />
           {pickState ? (() => {
             const c = cells[pickState];
             return (
               <div className="nj-pick">
-                <p><b>{pickState}</b> · <b className="num">{naira(c.value)}</b> a {it.show}, {lv} price
-                  {c.n > 1 ? `, the middle of ${c.n} reports (${naira(c.low)} to ${naira(c.high)})` : c.low != null ? ` (${naira(c.low)} to ${naira(c.high)})` : ""}
-                  {c.coloured && c.vs_median != null ? <span className="muted"> · {pct(c.vs_median)} vs the middle state</span> : null}</p>
+                <div className="nj-pick-top">
+                  <span className="nj-k">{pickState} · {lv} price</span>
+                  <b className="num">{naira(c.value)}</b>
+                  <span className="muted">a {it.show}
+                    {c.n > 1 ? `, the middle of ${c.n} reports (${naira(c.low)} to ${naira(c.high)})` : c.low != null ? ` (${naira(c.low)} to ${naira(c.high)})` : ""}
+                    {c.coloured && c.vs_median != null ? <span className={c.tone === "cheap" ? "up" : c.tone === "dear" ? "down" : ""}> · {pct(c.vs_median)} vs the middle state</span> : null}</span>
+                </div>
                 <ul className="nj-reports">
                   {c.reports.map((r, i) => (
                     <li key={i}>
                       <b className="num">{r.low != null ? `${naira(r.low)} to ${naira(r.high)}` : naira(r.value)}</b>
                       {r.market ? ` · ${r.market}` : ""}{r.note ? ` · ${r.note}` : ""}
-                      <span className="muted"> · {r.when} · {r.type === "CLAIM" ? "one person's word" : r.type === "FACT" ? "reported" : ""}{r.via ? " · found by Grok" : ""} · </span>
+                      <span className="muted"> · {r.when} · {r.type === "CLAIM" ? "one person's word" : r.type === "FACT" ? "reported" : ""}{r.via ? ` · found by ${viaName(r.via)}` : ""} · </span>
                       <a href={r.source.url} target="_blank" rel="noreferrer">{r.source.by}</a>
                     </li>
                   ))}
@@ -178,12 +414,13 @@ function StateMap({ d, item, setItem }) {
             );
           })() : rows.length ? (
             <div className="az-scroll"><table className="az-table">
-              <thead><tr><th>State</th><th className="r">Price</th><th className="r">Range</th><th>Latest</th><th>Source</th></tr></thead>
+              <thead><tr><th>State</th><th className="r">Price</th><th className="r">Vs middle</th><th className="r">Range</th><th>Latest</th><th>Source</th></tr></thead>
               <tbody>
                 {rows.map(([st, c]) => (
                   <tr key={st} onClick={() => setTile(st)} className="nj-click">
                     <td className={c.tone === "cheap" ? "up" : c.tone === "dear" ? "down" : ""}>{st}{c.market && c.market !== st ? <span className="muted az-cat">{c.market}</span> : null}</td>
                     <td className="r num"><b>{naira(c.value)}</b></td>
+                    <td className={`r num ${c.tone === "cheap" ? "up" : c.tone === "dear" ? "down" : "muted"}`}>{c.coloured && c.vs_median != null ? pct(c.vs_median) : ""}</td>
                     <td className="r num muted">{c.low != null ? `${short(c.low)}–${short(c.high)}` : ""}</td>
                     <td className="muted">{c.when}</td>
                     <td>{c.n > 1 ? <span className="muted">{c.n} reports</span> : <a href={c.source.url} target="_blank" rel="noreferrer">{c.source.by.split(" (")[0]}</a>}</td>
@@ -191,7 +428,7 @@ function StateMap({ d, item, setItem }) {
                 ))}
               </tbody>
             </table></div>
-          ) : <p className="az-note">No prices for this item yet.</p>}
+          ) : <p className="nj-none nj-pad">No prices for this item yet.</p>}
         </div>
       </div>
     </section>
@@ -199,27 +436,49 @@ function StateMap({ d, item, setItem }) {
 }
 
 function Gaps({ d, setItem }) {
+  const top = Math.max(...d.gaps.map((g) => g.gap), 0);
   return (
     <section className="panel">
-      <Top title="Biggest gaps between states" facts={[`${d.gaps.length} ${d.gaps.length === 1 ? "item" : "items"} with two or more states in the same month`]} />
+      <Head code="GAPS" title="Biggest gaps between states" meta={[["items", d.gaps.length], ["rule", "same month, same level"]]} />
       {d.gaps.length ? (
         <div className="az-scroll"><table className="az-table">
-          <thead><tr><th>Item</th><th>Month</th><th>Cheapest</th><th className="r">Price</th><th>Dearest</th><th className="r">Price</th><th className="r">Gap</th><th className="r">States</th></tr></thead>
+          <thead><tr><th>Item</th><th>Month</th><th>Cheapest</th><th className="r">Price</th><th>Dearest</th><th className="r">Price</th><th className="r">Gap</th><th className="nj-gapcol" /><th className="r">States</th></tr></thead>
           <tbody>
             {d.gaps.map((g) => (
-              <tr key={`${g.item}-${g.level}`} className="nj-click" onClick={() => setItem(g.item)}>
+              <tr key={`${g.item}-${g.level}`} className="nj-click" onClick={() => { setItem(g.item); document.getElementById("p-MAP")?.scrollIntoView({ behavior: "smooth" }); }}>
                 <td><b>{g.name}</b><span className="muted az-cat">{g.level} price, a {g.show}</span></td>
                 <td className="muted">{g.month}</td>
                 <td className="up">{g.cheap.state}</td><td className="r num">{naira(g.cheap.value)}</td>
                 <td className="down">{g.dear.state}</td><td className="r num">{naira(g.dear.value)}</td>
                 <td className="r num"><b>{pct(g.gap)}</b></td>
+                <td className="nj-gapcol"><span className="nj-gapbar"><i style={{ width: `${top ? (g.gap / top) * 100 : 0}%` }} /></span></td>
                 <td className="r num muted">{g.states}</td>
               </tr>
             ))}
           </tbody>
         </table></div>
-      ) : <p className="az-note">No item has prices from two states in the same month yet.</p>}
+      ) : <p className="nj-none nj-pad">No item has prices from two states in the same month yet.</p>}
     </section>
+  );
+}
+
+function Status({ d }) {
+  const all = Object.values(d.prices).flatMap((lv) => Object.values(lv).flatMap((cells) => Object.entries(cells)));
+  const reports = all.flatMap(([, c]) => c.reports);
+  const states = new Set(all.map(([st]) => st)).size;
+  const urls = new Set([...reports.map((r) => r.source.url), ...d.sectors.flatMap((s) => s.sources.map((x) => x.url))]).size;
+  const newest = reports.reduce((a, r) => (r.date > (a?.date || "") ? r : a), null);
+  return (
+    <footer className="term-status nj-status">
+      <span className="good"><i />Research</span>
+      <span><b>{d.sectors.length}</b> sectors</span>
+      <span><b>{d.planned.length}</b> queued</span>
+      <span><b>{reports.length}</b> price reports</span>
+      <span><b>{states}</b> of 37 states</span>
+      <span><b>{urls}</b> sources</span>
+      {newest && <span>newest price <b>{newest.when}</b></span>}
+      {!d.public && <span className={d.problems.length ? "bad" : "good"}><i />{d.problems.length ? `${d.problems.length} checks to fix` : "checks clean"}</span>}
+    </footer>
   );
 }
 
@@ -261,9 +520,23 @@ export default function Naija() {
     const s = d.sectors.find((x) => x.id === id);
     if (s?.items?.length) setItem(s.items[0]);
   };
+  // keys 1 to 9 pick a sector
+  useEffect(() => {
+    const onKey = (e) => {
+      if (!d || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+      const n = Number(e.key);
+      if (n >= 1 && n <= d.sectors.length) pick(d.sectors[n - 1].id);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
   const mapItem = item || sel?.items?.[0] || d?.items[0]?.id;
+  const toMap = (id) => {
+    setItem(id);
+    document.getElementById("p-MAP")?.scrollIntoView({ behavior: "smooth" });
+  };
   return (
-    <div className="app term az">
+    <div className="app term az nj">
       <header className="topbar">
         <div className="brand">
           <span className="brand-name">ANALYTIX<span className="cursor" aria-hidden="true" /></span>
@@ -280,18 +553,22 @@ export default function Naija() {
       </header>
       {!d && <div className="term-boot" role="status"><div>&gt; {error || "reading the research"}<span className="cursor" aria-hidden="true" /></div></div>}
       {d && (
-        <div className="term-grid">
-          <div className="tw-4 term-col"><Sectors d={d} sel={sel} setSel={pick} /></div>
-          <div className="tw-8">{sel ? <Card s={sel} /> : <section className="panel"><p className="az-note">No sector researched yet.</p></section>}</div>
-          <div className="term-wide"><StateMap d={d} item={mapItem} setItem={setItem} /></div>
-          <div className="term-wide"><Gaps d={d} setItem={setItem} /></div>
-          {!d.public && d.problems.length > 0 && (
-            <section className="panel term-wide">
-              <Top title="Research checks" facts={[`${d.problems.length} to fix`]} />
-              <ul className="nj-problems">{d.problems.map((p, i) => <li key={i}>{p}</li>)}</ul>
-            </section>
-          )}
-        </div>
+        <>
+          <Tape d={d} onPick={toMap} />
+          <div className="term-grid">
+            <div className="tw-4 term-col"><Sectors d={d} sel={sel} setSel={pick} /></div>
+            <div className="tw-8">{sel ? <Card s={sel} /> : <section className="panel"><p className="nj-none nj-pad">No sector researched yet.</p></section>}</div>
+            <div className="term-wide"><StateMap d={d} item={mapItem} setItem={setItem} /></div>
+            <div className="term-wide"><Gaps d={d} setItem={setItem} /></div>
+            {!d.public && d.problems.length > 0 && (
+              <section className="panel term-wide">
+                <Head code="CHK" title="Research checks" meta={[["to fix", d.problems.length]]} />
+                <ul className="nj-problems">{d.problems.map((p, i) => <li key={i}>{p}</li>)}</ul>
+              </section>
+            )}
+          </div>
+          <Status d={d} />
+        </>
       )}
     </div>
   );

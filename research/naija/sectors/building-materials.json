@@ -1,5 +1,6 @@
 {
   "id": "building-materials",
+  "code": "BLDG",
   "name": "Building materials (blocks and cement)",
   "line": "Making sandcrete blocks in a small yard, or distributing and retailing cement.",
   "checked": "2026-12-30",

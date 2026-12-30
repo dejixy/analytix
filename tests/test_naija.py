@@ -105,3 +105,35 @@ def test_a_states_reports_are_read_together_and_a_range_counts_as_its_middle():
     c = N.by_state(raw, TODAY)["maize"]["retail"]["Lagos"]
     assert (c["value"], c["low"], c["high"], c["n"]) == (180_000, 150_000, 290_000, 3)     # November's report is too old
     assert c["reports"][0]["type"] == "FACT" and c["when"] == "25 Dec 2026"
+
+
+def test_the_money_map_works_out_profit_and_each_businesss_share():
+    """A step's profit is money in × margin when no source gives it, profit each is that ÷ how many, and each step's
+    share of the chain's profit is given; both sums are marked as ours. A source's own profit is used as given."""
+    f = lambda v, u, **kw: {"value": v, "unit": u, "date": "2025-12", "src": "a", **kw}
+    card = {"name": "Feed", "checked": "2026-12-20", "pool": [f(4e12, "₦ a year", label="Spent a year")],
+            "chain": [{"step": "Mills", "players": f(100, "mills"), "revenue": f(1e12, "₦ a year"), "margin": f(10, "%")},
+                      {"step": "Farms", "players": f(1000, "farms"), "profit": f(3e11, "₦ a year")},
+                      {"step": "Shops", "revenue": f(5e11, "₦ a year")}],
+            "doing": [{"text": "Batches of 1,000 birds", "src": ["b"]}, {"text": "Our reading", "reading": True}]}
+    raw = _raw([], sectors={"feed": card})
+    assert N.check(raw) == []
+    m = N.build(raw, TODAY)["sectors"][0]["money"]
+    mills, farms, shops = m["chain"]
+    assert mills["profit"]["value"] == 1e11 and mills["profit"]["calc"]
+    assert mills["each"]["value"] == 1e9 and mills["each"]["calc"]
+    assert farms["profit"]["value"] == 3e11 and not farms["profit"]["calc"] and farms["each"]["value"] == 3e8
+    assert shops["profit"] is None and shops["each"] is None and shops["share"] is None    # no margin: no sum
+    assert m["chain_profit"] == 4e11 and mills["share"] == 0.25 and farms["share"] == 0.75
+    assert m["pool"][0]["refs"] == [1] and m["doing"][0]["refs"] == [2]                     # numbered first, in order
+
+
+def test_check_names_a_money_map_number_with_no_source_or_date():
+    card = {"name": "Feed", "pool": [{"label": "Spent", "value": 1, "unit": "₦ a year", "src": "zz"}],
+            "chain": [{"players": {"value": 5, "unit": "mills", "date": "2025-12", "src": "a"}}],
+            "doing": [{"text": "unsourced"}]}
+    problems = N.check(_raw([], sectors={"feed": card}))
+    assert any("pool: source 'zz'" in p for p in problems)
+    assert any("pool: no date" in p for p in problems)
+    assert any("a chain row with no step" in p for p in problems)
+    assert any("what people are doing: a point with no source" in p for p in problems)
