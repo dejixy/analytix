@@ -158,3 +158,21 @@ def test_each_step_keeps_its_price_less_the_step_befores():
     card["majors"].append({"size": {"value": 1, "unit": "t", "src": "a"}})
     problems = N.check(_raw([], sectors={"gas": card}))
     assert any("a big player with no name" in p for p in problems) and any("no date" in p for p in problems)
+
+
+def test_a_split_given_as_parts_of_one_total():
+    """A card can split one total into its parts (a barrel's costs) instead of a chain of prices; each part's share is
+    its value over the total. Profit shares across the chain need one currency and period."""
+    f = lambda v, u, **kw: {"value": v, "unit": u, "date": "2026-09", "src": "a", **kw}
+    card = {"name": "Oil", "checked": "2026-12-20",
+            "shares": {"title": "Where each dollar goes", "total": f(200, "US$ million"),
+                       "parts": [{"label": "Tax", **f(50, "US$ million")}, {"label": "Fields", **f(150, "US$ million")}]},
+            "chain": [{"step": "Operators", "profit": f(5e9, "₦ in nine months")},
+                      {"step": "Majors", "profit": f(1e9, "US$ a quarter")}]}
+    raw = _raw([], sectors={"oil": card})
+    assert N.check(raw) == []
+    m = N.build(raw, TODAY)["sectors"][0]["money"]
+    assert [r["keeps_share"] for r in m["split"]["rows"]] == [0.25, 0.75] and m["split"]["title"] == "Where each dollar goes"
+    assert m["chain_profit"] is None and all(r["share"] is None for r in m["chain"])
+    card["shares"]["parts"].append({"label": "Bad", "value": 1, "unit": "US$ million", "src": "zz"})
+    assert any("split part 'Bad'" in p for p in N.check(_raw([], sectors={"oil": card})))

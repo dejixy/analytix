@@ -1,0 +1,1051 @@
+{
+  "id": "oil-services",
+  "code": "OILS",
+  "name": "Oil and gas services (crude)",
+  "line": "Services to the firms that find, drill, produce and move crude: inspection, guarding, boats, rigs, and data and software work.",
+  "checked": "2026-12-30",
+  "verdict": {
+    "tone": "careful",
+    "word": "Only as an inspection subcontractor",
+    "text": "Worth entering in 2027 only as a small inspection firm working under one that already holds the contract, in Port Harcourt or Warri, for about ₦6.05M, and only after checking which operators pay on time. Not as a stand-alone contractor, and not as a log digitising firm: the margin per job is high, but no operator advertised for it in 2026. Test data work with a paid pilot of 20 logs, and stop if nobody pays for it."
+  },
+  "items": [
+    "diesel"
+  ],
+  "pool": [
+    {
+      "value": 1.66,
+      "unit": "million barrels a day",
+      "date": "2026-11",
+      "src": "proshare-output-nov",
+      "label": "Oil pumped",
+      "note": "average for January to November, condensate included"
+    },
+    {
+      "value": 38090000000000.0,
+      "unit": "₦",
+      "date": "2026-09",
+      "src": "marketforces-crude-q3",
+      "label": "Crude exports, January to September",
+      "calc": true,
+      "note": "₦11.20tn + ₦12.91tn + ₦13.98tn; 51% of all export income in Q3"
+    },
+    {
+      "value": 10690000000.0,
+      "unit": "US$ a year",
+      "date": "2024-12",
+      "src": "thisday-neiti-audit",
+      "label": "Production costs reported",
+      "note": "by 36 of 75 audited firms, 2024"
+    },
+    {
+      "value": 11764,
+      "unit": "service firms",
+      "date": "2026-06-16",
+      "src": "thisday-operators-count",
+      "label": "Service firms on NCDMB's count",
+      "note": "121 belong to PETAN, which says they earn $5–6bn a year"
+    }
+  ],
+  "shares": {
+    "title": "Where each dollar goes",
+    "end": "Seplat sold",
+    "note": "Seplat's oil and gas sales, January to September 2026, split by its own cost lines. Seplat works onshore and in shallow water and publishes every line in dollars.",
+    "total": {
+      "value": 2763.5,
+      "unit": "US$ million",
+      "date": "2026-09",
+      "src": "seplat-q3-2026"
+    },
+    "parts": [
+      {
+        "label": "Royalties",
+        "value": 447.2,
+        "unit": "US$ million",
+        "date": "2026-09",
+        "src": "seplat-q3-2026"
+      },
+      {
+        "label": "Running the fields",
+        "value": 547.5,
+        "unit": "US$ million",
+        "date": "2026-09",
+        "src": "seplat-q3-2026"
+      },
+      {
+        "label": "Moving the crude",
+        "value": 87.6,
+        "unit": "US$ million",
+        "date": "2026-09",
+        "src": "seplat-q3-2026",
+        "calc": true,
+        "note": "pipeline and terminal fees $67.0M + barges and trucks $20.6M"
+      },
+      {
+        "label": "Regulator fees",
+        "value": 36.2,
+        "unit": "US$ million",
+        "date": "2026-09",
+        "src": "seplat-q3-2026"
+      },
+      {
+        "label": "Head office",
+        "value": 198.7,
+        "unit": "US$ million",
+        "date": "2026-09",
+        "src": "seplat-q3-2026"
+      },
+      {
+        "label": "Past drilling, written off",
+        "value": 456.6,
+        "unit": "US$ million",
+        "date": "2026-09",
+        "src": "seplat-q3-2026"
+      },
+      {
+        "label": "Income tax",
+        "value": 722.4,
+        "unit": "US$ million",
+        "date": "2026-09",
+        "src": "seplat-q3-2026"
+      },
+      {
+        "label": "Seplat's profit",
+        "value": 260.2,
+        "unit": "US$ million",
+        "date": "2026-09",
+        "src": "majorwaves-seplat-9m"
+      },
+      {
+        "label": "Other, net",
+        "value": 7.1,
+        "unit": "US$ million",
+        "date": "2026-09",
+        "src": "seplat-q3-2026",
+        "calc": true,
+        "note": "the remainder"
+      }
+    ]
+  },
+  "chain": [
+    {
+      "step": "Operators",
+      "who": "117 counted, many on paper; these are Seplat, Aradel and Oando, January to September 2026",
+      "players": {
+        "value": 3,
+        "unit": "listed operators",
+        "date": "2026-09",
+        "src": "thisday-operators-count"
+      },
+      "revenue": {
+        "value": 10510000000000.0,
+        "unit": "₦ in nine months",
+        "date": "2026-09",
+        "src": "majorwaves-seplat-9m",
+        "calc": true,
+        "note": "Seplat ₦3.78tn, Aradel ₦3.95tn, Oando ₦2.78tn"
+      },
+      "margin": {
+        "value": 4.8,
+        "unit": "% after tax",
+        "date": "2026-09",
+        "src": "majorwaves-seplat-9m",
+        "calc": true
+      },
+      "profit": {
+        "value": 504900000000.0,
+        "unit": "₦ in nine months",
+        "date": "2026-09",
+        "src": "majorwaves-seplat-9m",
+        "calc": true,
+        "note": "Seplat ₦355.6bn, Aradel ₦43.3bn, Oando ₦106bn"
+      }
+    },
+    {
+      "step": "Drilling contractors",
+      "who": "ADES runs 7 rigs in Nigeria; 46 of 100 rigs were working in October",
+      "margin": {
+        "value": 8.2,
+        "unit": "% after tax",
+        "date": "2026-06",
+        "src": "ades-h1-2026",
+        "note": "ADES group, first half"
+      }
+    },
+    {
+      "step": "Oilfield service majors",
+      "who": "SLB, Halliburton, Baker Hughes and Weatherford, worldwide figures; none says what it earns in Nigeria",
+      "players": {
+        "value": 4,
+        "unit": "firms",
+        "date": "2026-09",
+        "src": "slb-q3-2026"
+      },
+      "revenue": {
+        "value": 24320000000.0,
+        "unit": "US$ a quarter, worldwide",
+        "date": "2026-09",
+        "src": "slb-q3-2026",
+        "calc": true
+      },
+      "margin": {
+        "value": 6.9,
+        "unit": "% after tax",
+        "date": "2026-09",
+        "src": "slb-q3-2026",
+        "calc": true
+      },
+      "profit": {
+        "value": 1683000000.0,
+        "unit": "US$ a quarter, worldwide",
+        "date": "2026-09",
+        "src": "slb-q3-2026",
+        "calc": true
+      }
+    },
+    {
+      "step": "Nigerian service firms",
+      "who": "11,764 on NCDMB's count; these are PETAN's 121 members",
+      "players": {
+        "value": 121,
+        "unit": "PETAN members",
+        "date": "2026-05-08",
+        "src": "thisday-petan-7bn"
+      },
+      "revenue": {
+        "low": 5000000000.0,
+        "high": 6000000000.0,
+        "unit": "US$ a year",
+        "date": "2026-05-08",
+        "src": "thisday-petan-7bn",
+        "note": "PETAN's own claim; includes midstream and downstream work"
+      }
+    },
+    {
+      "step": "Boats, barges and pipelaying",
+      "who": "Strides Energy, 2025; Caverton lost ₦13.79bn on ₦20.74bn of sales in nine months of 2026",
+      "revenue": {
+        "value": 61830000000.0,
+        "unit": "₦ a year",
+        "date": "2025-12",
+        "src": "arbiterz-strides"
+      },
+      "margin": {
+        "value": 10.9,
+        "unit": "% before tax",
+        "date": "2025-12",
+        "src": "arbiterz-strides"
+      },
+      "profit": {
+        "value": 6760000000.0,
+        "unit": "₦ a year",
+        "date": "2025-12",
+        "src": "arbiterz-strides",
+        "note": "before tax"
+      }
+    },
+    {
+      "step": "Pipeline guarding",
+      "who": "two main holders: PINL ₦138.7bn and Tantita ₦48bn a year, as reported",
+      "players": {
+        "value": 2,
+        "unit": "main holders",
+        "date": "2026-12-06",
+        "src": "billionaires-tantita"
+      },
+      "revenue": {
+        "value": 186700000000.0,
+        "unit": "₦ a year",
+        "date": "2026-12-06",
+        "src": "billionaires-tantita",
+        "calc": true,
+        "note": "contract values from the press; no contract is published"
+      }
+    },
+    {
+      "step": "Inspection and testing",
+      "who": "no counts or accounts published; 2 of 54 NipeX adverts with a 2026 deadline"
+    },
+    {
+      "step": "Data and geoscience",
+      "who": "TGS and Viridien worldwide; in Nigeria, NNPC Enserv, PetroData and CypherCrescent, none with public accounts",
+      "revenue": {
+        "value": 633000000.0,
+        "unit": "US$ a quarter, worldwide",
+        "date": "2026-09",
+        "src": "tgs-q3-2026",
+        "calc": true,
+        "note": "TGS $397M, Viridien $236M"
+      },
+      "margin": {
+        "value": 21.7,
+        "unit": "% before interest and tax",
+        "date": "2026-09",
+        "src": "tgs-q3-2026",
+        "note": "TGS, helped by a one-off sale; Viridien lost money"
+      }
+    }
+  ],
+  "majors": [
+    {
+      "name": "NNPC Ltd",
+      "step": "State oil company",
+      "what": "Partner in most joint ventures; its partners paid only 61% of what they owed",
+      "revenue": {
+        "value": 34500000000000.0,
+        "unit": "₦ a year",
+        "date": "2025-12",
+        "src": "thecable-nnpc-2025"
+      },
+      "profit": {
+        "value": 7200000000000.0,
+        "unit": "₦ a year",
+        "date": "2025-12",
+        "src": "thecable-nnpc-2025",
+        "note": "after tax, 2025"
+      }
+    },
+    {
+      "name": "Renaissance",
+      "step": "Operator",
+      "what": "The biggest private operator, Shell's old onshore business; says 98% of its 2026 contracts went to Nigerian firms, and arranged $4.3bn of loans for its suppliers",
+      "size": {
+        "value": 300000,
+        "unit": "barrels of oil equivalent a day",
+        "date": "2026-12",
+        "src": "marketforces-renaissance",
+        "note": "100% of its joint venture"
+      }
+    },
+    {
+      "name": "Seplat",
+      "step": "Operator",
+      "what": "Onshore and shallow water, including ExxonMobil's old fields; 145,000 boe a day",
+      "revenue": {
+        "value": 2763500000.0,
+        "unit": "US$ in nine months",
+        "date": "2026-09",
+        "src": "majorwaves-seplat-9m"
+      },
+      "profit": {
+        "value": 260200000.0,
+        "unit": "US$ in nine months",
+        "date": "2026-09",
+        "src": "majorwaves-seplat-9m"
+      },
+      "share": {
+        "value": 6.2,
+        "unit": "% of oil",
+        "date": "2026-09",
+        "src": "majorwaves-seplat-9m",
+        "calc": true
+      }
+    },
+    {
+      "name": "Aradel",
+      "step": "Operator",
+      "what": "57,900 barrels a day; profit cut by a ₦529.1bn payment tied to buying Renaissance",
+      "revenue": {
+        "value": 2863600000.0,
+        "unit": "US$ in nine months",
+        "date": "2026-09",
+        "src": "aradel-9m-2026"
+      },
+      "profit": {
+        "value": 31400000.0,
+        "unit": "US$ in nine months",
+        "date": "2026-09",
+        "src": "aradel-9m-2026"
+      },
+      "share": {
+        "value": 3.5,
+        "unit": "% of oil",
+        "date": "2026-09",
+        "src": "aradel-9m-2026",
+        "calc": true
+      }
+    },
+    {
+      "name": "Oando",
+      "step": "Operator and trader",
+      "what": "Eni's old onshore fields; also trades oil",
+      "revenue": {
+        "value": 2776000000000.0,
+        "unit": "₦ in nine months",
+        "date": "2026-09",
+        "src": "oando-9m-2026"
+      },
+      "profit": {
+        "value": 106000000000.0,
+        "unit": "₦ in nine months",
+        "date": "2026-09",
+        "src": "oando-9m-2026"
+      },
+      "share": {
+        "value": 0.7,
+        "unit": "% of oil",
+        "date": "2026-09",
+        "src": "oando-9m-2026",
+        "calc": true
+      }
+    },
+    {
+      "name": "Heirs Energies",
+      "step": "Operator",
+      "what": "Runs OML 17 in Rivers",
+      "size": {
+        "value": 50000,
+        "unit": "barrels a day",
+        "date": "2026-07",
+        "src": "brandicon-heirs",
+        "note": "over 50,000"
+      },
+      "share": {
+        "value": 3.0,
+        "unit": "% of oil",
+        "date": "2026-07",
+        "src": "brandicon-heirs",
+        "calc": true,
+        "note": "before partners"
+      }
+    },
+    {
+      "name": "SLB",
+      "step": "Service major",
+      "what": "Reported “strong growth in Nigeria”; Europe and Africa brought in $2.44bn",
+      "revenue": {
+        "value": 9450000000.0,
+        "unit": "US$ a quarter, worldwide",
+        "date": "2026-09",
+        "src": "slb-q3-2026"
+      },
+      "profit": {
+        "value": 735000000.0,
+        "unit": "US$ a quarter, worldwide",
+        "date": "2026-09",
+        "src": "slb-q3-2026"
+      }
+    },
+    {
+      "name": "Baker Hughes",
+      "step": "Service major",
+      "what": "Its oilfield arm in Europe, CIS and Sub-Saharan Africa brought in $0.77bn",
+      "revenue": {
+        "value": 8030000000.0,
+        "unit": "US$ a quarter, worldwide",
+        "date": "2026-09",
+        "src": "bakerhughes-q3-2026"
+      },
+      "profit": {
+        "value": 411000000.0,
+        "unit": "US$ a quarter, worldwide",
+        "date": "2026-09",
+        "src": "bakerhughes-q3-2026"
+      }
+    },
+    {
+      "name": "Halliburton",
+      "step": "Service major",
+      "what": "Cited more work across several service lines in Nigeria",
+      "revenue": {
+        "value": 5700000000.0,
+        "unit": "US$ a quarter, worldwide",
+        "date": "2026-09",
+        "src": "halliburton-q3-2026"
+      },
+      "profit": {
+        "value": 417000000.0,
+        "unit": "US$ a quarter, worldwide",
+        "date": "2026-09",
+        "src": "halliburton-q3-2026"
+      }
+    },
+    {
+      "name": "Weatherford",
+      "step": "Service major",
+      "what": "Won a five-year completions contract from Seplat",
+      "revenue": {
+        "value": 1143000000.0,
+        "unit": "US$ a quarter, worldwide",
+        "date": "2026-09",
+        "src": "weatherford-q3-2026"
+      },
+      "profit": {
+        "value": 120000000.0,
+        "unit": "US$ a quarter, worldwide",
+        "date": "2026-09",
+        "src": "weatherford-q3-2026"
+      }
+    },
+    {
+      "name": "ADES",
+      "step": "Rigs",
+      "what": "Won a $92.7M two-year rig deal on Seplat's fields",
+      "size": {
+        "value": 7,
+        "unit": "rigs in Nigeria",
+        "date": "2026-06",
+        "src": "ades-h1-2026"
+      }
+    },
+    {
+      "name": "Strides Energy",
+      "step": "Boats, pipelaying, subsea",
+      "what": "Sells several services; borrowed at 22–24% a year",
+      "revenue": {
+        "value": 61830000000.0,
+        "unit": "₦ a year",
+        "date": "2025-12",
+        "src": "arbiterz-strides"
+      },
+      "profit": {
+        "value": 6760000000.0,
+        "unit": "₦ a year",
+        "date": "2025-12",
+        "src": "arbiterz-strides",
+        "note": "before tax, 2025"
+      }
+    },
+    {
+      "name": "PINL and Tantita",
+      "step": "Pipeline guarding",
+      "what": "The two main guarding contracts, as reported: PINL ₦138.7bn and Tantita ₦48bn a year",
+      "revenue": {
+        "value": 186700000000.0,
+        "unit": "₦ a year",
+        "date": "2026-12-06",
+        "src": "billionaires-tantita",
+        "calc": true
+      }
+    },
+    {
+      "name": "CypherCrescent",
+      "step": "Field software",
+      "what": "A Port Harcourt firm with more than 100 software licences sold; works on 1,000+ wells",
+      "size": {
+        "value": 20,
+        "unit": "oil producers as clients",
+        "date": "2026-12-30",
+        "src": "sun-cyphercrescent",
+        "note": "over 20, over ten years"
+      }
+    }
+  ],
+  "doing": [
+    {
+      "text": "Guarding pipelines: PINL's contract is reported at ₦138.7bn a year and Tantita's at ₦48bn, and Seadove employs 600+ people as a subcontractor in Akwa Ibom.",
+      "src": [
+        "bavijas-pinl",
+        "billionaires-tantita"
+      ]
+    },
+    {
+      "text": "Boats, barges and pipelaying: Strides Energy took in ₦61.83bn in 2025; Caverton runs boats and helicopters.",
+      "src": [
+        "arbiterz-strides",
+        "thisday-caverton"
+      ]
+    },
+    {
+      "text": "Building pipelines and plants: Oilserv employs close to 2,000 people.",
+      "src": [
+        "thisday-oilserv"
+      ]
+    },
+    {
+      "text": "Rigs and well services: Geoplex in Port Harcourt runs rigs of 200–3,000 hp and was Seplat's Supplier of the Year 2026.",
+      "src": [
+        "energyyear-geoplex",
+        "thisday-geoplex-awards"
+      ]
+    },
+    {
+      "text": "Technical, data and inspection work: CypherCrescent's software runs at 20+ producers, and an inspection firm in Port Harcourt is for sale, its asking price cut from $8.5M to $5.5M.",
+      "src": [
+        "sun-cyphercrescent",
+        "mandate-inspection-sale"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "title": "Who pays, and why they need you",
+      "points": [
+        {
+          "text": "Nigeria pumped 1.66 million barrels a day from January to November 2026, and crude was 51% of export income in Q3.",
+          "src": [
+            "proshare-output-nov",
+            "marketforces-crude-q3"
+          ]
+        },
+        {
+          "text": "From January to October the regulator approved 145 new wells and 595 re-entries into old ones. The rig count reached 100, with 46 working.",
+          "src": [
+            "allafrica-nuprc-wells"
+          ]
+        },
+        {
+          "text": "Field plans worth $50.5bn were approved in 2026, spread over many years, and $5.3bn of upstream investment came in during 2025.",
+          "src": [
+            "arise-nuprc-pipeline",
+            "tvc-upstream-5bn"
+          ]
+        },
+        {
+          "text": "At Seplat, the money that can become a service contract is mostly the $19.81 of every $100 spent running the fields, plus new drilling: $6.26 of every $100 went on new capital spending.",
+          "src": [
+            "seplat-q3-2026"
+          ]
+        },
+        {
+          "text": "Nigerian content is at 62% by NCDMB's own measure, and the law sets minimum Nigerian shares: 60% of inspection man-hours, 75% of IT services, 95% of security, and 100% of 2D seismic processing.",
+          "src": [
+            "dailytrust-content-62",
+            "ncdmb-act-2010"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "What's happening now",
+      "points": [
+        {
+          "text": "Fields have moved to Nigerian owners: Eni's to Oando for $783M, ExxonMobil's shallow water to Seplat for $1.28bn, Shell's onshore to Renaissance, and TotalEnergies' 10% to Vaaris for $800M.",
+          "src": [
+            "parrot-asset-transfers",
+            "allafrica-vaaris"
+          ]
+        },
+        {
+          "text": "Nigerian companies now pump more than 60% of the oil, by one research firm's count.",
+          "src": [
+            "agusto-oilservices"
+          ]
+        },
+        {
+          "text": "31 companies won 37 blocks in the 2025 round. Bids for 40 more blocks are due on 15 April 2027, and bidders must lease data from the national repository or approved multi-client firms.",
+          "src": [
+            "ced-2025-round",
+            "nuprc-br2026-guidelines"
+          ]
+        },
+        {
+          "text": "788,000 barrels a day could flow but are shut in, across 63 operators.",
+          "src": [
+            "thisday-shutin"
+          ]
+        },
+        {
+          "text": "Bank credit to oil and gas fell from ₦10.91tn in January to ₦10.58tn in March, while Renaissance arranged $4.3bn of loans for its own suppliers.",
+          "src": [
+            "nairametrics-oil-credit",
+            "marketforces-renaissance"
+          ]
+        },
+        {
+          "text": "Theft and leaks took 17,600 barrels a day from January to July 2026.",
+          "src": [
+            "afreeque-oil-losses"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "What a barrel costs",
+      "points": [
+        {
+          "text": "Field operating costs: Aradel $7.9, Oando $15.39 and Seplat $16.0 a barrel of oil equivalent (January to September).",
+          "src": [
+            "aradel-9m-2026",
+            "oando-9m-2026",
+            "seplat-q3-2026"
+          ]
+        },
+        {
+          "text": "Moving crude by barge costs $12–$20 a barrel, against about $6 by pipeline.",
+          "src": [
+            "sweetcrude-barge",
+            "aogr-barging"
+          ]
+        },
+        {
+          "text": "Of every $100 Seplat sold, $42.32 went to the government in royalties and tax, $22.98 to running the fields and moving the crude, and $9.42 was profit.",
+          "src": [
+            "seplat-q3-2026",
+            "majorwaves-seplat-9m"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "The data business",
+      "points": [
+        {
+          "text": "The regulator owns data gathered under exploration licences. Letting anyone else use it needs its written consent and a share of the fee.",
+          "src": [
+            "mondaq-pia-data"
+          ]
+        },
+        {
+          "text": "Only the national data repository, TGS and TGS-PetroData may sell data to bidders, and a bid built on data from anywhere else is disqualified.",
+          "src": [
+            "legal500-bid-round",
+            "nuprc-br2026-guidelines"
+          ]
+        },
+        {
+          "text": "Abroad, digitising a well log costs $19–$50, free and open-source tools do the same job, and hand tracing takes 4–6 hours a log.",
+          "src": [
+            "logdigi-pricing",
+            "nthds-nspect",
+            "idealwells-free"
+          ]
+        },
+        {
+          "text": "TGS sold a North American library of over 8 million scanned and 1.9 million digital logs for $100M, about $10 a log.",
+          "src": [
+            "worldoil-enverus-tgs"
+          ]
+        },
+        {
+          "text": "NNPC's own service arm already sells log digitising and seismic reprocessing; PetroData says 95% of the industry uses it for data management.",
+          "src": [
+            "nnpc-enserv",
+            "aogr-petrodata"
+          ]
+        },
+        {
+          "text": "None of the 54 NipeX adverts with a 2026 deadline was for data, logs or seismic processing. Renaissance's last seismic processing tender, in 2025, was for two five-year contracts.",
+          "src": [
+            "nipex-archive",
+            "nipex-renaissance-seismic"
+          ]
+        }
+      ],
+      "math": [
+        "1,000 logs × $35 a log = $35,000",
+        "About 1,300 Niger Delta exploration wells × 5 logs × $35 = $227,500"
+      ],
+      "after": [
+        {
+          "text": "Each log is digitised once, so even every exploration well in the Niger Delta is a small market. The margin per job is high: at $35 a log, a 500-log job breaks even at ₦277 to the dollar, against ₦1,390 now.",
+          "src": [
+            "nthds-nspect",
+            "nairametrics-naira-dec30"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "A small inspection firm's year",
+      "points": [
+        {
+          "text": "Two people trained in four inspection methods (₦820,000), one flaw detector (₦4.5M), the regulator's Specialised permit (₦320,000), indemnity cover and a company come to ₦6.05M, enough to work under someone else's contract. Tendering in your own name adds ISO 9001 and NipeX fees, ₦9.03M in all.",
+          "src": [
+            "deslog-ndt",
+            "jiji-flaw-detector",
+            "nuprc-ogisp-fees",
+            "maxicert-iso",
+            "nipex-fees"
+          ]
+        },
+        {
+          "text": "The only Nigerian inspection price found is one drone firm's estimate of ₦800,000–₦3,000,000 a project.",
+          "src": [
+            "geoinfotech-drone"
+          ]
+        }
+      ],
+      "math": [
+        "Left from one drone job = ₦1,900,000 − ₦1,259,000 costs",
+        "Left from one drone job = ₦641,000",
+        "Year before interest = 12 × ₦641,000 − ₦3,886,000 fees",
+        "Year before interest = ₦3,806,000",
+        "Interest while waiting = ₦11,880,000 × 29.19% × [[120/365]]",
+        "Interest while waiting = ₦1,140,000",
+        "Left after interest = ₦2,666,000 a year"
+      ],
+      "after": [
+        {
+          "text": "At October's 33.14% lending rate the interest is about ₦1.29M, leaving about ₦2.51M.",
+          "src": [
+            "thisday-mlr-oct"
+          ]
+        },
+        {
+          "text": "That is before the founder's pay, tax and rent: one Trans-Amadi office was listed at ₦3M a year. With 6 jobs instead of 12 the year loses ₦40,000, and one unpaid job takes ₦1.9M. Below about ₦1.68M a job, the firm loses money.",
+          "src": [
+            "npc-trans-amadi-office"
+          ]
+        },
+        {
+          "text": "The crew, jobs a year and timings are assumptions. No Nigerian day rate for an inspector or for thickness checks was found.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "Getting paid",
+      "points": [
+        {
+          "text": "Contractors say they wait another 90 days after the work is done, and some suppliers wait up to 180 days.",
+          "src": [
+            "arise-petan-90days",
+            "majorwaves-nica"
+          ]
+        },
+        {
+          "text": "Partners paid only 61% of what they owed NNPC's joint ventures, and 30% were in significant default.",
+          "src": [
+            "leadership-nnpc-jv"
+          ]
+        },
+        {
+          "text": "Bank lending runs up to 29.19% a year (August), against 17.86% for the best customers. Renaissance's supplier loans run at 10–12%.",
+          "src": [
+            "thewill-lending-aug",
+            "thisday-renaissance-fund"
+          ]
+        },
+        {
+          "text": "NCDMB lends up to ₦100M at 5% to host-community contractors, but only with a contract in hand and membership of a host community.",
+          "src": [
+            "firstdaily-ncdmb-loans"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "Who's winning and who failed",
+      "points": [
+        {
+          "text": "The winners hold long contracts with operators who pay, or own kit others must hire: Strides made ₦6.76bn before tax in 2025, Geoplex was Seplat's Supplier of the Year, and ADES runs 7 rigs.",
+          "src": [
+            "arbiterz-strides",
+            "thisday-geoplex-awards",
+            "ades-h1-2026"
+          ]
+        },
+        {
+          "text": "Nestoil and Neconde's lenders claim $1.084bn plus ₦469.4bn, which the owner disputes.",
+          "src": [
+            "billionaires-nestoil"
+          ]
+        },
+        {
+          "text": "Caverton lost ₦13.79bn on ₦20.74bn of sales, weighed down by aircraft, boats and ₦81.55bn of debt.",
+          "src": [
+            "thisday-caverton"
+          ]
+        },
+        {
+          "text": "Viridien, a global seismic specialist, lost $10M in a quarter, while TGS made money.",
+          "src": [
+            "viridien-q3-2026",
+            "tgs-q3-2026"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "Where to start",
+      "points": [
+        {
+          "text": "Port Harcourt first: the operators' bases, inspection firms and second-hand kit are there.",
+          "src": [
+            "sun-cyphercrescent",
+            "thisday-geoplex-awards"
+          ]
+        },
+        {
+          "text": "Warri second: it sits by the Forcados (318,490 barrels a day) and Escravos (134,670) terminals, and Delta got the most oil money of any state, ₦101.6bn in Q1.",
+          "src": [
+            "allafrica-nuprc-wells",
+            "thewill-derivation-q1"
+          ]
+        },
+        {
+          "text": "Eket for work on Seplat's old ExxonMobil fields. NCDMB has offices for small contractors in Eket, Port Harcourt and Warri. Lagos suits data firms and head offices.",
+          "src": [
+            "leadership-ncdmb-offices"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "The number nobody publishes",
+      "points": [
+        {
+          "text": "How many days pass between a certified invoice and money in the bank, operator by operator. Visit 40 small firms (25 in Port Harcourt, 15 in Warri), ask the accounts officer about the last three invoices paid and the oldest one unpaid, and aim for 60 invoices from 20 firms. Take the middle wait: under 120 days, start with those named payers; 120–180 days, start only with money up front; over 180, don't start.",
+          "reading": true
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "Edge: work the law keeps for Nigerian firms",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "At least 60% of inspection man-hours, 75% of IT services and 95% of security must be Nigerian, and Nigerian firms that own equipment get first call on land and swamp work.",
+          "src": [
+            "ncdmb-act-2010"
+          ]
+        },
+        {
+          "text": "All 11,764 Nigerian firms share that edge, so it keeps foreign firms out but doesn't help against local rivals.",
+          "src": [
+            "thisday-operators-count"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "Edge: Nigerian operators buying Nigerian",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "Renaissance says 98% of its 2026 contracts went to Nigerian firms, and it arranged $4.3bn of loans for its suppliers.",
+          "src": [
+            "marketforces-renaissance"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "Edge: old wells being reopened",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "595 re-entries were approved by October, and each needs the well's old logs. But none of the work was openly advertised, so it seems to stay in-house or go to firms the operator already knows.",
+          "src": [
+            "allafrica-nuprc-wells",
+            "nipex-archive"
+          ]
+        },
+        {
+          "text": "NCDMB gave GeoPredict AI, a tool built by two young petroleum engineers, a ₦25M prize in 2026: a door for a student team, though it pays a prize, not customers.",
+          "src": [
+            "valuechain-geopredict"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "What kills it",
+      "kind": "risk",
+      "points": [
+        {
+          "text": "Late payment: 90–180 days, and partners paid only 61% of what they owed. One unpaid job takes half of a small firm's year.",
+          "src": [
+            "arise-petan-90days",
+            "leadership-nnpc-jv"
+          ]
+        },
+        {
+          "text": "Getting on the lists: 11,764 firms compete, and only 2 of 54 NipeX adverts with a 2026 deadline were for inspection.",
+          "src": [
+            "thisday-operators-count",
+            "nipex-archive"
+          ]
+        },
+        {
+          "text": "Exchange rate moves between bid and award: PETAN cites a tender quoted four years earlier that could no longer be done.",
+          "src": [
+            "arise-petan-90days"
+          ]
+        },
+        {
+          "text": "The majors win long deals: ADES's $92.7M rig contract and Weatherford's five years at Seplat.",
+          "src": [
+            "splash-ades-seplat",
+            "weatherford-q3-2026"
+          ]
+        },
+        {
+          "text": "Rules small firms trip on: NCDMB's capacity certificate wants owned equipment (not leased), ISO 9001 and audited accounts, which a new firm doesn't have.",
+          "src": [
+            "ncdmb-ncec-notes"
+          ]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "The best way in",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "Do the payment check first, spending only on travel. Then get one qualified inspection firm in Port Harcourt or Warri to agree a rate and a payment date in writing before buying anything. Spend the ₦6.05M mostly on training and one ultrasonic tester, starting with thickness checks and adding a drone later. After six paid jobs, decide on ISO 9001 and tendering in your own name. Software that turns thickness readings and photos into records showing which pipe will fail first is the natural second step. Stop if the middle wait is over 180 days or no firm will put a rate in writing.",
+          "reading": true
+        }
+      ],
+      "math": [],
+      "after": []
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Partners' paid rate on NNPC joint ventures",
+      "value": 61,
+      "unit": "% of what was due",
+      "date": "2026-06",
+      "src": "leadership-nnpc-jv"
+    },
+    {
+      "label": "Rigs working",
+      "value": 46,
+      "unit": "of 100 rigs",
+      "date": "2026-10",
+      "src": "allafrica-nuprc-wells"
+    },
+    {
+      "label": "Inspection adverts on NipeX",
+      "value": 2,
+      "unit": "of 54 with a 2026 deadline",
+      "date": "2026-12-30",
+      "src": "nipex-archive"
+    },
+    {
+      "label": "Seplat's field cost",
+      "value": 16.0,
+      "unit": "US$ a barrel of oil equivalent",
+      "date": "2026-09",
+      "src": "seplat-q3-2026"
+    },
+    {
+      "label": "Brent oil price",
+      "value": 90.42,
+      "unit": "US$ a barrel",
+      "date": "2026-12-29",
+      "src": "fortune-brent-dec29"
+    },
+    {
+      "label": "Crude output",
+      "value": 1.522,
+      "unit": "million barrels a day",
+      "date": "2026-11",
+      "src": "pmnews-output-nov"
+    }
+  ]
+}

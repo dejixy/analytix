@@ -188,6 +188,10 @@ def check(raw: dict) -> list[str]:
             if not row.get("step"):
                 out.append(f"sector {sid}: a chain row with no step")
             facts += [(f"chain {row.get('step')!r} {k}", row[k]) for k in CHAIN_FACTS if isinstance(row.get(k), dict)]
+        sh = s.get("shares")
+        if sh:
+            facts += [("split total", sh.get("total") or {})]
+            facts += [(f"split part {p.get('label')!r}", p) for p in sh.get("parts", [])]
         for m in s.get("majors", []):
             if not m.get("name"):
                 out.append(f"sector {sid}: a big player with no name")
@@ -333,6 +337,10 @@ def _naira(unit) -> bool:
     return isinstance(unit, str) and unit.startswith("₦")
 
 
+def _money(unit) -> bool:
+    return isinstance(unit, str) and (unit.startswith("₦") or unit.startswith("US$"))
+
+
 def money_map(s: dict, num, today: date) -> dict:
     """The pool, the chain and the big players, facts first. When the steps give their selling price for the same unit,
     each step keeps its price less the step before's, and its share of the end price is given. A step's profit is worked out from its revenue and a % margin when no
@@ -357,7 +365,7 @@ def money_map(s: dict, num, today: date) -> dict:
                              "calc": True, "note": "money in × margin"}
         prof, n = row["profit"], row["players"]
         row["each"] = None
-        if prof and n and _naira(prof["unit"]) and n["value"]:
+        if prof and n and _money(prof["unit"]) and n["value"]:
             row["each"] = {**prof, "value": prof["value"] / n["value"], "low": None, "high": None, "calc": True,
                            "note": "profit ÷ how many"}
         rows.append(row)
@@ -374,15 +382,25 @@ def money_map(s: dict, num, today: date) -> dict:
                           "note": "its price less the step before's" if prev is not None else "its price"}
             r["keeps_share"] = keep / final
             prev = r["price"]["value"]
-    split = {"final": priced[-1]["price"] if final else None, "note": s.get("split_note")} if final else None
+    split = None
+    if final:
+        split = {"final": priced[-1]["price"], "note": s.get("split_note"), "title": None, "end": None,
+                 "rows": [{"step": r["step"], "keeps": r["keeps"], "keeps_share": r["keeps_share"]} for r in priced]}
+    sh = s.get("shares")
+    if sh and fv(sh.get("total")) and fv(sh["total"])["value"]:
+        tot = fv(sh["total"])
+        split = {"final": tot, "note": sh.get("note"), "title": sh.get("title"), "end": sh.get("end"),
+                 "rows": [{"step": p.get("label", ""), "keeps": fv(p), "keeps_share": _mid(p) / tot["value"]}
+                          for p in sh.get("parts", []) if _mid(p) is not None]}
     majors = []
     for mj in s.get("majors", []):
         majors.append({"name": mj.get("name", ""), "step": mj.get("step", ""), "what": mj.get("what", ""),
                        **{k: fv(mj.get(k)) for k in MAJOR_FACTS}, "refs": num(mj.get("src"))})
-    profits = [r["profit"]["value"] for r in rows if r["profit"] and _naira(r["profit"]["unit"])]
-    total = sum(profits) if len(profits) >= 2 else None
+    priced_profit = [r for r in rows if r["profit"] and _money(r["profit"]["unit"])]
+    one_unit = len({r["profit"]["unit"] for r in priced_profit}) == 1
+    total = sum(r["profit"]["value"] for r in priced_profit) if len(priced_profit) >= 2 and one_unit else None
     for r in rows:
-        r["share"] = (r["profit"]["value"] / total) if total and r["profit"] and _naira(r["profit"]["unit"]) else None
+        r["share"] = (r["profit"]["value"] / total) if total and r in priced_profit else None
     doing = [{"text": p.get("text", ""), "reading": bool(p.get("reading")), "refs": num(p.get("src"))} for p in s.get("doing", [])]
     return {"pool": pool, "chain": rows, "chain_profit": total, "split": split, "majors": majors, "doing": doing}
 

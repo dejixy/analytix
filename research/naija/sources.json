@@ -1523,5 +1523,558 @@
     "url": "https://glimsource.com/nemsas-safety-guidelines-for-rooftop-solar-pv-installations-what-developers-contractors-and-property-owners-need-to-know/",
     "published": "2026-05-20",
     "via": "Duet"
+  },
+  "proshare-output-nov": {
+    "title": "Nigeria's crude oil production rebounds to 1.52mb/d in November 2026",
+    "by": "Proshare (regulator data)",
+    "url": "https://proshare.co/articles/nigeria-s-crude-oil-production-rebounds-to-1-52mb-d-in-november-2026",
+    "published": "2026-12",
+    "via": "Duet"
+  },
+  "pmnews-output-nov": {
+    "title": "Nigeria sustains OPEC quota compliance as oil output hits 1.716m barrels daily",
+    "by": "P.M. News (regulator data)",
+    "url": "https://pmnewsnigeria.com/2026/12/14/nigeria-sustains-opec-quota-compliance-as-oil-output-hits-1-716m-barrels-daily/",
+    "published": "2026-12-14",
+    "via": "Duet"
+  },
+  "marketforces-crude-q3": {
+    "title": "Crude oil shipments account for 51% of Nigeria's export income in Q3",
+    "by": "MarketForces Africa (NBS)",
+    "url": "https://dmarketforces.com/crude-oil-shipments-account-for-51-of-nigerias-export-income-in-q3/",
+    "published": "2026-12",
+    "via": "Duet"
+  },
+  "businesspost-trade-q2": {
+    "title": "Nigeria's trade surplus widens to N12.6trn on higher exports",
+    "by": "Business Post (NBS)",
+    "url": "https://businesspost.ng/economy/nigerias-trade-surplus-widens-to-n12-6trn-on-higher-exports/",
+    "published": "2026-09",
+    "via": "Duet"
+  },
+  "tvc-upstream-5bn": {
+    "title": "Reforms attracted $5.3b in oil and gas sector: Olu Verheijen",
+    "by": "TVC News",
+    "url": "https://www.tvcnews.tv/reforms-attracted-5-3b-in-oil-gas-sector-olu-verheijen/",
+    "published": null,
+    "via": "Duet"
+  },
+  "thisday-neiti-audit": {
+    "title": "As audit unravels the glossy NNPC, NUPRC reports",
+    "by": "ThisDay (NEITI audit)",
+    "url": "https://www.thisdaylive.com/2026/12/23/as-audit-unravels-the-glossy-nnpc-nuprc-reports/",
+    "published": "2026-12-23",
+    "via": "Duet"
+  },
+  "arise-nuprc-pipeline": {
+    "title": "NUPRC reports 1.91m bpd peak output, unveils $50.5bn upstream investment pipeline",
+    "by": "Arise (NUPRC)",
+    "url": "https://www.arise.tv/nuprc-reports-1-91m-bpd-peak-output-unveils-50-5bn-upstream-investment-pipeline/",
+    "published": "2026-12",
+    "via": "Duet"
+  },
+  "allafrica-nuprc-wells": {
+    "title": "NUPRC approves 595 well re-entries, 145 new drilling operations, rig count hits 100",
+    "by": "allAfrica (NUPRC)",
+    "url": "https://allafrica.com/stories/202611120211.html",
+    "published": "2026-11-12",
+    "via": "Duet"
+  },
+  "thisday-petan-7bn": {
+    "title": "PETAN projects $7bn equipment spending to lift Nigeria's oil output to 3m bpd by 2030",
+    "by": "ThisDay (PETAN)",
+    "url": "https://www.thisdaylive.com/2026/05/08/petan-projects-7bn-equipment-spending-to-lift-nigerias-oil-output-to-3m-bpd-by-2030/",
+    "published": "2026-05-08",
+    "via": "Duet"
+  },
+  "dailytrust-content-62": {
+    "title": "FG targets oil and gas equipment manufacturing as local content hits 62%",
+    "by": "Daily Trust (NCDMB)",
+    "url": "https://dailytrust.com/fg-targets-oil-gas-equipment-manufacturing-as-local-content-hits-62/",
+    "published": "2026-12",
+    "via": "Duet"
+  },
+  "seplat-q3-2026": {
+    "title": "Seplat Energy Plc financial statements, third quarter 2026",
+    "by": "Seplat Energy (company results)",
+    "url": "https://doclib.ngxgroup.com/Financial_NewsDocs/48220_SEPLAT_ENERGY_PLC-_QUARTER_3_-_FINANCIAL_STATEMENT_FOR_2026_FINANCIAL_STATEMENTS_OCTOBER_2026.pdf",
+    "published": "2026-10",
+    "via": "Duet"
+  },
+  "majorwaves-seplat-9m": {
+    "title": "Seplat Energy 9M 2026 results",
+    "by": "Majorwaves Energy Report (company results)",
+    "url": "https://www.majorwavesenergyreport.com/seplat-energy-9m-2026-results/",
+    "published": "2026-10",
+    "via": "Duet"
+  },
+  "aradel-9m-2026": {
+    "title": "Aradel Holdings 9M 2026 financials",
+    "by": "Aradel Holdings (company results)",
+    "url": "https://doclib.ngxgroup.com/Financial_NewsDocs/48337_ARADEL_HOLDINGS_PLC-PRESS_RELEASE_9M_FINANCIALS_CORPORATE_ACTIONS_OCTOBER_2026.pdf",
+    "published": "2026-10",
+    "via": "Duet"
+  },
+  "oando-9m-2026": {
+    "title": "Oando 9M 2026 earnings factsheet",
+    "by": "Oando (company results)",
+    "url": "https://s21.q4cdn.com/269856005/files/content_files/Oando-9M2026-earnings-Factsheet.pdf",
+    "published": "2026-10",
+    "via": "Duet"
+  },
+  "sweetcrude-barge": {
+    "title": "Nigeria's crude evacuation now costs $12 per barrel: PETAN",
+    "by": "SweetCrude Reports",
+    "url": "https://sweetcrudereports.com/nigerias-crude-evacuation-now-costs-12-per-barrel-petan/",
+    "published": "2025-12",
+    "via": "Duet"
+  },
+  "aogr-barging": {
+    "title": "Nigerian agency wants to erase expensive barging of crude",
+    "by": "Africa Oil+Gas Report",
+    "url": "https://africaoilgasreport.com/2025/07/in-the-news/nigerian-agency-wants-to-erase-expensive-barging-of-crude/",
+    "published": "2025-07",
+    "via": "Duet"
+  },
+  "billionaires-tantita": {
+    "title": "Tompolo's Tantita wins court case over $35 million pipeline contracts",
+    "by": "Billionaires.Africa (court papers)",
+    "url": "https://www.billionaires.africa/2026/12/06/nigerian-security-mogul-tompolos-tantita-wins-court-case-over-35-million-pipeline-contracts/",
+    "published": "2026-12-06",
+    "via": "Duet"
+  },
+  "thisday-operators-count": {
+    "title": "Nigeria's oil industry: more companies, fewer barrels",
+    "by": "ThisDay (NCDMB count)",
+    "url": "https://www.thisdaylive.com/2026/06/16/nigerias-oil-industry-more-companies-fewer-barrels/",
+    "published": "2026-06-16",
+    "via": "Duet"
+  },
+  "ades-h1-2026": {
+    "title": "ADES H1 2026 press release",
+    "by": "ADES Holding (company results)",
+    "url": "https://investors.adesgroup.com/wp-content/uploads/2026/08/H1-2026-PRESS-RELEASE.pdf",
+    "published": "2026-08",
+    "via": "Duet"
+  },
+  "slb-q3-2026": {
+    "title": "SLB announces third-quarter 2026 results",
+    "by": "SLB (company results)",
+    "url": "https://www.businesswire.com/news/home/20261021694458/en/SLB-Announces-Third-Quarter-2026-Results",
+    "published": "2026-10-21",
+    "via": "Duet"
+  },
+  "halliburton-q3-2026": {
+    "title": "Halliburton announces third quarter 2026 results",
+    "by": "Halliburton (company results)",
+    "url": "https://ir.halliburton.com/news-releases/news-release-details/halliburton-announces-third-quarter-2026-results",
+    "published": "2026-10",
+    "via": "Duet"
+  },
+  "bakerhughes-q3-2026": {
+    "title": "Baker Hughes announces third-quarter 2026 results",
+    "by": "Baker Hughes (company results)",
+    "url": "https://investors.bakerhughes.com/news/press-releases/news-details/2026/Baker-Hughes-Announces-Third-Quarter-2026-Results/default.aspx",
+    "published": "2026-10",
+    "via": "Duet"
+  },
+  "weatherford-q3-2026": {
+    "title": "Weatherford third quarter 2026 results",
+    "by": "Weatherford (company results)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1603923/000160392326000118/a2026-q3ex991earningsrelea.htm",
+    "published": "2026-10",
+    "via": "Duet"
+  },
+  "arbiterz-strides": {
+    "title": "Strides Energy seeks N10 billion in commercial paper sale as profit approaches N7 billion",
+    "by": "Arbiterz (audited results)",
+    "url": "https://arbiterz.com/strides-energy-seeks-%E2%82%A610-billion-in-commercial-paper-sale-as-profit-approaches-%E2%82%A67-billion/",
+    "published": null,
+    "via": "Duet"
+  },
+  "thisday-caverton": {
+    "title": "Caverton's transformation gathers pace as marine revenue rises",
+    "by": "ThisDay (company results)",
+    "url": "https://www.thisdaylive.com/2026/11/03/cavertons-transformation-gathers-pace-as-marine-revenue-rises/",
+    "published": "2026-11-03",
+    "via": "Duet"
+  },
+  "bavijas-pinl": {
+    "title": "Pipeline surveillance contract extended",
+    "by": "Bavijas (newsletter, Senate probe figures)",
+    "url": "https://bavijas.substack.com/p/pipeline-surveillance-contract-extended",
+    "published": null,
+    "via": "Duet"
+  },
+  "tgs-q3-2026": {
+    "title": "TGS announces Q3 2026 results",
+    "by": "TGS (company results)",
+    "url": "https://www.tgs.com/press-releases/tgs-announces-q3-2026-results",
+    "published": "2026-10",
+    "via": "Duet"
+  },
+  "viridien-q3-2026": {
+    "title": "Viridien 2026 third quarter results",
+    "by": "Viridien (company results)",
+    "url": "https://www.globenewswire.com/news-release/2026/11/03/3394614/0/en/viridien-2026-third-quarter-results.html",
+    "published": "2026-11-03",
+    "via": "Duet"
+  },
+  "thecable-nnpc-2025": {
+    "title": "NNPC blames lower crude prices as revenue dropped 24% to N34trn in 2025",
+    "by": "TheCable (audited results)",
+    "url": "https://www.thecable.ng/nnpc-blames-lower-crude-prices-as-revenue-dropped-24-to-n34trn-in-2025/",
+    "published": null,
+    "via": "Duet"
+  },
+  "marketforces-renaissance": {
+    "title": "Renaissance Energy secures $4.3bn to empower local oil contractors",
+    "by": "MarketForces Africa",
+    "url": "https://dmarketforces.com/renaissance-energy-secures-4-3bn-to-empower-local-oil-contractors-attah",
+    "published": "2026-12",
+    "via": "Duet"
+  },
+  "brandicon-heirs": {
+    "title": "Heirs Energies, Redtech launch digital monitoring centre",
+    "by": "Brand Icon Image",
+    "url": "https://www.brandiconimage.com/2026/07/heirs-energies-redtech-launch-digital.html",
+    "published": "2026-07",
+    "via": "Duet"
+  },
+  "thisday-oilserv": {
+    "title": "The billionaire behind gas revolution: inside Okwuosa's Oilserv empire",
+    "by": "ThisDay",
+    "url": "https://www.thisdaylive.com/2026/07/19/the-billionaire-behind-gas-revolution-inside-okwuosas-oilserv-empire/",
+    "published": "2026-07-19",
+    "via": "Duet"
+  },
+  "sun-cyphercrescent": {
+    "title": "CypherCrescent eyes $10 crude production cost with new investment",
+    "by": "The Sun",
+    "url": "https://thesun.ng/cyphercrescent-eyes-10-crude-production-cost-with-new-investment/",
+    "published": null,
+    "via": "Duet"
+  },
+  "thisday-ogisp-q1": {
+    "title": "NUPRC generated N1.24bn from oil service permits in Q1",
+    "by": "ThisDay (NUPRC)",
+    "url": "https://www.thisdaylive.com/2026/07/28/nuprc-generated-n1-24bn-from-oil-service-permits-in-q1/",
+    "published": "2026-07-28",
+    "via": "Duet"
+  },
+  "energyyear-geoplex": {
+    "title": "A momentous step in the E&P arena",
+    "by": "The Energy Year (Geoplex)",
+    "url": "https://theenergyyear.com/articles/a-momentous-step-in-the-ep-arena/",
+    "published": "2021-06",
+    "via": "Duet"
+  },
+  "mandate-inspection-sale": {
+    "title": "Inspection firm for sale, Port Harcourt",
+    "by": "Mandate (business listings site)",
+    "url": "https://mandate.ng/listings/34796",
+    "published": null,
+    "via": "Duet"
+  },
+  "mondaq-pia-data": {
+    "title": "Oil licensing regime under the Petroleum Industry Act 2021: petroleum exploration licence",
+    "by": "Mondaq (law firm explainer)",
+    "url": "https://www.mondaq.com/nigeria/renewables/1474720/oil-licensing-regime-under-the-petroleum-industry-act-2021-part-1-petroleum-exploration-licence",
+    "published": null,
+    "via": "Duet"
+  },
+  "legal500-bid-round": {
+    "title": "Nigeria 2025 bid round: key clarifications from the NUPRC pre-bid conferences",
+    "by": "Legal 500 (law firm)",
+    "url": "https://www.legal500.com/intelligence/nigeria/corporate-commercial-law/nigeria-2025-bid-round-key-clarifications-from-the-nuprc-pre-bid-conferences",
+    "published": null,
+    "via": "Duet"
+  },
+  "nuprc-br2026-guidelines": {
+    "title": "2026 licensing round guidelines",
+    "by": "NUPRC",
+    "url": "https://br2026.nuprc.gov.ng/media/i5fdecf3/2026-guidelines-review-2111206-upload-pdf_final.pdf",
+    "published": "2026-12",
+    "via": "Duet"
+  },
+  "nuprc-br2026-faq": {
+    "title": "Nigeria 2026 licensing round FAQs",
+    "by": "NUPRC",
+    "url": "https://br2026.nuprc.gov.ng/media/lf2pje1x/nigeria-2026-licensing-round-faqs_final.pdf",
+    "published": "2026-12",
+    "via": "Duet"
+  },
+  "ncdmb-act-2010": {
+    "title": "Nigerian Oil and Gas Industry Content Development Act, 2010",
+    "by": "Federal Government (law)",
+    "url": "http://www.placng.org/lawsofnigeria/laws/NIGERIAN%20OIL%20AND%20GAS%20INDUSTRY%20CONTENT%20DEVELOPMENT%20ACT,%202010.pdf",
+    "published": "2010-04",
+    "via": "Duet"
+  },
+  "nthds-nspect": {
+    "title": "Nspect log digitising",
+    "by": "NthDS (US data firm)",
+    "url": "https://nthds.com/nspect",
+    "published": "2026-11",
+    "via": "Duet"
+  },
+  "logdigi-pricing": {
+    "title": "Well log digitizing",
+    "by": "LogDigi (data bureau abroad)",
+    "url": "https://www.logdigi.com/digitizing.html",
+    "published": null,
+    "via": "Duet"
+  },
+  "idealwells-free": {
+    "title": "Free AI digitisation of scanned well logs",
+    "by": "Ideal Wells (online tool)",
+    "url": "https://idealwells.com/",
+    "published": null,
+    "via": "Duet"
+  },
+  "worldoil-enverus-tgs": {
+    "title": "Enverus acquires TGS well log business in $100 million deal",
+    "by": "World Oil",
+    "url": "https://www.worldoil.com/news/2026/7/8/enverus-acquires-tgs-well-log-business-in-100-million-deal/",
+    "published": "2026-07-08",
+    "via": "Duet"
+  },
+  "nnpc-enserv": {
+    "title": "NNPC Energy Services Limited (Enserv)",
+    "by": "NNPC (company page)",
+    "url": "https://nnpcgroup.com/nnpc-energy-services-limited-enserv",
+    "published": null,
+    "via": "Duet"
+  },
+  "aogr-petrodata": {
+    "title": "PetroData pushes cloud data storage",
+    "by": "Africa Oil+Gas Report (advertorial)",
+    "url": "https://africaoilgasreport.com/2017/03/advertorial/petrodata-pushes-cloud-data-storage/",
+    "published": "2017-03",
+    "via": "Duet"
+  },
+  "nipex-archive": {
+    "title": "Archived opportunities",
+    "by": "NipeX (NNPC's tender portal)",
+    "url": "https://nipexmain2.nipex-ng.com/archived-opportunities/",
+    "published": null,
+    "via": "Duet"
+  },
+  "nipex-renaissance-seismic": {
+    "title": "Provision of external 3D seismic data processing services",
+    "by": "NipeX tender (Renaissance)",
+    "url": "https://nipexmain2.nipex-ng.com/wp-content/uploads/2025/08/NipeX-Advert-CW868095_PROVISION-OF-EXTERNAL-3D-SEISMIC-DATA-PROCESSING-SERVICES-CLOSING-01SEPT2025.pdf",
+    "published": "2025-08",
+    "via": "Duet"
+  },
+  "nuprc-ogisp-fees": {
+    "title": "OGISP fee schedule",
+    "by": "NUPRC",
+    "url": "https://ogisp.nuprc.gov.ng/Home/FeeSchedule",
+    "published": null,
+    "via": "Duet"
+  },
+  "deslog-ndt": {
+    "title": "ASNT NDT training",
+    "by": "Deslog Consult (training school)",
+    "url": "https://deslogconsult.com/asnt-ndt-training/",
+    "published": null,
+    "via": "Duet"
+  },
+  "jiji-flaw-detector": {
+    "title": "Ultrasonic flaw detector, Amuwo-Odofin",
+    "by": "Jiji (listing)",
+    "url": "https://jiji.ng/amuwo-odofin/measuring-and-layout-tools/ultrasonic-flaw-detector-avenger-2-ndt-test-aparatus-7Kn7Bgfif05JehYCCKQ4Dvr4.html",
+    "published": null,
+    "via": "Duet"
+  },
+  "smartsms-indemnity": {
+    "title": "Professional indemnity insurance cost in Nigeria",
+    "by": "SmartSMSSolutions (guide)",
+    "url": "https://smartsmssolutions.com/resources/blog/ng/professional-indemnity-insurance-nigeria-cost",
+    "published": "2026-03",
+    "via": "Duet"
+  },
+  "maxicert-iso": {
+    "title": "ISO certification in Nigeria",
+    "by": "MaxiCert (certification consultant)",
+    "url": "https://maxicert.com/nigeria/iso-certification-in-nigeria/",
+    "published": "2026-11",
+    "via": "Duet"
+  },
+  "nipex-fees": {
+    "title": "Guidelines on validation of NJQS fees",
+    "by": "NipeX",
+    "url": "https://secure.nipex-ng.com/irj/go/km/docs/documents/NipeX_Dynamic_Content/Downloads/Guidelines_On_Validation_of_NJQS_Fees_202401.pdf",
+    "published": "2024-01",
+    "via": "Duet"
+  },
+  "ncdmb-ncec-notes": {
+    "title": "NCEC application guidance notes",
+    "by": "NCDMB",
+    "url": "https://ncdmb.gov.ng/wp-content/uploads/2025/12/NCDMB-NCEC-APPLICATION-GUIDANCE-NOTES-Issued-Dec2025-1.pdf",
+    "published": "2025-12",
+    "via": "Duet"
+  },
+  "geoinfotech-drone": {
+    "title": "How much does drone inspection cost in Nigeria",
+    "by": "Geoinfotech (drone firm)",
+    "url": "https://geoinfotech.ng/news/how-much-does-drone-inspection-cost-in-nigeria-complete-uav-inspection-pricing-guide-for-industrial-and-infrastructure-assets/",
+    "published": "2026-09-11",
+    "via": "Duet"
+  },
+  "thewill-lending-aug": {
+    "title": "Nigeria's consumer credit falls 17% as household borrowing trails business lending",
+    "by": "TheWill (CBN)",
+    "url": "https://thewillnews.com/nigerias-consumer-credit-falls-17-as-household-borrowing-trails-business-lending/",
+    "published": "2026-10",
+    "via": "Duet"
+  },
+  "arise-petan-90days": {
+    "title": "Oil firms blame delayed tenders, 90-day payments for stalled upstream projects",
+    "by": "Arise (PETAN)",
+    "url": "https://www.arise.tv/oil-firms-blame-delayed-tenders-90-day-payments-for-stalled-upstream-projects/",
+    "published": "2026-10-23",
+    "via": "Duet"
+  },
+  "majorwaves-nica": {
+    "title": "NICA warns delayed payments threaten Nigeria's energy investments",
+    "by": "Majorwaves Energy Report (NICA)",
+    "url": "https://www.majorwavesenergyreport.com/nica-warns-delayed-payments-threaten-nigerias-energy-investments/",
+    "published": "2026-11-18",
+    "via": "Duet"
+  },
+  "leadership-nnpc-jv": {
+    "title": "NNPC saves $3.4bn via contract optimisation",
+    "by": "Leadership (NNPC)",
+    "url": "https://leadership.ng/nnpc-saves-3-4bn-via-contract-optimisation-records-569-7-mbbls-crude-2576-bscf-gas-in-1-year/",
+    "published": null,
+    "via": "Duet"
+  },
+  "thisday-renaissance-fund": {
+    "title": "Renaissance backs local oil contractors with $4.1bn, N435bn fund, partners 13 banks",
+    "by": "ThisDay",
+    "url": "https://www.thisdaylive.com/2026/10/16/renaissance-backs-local-oil-contractors-with-4-1bn-n435bn-fund-partners-13-banks/",
+    "published": "2026-10-16",
+    "via": "Duet"
+  },
+  "firstdaily-ncdmb-loans": {
+    "title": "NCDMB targets host community contractors with N100m loans",
+    "by": "First Daily (NCDMB)",
+    "url": "https://firstdaily.ng/ncdmb-targets-host-community-contractors-with-%E2%82%A6100m-loans/",
+    "published": "2026-12-01",
+    "via": "Duet"
+  },
+  "parrot-asset-transfers": {
+    "title": "Inside Nigeria's oil drilling resurgence after billion-dollar asset transfers",
+    "by": "Parrot Nigeria",
+    "url": "https://parrotnigeria.com/2026/12/26/inside-nigerias-oil-drilling-resurgence-after-billion-dollar-asset-transfers/",
+    "published": "2026-12-26",
+    "via": "Duet"
+  },
+  "allafrica-vaaris": {
+    "title": "TotalEnergies sells 10% Renaissance venture stake to Vaaris",
+    "by": "allAfrica",
+    "url": "https://allafrica.com/stories/202610290604.html",
+    "published": "2026-10-29",
+    "via": "Duet"
+  },
+  "agusto-oilservices": {
+    "title": "2026 oil and gas servicing industry report",
+    "by": "Agusto & Co (research firm)",
+    "url": "https://www.agustoresearch.com/report/2026-oil-gas-servicing-industry-report/",
+    "published": null,
+    "via": "Duet"
+  },
+  "ced-2025-round": {
+    "title": "Indigenous firms dominate oil block winners",
+    "by": "CED Magazine (NUPRC)",
+    "url": "https://cedmagazineng.com/2026/07/23/indigenous-firms-dominate-oil-block-winners-as-federal-govt-targets-259m-signature-bonuses/",
+    "published": "2026-07-23",
+    "via": "Duet"
+  },
+  "thisday-shutin": {
+    "title": "NUPRC at 5: I'll use Nigeria's oil resources to build modern economy, says President",
+    "by": "ThisDay (NUPRC)",
+    "url": "https://www.thisdaylive.com/2026/10/07/nuprc-at-5-ill-use-nigerias-oil-resources-to-build-modern-economy-says-president/",
+    "published": "2026-10-07",
+    "via": "Duet"
+  },
+  "nairametrics-oil-credit": {
+    "title": "Banks shift N3.86 trillion into agriculture as oil and gas credit shrinks",
+    "by": "Nairametrics (CBN)",
+    "url": "https://nairametrics.com/2026/08/15/banks-shift-n3-86-trillion-into-agriculture-as-oil-and-gas-credit-shrinks/",
+    "published": "2026-08-15",
+    "via": "Duet"
+  },
+  "valuechain-geopredict": {
+    "title": "NCDMB awards GeoPredict AI N25m as TIC 2026 winner",
+    "by": "The Value Chain (NCDMB)",
+    "url": "https://www.thevaluechainng.com/ncdmb-awards-geopredict-ai-n25m-as-tic-2026-winner/",
+    "published": "2026-08",
+    "via": "Duet"
+  },
+  "thisday-seplat-ai": {
+    "title": "Seplat seeks responsible AI adoption for oil industry growth",
+    "by": "ThisDay",
+    "url": "https://www.thisdaylive.com/2026/11/24/seplat-seeks-responsible-ai-adoption-for-oil-industry-growth/",
+    "published": "2026-11-24",
+    "via": "Duet"
+  },
+  "thisday-geoplex-awards": {
+    "title": "Geoplex bags three excellence awards at Seplat Energy's vendors awards 2026",
+    "by": "ThisDay",
+    "url": "https://www.thisdaylive.com/2026/12/02/geoplex-bags-three-excellence-awards-at-seplat-energys-vendors-awards-2026/",
+    "published": "2026-12-02",
+    "via": "Duet"
+  },
+  "billionaires-nestoil": {
+    "title": "Nestoil lenders say tycoon still owes $1 billion despite Supreme Court win",
+    "by": "Billionaires.Africa",
+    "url": "https://www.billionaires.africa/2026/06/08/nestoil-lenders-say-tycoon-ernest-azudialu-still-owes-1-billion-despite-supreme-court-win/",
+    "published": "2026-06-08",
+    "via": "Duet"
+  },
+  "thewill-derivation-q1": {
+    "title": "Delta, Bayelsa, Akwa Ibom corner 75% of N321.9bn Q1 derivation funds",
+    "by": "TheWill",
+    "url": "https://thewillnews.com/delta-bayelsa-akwa-ibom-corner-75-of-n321-9bn-q1-derivation-funds/",
+    "published": null,
+    "via": "Duet"
+  },
+  "leadership-ncdmb-offices": {
+    "title": "NCDMB moves to remove barriers facing indigenous oil and gas contractors",
+    "by": "Leadership (NCDMB)",
+    "url": "https://leadership.ng/ncdmb-moves-to-remove-barriers-facing-indigenous-oil-gas-contractors/",
+    "published": "2026-12-01",
+    "via": "Duet"
+  },
+  "splash-ades-seplat": {
+    "title": "ADES lands Nigeria rig deal worth $93m",
+    "by": "Splash247",
+    "url": "https://splash247.com/ades-lands-nigeria-rig-deal-worth-93m/",
+    "published": "2026-05",
+    "via": "Duet"
+  },
+  "afreeque-oil-losses": {
+    "title": "Nigeria's oil losses fall to 17,600 barrels per day",
+    "by": "Afreeque (NUPRC)",
+    "url": "https://afreeque.com/en/news/nigeria-s-oil-losses-fall-to-17-600-barrels-per-day",
+    "published": null,
+    "via": "Duet"
+  },
+  "fortune-brent-dec29": {
+    "title": "Price of oil, 29 December 2026",
+    "by": "Fortune (market price)",
+    "url": "https://fortune.com/article/price-of-oil-12-29-2026",
+    "published": "2026-12-29",
+    "via": "Duet"
+  },
+  "npc-trans-amadi-office": {
+    "title": "Office space, Trans-Amadi, Port Harcourt",
+    "by": "Nigeria Property Centre (listings site)",
+    "url": "https://nigeriapropertycentre.com/for-rent/commercial/rivers/port-harcourt/trans-amadi/3604936-office-space",
+    "published": "2026-08-04",
+    "via": "Duet"
   }
 }
