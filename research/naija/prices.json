@@ -153,6 +153,16 @@
       "name": "Emmox 500mg, 100 capsules",
       "show": "pack",
       "note": "amoxicillin, made in Nigeria"
+    },
+    "yam": {
+      "name": "Yam, 100 big tubers",
+      "show": "100 tubers",
+      "note": "not weighed; a big tuber is about 3.5 kg"
+    },
+    "yam_tuber": {
+      "name": "Yam, one tuber",
+      "show": "tuber",
+      "note": "size as the source gives it"
     }
   },
   "prices": [
@@ -2406,6 +2416,166 @@
       "type": "CLAIM",
       "via": "duet-pharmacy",
       "note": "marked sold out; older listings elsewhere look years old"
+    },
+    {
+      "item": "yam",
+      "state": "Benue",
+      "market": "state market",
+      "level": "market",
+      "value": 150000,
+      "unit": "100 tubers",
+      "date": "2026-11-29",
+      "src": "nepc-nov-prices",
+      "type": "FACT",
+      "via": "duet-yams",
+      "note": "big tubers; unchanged since September"
+    },
+    {
+      "item": "yam",
+      "state": "Nasarawa",
+      "market": "state market",
+      "level": "market",
+      "value": 262000,
+      "unit": "100 tubers",
+      "date": "2026-11-29",
+      "src": "nepc-nov-prices",
+      "type": "FACT",
+      "via": "duet-yams",
+      "note": "big tubers"
+    },
+    {
+      "item": "yam",
+      "state": "Niger",
+      "market": "state market",
+      "level": "market",
+      "value": 500000,
+      "unit": "100 tubers",
+      "date": "2026-11-29",
+      "src": "nepc-nov-prices",
+      "type": "FACT",
+      "via": "duet-yams",
+      "note": "big tubers; unchanged since June, may be stale"
+    },
+    {
+      "item": "yam",
+      "state": "Benue",
+      "market": "state market",
+      "level": "market",
+      "low": 80000,
+      "high": 82000,
+      "unit": "100 tubers",
+      "date": "2026-02",
+      "src": "nepc-feb-2026",
+      "type": "FACT",
+      "via": "duet-yams",
+      "note": "big tubers"
+    },
+    {
+      "item": "yam",
+      "state": "Benue",
+      "market": "state market",
+      "level": "market",
+      "low": 130000,
+      "high": 145000,
+      "unit": "100 tubers",
+      "date": "2026-05",
+      "src": "nepc-may-2026",
+      "type": "FACT",
+      "via": "duet-yams",
+      "note": "big tubers"
+    },
+    {
+      "item": "yam",
+      "state": "Nasarawa",
+      "market": "state market",
+      "level": "market",
+      "value": 205000,
+      "unit": "100 tubers",
+      "date": "2026-09-07",
+      "src": "nepc-sep-2026",
+      "type": "FACT",
+      "via": "duet-yams",
+      "note": "big tubers; ₦600,000 a year earlier"
+    },
+    {
+      "item": "yam_tuber",
+      "state": "Lagos",
+      "market": "markets",
+      "level": "retail",
+      "low": 3500,
+      "high": 5150,
+      "unit": "tuber",
+      "date": "2026-11",
+      "src": "arketdata-yam-large",
+      "type": "CLAIM",
+      "via": "duet-yams",
+      "note": "large; five weekly readings"
+    },
+    {
+      "item": "yam_tuber",
+      "state": "Lagos",
+      "market": "markets",
+      "level": "retail",
+      "low": 4500,
+      "high": 6000,
+      "unit": "tuber",
+      "date": "2026-12-21",
+      "src": "arketdata-yam-large",
+      "type": "CLAIM",
+      "via": "duet-yams",
+      "note": "large"
+    },
+    {
+      "item": "yam_tuber",
+      "state": "Lagos",
+      "market": "state price tracker",
+      "level": "retail",
+      "value": 3000,
+      "unit": "tuber",
+      "date": "2026-12",
+      "src": "lagosagric-tracker",
+      "type": "FACT",
+      "via": "duet-yams",
+      "note": "medium"
+    },
+    {
+      "item": "yam_tuber",
+      "state": "Lagos",
+      "market": "Mile 12",
+      "level": "retail",
+      "value": 4000,
+      "unit": "tuber",
+      "date": "2026-09",
+      "src": "vanguard-yam-oct",
+      "type": "CLAIM",
+      "via": "duet-yams",
+      "note": "size not given; ₦7,000 in August"
+    },
+    {
+      "item": "yam_tuber",
+      "state": "Benue",
+      "market": "Aliade",
+      "level": "retail",
+      "value": 1500,
+      "unit": "tuber",
+      "date": "2026-11-12",
+      "src": "benueinfo-aliade-nov",
+      "type": "CLAIM",
+      "via": "duet-yams",
+      "note": "new yam"
+    },
+    {
+      "item": "yam_tuber",
+      "state": "Benue",
+      "market": "Gboko main market",
+      "level": "retail",
+      "value": 1000,
+      "unit": "tuber",
+      "date": "2026-12-21",
+      "src": "arketdata-gboko",
+      "type": "CLAIM",
+      "via": "duet-yams",
+      "note": "large"
     }
   ]
 }
