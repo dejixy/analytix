@@ -1,0 +1,1184 @@
+{
+  "id": "exports",
+  "code": "EXPT",
+  "name": "Exports",
+  "line": "What Nigeria sells abroad, who buys it, who keeps the money, and the few loads a small exporter can ship.",
+  "checked": "2026-12-31",
+  "verdict": {
+    "tone": "careful",
+    "word": "One hibiscus container, deposit first",
+    "text": "Nigeria sold ₦85.1tn of goods abroad in 2025, and 87% of 2026's export money is oil, gas and fuel, held by a handful of firms. Of the farm goods a small exporter can ship, only cleaned Kano hibiscus pays at today's prices: one 40ft of 12 tonnes costs about ₦20.9M and leaves about ₦5.8M at US$1,600 a tonne. Hold ₦25M, buy nothing until a checked Mexican buyer has paid a 30% deposit, and walk away if the best offer is under US$1,435 a tonne or there's no deposit by 31 March 2027. Sesame only pays at ₦1.59M a tonne or less in Kano, and raw cashew at ₦1.55M or less. ₦10M is not enough for any of them."
+  },
+  "items": [
+    "hibiscus",
+    "sesame",
+    "cashew_raw"
+  ],
+  "pool": [
+    {
+      "value": 85126200000000,
+      "unit": "₦ in 2025",
+      "date": "2026-03",
+      "src": "nesg-trade-2025q4",
+      "calc": true,
+      "label": "Goods sold abroad, 2025",
+      "note": "NBS's four quarters added; the central bank counts US$57.49bn"
+    },
+    {
+      "value": 75442310000000,
+      "unit": "₦ in Jan–Sep 2026",
+      "date": "2026-12",
+      "src": "nbs-trade-q3-2026",
+      "calc": true,
+      "label": "Sold abroad so far in 2026",
+      "note": "three quarters; US$56.13bn by the central bank's count, nearly all of 2025 already"
+    },
+    {
+      "value": 87.3,
+      "unit": "% of 2026's export money",
+      "date": "2026-12",
+      "src": "nbs-trade-q3-2026",
+      "calc": true,
+      "label": "Oil, gas and fuel",
+      "note": "crude 50.5%, other oil and gas 36.8%; everything else ₦9.58tn"
+    },
+    {
+      "value": 91.39,
+      "unit": "% of non-oil exports",
+      "date": "2026-07",
+      "src": "cbn-july-report",
+      "label": "Held by the top 100 exporters",
+      "note": "Dangote Fertiliser alone had 16.07% in July"
+    },
+    {
+      "value": 12400000000.0,
+      "unit": "US$, Jan–Jun 2026",
+      "date": "2026-10-12",
+      "src": "allafrica-wb-gap",
+      "label": "Dollars nobody can explain",
+      "note": "the World Bank's gap in the accounts, likely partly oil money never brought home"
+    }
+  ],
+  "shares": {
+    "title": "Where each naira goes",
+    "end": "Buyer pays, on the ship",
+    "note": "One 40ft container of 12 tonnes of cleaned Kano hibiscus, sold to a buyer in Mexico at US$1,600 a tonne once it is loaded in Lagos (the buyer pays the sea freight), at ₦1,390 to the dollar. US$1,600 is below the US$1,826 average tracked for January to June. The port cost for a 40ft is twice the 20ft price list, since no 40ft list was found.",
+    "total": {
+      "value": 26688000,
+      "unit": "₦ a 40ft container",
+      "date": "2026-12-29",
+      "src": "vanguard-fx-dec30",
+      "calc": true,
+      "note": "12 tonnes × US$1,600 × ₦1,390"
+    },
+    "parts": [
+      {
+        "value": 17056800,
+        "unit": "₦ a 40ft container",
+        "date": "2026-11-29",
+        "src": "nepc-nov-prices",
+        "calc": true,
+        "label": "Kano flower sellers",
+        "note": "12.36 tonnes at ₦1.38M a tonne, allowing 3% lost in cleaning"
+      },
+      {
+        "value": 1340610,
+        "unit": "₦ a 40ft container",
+        "date": "2026-12",
+        "src": "lokoja-haulage",
+        "calc": true,
+        "label": "Truck to Lagos",
+        "note": "a full 30-tonne truck at ₦44,687 a tonne; loose flowers fill it before they reach 12 tonnes"
+      },
+      {
+        "value": 1420000,
+        "unit": "₦ a 40ft container",
+        "date": "2026-05-31",
+        "src": "nairametrics-apapa-cost",
+        "calc": true,
+        "label": "Port and clearing",
+        "note": "forwarder, terminal, loading, inspection and certificates: ₦710,000 for a 20ft, doubled"
+      },
+      {
+        "value": 183480,
+        "unit": "₦ a 40ft container",
+        "date": "2026-06",
+        "src": "cbn-fx-manual",
+        "calc": true,
+        "label": "Levies",
+        "note": "0.5% inspection levy ₦133,440 and the US$3 a tonne produce levy ₦50,040"
+      },
+      {
+        "value": 852840,
+        "unit": "₦ a 40ft container",
+        "date": "2026-12",
+        "src": "cacregister-certs",
+        "calc": true,
+        "label": "Bags, tests, insurance, travel",
+        "note": "5% of the flowers; the report's allowance, as no price list exists. Lab tests are ₦20,000–50,000 each"
+      },
+      {
+        "value": 5834270,
+        "unit": "₦ a 40ft container",
+        "date": "2026-12-29",
+        "src": "tridge-hibiscus",
+        "calc": true,
+        "label": "Exporter keeps",
+        "note": "what's left: 28% on cost"
+      }
+    ]
+  },
+  "chain": [
+    {
+      "step": "Crude oil",
+      "who": "NNPC and its partners, Seplat and other local producers. Spain, the Netherlands and France took 43% in July–September. It costs US$12–15 a barrel to pump, US$25–45 with security and the rest",
+      "price": {
+        "value": 84.79,
+        "unit": "US$ a barrel, Bonny Light",
+        "date": "2026-07",
+        "src": "cbn-july-report"
+      },
+      "revenue": {
+        "value": 27930000000.0,
+        "unit": "US$ in Jan–Sep 2026",
+        "date": "2026-12-20",
+        "src": "nhm-crude",
+        "note": "₦38.09tn by NBS's count; about 1.8M barrels a day from April"
+      },
+      "margin": {
+        "value": 6.57,
+        "unit": "US$ a barrel after everything (Seplat)",
+        "date": "2026-09",
+        "src": "energyfocus-seplat-9m",
+        "calc": true,
+        "note": "US$38.65 before interest, tax and depreciation"
+      }
+    },
+    {
+      "step": "Liquid gas (LNG)",
+      "who": "Nigeria LNG alone. Spain and Portugal took about 60% in the year to March 2026",
+      "players": {
+        "value": 1,
+        "unit": "company",
+        "date": "2025-12",
+        "src": "businessday-nlng"
+      },
+      "price": {
+        "value": 376,
+        "unit": "US$ a tonne, 2025 average sale",
+        "date": "2025-12",
+        "src": "businessday-nlng",
+        "calc": true,
+        "note": "US$5.88bn of sales over 15.62M tonnes"
+      },
+      "revenue": {
+        "value": 9610000000.0,
+        "unit": "US$ in Jan–Sep 2026",
+        "date": "2026-12-16",
+        "src": "leadership-q3-bop",
+        "calc": true,
+        "note": "US$2.59bn, 3.63bn and 3.39bn by quarter"
+      },
+      "margin": {
+        "value": 162,
+        "unit": "US$ a tonne gross profit, 2025",
+        "date": "2025-12",
+        "src": "businessday-nlng",
+        "calc": true
+      },
+      "profit": {
+        "value": 2280000000.0,
+        "unit": "US$ before tax, 2025",
+        "date": "2025-12",
+        "src": "businessday-nlng",
+        "note": "US$668M of it went in tax"
+      }
+    },
+    {
+      "step": "Refined fuel",
+      "who": "The Dangote refinery. Togo took ₦2.51tn in July–September as a hub, and NBS doesn't say where it goes next. Morocco took ₦700bn of jet fuel",
+      "players": {
+        "value": 1,
+        "unit": "refinery",
+        "date": "2026-12-09",
+        "src": "thisday-dangote-410k"
+      },
+      "price": {
+        "value": 24.5,
+        "unit": "US$ a barrel over the price of its crude",
+        "date": "2026-09-09",
+        "src": "nairaweekly-dangote"
+      },
+      "revenue": {
+        "value": 10760000000.0,
+        "unit": "US$ in Jan–Sep 2026",
+        "date": "2026-12-16",
+        "src": "leadership-q3-bop",
+        "calc": true,
+        "note": "US$6.13bn in all of 2025"
+      },
+      "margin": {
+        "value": 14,
+        "unit": "% net, Jan–Jun 2026",
+        "date": "2026-06",
+        "src": "nook-dangote-profit",
+        "calc": true,
+        "about": true,
+        "note": "US$1.82bn on sales above US$13bn"
+      },
+      "profit": {
+        "value": 1820000000.0,
+        "unit": "US$ net, Jan–Jun 2026",
+        "date": "2026-06",
+        "src": "nook-dangote-profit"
+      }
+    },
+    {
+      "step": "Urea",
+      "who": "Indorama and Dangote Fertiliser. Brazil, the US and India buy; Nigeria supplied 26% of Brazil's urea in nine months of 2026",
+      "players": {
+        "value": 2,
+        "unit": "factories",
+        "date": "2026-03",
+        "src": "newtelegraph-urea-brazil"
+      },
+      "price": {
+        "value": 400,
+        "unit": "US$ a tonne on the ship (October offer)",
+        "date": "2026-10",
+        "src": "newtelegraph-urea-brazil",
+        "note": "US$390 in January, 740 in May; under US$430 landed in Brazil on 15 December"
+      },
+      "revenue": {
+        "value": 1290000000.0,
+        "unit": "US$ in 2025",
+        "date": "2026-01-24",
+        "src": "thisday-nepc-2025"
+      }
+    },
+    {
+      "step": "Cocoa beans and butter",
+      "who": "Tulip, Starlink, Johnvents and other big buyers. The Netherlands took 46% of July–September beans, Malaysia 20%. One 20ft now costs about ₦85M",
+      "price": {
+        "value": 6500000,
+        "unit": "₦ a tonne, graded, Ondo",
+        "date": "2026-11-29",
+        "src": "nepc-nov-prices",
+        "note": "Osun ₦4.55M; world price US$5,335"
+      },
+      "revenue": {
+        "value": 1150400000000,
+        "unit": "₦ in Jan–Sep 2026",
+        "date": "2026-12",
+        "src": "riotimes-agric-q3",
+        "calc": true,
+        "note": "beans ₦1,043.19bn, butter ₦107.21bn; July–September halved on a year earlier"
+      },
+      "margin": {
+        "value": 395000,
+        "unit": "₦ a tonne, one 20ft at today's prices",
+        "date": "2026-12-22",
+        "src": "mansa-cocoa",
+        "calc": true,
+        "about": true,
+        "note": "5.8% on cost: ₦4.9M on 12.5 tonnes. A 6% price fall wipes it out"
+      }
+    },
+    {
+      "step": "Raw cashew",
+      "who": "Robust International, Valency and Outspan. Vietnam takes 80%, India 18%; 183,393 tonnes went to Vietnam in nine months, down 21.9%. Nigeria shells under 10% of its nuts",
+      "price": {
+        "value": 1650000,
+        "unit": "₦ a tonne, Lagos exchange",
+        "date": "2026-12-29",
+        "src": "mansa-cashew",
+        "note": "Kogi growers ₦1.80M in March; about US$1,333 on the ship"
+      },
+      "revenue": {
+        "value": 495980000000,
+        "unit": "₦ in Jan–Sep 2026",
+        "date": "2026-12",
+        "src": "riotimes-agric-q3",
+        "calc": true,
+        "note": "₦119.76bn, 268.62bn and 107.60bn by quarter"
+      },
+      "margin": {
+        "value": 62263,
+        "unit": "₦ a tonne, one 20ft at today's ₦1.65M",
+        "date": "2026-12-29",
+        "src": "mansa-cashew",
+        "calc": true,
+        "note": "3.5% on cost; a loss of ₦1.69M a container at Kogi's ₦1.80M"
+      }
+    },
+    {
+      "step": "Sesame",
+      "who": "Robust International and Outspan lead. China takes about half, Japan 14–16%. The EU checks half of Nigerian loads for Salmonella",
+      "price": {
+        "value": 1720000,
+        "unit": "₦ a tonne, Kano, cleaned",
+        "date": "2026-11-29",
+        "src": "nepc-nov-prices",
+        "note": "₦1.47M three weeks earlier; export offers US$1,350–1,380"
+      },
+      "revenue": {
+        "value": 304900000000,
+        "unit": "₦ in Jan–Sep 2026",
+        "date": "2026-12",
+        "src": "riotimes-agric-q3",
+        "calc": true,
+        "note": "₦153.78bn, 96.03bn and 55.09bn by quarter"
+      },
+      "margin": {
+        "value": 3833,
+        "unit": "₦ a tonne, one 20ft at late November's price",
+        "date": "2026-11-29",
+        "src": "nepc-nov-prices",
+        "calc": true,
+        "note": "0.2% on cost; ₦261,000 a tonne (16%) at early November's ₦1.47M"
+      }
+    },
+    {
+      "step": "Hibiscus (zobo)",
+      "who": "Members of the hibiscus exporters' association. Mexico is the main buyer, about US$80M a year. NBS files it under other cut flowers",
+      "price": {
+        "value": 1380000,
+        "unit": "₦ a tonne, Kano, cleaned",
+        "date": "2026-11-29",
+        "src": "nepc-nov-prices",
+        "note": "uncleaned ₦1.17M; export average US$1,826 in January–June"
+      },
+      "revenue": {
+        "value": 69270000000,
+        "unit": "₦ in Jan–Sep 2026",
+        "date": "2026-12",
+        "src": "nbs-trade-q3-2026",
+        "calc": true,
+        "about": true,
+        "note": "₦12.23bn, 31.43bn and 25.61bn by quarter, if the flowers line is all hibiscus"
+      },
+      "margin": {
+        "value": 486189,
+        "unit": "₦ a tonne, one 40ft at US$1,600",
+        "date": "2026-12-29",
+        "src": "tridge-hibiscus",
+        "calc": true,
+        "note": "28% on cost; break-even US$1,248"
+      }
+    },
+    {
+      "step": "Soybeans",
+      "who": "India took 88% in January–March. 334,790 tonnes went out in the year to September",
+      "price": {
+        "value": 610000,
+        "unit": "₦ a tonne, Kano",
+        "date": "2026-11-29",
+        "src": "nepc-nov-prices",
+        "note": "₦760,000 at the start of November"
+      },
+      "revenue": {
+        "value": 228350000000,
+        "unit": "₦ in Jan–Sep 2026",
+        "date": "2026-12",
+        "src": "riotimes-agric-q3",
+        "calc": true,
+        "note": "beans only; meal added ₦48.08bn in July–September"
+      },
+      "margin": {
+        "value": 39000,
+        "unit": "₦ a tonne lost, one 40ft at the average US$501",
+        "date": "2026-11-20",
+        "src": "ukragro-soy",
+        "calc": true,
+        "about": true,
+        "note": "a loss of ₦1.01M on 26 tonnes; break-even US$529"
+      }
+    },
+    {
+      "step": "Aluminium ingots",
+      "who": "Scrap melters such as Metal Recycling Industries; Japan buys most. Scrap itself may not leave",
+      "price": {
+        "low": 2000000,
+        "high": 2200000,
+        "unit": "₦ a tonne of Lagos cast scrap",
+        "date": "2026-12-28",
+        "src": "vmartins-scrap",
+        "note": "world price US$2,560 for pure metal"
+      },
+      "revenue": {
+        "value": 182700000.0,
+        "unit": "US$ in 2025",
+        "date": "2026-01-24",
+        "src": "thisday-nepc-2025",
+        "note": "to Japan ₦52.86bn in April–June, ₦61.34bn in July–September"
+      }
+    },
+    {
+      "step": "Gold",
+      "who": "Thor's Segilola mine on the books. Dubai recorded US$2.71bn of Nigerian gold in 2024 that Nigeria never recorded",
+      "price": {
+        "value": 172000,
+        "unit": "₦ a gram, local",
+        "date": "2026-10-23",
+        "src": "nairametrics-gold",
+        "note": "about US$3,849 an ounce"
+      },
+      "revenue": {
+        "value": 228800000.0,
+        "unit": "US$ in 2025",
+        "date": "2026-01-24",
+        "src": "thisday-nepc-2025"
+      }
+    }
+  ],
+  "majors": [
+    {
+      "name": "Dangote refinery",
+      "step": "Refined fuel",
+      "what": "Jet fuel, petrol and diesel; over 410,000 barrels a day to African markets in November",
+      "size": {
+        "value": 1605000000.0,
+        "unit": "litres exported in November 2026",
+        "date": "2026-11",
+        "src": "brandicon-dangote-litres",
+        "note": "jet 759M, petrol 442.8M, diesel 403.2M"
+      },
+      "profit": {
+        "value": 1820000000.0,
+        "unit": "US$ net, Jan–Jun 2026",
+        "date": "2026-06",
+        "src": "nook-dangote-profit"
+      }
+    },
+    {
+      "name": "Nigeria LNG",
+      "step": "Liquid gas",
+      "what": "Owned by NNPC, Shell, TotalEnergies and Eni; a seventh line lifts capacity from 22M to 30M tonnes a year",
+      "size": {
+        "value": 15620000.0,
+        "unit": "tonnes in 219 cargoes, 2025",
+        "date": "2025-12",
+        "src": "businessday-nlng"
+      },
+      "revenue": {
+        "value": 5880000000.0,
+        "unit": "US$ in 2025",
+        "date": "2025-12",
+        "src": "businessday-nlng"
+      },
+      "profit": {
+        "value": 2280000000.0,
+        "unit": "US$ before tax, 2025",
+        "date": "2025-12",
+        "src": "businessday-nlng"
+      }
+    },
+    {
+      "name": "Seplat Energy",
+      "step": "Crude oil and gas",
+      "what": "Keeps about US$6.57 a barrel after everything",
+      "size": {
+        "value": 144999,
+        "unit": "barrels of oil equivalent a day, Jan–Sep 2026",
+        "date": "2026-09",
+        "src": "energyfocus-seplat-9m"
+      },
+      "profit": {
+        "value": 260200000.0,
+        "unit": "US$ net, Jan–Sep 2026",
+        "date": "2026-09",
+        "src": "energyfocus-seplat-9m"
+      }
+    },
+    {
+      "name": "Indorama Eleme",
+      "step": "Urea",
+      "what": "About 700,000 tonnes made in January–March 2026",
+      "share": {
+        "value": 13.13,
+        "unit": "% of 2025 non-oil exports",
+        "date": "2026-01-24",
+        "src": "thisday-nepc-2025"
+      }
+    },
+    {
+      "name": "Dangote Fertiliser",
+      "step": "Urea",
+      "what": "Exports 77% of its output; offered US$400 a tonne in October",
+      "size": {
+        "value": 750000,
+        "unit": "tonnes made, Jan–Mar 2026",
+        "date": "2026-03",
+        "src": "newtelegraph-urea-brazil",
+        "about": true
+      },
+      "share": {
+        "value": 16.07,
+        "unit": "% of non-oil exports, July 2026",
+        "date": "2026-07",
+        "src": "cbn-july-report",
+        "note": "8.41% for all of 2025"
+      }
+    },
+    {
+      "name": "Robust International",
+      "step": "Cashew and sesame",
+      "share": {
+        "value": 12.65,
+        "unit": "% of non-oil exports, July 2026",
+        "date": "2026-07",
+        "src": "cbn-july-report"
+      }
+    },
+    {
+      "name": "Starlink Global",
+      "step": "Cocoa and farm goods",
+      "what": "The source doesn't split its products",
+      "share": {
+        "value": 8.06,
+        "unit": "% of 2025 non-oil exports",
+        "date": "2026-01-24",
+        "src": "thisday-nepc-2025"
+      }
+    },
+    {
+      "name": "Outspan (Olam)",
+      "step": "Sesame, cashew, cotton",
+      "share": {
+        "value": 3.49,
+        "unit": "% of non-oil exports, July 2026",
+        "date": "2026-07",
+        "src": "cbn-july-report"
+      }
+    },
+    {
+      "name": "Valency Agro",
+      "step": "Cashew",
+      "share": {
+        "value": 3.17,
+        "unit": "% of non-oil exports, April 2026",
+        "date": "2026-04",
+        "src": "cedmag-five-firms"
+      }
+    },
+    {
+      "name": "Tulip Cocoa",
+      "step": "Cocoa",
+      "share": {
+        "value": 2.9,
+        "unit": "% of non-oil exports, July 2026",
+        "date": "2026-07",
+        "src": "cbn-july-report"
+      }
+    },
+    {
+      "name": "Johnvents",
+      "step": "Cocoa processing",
+      "size": {
+        "value": 19806,
+        "unit": "tonnes processed, Jan–Jun 2026",
+        "date": "2026-06",
+        "src": "riotimes-johnvents"
+      }
+    },
+    {
+      "name": "Dangote Cement",
+      "step": "Cement and clinker",
+      "what": "Clinker to Ghana, Cameroon and Ivory Coast on 26 ships; 59.8% margin before interest, tax and depreciation at home",
+      "size": {
+        "value": 1500000.0,
+        "unit": "tonnes exported, Jan–Sep 2026",
+        "date": "2026-09",
+        "src": "dangote-9m-2026",
+        "note": "up 41.8%"
+      }
+    },
+    {
+      "name": "Thor Explorations (Segilola)",
+      "step": "Gold",
+      "what": "Sold at US$4,280 an ounce against a full cost of US$993",
+      "size": {
+        "value": 19000,
+        "unit": "ounces sold, Jul–Sep 2026",
+        "date": "2026-09",
+        "src": "thor-q3"
+      }
+    },
+    {
+      "name": "Okomu Oil Palm",
+      "step": "Rubber",
+      "size": {
+        "value": 7921,
+        "unit": "tonnes of rubber exported, Jan–Sep 2025",
+        "date": "2025-09",
+        "src": "insidebusiness-okomu"
+      },
+      "revenue": {
+        "value": 19000000000.0,
+        "unit": "₦ of rubber exports, Jan–Sep 2025",
+        "date": "2025-09",
+        "src": "insidebusiness-okomu"
+      }
+    },
+    {
+      "name": "Atlantic Shrimpers",
+      "step": "Shrimp",
+      "what": "72 trawlers and 1,300 staff",
+      "size": {
+        "value": 4000,
+        "unit": "tonnes a year",
+        "date": "2024-05",
+        "src": "comhafat-shrimp",
+        "about": true
+      }
+    }
+  ],
+  "doing": [
+    {
+      "text": "Refining for export: Dangote's fuel sales abroad went from US$2.37bn in January–March to US$4.45bn in July–September, and about 1.6bn litres left in November.",
+      "src": [
+        "nairametrics-fuel-exports",
+        "leadership-q3-bop",
+        "brandicon-dangote-litres"
+      ]
+    },
+    {
+      "text": "Melting scrap into ingots for Japan: sales rose from ₦52.86bn in April–June to ₦61.34bn in July–September. Raw scrap can't be exported, so small operators sell scrap to the melters.",
+      "src": [
+        "nbs-trade-q3-2026",
+        "crystal-export-ban"
+      ]
+    },
+    {
+      "text": "Shipping hibiscus to Mexico: the tracked price rose from US$1,500 a tonne in February to US$2,090 in June, and the government is aiming for US$250M a year.",
+      "src": [
+        "tridge-hibiscus",
+        "nigerianeye-hibiscus"
+      ]
+    },
+    {
+      "text": "Buying sesame and cashew in the north and shipping raw to China and Vietnam. A few firms hold most of it: Robust International alone had 12.65% of all non-oil exports in July.",
+      "src": [
+        "cbn-july-report",
+        "newtelegraph-cashew-vietnam"
+      ]
+    },
+    {
+      "text": "Cocoa is shrinking: July–September value halved on a year earlier, from ₦535.90bn to ₦268.67bn, and the next crop is seen 11% smaller.",
+      "src": [
+        "riotimes-agric-q3",
+        "cropgpt-cocoa"
+      ]
+    },
+    {
+      "text": "Routing through Cotonou and Lomé to dodge Lagos: 18–21 days in a Lagos port against about 4 in Cotonou, but nearly 53 hours at the Benin border and US$50–120 a trip in informal payments.",
+      "src": [
+        "afreeque-logistics",
+        "timpex-border"
+      ]
+    },
+    {
+      "text": "Under-invoicing and selling dollars on the street: a dollar that skips the bank fetched about ₦102 more in late December. It is illegal and it closes your bank to you.",
+      "src": [
+        "vanguard-fx-dec30"
+      ]
+    },
+    {
+      "text": "Gold leaving unrecorded: Dubai logged US$2.71bn of Nigerian gold in 2024 that Nigeria never recorded.",
+      "src": [
+        "panafric-gold"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "title": "Who buys, and what for",
+      "points": [
+        {
+          "text": "Oil, gas and fuel are 87% of the money. In July–September the top buyers were Spain (₦3.31tn, mostly crude), Togo (₦2.75tn, all fuel), the Netherlands (₦2.50tn), India (₦2.28tn, gas and crude) and France (₦1.77tn).",
+          "src": [
+            "arbiterz-q3-dest",
+            "nbs-trade-q3-2026"
+          ]
+        },
+        {
+          "text": "For non-oil goods the buyers are different: in 2025 the Netherlands took 17.53%, Brazil 10.35% (urea), India 7.63%, Belgium 7.62%, the US 5.66%, Vietnam 5.60% and China 5.56%.",
+          "src": [
+            "thisday-nepc-2025"
+          ]
+        },
+        {
+          "text": "Togo is a hub, not the end buyer: NBS doesn't say where the fuel goes after it lands there.",
+          "src": [
+            "ssbcrack-africa"
+          ]
+        },
+        {
+          "text": "Two official counts exist and they don't add. NBS counts goods passing Customs in naira; the central bank counts payments in dollars: US$57.49bn in 2025. For non-oil, the export council says US$6.1bn and the central bank US$9.31bn.",
+          "src": [
+            "cbn-bop-2025",
+            "thisday-nepc-2025"
+          ]
+        },
+        {
+          "text": "Close to half of non-oil trade may be informal, and West Africa's food trade is put at six times the official figure.",
+          "src": [
+            "ksbc-informal"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "What's happening now",
+      "points": [
+        {
+          "text": "Oil is up and everything else is down. In July–September crude earned US$10.43bn (+11.08%) and refined fuel US$4.45bn (+12.94%), while non-oil fell 28.85% to US$2.22bn.",
+          "src": [
+            "leadership-q3-bop"
+          ]
+        },
+        {
+          "text": "Farm exports were ₦666.71bn in July–September, down 15.24% on a year earlier.",
+          "src": [
+            "nbs-trade-q3-2026"
+          ]
+        },
+        {
+          "text": "Urea fell from US$740 a tonne in May to a US$400 offer in October, a 46% drop.",
+          "src": [
+            "newtelegraph-urea-brazil",
+            "ukragro-fertiliser"
+          ]
+        },
+        {
+          "text": "The EU forest rule applies to cocoa, rubber and soy from 30 December 2026, and to micro and small firms from 30 June 2027. Beans need proof of where the farm is.",
+          "src": [
+            "agrinfo-eudr"
+          ]
+        },
+        {
+          "text": "The export grant is not coming soon: ₦330.08bn of old claims was approved on 30 December, paid in promissory notes, and new claims wait on a redesign with no start date.",
+          "src": [
+            "allafrica-eeg"
+          ]
+        },
+        {
+          "text": "China reportedly charges no duty on goods from 53 African countries since 1 May 2026, but the product list isn't confirmed.",
+          "src": [
+            "comilmart-china"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Getting paid and bringing the dollars home",
+      "points": [
+        {
+          "text": "Only three ways to be paid are allowed: a letter of credit, bills for collection, or payment in advance. Selling on credit (open account) isn't on the list.",
+          "src": [
+            "cbn-fx-manual"
+          ]
+        },
+        {
+          "text": "The dollars land in your export dollar account at the bank that opened your export form (Form NXP, free), and you can sell them to any bank. The inspection levy is 0.5% of the value for non-oil goods.",
+          "src": [
+            "cbn-fx-manual"
+          ]
+        },
+        {
+          "text": "The manual gives non-oil exporters 180 days from shipment, but two legal guides say 90. Get your bank to confirm in writing. Late money costs 1%, and there have been no extensions since January 2025.",
+          "src": [
+            "cbn-fx-manual",
+            "pavestones-fx",
+            "afrosynergy-export"
+          ]
+        },
+        {
+          "text": "Oil majors may keep all their proceeds abroad since March 2026; non-oil exporters got nothing similar.",
+          "src": [
+            "vanguard-oil-repatriation"
+          ]
+        },
+        {
+          "text": "Hibiscus sellers advertise about 30% up front and the rest after inspection at the port. It is the safest term for you.",
+          "src": [
+            "ovalium-hibiscus"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "One container of hibiscus",
+      "points": [
+        {
+          "text": "12 tonnes of cleaned Kano flowers, loose in a 40ft, sold once loaded in Lagos at US$1,600 a tonne. NEPC registration is ₦13,500 and you need a limited company.",
+          "src": [
+            "nepc-nov-prices",
+            "afrosynergy-export"
+          ]
+        }
+      ],
+      "math": [
+        "Cost = ₦17,056,800 flowers + ₦1,340,610 truck + ₦1,420,000 port + ₦183,480 levies + ₦852,840 bags and tests",
+        "Cost = ₦20,853,730",
+        "Sale = 12 tonnes × US$1,600 × ₦1,390",
+        "Sale = ₦26,688,000",
+        "Profit = ₦26,688,000 − ₦20,853,730",
+        "Profit = ₦5,834,270, or 28% on cost",
+        "Break-even = US$1,248 a tonne"
+      ],
+      "after": [
+        {
+          "text": "At US$1,400 a tonne it makes ₦2.51M; at US$1,200 it loses ₦0.80M. If Kano rises 15% it makes ₦3.15M. At ₦1,200 to the dollar it makes about ₦2.2M. If the load is rejected you lose about ₦12.85M with a 30% deposit kept, or all ₦20.85M without one.",
+          "reading": true
+        },
+        {
+          "text": "Money is tied up about 12 weeks: 3 to buy, sort and test, 3 at the port, 4 at sea to Veracruz, 2 for papers and payment. About 6 if the buyer pays the balance after inspection in Lagos.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "Sesame and cashew: only below a price",
+      "points": [
+        {
+          "text": "19 tonnes of sesame in a 20ft at US$1,365 a tonne, to China. 18 tonnes of raw cashew in a 20ft at about US$1,333, to Vietnam. Same port costs, a 2–3% allowance for bags and tests.",
+          "src": [
+            "cboard-sesame-dec11",
+            "vietphi-cashew",
+            "fluna-cashew-freight"
+          ]
+        }
+      ],
+      "math": [
+        "Sesame profit = ₦36,049,650 sale − ₦31,083,574 cost",
+        "Sesame profit = ₦4,966,076 at ₦1.47M a tonne (early November)",
+        "At ₦1.72M (late November) = ₦72,830",
+        "Cashew profit = ₦33,351,660 sale − ₦30,358,388 cost",
+        "Cashew profit = ₦2,993,272 at ₦1.55M a tonne",
+        "At today's ₦1.65M = ₦1,120,732",
+        "At Kogi's ₦1.80M = −₦1,688,078"
+      ],
+      "after": [
+        {
+          "text": "The most to pay: ₦1.59M a tonne for sesame (about 8% on cost) and ₦1.55M for raw cashew (about 10%). Each needs ₦35–37M in hand. Chinese ports already pay at or below the Lagos price and Qingdao stocks are up 12.9%, so buyers will push the price down.",
+          "src": [
+            "cboard-sesame-dec18",
+            "cboard-sesame-dec25"
+          ]
+        },
+        {
+          "text": "The cashew season is February to June. Big Asian firms already buy inside Nigeria, and Kogi bars foreign buyers from buying at the farm.",
+          "src": [
+            "newtelegraph-cashew-vietnam",
+            "vanguard-kogi-cashew"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "What doesn't pay at today's prices",
+      "points": [
+        {
+          "text": "Cocoa: one 20ft of 12.5 tonnes costs about ₦85.3M and leaves ₦4.9M, 5.8%. A processor, FTN Cocoa, kept 3.3% gross in the first half of 2026.",
+          "src": [
+            "mansa-cocoa",
+            "ftn-h1"
+          ]
+        },
+        {
+          "text": "Ginger: Kaduna's ₦6.75M a tonne (US$4,856) is far above the US$1,400–1,800 the world pays, so every tonne loses over US$3,000. The crop is recovering from blight.",
+          "src": [
+            "nepc-nov-prices",
+            "headtopics-kachia"
+          ]
+        },
+        {
+          "text": "Soybeans: last season's average export price of US$501 a tonne is below a small exporter's US$529 break-even.",
+          "src": [
+            "ukragro-soy"
+          ]
+        },
+        {
+          "text": "Shea butter loses about ₦2.82M on 20 tonnes at US$1,520; it needs US$1,622. Yams sell abroad at US$288 a tonne against Ghana's US$1,135. Cassava chips leave 5%.",
+          "src": [
+            "nepc-nov-prices",
+            "simpson-yam"
+          ]
+        },
+        {
+          "text": "Gold: a legal trader has about US$141 an ounce between the local and world price, before a 15% royalty.",
+          "src": [
+            "nairametrics-gold",
+            "reganvanrooy-royalty"
+          ]
+        },
+        {
+          "text": "Banned: charcoal and wood, raw shea nuts until at least 25 February 2027, scrap metal, raw hides and raw rubber latex. The minister says raw lithium ore export has ended.",
+          "src": [
+            "whistler-charcoal",
+            "von-shea",
+            "crystal-export-ban",
+            "streamline-lithium"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Who's winning and who's shrinking",
+      "points": [
+        {
+          "text": "Winning: big processors with their own dollars. Dangote's fuel exports nearly doubled in six months, Dangote Cement's export tonnes rose 41.8%, and Thor sells gold at US$4,280 an ounce against a US$993 cost.",
+          "src": [
+            "leadership-q3-bop",
+            "dangote-9m-2026",
+            "thor-q3"
+          ]
+        },
+        {
+          "text": "Winning: hibiscus sellers, as Mexico wants more than it can get and Nigeria is cheaper than Sudan (US$1,958 against US$2,270 a tonne).",
+          "src": [
+            "emr-hibiscus"
+          ]
+        },
+        {
+          "text": "Shrinking: cocoa traders, raw cashew shippers (tonnes to Vietnam down 21.9%) and urea's price.",
+          "src": [
+            "riotimes-agric-q3",
+            "newtelegraph-cashew-vietnam",
+            "ukragro-fertiliser"
+          ]
+        },
+        {
+          "text": "Shut out: raw shea traders and charcoal sellers, by the bans.",
+          "src": [
+            "von-shea",
+            "whistler-charcoal"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Where to start",
+      "points": [
+        {
+          "text": "Weeks 1–3: register a limited company, the export council (₦13,500) and an export dollar account. Ask the bank to confirm the 180-day deadline in writing.",
+          "src": [
+            "afrosynergy-export"
+          ]
+        },
+        {
+          "text": "Weeks 1–4: buy 20 kg of cleaned flowers from each of three Kano sellers. Test them for moisture, pesticide residues and Salmonella.",
+          "reading": true
+        },
+        {
+          "text": "Weeks 3–8: offer the best sample to at least 10 checked buyers, starting with contacts through the hibiscus exporters' association and Nigeria's embassy in Mexico.",
+          "src": [
+            "headtopics-hibiscus"
+          ]
+        },
+        {
+          "text": "Weeks 6–10: sign one contract, collect the deposit, then buy, clean, test again and load. Before a buyer pays, you've only spent registration and a few hundred thousand naira on samples and tests.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "The number nobody publishes",
+      "points": [
+        {
+          "text": "What a first-time hibiscus seller is really paid. Trackers average US$1,826 a tonne for January–June and a trader quotes US$1,600–2,400 for December, but no one publishes signed first-load prices. The whole plan rests on US$1,600.",
+          "src": [
+            "tridge-hibiscus"
+          ],
+          "reading": true
+        },
+        {
+          "text": "How to find it: get written offers from 10 buyers with Mexican import permits before buying a bag, and ask association members what their last loads fetched. Also unknown: how many small exporters ship each product. The export council only gives 19,975 export forms filed in 2025, across everything.",
+          "src": [
+            "afrosynergy-export"
+          ],
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "Edge: hibiscus has room below the export price",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "Cleaned Kano flowers cost about US$993 a tonne; the export average was US$1,826 in January–June, and Mexico pays US$2,000–2,850 at its border. It's the only farm export here with a clear gap at today's prices.",
+          "src": [
+            "nepc-nov-prices",
+            "tridge-hibiscus",
+            "tridge-hibiscus-mx"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Edge: a small pool of buyers you can check",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "Mexican buyers need an import permit and flowers at 12% moisture or less, so the buyers can be checked by name, and a clean, tested load stands out after Mexico turned back 15 containers.",
+          "src": [
+            "origindirect-mexico",
+            "origintrace-hibiscus",
+            "vanguard-agro-rejections"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Edge: the buying price decides everything",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "Sesame went from ₦4.97M a container to ₦73,000 in three weeks of Kano prices. Buying at the bottom of the season, below a fixed ceiling, is the whole game for sesame and cashew.",
+          "src": [
+            "nepc-nov-prices"
+          ],
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "What kills it",
+      "kind": "risk",
+      "points": [
+        {
+          "text": "Rejection: 36 Nigerian loads were stopped at EU borders in 2026 to 18 November, 32 of them sesame, nearly all for Salmonella. The EU checks half of Nigerian sesame. One rejected container can take the profit of three good ones.",
+          "src": [
+            "rasff-nigeria-2026",
+            "eurlex-2019-1793"
+          ]
+        },
+        {
+          "text": "Mexico turned back 15 hibiscus containers over banned chemicals and poor tracing.",
+          "src": [
+            "vanguard-agro-rejections"
+          ]
+        },
+        {
+          "text": "Port delay: 18–21 days in Lagos, against 5–7 in Ghana and about 4 in Cotonou. Lagos charges are put at 30–40% above Lomé and Tema. One cashew exporter lost over ₦15M in six months of delays.",
+          "src": [
+            "afreeque-logistics",
+            "radarr-idle"
+          ]
+        },
+        {
+          "text": "No empty containers: exporters raised an alarm over a shortage in March 2026.",
+          "src": [
+            "stonereporters-containers"
+          ]
+        },
+        {
+          "text": "A stronger naira cuts the sale: each ₦50 off the dollar takes ₦960,000 off a hibiscus container.",
+          "reading": true
+        },
+        {
+          "text": "Fake buyers: payment only after delivery, a forged letter of credit, a price 50% above the market, a free email address for a big deal, or a fee before you get paid.",
+          "src": [
+            "cacregister-scams"
+          ]
+        },
+        {
+          "text": "To check a buyer: ask for a letter of credit your own bank can read, get a credit report (US$100–200), propose an inspection firm, and ask Nigeria's embassy in that country.",
+          "src": [
+            "cacregister-verify"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The best way in",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "One 40ft of cleaned Kano hibiscus, sold on the ship in Lagos to one checked buyer, with ₦25M of your own money in hand. Buy nothing until the buyer has paid a deposit.",
+          "reading": true
+        },
+        {
+          "text": "Go only if all six hold: the buyer is checked by name with a valid import permit; at least 30% is paid up front or your bank accepts their letter of credit; the price is US$1,435 a tonne or more (15% over full cost); a lab passes the actual bags at 12% moisture or less, with no residue or Salmonella problem; ₦25M is in hand; and it loads before the rains.",
+          "reading": true
+        },
+        {
+          "text": "Stop if there's no signed buyer with a deposit by 31 March 2027, the best real offer is under US$1,435, the buyer wants credit or a fee first, the first load is rejected, or the first payment is more than 30 days late.",
+          "reading": true
+        },
+        {
+          "text": "With only ₦10–15M, don't split a container with strangers. Clean and supply hibiscus to a company that already exports, for payment on delivery in Lagos, and learn the tests and the buyers. Switch to sesame when Kano is at or below ₦1.59M a tonne and a real offer is US$1,365 or more.",
+          "reading": true
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Kano cleaned hibiscus (stop above ₦160,000)",
+      "value": 138000,
+      "unit": "₦ a 100kg bag",
+      "date": "2026-11-29",
+      "src": "nepc-nov-prices"
+    },
+    {
+      "label": "Hibiscus offer assumed (stop below US$1,435)",
+      "value": 1600,
+      "unit": "US$ a tonne",
+      "date": "2026-12-29",
+      "src": "tridge-hibiscus"
+    },
+    {
+      "label": "Official dollar (hurts below ₦1,200)",
+      "value": 1390,
+      "unit": "₦ a US$",
+      "date": "2026-12-29",
+      "src": "vanguard-fx-dec30"
+    },
+    {
+      "label": "Kano cleaned sesame (go at ₦159,000 or less)",
+      "value": 172000,
+      "unit": "₦ a 100kg bag",
+      "date": "2026-11-29",
+      "src": "nepc-nov-prices"
+    },
+    {
+      "label": "Nigerian sesame offers (stop below US$1,300)",
+      "value": 1365,
+      "unit": "US$ a tonne",
+      "about": true,
+      "date": "2026-12-11",
+      "src": "cboard-sesame-dec11"
+    },
+    {
+      "label": "Sesame stock at Qingdao (up 12.9%)",
+      "value": 385569,
+      "unit": "tonnes",
+      "date": "2026-12-25",
+      "src": "cboard-sesame-dec25"
+    },
+    {
+      "label": "Raw cashew, Lagos (go at ₦1.55M or less)",
+      "value": 1650000,
+      "unit": "₦ a tonne",
+      "date": "2026-12-29",
+      "src": "mansa-cashew"
+    },
+    {
+      "label": "Days in a Lagos port (raise the reserve above 30)",
+      "value": 20,
+      "unit": "days",
+      "about": true,
+      "date": "2026-12-16",
+      "src": "afreeque-logistics"
+    },
+    {
+      "label": "Kaduna dry ginger (look again below ₦1.5M)",
+      "value": 6750000,
+      "unit": "₦ a tonne",
+      "date": "2026-11-29",
+      "src": "nepc-nov-prices"
+    }
+  ]
+}

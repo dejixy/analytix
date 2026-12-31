@@ -110,6 +110,34 @@
       "name": "Paddy rice",
       "show": "tonne",
       "note": "wet paddy unless noted"
+    },
+    "hibiscus": {
+      "name": "Dried hibiscus (zobo)",
+      "show": "tonne",
+      "note": "cleaned unless noted"
+    },
+    "sesame": {
+      "name": "Sesame seed",
+      "show": "tonne",
+      "note": "cleaned"
+    },
+    "cashew_raw": {
+      "name": "Raw cashew nuts",
+      "show": "tonne",
+      "note": "in shell"
+    },
+    "cocoa": {
+      "name": "Cocoa beans",
+      "show": "tonne",
+      "note": "graded"
+    },
+    "ginger": {
+      "name": "Dried ginger",
+      "show": "tonne"
+    },
+    "soybeans": {
+      "name": "Soybeans",
+      "show": "tonne"
     }
   },
   "prices": [
@@ -2107,6 +2135,174 @@
       "type": "CLAIM",
       "via": "duet-rice",
       "note": "one farmer"
+    },
+    {
+      "item": "hibiscus",
+      "state": "Kano",
+      "market": "Kano market",
+      "level": "market",
+      "value": 138000,
+      "unit": "100kg bag",
+      "date": "2026-11-29",
+      "src": "nepc-nov-prices",
+      "type": "FACT",
+      "via": "duet-exports",
+      "note": "cleaned; week of 23–29 November"
+    },
+    {
+      "item": "hibiscus",
+      "state": "Kano",
+      "market": "Kano market",
+      "level": "market",
+      "value": 117000,
+      "unit": "100kg bag",
+      "date": "2026-11-29",
+      "src": "nepc-nov-prices",
+      "type": "FACT",
+      "via": "duet-exports",
+      "note": "uncleaned"
+    },
+    {
+      "item": "hibiscus",
+      "state": "Jigawa",
+      "market": "state market",
+      "level": "market",
+      "value": 32000,
+      "unit": "100kg bag",
+      "date": "2026-11-29",
+      "src": "nepc-nov-prices",
+      "type": "FACT",
+      "via": "duet-exports",
+      "note": "the same price every week; treat with care"
+    },
+    {
+      "item": "hibiscus",
+      "state": "Zamfara",
+      "market": "state market",
+      "level": "market",
+      "value": 35000,
+      "unit": "100kg bag",
+      "date": "2026-11-29",
+      "src": "nepc-nov-prices",
+      "type": "FACT",
+      "via": "duet-exports"
+    },
+    {
+      "item": "sesame",
+      "state": "Kano",
+      "market": "Kano market",
+      "level": "market",
+      "value": 147000,
+      "unit": "100kg bag",
+      "date": "2026-11-08",
+      "src": "nepc-nov-prices",
+      "type": "FACT",
+      "via": "duet-exports",
+      "note": "week of 2–8 November"
+    },
+    {
+      "item": "sesame",
+      "state": "Kano",
+      "market": "Kano market",
+      "level": "market",
+      "value": 172000,
+      "unit": "100kg bag",
+      "date": "2026-11-29",
+      "src": "nepc-nov-prices",
+      "type": "FACT",
+      "via": "duet-exports",
+      "note": "week of 23–29 November"
+    },
+    {
+      "item": "cashew_raw",
+      "state": "Lagos",
+      "market": "commodity exchange",
+      "level": "exchange",
+      "value": 1650000,
+      "unit": "tonne",
+      "date": "2026-12-29",
+      "src": "mansa-cashew",
+      "type": "CLAIM",
+      "via": "duet-exports",
+      "note": "out of season; the crop comes February to June"
+    },
+    {
+      "item": "cashew_raw",
+      "state": "Kogi",
+      "market": "near the farm",
+      "level": "farm gate",
+      "value": 1800000,
+      "unit": "tonne",
+      "date": "2026-03",
+      "src": "vanguard-kogi-cashew",
+      "type": "CLAIM",
+      "via": "duet-exports",
+      "note": "growers' association, start of the 2026 season"
+    },
+    {
+      "item": "cocoa",
+      "state": "Ondo",
+      "market": "state market",
+      "level": "market",
+      "value": 6500000,
+      "unit": "tonne",
+      "date": "2026-11-29",
+      "src": "nepc-nov-prices",
+      "type": "FACT",
+      "via": "duet-exports",
+      "note": "graded"
+    },
+    {
+      "item": "cocoa",
+      "state": "Osun",
+      "market": "state market",
+      "level": "market",
+      "value": 4550000,
+      "unit": "tonne",
+      "date": "2026-11-29",
+      "src": "nepc-nov-prices",
+      "type": "FACT",
+      "via": "duet-exports",
+      "note": "graded"
+    },
+    {
+      "item": "ginger",
+      "state": "Kaduna",
+      "market": "state market",
+      "level": "market",
+      "value": 6750000,
+      "unit": "tonne",
+      "date": "2026-11-29",
+      "src": "nepc-nov-prices",
+      "type": "FACT",
+      "via": "duet-exports",
+      "note": "dried"
+    },
+    {
+      "item": "ginger",
+      "state": "Kano",
+      "market": "Kano market",
+      "level": "market",
+      "value": 9800000,
+      "unit": "tonne",
+      "date": "2026-11-29",
+      "src": "nepc-nov-prices",
+      "type": "FACT",
+      "via": "duet-exports",
+      "note": "dried, grade A"
+    },
+    {
+      "item": "soybeans",
+      "state": "Kano",
+      "market": "Kano market",
+      "level": "market",
+      "value": 610000,
+      "unit": "tonne",
+      "date": "2026-11-29",
+      "src": "nepc-nov-prices",
+      "type": "FACT",
+      "via": "duet-exports",
+      "note": "₦760,000 at the start of November"
     }
   ]
 }
