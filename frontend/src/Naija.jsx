@@ -40,7 +40,7 @@ const Big = ({ f }) => {
 };
 const pct = (x) => (x == null ? "-" : `${x >= 0 ? "+" : "−"}${Math.abs(x * 100).toFixed(x !== 0 && Math.abs(x) < 0.1 ? 1 : 0)}%`);
 const value = (n) => (n.unit?.startsWith("₦") ? `${n.about ? "about " : ""}${nairaDp(n.value)} ${n.unit.slice(2)}`
-  : n.unit?.startsWith("US$") ? `${n.about ? "about " : ""}US$${n.value.toLocaleString("en-US")} ${n.unit.slice(4)}` : `${n.about ? "about " : ""}${n.value}${n.unit?.startsWith("%") ? "" : " "}${n.unit}`);
+  : n.unit?.startsWith("US$") ? `${n.about ? "about " : ""}US$${n.value.toLocaleString("en-US")} ${n.unit.slice(4)}` : `${n.about ? "about " : ""}${typeof n.value === "number" ? n.value.toLocaleString("en-NG") : n.value}${n.unit?.startsWith("%") ? "" : " "}${n.unit}`);
 
 const viaName = (v) => (!v ? null : /grok/i.test(v) ? "Grok" : /duet/i.test(v) ? "Duet" : v);
 const pad2 = (i) => String(i).padStart(2, "0");
