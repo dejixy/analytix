@@ -1849,6 +1849,45 @@ kbd {
 .term .nj-cut-bar span { display: flex; align-items: center; padding: 0 8px; white-space: nowrap; overflow: hidden; min-width: 3px; border-radius: 1px; font: 600 11px var(--mono); }
 .term .nj-cut-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 7px; font-size: 11.5px; color: var(--t-ink2); }
 .term .nj-cut-legend b { color: var(--t-ink); font-size: 11.5px; }
+/* the best way in: one bold block under "where each naira goes" */
+.term .nj-way { margin: 6px 14px 14px; border: 1px solid var(--t-edge); background: linear-gradient(180deg, rgba(47, 196, 147, 0.07), transparent 120px) var(--t-panel);
+  box-shadow: inset 0 2px 0 var(--t-green), 0 0 28px rgba(47, 196, 147, 0.05); }
+.term .nj-way-top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; padding: 11px 14px 9px; border-bottom: 1px solid var(--t-line); }
+.term .nj-way-t { font: 700 11px var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--t-green); text-shadow: 0 0 10px rgba(47, 196, 147, 0.4); }
+.term .nj-way-t::before { content: "› "; }
+.term .nj-way-v { margin-left: auto; font: 600 14.5px/1.3 var(--t-sans); color: var(--t-ink); letter-spacing: -0.01em; }
+.term .nj-way-v.good { color: var(--t-green); }
+.term .nj-way-v.bad { color: var(--t-red); }
+.term .nj-way-body { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+.term .nj-way-body.solo { grid-template-columns: minmax(0, 1fr); }
+.term .nj-way-steps { list-style: none; margin: 0; padding: 12px 14px; display: grid; gap: 9px; align-content: start; }
+.term .nj-way-steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 10px; align-items: baseline; font-size: 12.5px; line-height: 1.55; color: var(--t-ink2); }
+.term .nj-way-steps li.step + li:not(.step) { border-top: 1px dashed var(--t-edge); padding-top: 10px; }
+.term .nj-way-n { font: 700 16px/1 var(--mono); color: var(--t-green); letter-spacing: -0.02em; }
+.term .nj-way-steps li:not(.step) .nj-way-n { font-size: 10.5px; letter-spacing: 0.12em; }
+.term .nj-way-steps li.stop .nj-way-n, .term .nj-way-steps li.out .nj-way-n { color: var(--t-red); }
+.term .nj-way-x b { color: var(--t-ink); font-weight: 600; }
+.term .nj-way-sums { display: grid; gap: 3px; align-content: start; padding: 12px 14px; border-left: 1px solid var(--t-line); background: rgba(0, 0, 0, 0.18); }
+.term .nj-way-sums > .nj-k { margin-bottom: 4px; }
+.term .nj-way-h { margin-top: 4px; font-size: 11px; color: var(--t-mute); }
+.term .nj-way-f { padding: 2px 0 5px; font: 11px/1.5 var(--mono); color: var(--t-ink2); border-bottom: 1px dashed var(--t-line); }
+.term .nj-way-r { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px; align-items: baseline; padding: 4px 0 3px; font-size: 12px; color: var(--t-ink2); }
+.term .nj-way-r b { font: 600 12.5px var(--mono); color: var(--t-ink); text-align: right; }
+.term .nj-way-r.neg b { color: var(--t-red); }
+.term .nj-way-r.even { margin-top: 5px; padding: 7px 9px; background: rgba(47, 196, 147, 0.08); box-shadow: inset 2px 0 0 var(--t-green); color: var(--t-ink); }
+.term .nj-way-r.even b { color: var(--t-green); }
+.term .nj-way-mid { display: inline-flex; margin-left: 8px; font-size: 11px; color: var(--t-mute); vertical-align: middle; }
+.term .nj-way-bar { grid-column: 1 / -1; display: block; height: 3px; background: var(--t-line); }
+.term .nj-way-bar i { display: block; height: 100%; background: var(--t-green); opacity: 0.85; }
+.term .nj-way-r.neg .nj-way-bar i { background: var(--t-red); }
+.term .nj-way-after { padding: 9px 14px 10px; border-top: 1px solid var(--t-line); font-size: 11.5px; line-height: 1.55; color: var(--t-mute); }
+.term .nj-way-after p { margin: 0 0 4px; }
+.term .nj-way-after p:last-child { margin: 0; }
+@media (max-width: 800px) {
+  .term .nj-way-body { grid-template-columns: minmax(0, 1fr); }
+  .term .nj-way-sums { border-left: 0; border-top: 1px solid var(--t-line); }
+  .term .nj-way-v { margin-left: 0; flex: 1 1 100%; }
+}
 .term .nj-boxed { border: 1px solid var(--t-line); }
 .term .nj-what { max-width: 46ch; white-space: normal; line-height: 1.4; }
 .term .nj-majors td.nj-who { min-width: 280px; white-space: normal; }
