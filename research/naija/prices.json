@@ -3070,6 +3070,95 @@
       "type": "CLAIM",
       "via": "duet-poultry",
       "note": "to retailers"
+    },
+    {
+      "item": "onions",
+      "state": "Lagos",
+      "level": "market",
+      "value": 105000,
+      "unit": "bag",
+      "date": "2026-07",
+      "src": "nairametrics-onion-jul",
+      "type": "CLAIM",
+      "via": "duet-onions",
+      "note": "big bag, July"
+    },
+    {
+      "item": "onions",
+      "state": "Lagos",
+      "market": "Mile 12",
+      "level": "market",
+      "value": 130000,
+      "unit": "bag",
+      "date": "2026-08",
+      "src": "vanguard-yam-oct",
+      "type": "CLAIM",
+      "via": "duet-onions",
+      "note": "fresh, big sack"
+    },
+    {
+      "item": "onions",
+      "state": "Lagos",
+      "level": "market",
+      "value": 220000,
+      "unit": "bag",
+      "date": "2026-10",
+      "src": "nairametrics-lagos-oct",
+      "type": "CLAIM",
+      "via": "duet-onions",
+      "note": "dry onions, big bag"
+    },
+    {
+      "item": "onions",
+      "state": "Kano",
+      "market": "Karfi",
+      "level": "market",
+      "value": 208000,
+      "unit": "bag",
+      "date": "2026-11-07",
+      "src": "dailytrust-onion-surge",
+      "type": "CLAIM",
+      "via": "duet-onions",
+      "note": "weight not stated"
+    },
+    {
+      "item": "onions",
+      "state": "Kano",
+      "market": "Yankaba",
+      "level": "market",
+      "value": 220000,
+      "unit": "bag",
+      "date": "2026-12-03",
+      "src": "dailytrust-kano-onion-dec",
+      "type": "CLAIM",
+      "via": "duet-onions",
+      "note": "down from ₦250,000 a week earlier"
+    },
+    {
+      "item": "onions",
+      "state": "FCT",
+      "market": "Dei-Dei",
+      "level": "wholesale",
+      "low": 160000,
+      "high": 200000,
+      "unit": "bag",
+      "date": "2026-12-11",
+      "src": "dailytrust-onion-abuja-dec",
+      "type": "CLAIM",
+      "via": "duet-onions"
+    },
+    {
+      "item": "onions",
+      "state": "Sokoto",
+      "market": "Goronyo",
+      "level": "farm gate",
+      "value": 25000,
+      "unit": "bag",
+      "date": "2026-04-19",
+      "src": "agroclimate-fire",
+      "type": "CLAIM",
+      "via": "duet-onions",
+      "note": "weight not stated"
     }
   ]
 }
