@@ -1766,6 +1766,20 @@ kbd {
 .term .nj-row-main b { font-size: 13px; font-weight: 600; color: var(--t-ink); }
 .term .nj-row-side { display: grid; justify-items: end; gap: 3px; font-size: 10px; letter-spacing: 0.1em; color: var(--t-ink2); padding-top: 2px; }
 .term .nj-row-side .muted { letter-spacing: 0; font: 400 10.5px var(--t-sans); }
+/* phones: the sector list folds into one row showing the selected sector; laptops keep the full list */
+.term .nj-drop { display: none; }
+@media (max-width: 700px) {
+  .term .nj-drop { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: start; width: 100%; text-align: left;
+    padding: 12px; border: 0; border-bottom: 1px solid var(--t-line); color: inherit; font: inherit; cursor: pointer;
+    background: linear-gradient(90deg, rgba(47, 196, 147, 0.08), transparent 85%); box-shadow: inset 2px 0 0 var(--t-green); }
+  .term .nj-drop .nj-idx { color: var(--t-green); }
+  .term .nj-drop-side { display: grid; justify-items: end; gap: 3px; font-size: 10px; letter-spacing: 0.1em; color: var(--t-ink2); padding-top: 2px; }
+  .term .nj-drop-side .muted { letter-spacing: 0; font: 400 10.5px var(--t-sans); }
+  .term .nj-drop-chev { font-style: normal; font-size: 13px; line-height: 1; color: var(--t-green); transition: transform 0.15s; }
+  .term .nj-drop.open .nj-drop-chev { transform: rotate(180deg); }
+  .term .nj-list.shut, .term .nj-queue.shut { display: none; }
+  .term .nj-list .nj-row.on { display: none; }
+}
 .term .nj-queue { padding: 10px 12px 12px; }
 .term .nj-queue ol { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; font-size: 12px; color: var(--t-ink2); }
 .term .nj-queue li { display: flex; gap: 12px; }

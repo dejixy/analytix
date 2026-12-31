@@ -410,12 +410,26 @@ function Card({ s }) {
 }
 
 function Sectors({ d, sel, setSel }) {
+  const [open, setOpen] = useState(false);       // phones only: the list folds into one row under the selected sector
+  const at = d.sectors.findIndex((s) => s.id === sel?.id);
   return (
     <section className="panel">
       <Head code="SECT" title="Sectors" meta={[["researched", d.sectors.length], ["queued", d.planned.length]]} />
-      <div className="nj-list">
+      {sel && (
+        <button className={`nj-drop ${open ? "open" : ""}`} onClick={() => setOpen(!open)} aria-expanded={open}>
+          <span className="nj-idx num">{pad2(at + 1)}</span>
+          <span className="nj-row-main">
+            <b>{sel.name}</b>
+            <span className={TONE[sel.verdict?.tone] || ""}>{sel.verdict?.word || ""}</span>
+          </span>
+          <span className="nj-drop-side"><span className="num">{sel.code}</span><span className="muted">{open ? "close" : `all ${d.sectors.length}`}</span>
+            <i className="nj-drop-chev" aria-hidden="true">▾</i></span>
+        </button>
+      )}
+      <div className={`nj-list ${open ? "" : "shut"}`}>
         {d.sectors.map((s, i) => (
-          <button key={s.id} className={`nj-row ${sel?.id === s.id ? "on" : ""}`} onClick={() => setSel(s.id)} title={i < 9 ? `Key ${i + 1}` : ""}>
+          <button key={s.id} className={`nj-row ${sel?.id === s.id ? "on" : ""}`} onClick={() => { setSel(s.id); setOpen(false); }}
+            title={i < 9 ? `Key ${i + 1}` : ""}>
             <span className="nj-idx num">{pad2(i + 1)}</span>
             <span className="nj-row-main">
               <b>{s.name}</b>
@@ -426,7 +440,7 @@ function Sectors({ d, sel, setSel }) {
         ))}
       </div>
       {d.planned.length > 0 && (
-        <div className="nj-queue">
+        <div className={`nj-queue ${open ? "" : "shut"}`}>
           <span className="nj-k">Queue</span>
           <ol>{d.planned.map((p, i) => <li key={p}><span className="num">{pad2(d.sectors.length + i + 1)}</span>{p}</li>)}</ol>
         </div>
