@@ -1,0 +1,1010 @@
+{
+  "id": "pharmacy",
+  "code": "PHAR",
+  "name": "Pharmacy and drug distribution",
+  "line": "Medicines from the factory or the port to the shelf: makers, importers, distributors, markets, pharmacies and medicine shops.",
+  "checked": "2026-12-31",
+  "verdict": {
+    "tone": "careful",
+    "word": "One legal medicine shop, as a test",
+    "text": "The law decides this one. Only a registered pharmacist may own a neighbourhood pharmacy; you can own a licensed medicine shop alone, or up to 60% of a pharmacy chain beside a pharmacist. The best way in is one small licensed medicine shop with provisions on an outer Lagos estate: about ₦4.4M to open, ₦5.0M with a reserve. At ₦40,000 of sales a day it makes about ₦67,000 a month, the same as Treasury bills pay on that money with no work; at ₦60,000 a day it makes about ₦190,000. Open only if a two-week count at two similar shops shows ₦60,000 a day of goods you may legally sell, and the Pharmacy Council confirms in writing that it is licensing new shops there. Inspectors sealed 61% of the medicine shops they checked in 2026."
+  },
+  "items": [
+    "lonart_ds",
+    "amlong_5",
+    "emmox_500"
+  ],
+  "pool": [
+    {
+      "value": 3500000000000.0,
+      "unit": "₦ a year of medicine sales",
+      "date": "2025-12",
+      "src": "businessday-pharma-market",
+      "about": true,
+      "label": "Medicines Nigerians buy",
+      "note": "a bank's estimate; KPMG puts it nearer US$2bn (₦2.8tn)"
+    },
+    {
+      "value": 1420000000000.0,
+      "unit": "₦ of medicines imported, 2025",
+      "date": "2025-12",
+      "src": "businessday-pharma-imports",
+      "calc": true,
+      "label": "Imported",
+      "note": "US$1.026bn; the local share is put anywhere from 20% to 50%"
+    },
+    {
+      "value": 62.2,
+      "unit": "% of health spending paid from people's pockets",
+      "date": "2024-12",
+      "src": "tribune-health-spend",
+      "label": "Paid from pockets",
+      "note": "₦6.4tn in 2024; insurance paid 7%"
+    },
+    {
+      "value": 50000,
+      "unit": "registered premises of every kind, at most",
+      "date": "2026-08",
+      "src": "pharmanews-3m-illegal",
+      "about": true,
+      "label": "Licensed places",
+      "note": "makers, importers, distributors, pharmacies and medicine shops; a society chair claims 3M+ unregistered"
+    },
+    {
+      "value": 61,
+      "unit": "% of medicine shops inspected, sealed in 2026",
+      "date": "2026-12",
+      "src": "pharmanews-pcn-7448",
+      "calc": true,
+      "label": "Shut by inspectors",
+      "note": "3,656 of 5,968; 48% of pharmacies inspected"
+    }
+  ],
+  "shares": {
+    "title": "Where each naira goes",
+    "end": "Shopper pays",
+    "note": "One pack of Lonart DS (6 malaria tablets, made in India) at ₦3,850 on a Lagos shelf in December. Only the shelf price and India's export price are found prices; the export price is from 2015, so the importer's slice could be bigger. The steps between use the report's mark-ups: 30% for the shop, 10% for the wholesaler, 12% for the distributor. Rounded parts may be ₦1 out.",
+    "total": {
+      "value": 3850,
+      "unit": "₦ a pack of Lonart DS",
+      "date": "2026-12",
+      "src": "medplus-lonart"
+    },
+    "parts": [
+      {
+        "value": 1370,
+        "unit": "₦ a pack of Lonart DS",
+        "date": "2015-05",
+        "src": "zauba-lonart",
+        "label": "Maker in India",
+        "note": "US$0.99 a pack; a 2026 bulk price for the unbranded version is US$0.60"
+      },
+      {
+        "value": 69,
+        "unit": "₦ a pack of Lonart DS",
+        "date": "2026-12",
+        "src": "zauba-lonart",
+        "calc": true,
+        "label": "Freight and insurance",
+        "note": "5%, an assumption"
+      },
+      {
+        "value": 370,
+        "unit": "₦ a pack of Lonart DS",
+        "date": "2026-10",
+        "src": "cargixhub-duty",
+        "calc": true,
+        "label": "Duty and levies",
+        "note": "20% duty with its 7% surcharge ₦308, other levies ₦62"
+      },
+      {
+        "value": 72,
+        "unit": "₦ a pack of Lonart DS",
+        "date": "2026-12",
+        "src": "zauba-lonart",
+        "calc": true,
+        "label": "Port and clearing",
+        "note": "5%, an assumption"
+      },
+      {
+        "value": 523,
+        "unit": "₦ a pack of Lonart DS",
+        "date": "2026-12",
+        "src": "medplus-lonart",
+        "calc": true,
+        "label": "Importer",
+        "note": "what's left for overheads, marketing and profit"
+      },
+      {
+        "value": 288,
+        "unit": "₦ a pack of Lonart DS",
+        "date": "2026-02",
+        "src": "ogbogwu-prices",
+        "calc": true,
+        "label": "Distributor",
+        "note": "12% on cost"
+      },
+      {
+        "value": 269,
+        "unit": "₦ a pack of Lonart DS",
+        "date": "2026-02",
+        "src": "ogbogwu-prices",
+        "calc": true,
+        "label": "Wholesaler or market",
+        "note": "10% on cost"
+      },
+      {
+        "value": 888,
+        "unit": "₦ a pack of Lonart DS",
+        "date": "2026-07",
+        "src": "counseal-pharmacy",
+        "calc": true,
+        "label": "Shop",
+        "note": "30% on cost, before rent, staff and expired stock"
+      }
+    ]
+  },
+  "chain": [
+    {
+      "step": "Importers",
+      "who": "292 in 2010; today's count isn't published. Most are private",
+      "price": {
+        "value": 2404,
+        "unit": "₦ a pack of Lonart DS",
+        "date": "2026-12",
+        "src": "medplus-lonart",
+        "calc": true,
+        "note": "their selling price, worked back from the shelf"
+      }
+    },
+    {
+      "step": "Local makers",
+      "who": "190 firms, up from 174. Raw materials are mostly imported. Fidson is the biggest listed one",
+      "revenue": {
+        "value": 119060000000.0,
+        "unit": "₦ in 2025 (Fidson)",
+        "date": "2025-12",
+        "src": "fidson-2025",
+        "note": "May & Baker ₦38.26bn"
+      },
+      "margin": {
+        "value": 8.3,
+        "unit": "% of sales after tax (Fidson)",
+        "date": "2025-12",
+        "src": "fidson-2025",
+        "calc": true,
+        "note": "May & Baker 11.6%"
+      },
+      "profit": {
+        "value": 9880000000.0,
+        "unit": "₦ after tax, 2025 (Fidson)",
+        "date": "2025-12",
+        "src": "fidson-2025"
+      }
+    },
+    {
+      "step": "Big distributors",
+      "who": "Emzor alone sells through over 160. One maker gives 2%, 4% or 6% off at ₦5M, ₦10M or ₦20M a month",
+      "price": {
+        "value": 2692,
+        "unit": "₦ a pack of Lonart DS",
+        "date": "2026-02",
+        "src": "ogbogwu-prices",
+        "calc": true
+      },
+      "margin": {
+        "low": 10,
+        "high": 15,
+        "unit": "% on cost",
+        "date": "2026-02",
+        "src": "ogbogwu-prices"
+      }
+    },
+    {
+      "step": "Open markets and wholesalers",
+      "who": "Idumota 2,000+ shops, Onitsha 4,000+, Kano 3,000+. Being moved into licensed wholesale centres",
+      "price": {
+        "value": 2962,
+        "unit": "₦ a pack of Lonart DS",
+        "date": "2026-02",
+        "src": "ogbogwu-prices",
+        "calc": true
+      },
+      "margin": {
+        "low": 10,
+        "high": 20,
+        "unit": "% on cost",
+        "date": "2026-02",
+        "src": "ogbogwu-prices"
+      }
+    },
+    {
+      "step": "Community pharmacies",
+      "who": "Need a pharmacist owner. Under 50,000 licensed premises of all kinds; MedPlus has 150",
+      "price": {
+        "value": 3850,
+        "unit": "₦ a pack of Lonart DS",
+        "date": "2026-12",
+        "src": "medplus-lonart",
+        "note": "HealthPlus lists ₦3,630"
+      },
+      "margin": {
+        "value": 19167,
+        "unit": "₦ a month, one Lagos pharmacy at ₦150,000 a day",
+        "date": "2026-12",
+        "src": "clinikehr-setup",
+        "calc": true,
+        "note": "breaks even at ₦147,000 a day"
+      }
+    },
+    {
+      "step": "Medicine shops (chemists)",
+      "who": "No pharmacist; sealed simple medicines only, no prescription drugs, antibiotics or injections",
+      "players": {
+        "value": 200000,
+        "unit": "shops, licensed or not",
+        "date": "2024-08",
+        "src": "pmc-ppmv-levels",
+        "about": true
+      },
+      "margin": {
+        "value": 66833,
+        "unit": "₦ a month, one licensed shop at ₦40,000 a day",
+        "date": "2026-12",
+        "src": "npc-alimosho-shops",
+        "calc": true,
+        "note": "about 30% gross on what it sells"
+      }
+    },
+    {
+      "step": "Sub-distributors and van reps",
+      "who": "Legal only as a licensed company with a pharmacist director and a 70 sqm store",
+      "margin": {
+        "value": 704394,
+        "unit": "₦ lost a month, a licensed one supplying 40 shops",
+        "date": "2026-12",
+        "src": "npc-mushin-commercial",
+        "calc": true,
+        "note": "an unlicensed rep keeps about ₦117,000, against the Act"
+      }
+    },
+    {
+      "step": "Hospital pharmacies",
+      "who": "Count not published",
+      "margin": {
+        "low": 16.5,
+        "high": 20,
+        "unit": "% added by state medicine stores",
+        "date": "2026-12",
+        "src": "r4d-financing"
+      }
+    },
+    {
+      "step": "Online pharmacies and ordering apps",
+      "who": "Seven main platforms; Remedial Health supplies 5,000+ pharmacies and hospitals on credit",
+      "revenue": {
+        "low": 2800000000.0,
+        "high": 5500000000.0,
+        "unit": "₦ a year (WellaHealth)",
+        "date": "2026-12",
+        "src": "wellahealth-profit",
+        "note": "went from a loss in 2025 to a profit"
+      }
+    },
+    {
+      "step": "Insurers (HMOs and NHIA)",
+      "who": "75+ HMOs; 24M+ people insured. Patients pay 10% at the counter, insurers pay 90% later, often 60–120 days",
+      "revenue": {
+        "value": 7,
+        "unit": "% of health spending",
+        "date": "2024-12",
+        "src": "tribune-health-spend"
+      }
+    }
+  ],
+  "majors": [
+    {
+      "name": "Fidson Healthcare",
+      "step": "Maker",
+      "what": "Profit after tax up 47% in nine months",
+      "revenue": {
+        "value": 112610000000.0,
+        "unit": "₦, Jan–Sep 2026",
+        "date": "2026-10-28",
+        "src": "nairametrics-fidson-9m",
+        "note": "up 21%"
+      },
+      "profit": {
+        "value": 11740000000.0,
+        "unit": "₦ after tax, Jan–Sep 2026",
+        "date": "2026-10-28",
+        "src": "nairametrics-fidson-9m"
+      }
+    },
+    {
+      "name": "MeCure",
+      "step": "Maker",
+      "what": "Loan costs eat 51% of operating profit",
+      "revenue": {
+        "value": 70240000000.0,
+        "unit": "₦, Jan–Sep 2026",
+        "date": "2026-10-29",
+        "src": "nairametrics-mecure-9m"
+      },
+      "profit": {
+        "value": 6050000000.0,
+        "unit": "₦ after tax, Jan–Sep 2026",
+        "date": "2026-10-29",
+        "src": "nairametrics-mecure-9m"
+      }
+    },
+    {
+      "name": "Emzor",
+      "step": "Maker, private",
+      "what": "Sells through over 160 distributors",
+      "revenue": {
+        "value": 51300000000.0,
+        "unit": "₦, Jan–Sep 2025",
+        "date": "2025-12",
+        "src": "moneycentral-emzor",
+        "note": "up 34%"
+      },
+      "profit": {
+        "value": 9400000000.0,
+        "unit": "₦ operating profit, Jan–Sep 2025",
+        "date": "2025-12",
+        "src": "moneycentral-emzor"
+      }
+    },
+    {
+      "name": "May & Baker",
+      "step": "Maker",
+      "what": "Profit before tax up 82% on sales up 4.9% in nine months of 2026",
+      "revenue": {
+        "value": 38260000000.0,
+        "unit": "₦ in 2025",
+        "date": "2025-12",
+        "src": "mayandbaker-2025"
+      },
+      "profit": {
+        "value": 4440000000.0,
+        "unit": "₦ after tax, 2025",
+        "date": "2025-12",
+        "src": "mayandbaker-2025"
+      }
+    },
+    {
+      "name": "Neimeth",
+      "step": "Maker",
+      "what": "Has written down 31% of what buyers owe it",
+      "revenue": {
+        "value": 6010000000.0,
+        "unit": "₦, Jan–Sep 2026",
+        "date": "2026-10",
+        "src": "neimeth-9m-2026"
+      },
+      "profit": {
+        "value": 372000000.0,
+        "unit": "₦ after tax, Jan–Sep 2026",
+        "date": "2026-10",
+        "src": "neimeth-9m-2026"
+      }
+    },
+    {
+      "name": "Swiss Pharma (Swipha)",
+      "step": "Maker",
+      "what": "Bought by Micro Labs of India in May 2026",
+      "src": [
+        "micronova-swipha"
+      ]
+    },
+    {
+      "name": "MedPlus",
+      "step": "Pharmacy chain",
+      "what": "In 19 states",
+      "size": {
+        "value": 150,
+        "unit": "stores, up from 79 in 2022",
+        "date": "2025-11",
+        "src": "verod-medplus"
+      }
+    },
+    {
+      "name": "HealthPlus",
+      "step": "Pharmacy chain",
+      "what": "A regulator's court filing put it at 84",
+      "size": {
+        "value": 60,
+        "unit": "outlets on its own site",
+        "date": "2026-12",
+        "src": "healthplus-about"
+      }
+    },
+    {
+      "name": "H-Medix",
+      "step": "Pharmacy chain, Abuja",
+      "what": "Over 100 pharmacists; a rival is suing to stop new outlets",
+      "size": {
+        "value": 34,
+        "unit": "outlets",
+        "date": "2026-03-22",
+        "src": "nigerialawyer-pcn-chains"
+      }
+    },
+    {
+      "name": "Alpha Pharmacy",
+      "step": "Pharmacy chain",
+      "size": {
+        "value": 23,
+        "unit": "outlets",
+        "date": "2025-11-30",
+        "src": "nairametrics-chains-2025"
+      }
+    },
+    {
+      "name": "Vanguard Pharmacy",
+      "step": "Pharmacy chain, South-West",
+      "what": "A ₦17bn business with over 2 million visits a year in 4 states; began in 29.5 sqm",
+      "size": {
+        "value": 2000000.0,
+        "unit": "visits a year",
+        "date": "2026-05-05",
+        "src": "nairametrics-vanguard-pharm"
+      }
+    },
+    {
+      "name": "Remedial Health",
+      "step": "Supplies pharmacies on credit",
+      "what": "Raised US$17.4M in all",
+      "size": {
+        "value": 5000,
+        "unit": "pharmacies and hospitals served",
+        "date": "2026-10",
+        "src": "businesscabal-remedial"
+      }
+    },
+    {
+      "name": "WellaHealth",
+      "step": "Small health plans through pharmacies",
+      "what": "Plans from ₦500 a month; about 30,000 patients a month",
+      "revenue": {
+        "low": 2800000000.0,
+        "high": 5500000000.0,
+        "unit": "₦ a year",
+        "date": "2026-12",
+        "src": "wellahealth-profit"
+      }
+    }
+  ],
+  "doing": [
+    {
+      "text": "Pharmacies with a small clinic inside: PureLife Health runs 5 Lagos branches, 2 with clinics, charging ₦8,000 a consultation and ₦2,000 a rapid malaria test.",
+      "src": [
+        "allafrica-purelife"
+      ]
+    },
+    {
+      "text": "Opening late: Mopheth Pharmacy began in 1997 with ₦50,000 in a 12 sqm shop and runs 24-hour stores; it is down to 4 from 6, with up to 150,000 customers a month.",
+      "src": [
+        "techcabal-mopheth"
+      ]
+    },
+    {
+      "text": "Growing slowly from one shop: Vanguard Pharmacy stayed at one 29.5 sqm shop for nine years and is now a ₦17bn business; 63% of customers return.",
+      "src": [
+        "nairametrics-vanguard-pharm"
+      ]
+    },
+    {
+      "text": "Selling health plans through pharmacies: WellaHealth's plans start at ₦500 a month and it turned profitable in 2026.",
+      "src": [
+        "wellahealth-profit"
+      ]
+    },
+    {
+      "text": "Supplying pharmacies on credit: Remedial Health serves 5,000+ pharmacies and hospitals in 34 states. Medsaf raised over US$7M doing this and shut in 2024 with hospital debts it couldn't collect.",
+      "src": [
+        "businesscabal-remedial",
+        "condia-medsaf"
+      ]
+    },
+    {
+      "text": "Signing up as a maker's distributor: Dizpharm gives 2–6% off by monthly volume, and new buyers pay first.",
+      "src": [
+        "dizpharm-distributor"
+      ]
+    },
+    {
+      "text": "Refills for long-term patients: HubPharm in Lagos follows up over 5,100 patients.",
+      "src": [
+        "pharmanews-hubpharm"
+      ]
+    },
+    {
+      "text": "Stocking what shops may not sell: Abuja's December sweep sealed shops for prescription medicines, injections and drips; only 21% of medicine shops inspected there met the rules.",
+      "src": [
+        "pmnews-fct-sweep"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "title": "Who can own what",
+      "points": [
+        {
+          "text": "A neighbourhood pharmacy: no. \"A person shall not own or operate a retail or community pharmacy practice unless the person is registered as a pharmacist.\"",
+          "src": [
+            "pcn-act-2022"
+          ]
+        },
+        {
+          "text": "A pharmacy chain run as a company: yes, up to 60%, if pharmacists on its board hold at least 40%. How many shops make a chain is left to a regulation nobody has found.",
+          "src": [
+            "pcn-act-2022",
+            "clinikehr-owner"
+          ]
+        },
+        {
+          "text": "A wholesale, import or distribution company: yes, with at least one pharmacist director who holds shares.",
+          "src": [
+            "pcn-act-2022"
+          ]
+        },
+        {
+          "text": "A medicine shop (chemist): yes, in your own name. The first level needs no health training: read and write, age 21 or over, and two referees.",
+          "src": [
+            "pcn-act-2022",
+            "pmc-ppmv-levels"
+          ]
+        },
+        {
+          "text": "A van round with no licence: no. Sales reps must be registered, and \"selling\" includes hawking. Hiring a pharmacist's licence with nobody on site doesn't work either: the licence lapses after 30 days without one.",
+          "src": [
+            "pcn-act-2022"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "What each licence needs",
+      "points": [
+        {
+          "text": "Pharmacy: a pharmacist on site in a single full-time job, at least 30 sqm, 200 m from the next pharmacy. About ₦100,000 for the licence and ₦40,000 for inspection, plus ₦50,000–150,000 for NAFDAC. People report 6–8 months to open.",
+          "src": [
+            "pcn-inspection-2025",
+            "counseal-pharmacy",
+            "ogbogwu-nafdac-guide",
+            "naijaonlinebiz-pharmacy"
+          ]
+        },
+        {
+          "text": "Medicine shop: no more than 15 sqm, 400 m from any pharmacy and 200 m from another medicine shop. Simple medicines on the approved list, in sealed packs, bought from licensed wholesalers or pharmacies. The licence fee was ₦5,000; the full cost with forms and the class isn't published.",
+          "src": [
+            "pcn-inspection-2025",
+            "dizpharm-ppmv",
+            "pcn-ppmv-procedure"
+          ]
+        },
+        {
+          "text": "Wholesaler: at least 70 sqm, sells only to licensed buyers and must get written proof that each one is licensed. NAFDAC's part is ₦200,000–500,000 and takes 3–6 months.",
+          "src": [
+            "pcn-inspection-2025",
+            "ogbogwu-nafdac-guide"
+          ]
+        },
+        {
+          "text": "Penalties: an unregistered pharmacy ₦2.5M, two years in prison or both; an unregistered medicine shop ₦500,000, at least six months or both; stock sold against the Act is seized.",
+          "src": [
+            "pcn-act-2022"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Who pays, and when",
+      "points": [
+        {
+          "text": "Mostly people, in cash: 62.2% of all health spending came from pockets in 2024, and insurance paid 7%.",
+          "src": [
+            "tribune-health-spend"
+          ]
+        },
+        {
+          "text": "Insured patients pay 10% at the counter and the insurer pays 90% later, often 60–120 days later, while a distributor may want paying in 14. Insurers' cuts and unpaid shares take 12–28% of that income.",
+          "src": [
+            "dokitab-nhia",
+            "napharm-nhia"
+          ]
+        },
+        {
+          "text": "Since April 2026 hospitals in the national scheme must partner at least two community pharmacies. No rule found lets a medicine shop bill the scheme.",
+          "src": [
+            "radionigeria-hospital-pharm"
+          ]
+        },
+        {
+          "text": "Over 70% of medicines are said to pass through medicine shops and open markets.",
+          "src": [
+            "kpmg-pharma-2026"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "What's happening now",
+      "points": [
+        {
+          "text": "Prices have gone flat: the middle price change across 31 medicines sold online was 0% from July to December, after imports rose up to 30% in April. Lonart DS went from about ₦2,000 in April 2024 to ₦3,500–4,500.",
+          "src": [
+            "ogbogwu-index",
+            "vanguard-iran-drugs",
+            "guardian-pharma-waivers"
+          ]
+        },
+        {
+          "text": "Enforcement is the big change: the Pharmacy Council inspected 10,820 premises in 2026 and sealed 7,448. NAFDAC destroyed ₦122.73bn of fake and bad products, including over 10M doses of fake malaria medicine seized at Trade Fair Market.",
+          "src": [
+            "pharmanews-pcn-7448",
+            "nairametrics-nafdac-2026"
+          ]
+        },
+        {
+          "text": "Open drug markets are being moved into licensed wholesale centres: Kano's opened in 2023 after 1,370 shops were sealed; Onitsha's traders are still bargaining over shop prices; a Lagos centre is planned.",
+          "src": [
+            "nafdac-kano-cwc",
+            "vanguard-ogbogwu-traders",
+            "politicaleconomist-cwc"
+          ]
+        },
+        {
+          "text": "Malaria medicines pay 20% duty. Local makers' ingredients are free of duty and VAT until March 2027, and makers warn of another price rise if that ends. 36 products are on a list that pushes supply to local makers.",
+          "src": [
+            "vanguard-drug-tariff",
+            "guardian-pharma-waivers",
+            "brandspur-local-makers"
+          ]
+        },
+        {
+          "text": "GSK and Sanofi stopped running their own Nigerian businesses in 2023–24 and now sell through distributors. Augmentin 625mg went from ₦4,000 to ₦25,000 within 2023.",
+          "src": [
+            "factcheck-gsk-sanofi",
+            "businessday-augmentin"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "One licensed medicine shop",
+      "points": [
+        {
+          "text": "An upstairs shop on the main road in Shasha, Egbeda, at ₦650,000 a year, selling sealed simple medicines (70% of sales, 25% margin) plus drinks, toiletries and provisions (30%, 15% margin).",
+          "src": [
+            "npc-alimosho-shops",
+            "pryme-provisions"
+          ]
+        }
+      ],
+      "math": [
+        "Start = ₦4,030,000 rent, shelves, fridge, power, licence and stock + ₦403,000 spare",
+        "Start = ₦4,433,000",
+        "Sales = 30 days × ₦40,000",
+        "Sales = ₦1,200,000 a month",
+        "Profit = ₦264,000 after stock − ₦179,167 rent and running costs − ₦18,000 theft and expiry",
+        "Profit = ₦66,833 a month",
+        "Treasury bills = ₦4,433,000 × 17.72% ÷ 12",
+        "Treasury bills = about ₦65,000 a month"
+      ],
+      "after": [
+        {
+          "text": "It breaks even at about ₦29,000 a day. At ₦25,000 it loses ₦25,000 a month; at ₦60,000 it makes ₦190,000 and pays back in 23 months; at ₦80,000, ₦313,000. Run it yourself with no assistant and add ₦70,000. At ₦40,000 a day it takes about 66 months to pay back.",
+          "reading": true
+        },
+        {
+          "text": "Supplier prices up 20% when you can only pass on 10% leaves it about breaking even. Rent of ₦1M a year cuts the base profit to about ₦38,000. The ₦40,000 a day is an assumption: most small informal businesses take ₦20,000–50,000.",
+          "src": [
+            "techcabal-moniepoint-sme"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "One Lagos pharmacy, a pharmacist's numbers",
+      "points": [
+        {
+          "text": "What a pharmacist-owner faces, and what a 60/40 partner would be buying into. Set-up includes a year's rent, fit-out, backup power, licences and ₦4M of opening stock.",
+          "src": [
+            "counseal-pharmacy",
+            "clinikehr-setup"
+          ]
+        }
+      ],
+      "math": [
+        "Start = ₦12,750,000",
+        "Sales = 30 days × ₦150,000",
+        "Sales = ₦4,500,000 a month",
+        "Profit = ₦1,125,000 after stock − ₦1,038,333 running costs − ₦67,500 losses",
+        "Profit = ₦19,167 a month"
+      ],
+      "after": [
+        {
+          "text": "It needs ₦147,000 of sales a day to break even, and the first year loses about ₦2.15M while sales build. At ₦6.0M a month it makes ₦372,000 and pays back in 37 months; at ₦8.0M, ₦842,000 in 16.",
+          "reading": true
+        },
+        {
+          "text": "As 60% of a two-shop company with a pharmacist: your ₦15.3M (₦19.0M with a reserve) earns about ₦23,000 a month at base sales and ₦446,000 at good sales, and only if the Pharmacy Council confirms in writing that two shops and a 60/40 split count.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "A licensed sub-distributor",
+      "points": [
+        {
+          "text": "A company with a pharmacist director and a pharmacist in charge, a 70 sqm store in Ajao Estate, a used van, supplying 40 pharmacies and shops ₦200,000 each a month on 30 days' credit at 10% over cost.",
+          "src": [
+            "npc-mushin-commercial",
+            "jiji-suzuki-every"
+          ]
+        }
+      ],
+      "math": [
+        "Money tied up = ₦9,900,000 store, van and papers + ₦10,909,091 stock and credit",
+        "Money tied up = ₦20,809,091",
+        "Left after stock = ₦8,000,000 − ₦7,272,727",
+        "Left after stock = ₦727,273 a month",
+        "Loss = ₦727,273 − ₦1,231,667 running costs − ₦200,000 bad debts and expiry",
+        "Loss = ₦704,394 a month"
+      ],
+      "after": [
+        {
+          "text": "It needs about ₦18.7M of sales a month to break even, ₦467,000 from each shop, with ₦25.5M tied up. If customers pay 60 days late it needs ₦35.4M in all. An unlicensed rep keeps about ₦117,000 a month on the same sales, which is why people do it; one seizure of two weeks' stock wipes out 31 months of that.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "Two more packs, naira by naira",
+      "points": [
+        {
+          "text": "Emmox 500mg, 100 amoxicillin capsules made in Nigeria by Emzor, ₦12,600 at HealthPlus: raw materials 30%, factory 6%, the maker's overheads 21% and profit 7%, distributor 7.5%, wholesaler 7%, shop 23%. Ingredient duty is waived.",
+          "src": [
+            "healthplus-emmox",
+            "nairametrics-fidson-9m",
+            "nairametrics-mecure-9m"
+          ]
+        },
+        {
+          "text": "Amlong 5mg, 30 blood-pressure tablets from India, ₦1,650 in Lagos: the Indian maker's price 35%, the importer 22%, distributor 7.5%, wholesaler 7%, shop 23%. If a 20% duty applies the importer's slice falls from ₦363 to ₦232.",
+          "src": [
+            "bonamour-amlong",
+            "zauba-amlodipine"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Who's winning and who's shrinking",
+      "points": [
+        {
+          "text": "Winning: makers. Fidson's profit after tax rose 47% in nine months, MeCure's 36%, and May & Baker's profit before tax 82%. Local makers grew from 174 to 190.",
+          "src": [
+            "nairametrics-fidson-9m",
+            "nairametrics-mecure-9m",
+            "primetimes-ingredients",
+            "brandspur-local-makers"
+          ]
+        },
+        {
+          "text": "Winning: well-funded chains. MedPlus went from 79 stores in 2022 to 150.",
+          "src": [
+            "verod-medplus"
+          ]
+        },
+        {
+          "text": "Shrinking: unlicensed medicine shops (all 2,813 found in 2026 were sealed), open drug markets being forced to move, Mopheth (6 stores to 4), and firms that gave long credit, like Medsaf.",
+          "src": [
+            "pharmanews-pcn-7448",
+            "techcabal-mopheth",
+            "condia-medsaf"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Where to start",
+      "points": [
+        {
+          "text": "Write to the Pharmacy Council's licensing department and its Lagos office in Yaba. Ask whether new medicine shop licences are open in your exact local government area and the full fee; whether a company with two pharmacies counts as a chain; whether a 60/40 split is accepted; and what a sales rep must hold.",
+          "src": [
+            "pcn-act-2022"
+          ]
+        },
+        {
+          "text": "Pick two licensed medicine shops on estates with no pharmacy nearby. Count buyers on 6 days (3 weekdays, Friday, Saturday, Sunday) at 7–9 AM, 12–2 PM and 6–9 PM, and note what 50 of them spend.",
+          "reading": true
+        },
+        {
+          "text": "Split what they buy into allowed medicines, provisions, and medicines the shop shouldn't sell, and leave the last group out. Check it against two wholesalers: a shop's weekly buying × 1.28 is its sales.",
+          "reading": true
+        },
+        {
+          "text": "₦60,000 a day is 60 buyers spending ₦1,000 each. Offer an owner a fee to see four weeks of payment-terminal records.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "The number nobody publishes",
+      "points": [
+        {
+          "text": "How much a rule-abiding medicine shop sells in a day, counting only what it may legally sell. At ₦40,000 a day the shop only matches Treasury bills; at ₦60,000 it pays about three times as much. Studies count, train and inspect these shops, but none found publishes their daily sales.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "Edge: a protected spot, open late",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "A licensed shop must sit 400 m from any pharmacy and 200 m from the next medicine shop, so a licence also protects your patch. Pharmacy sales peak at 7–8 PM in 90% of states; an outer estate shop open until 10 PM uses both.",
+          "src": [
+            "pcn-inspection-2025",
+            "moniepoint-pharmacies"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Edge: sell more than medicine",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "82% of pharmacies and medicine shops sell more than medicines, and food and drinks are 62.8% of those extra lines. Provisions carry no prescription limits.",
+          "src": [
+            "moniepoint-pharmacies"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Edge: being legal when others aren't",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "Only 21% of medicine shops inspected in Abuja in December met the rules. A shop with its licence on the wall, sealed packs and wholesaler receipts stays open when a sweep shuts its neighbours.",
+          "src": [
+            "pmnews-fct-sweep"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "What kills it",
+      "kind": "risk",
+      "points": [
+        {
+          "text": "Being sealed: 61% of medicine shops and 48% of pharmacies inspected in 2026, mostly for stocking prescription medicines, injections and drips.",
+          "src": [
+            "pharmanews-pcn-7448",
+            "pmnews-fct-sweep"
+          ]
+        },
+        {
+          "text": "Credit that isn't paid back: Neimeth has written down 31% of what buyers owe it, May & Baker 18%. Usual credit is 30–45 days.",
+          "src": [
+            "neimeth-9m-2026",
+            "mayandbaker-2025"
+          ]
+        },
+        {
+          "text": "Theft by staff, behind 42.7% of retail pharmacy stock losses.",
+          "src": [
+            "pharmanews-theft"
+          ]
+        },
+        {
+          "text": "Fake stock: over 10M doses of fake malaria medicine in one Lagos raid.",
+          "src": [
+            "nairametrics-nafdac-2026"
+          ]
+        },
+        {
+          "text": "Price wars: the same strength of malaria tablet sells from ₦1,000 to ₦8,880 by brand.",
+          "src": [
+            "ogbogwu-al"
+          ]
+        },
+        {
+          "text": "Losing your pharmacist, for a pharmacy: the licence lapses after 30 days, and there are fewer than 30,000 registered pharmacists for over 220 million people.",
+          "src": [
+            "pcn-act-2022",
+            "pharmanews-journal-mar"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The best way in",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "One small licensed medicine shop with provisions on an outer Lagos estate, used as a test. It risks a fifth to a half of your money and shows what people buy before you ask a pharmacist to be a partner.",
+          "reading": true
+        },
+        {
+          "text": "Go only if the Pharmacy Council confirms in writing that it's licensing new shops in that exact area with the full fee; the site is 400 m from every pharmacy and 200 m from every medicine shop; a two-week count shows ₦60,000 a day of goods you may legally sell; rent is ₦650,000 a year or less; and two licensed wholesalers will supply you with receipts.",
+          "reading": true
+        },
+        {
+          "text": "Stop if those aren't all met by 31 March 2027; sales stay under ₦29,000 a day for four weeks after month 3, or under ₦45,000 at month 6; missing and expired stock passes 3% of sales two months running; the only way to hit your sales is prescription medicines, antibiotics or injections; or the shop is sealed for anything you can't fix in two weeks.",
+          "reading": true
+        },
+        {
+          "text": "Ruled out: a pharmacy in your own name, a van round without a licence, a licensed distribution company at this budget (it loses ₦704,000 a month), and renting a pharmacist's licence.",
+          "reading": true
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Lawful sales a day, similar medicine shop (go at ₦60,000, stay out under ₦45,000)",
+      "value": 40000,
+      "unit": "₦ a day, assumed",
+      "about": true,
+      "date": "2026-12-31",
+      "src": "techcabal-moniepoint-sme"
+    },
+    {
+      "label": "Medicine shops inspected and sealed (under 30% would be safer)",
+      "value": 61,
+      "unit": "% in 2026",
+      "date": "2026-12",
+      "src": "pharmanews-pcn-7448"
+    },
+    {
+      "label": "One-year Treasury bill (above 26%, ₦45,000 a day no longer beats it)",
+      "value": 17.72,
+      "unit": "% a year",
+      "date": "2026-12-23",
+      "src": "nairametrics-tbill-dec23"
+    },
+    {
+      "label": "Naira to the dollar (above ₦1,600, expect new price rises)",
+      "value": 1384,
+      "unit": "₦ a US$",
+      "date": "2026-12-30",
+      "src": "nairametrics-fx-1384"
+    },
+    {
+      "label": "Lonart DS on a Lagos shelf (above ₦4,600, rerun the price shock)",
+      "value": 3850,
+      "unit": "₦ a pack",
+      "date": "2026-12",
+      "src": "medplus-lonart"
+    },
+    {
+      "label": "Main-road shop rent, outer Lagos (₦1M cuts profit to ₦38,000)",
+      "value": 650000,
+      "unit": "₦ a year",
+      "date": "2026-12",
+      "src": "npc-alimosho-shops"
+    },
+    {
+      "label": "People with health insurance (40M+ strengthens a pharmacy partnership)",
+      "value": 24000000,
+      "unit": "people",
+      "about": true,
+      "date": "2026-12-21",
+      "src": "guardian-nhia-2026"
+    },
+    {
+      "label": "Inflation (helps price rises stick)",
+      "value": 13.92,
+      "unit": "% a year",
+      "date": "2026-11",
+      "src": "nan-inflation-nov"
+    }
+  ]
+}

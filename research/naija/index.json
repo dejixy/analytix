@@ -9,13 +9,13 @@
     "rice-milling",
     "exports",
     "haulage",
+    "pharmacy",
     "onions",
     "building-materials",
     "grain-storage",
     "palm-oil"
   ],
   "planned": [
-    "Pharmacy and drug distribution",
     "Sachet and bottled water",
     "Cassava processing"
   ]

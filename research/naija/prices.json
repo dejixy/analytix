@@ -138,6 +138,21 @@
     "soybeans": {
       "name": "Soybeans",
       "show": "tonne"
+    },
+    "lonart_ds": {
+      "name": "Lonart DS, 6 tablets",
+      "show": "pack",
+      "note": "malaria medicine, made in India"
+    },
+    "amlong_5": {
+      "name": "Amlong 5mg, 30 tablets",
+      "show": "pack",
+      "note": "blood-pressure medicine, made in India"
+    },
+    "emmox_500": {
+      "name": "Emmox 500mg, 100 capsules",
+      "show": "pack",
+      "note": "amoxicillin, made in Nigeria"
     }
   },
   "prices": [
@@ -2341,6 +2356,56 @@
       "type": "CLAIM",
       "via": "duet-haulage",
       "note": "about; the September peak"
+    },
+    {
+      "item": "lonart_ds",
+      "state": "Lagos",
+      "market": "MedPlus",
+      "level": "retail",
+      "value": 3850,
+      "unit": "pack",
+      "date": "2026-12",
+      "src": "medplus-lonart",
+      "type": "CLAIM",
+      "via": "duet-pharmacy"
+    },
+    {
+      "item": "lonart_ds",
+      "state": "Lagos",
+      "market": "Bonamour",
+      "level": "retail",
+      "value": 3850,
+      "unit": "pack",
+      "date": "2026-12",
+      "src": "bonamour-lonart",
+      "type": "CLAIM",
+      "via": "duet-pharmacy"
+    },
+    {
+      "item": "amlong_5",
+      "state": "Lagos",
+      "market": "Bonamour",
+      "level": "retail",
+      "value": 1650,
+      "unit": "pack",
+      "date": "2026-12",
+      "src": "bonamour-amlong",
+      "type": "CLAIM",
+      "via": "duet-pharmacy",
+      "note": "3 strips of 10 at ₦550"
+    },
+    {
+      "item": "emmox_500",
+      "state": "Lagos",
+      "market": "HealthPlus",
+      "level": "retail",
+      "value": 12600,
+      "unit": "pack",
+      "date": "2026-12",
+      "src": "healthplus-emmox",
+      "type": "CLAIM",
+      "via": "duet-pharmacy",
+      "note": "marked sold out; older listings elsewhere look years old"
     }
   ]
 }
