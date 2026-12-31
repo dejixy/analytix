@@ -5114,5 +5114,404 @@
     "url": "https://r4d.org/wp-content/uploads/R4D-SystemsforFinancingHealthProducts-Nigeria.pdf",
     "published": null,
     "via": "Duet"
+  },
+  "agric-wet-season-2025": {
+    "title": "2025 Wet Season Agricultural Performance in Nigeria",
+    "by": "Federal Ministry of Agriculture",
+    "url": "https://agriculture.gov.ng/wp-content/uploads/2025/10/2025-Wet-Season-Agricultural-Performance-in-Nigeria.pdf",
+    "published": "2025-10",
+    "via": "Duet"
+  },
+  "aps-2024": {
+    "title": "Agricultural Productivity Survey 2024, national report",
+    "by": "Federal Government of Nigeria",
+    "url": "https://productivity.gov.ng/wp-content/uploads/2025/07/Year-2024-Agricultural-Productivity-Survey-APS-National-Report_.pdf",
+    "published": "2025-07",
+    "via": "Duet"
+  },
+  "indexbox-yams": {
+    "title": "Yams in Africa: market overview 2024",
+    "by": "IndexBox (estimate)",
+    "url": "https://www.indexbox.io/blog/yams-africa-market-overview-2024/",
+    "published": null,
+    "via": "Duet"
+  },
+  "gobeyondlocal-yam": {
+    "title": "Nigeria's yam production: 67% of global output",
+    "by": "Go Beyond Local, quoting the root crops institute",
+    "url": "https://gobeyondlocal.com/agriculture/nigeria-yam-production-67-percent-global-output/",
+    "published": "2026-03",
+    "via": "Duet"
+  },
+  "sahel-yam": {
+    "title": "Nigeria Yam Improvement for Processing report (2013/14 study)",
+    "by": "Sahel Capital",
+    "url": "https://sahelcapital.com/wp-content/uploads/2021/07/Nigeria-Yam-Improvement-for-Processing-Report.pdf",
+    "published": "2021-07",
+    "via": "Duet"
+  },
+  "dailytrust-food-waste": {
+    "title": "Nigeria wasting rice, yam, fish amid food crisis",
+    "by": "Daily Trust",
+    "url": "https://dailytrust.com/nigeria-wasting-rice-yam-fish-amid-food-crisis-report/",
+    "published": "2024-08",
+    "via": "Duet"
+  },
+  "makurdi-yam-trial": {
+    "title": "Six-month yam storage trial in Makurdi",
+    "by": "BMC Plant Biology, via PubMed Central",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13866539/",
+    "published": "2026-09",
+    "via": "Duet"
+  },
+  "agora-census": {
+    "title": "Ten insights from the agricultural census report",
+    "by": "Agora Policy",
+    "url": "https://agorapolicy.org/our-blogs/164-ten-insights-from-the-agricultural-census-report.html",
+    "published": null,
+    "via": "Duet"
+  },
+  "bsum-yam-marketing": {
+    "title": "Yam marketing in Benue State (2023 data)",
+    "by": "Benue State University journal",
+    "url": "https://bsum.edu.ng/journals/jesr/vol10n1/files/11.pdf",
+    "published": null,
+    "via": "Duet"
+  },
+  "iita-yam-2012": {
+    "title": "Yam market study (2012)",
+    "by": "IITA, in Gates Open Research",
+    "url": "https://gatesopenresearch.org/documents/3-86/pdf",
+    "published": null,
+    "via": "Duet"
+  },
+  "guardian-yam-luxury": {
+    "title": "How yam, Nigerians' major staple, became a luxury item for average homes",
+    "by": "The Guardian",
+    "url": "https://guardian.ng/saturday-magazine/how-yam-nigerians-major-staple-became-luxury-item-for-average-homes/",
+    "published": "2024-05-25",
+    "via": "Duet"
+  },
+  "zauba-yam-exporters": {
+    "title": "Yam exports from Nigeria: exporters",
+    "by": "Zauba (US customs records)",
+    "url": "https://www.zauba.com/yam-exports-from-nigeria-gdzt0ppyiau6-exporters",
+    "published": "2026-12",
+    "via": "Duet"
+  },
+  "vantage-yam": {
+    "title": "Yam farming in Nigeria: what the numbers actually look like",
+    "by": "Vantage",
+    "url": "https://vantagenigeria.com/2026/10/28/yam-farming-in-nigeria-what-the-numbers-actually-look-like/",
+    "published": "2026-10-28",
+    "via": "Duet"
+  },
+  "nationalrecord-zakibiam": {
+    "title": "Insecurity: Zaki-Biam yam market asks govt to increase cash withdrawal limit",
+    "by": "National Record",
+    "url": "https://www.nationalrecord.com.ng/insecurity-zaki-biam-yam-market-asks-govt-to-increase-cash-withdrawal-limit-establish-bank-other-facilities/",
+    "published": "2024-05",
+    "via": "Duet"
+  },
+  "headtopics-zakibiam": {
+    "title": "Despite huge revenue, Zaki-Biam yam market needs upgrade",
+    "by": "Headtopics",
+    "url": "https://ng.headtopics.com/news/despite-huge-revenue-zaki-biam-yam-market-needs-upgrade-17805578",
+    "published": "2021-01",
+    "via": "Duet"
+  },
+  "benueinfo-aliade-nov": {
+    "title": "Aliade market watch: latest prices of food commodities as of November 12",
+    "by": "Benue Info",
+    "url": "https://benueinfo.com/article/aliade-market-watch-check-latest-prices-of-food-commodities-as-of-november-12",
+    "published": "2026-11-12",
+    "via": "Duet"
+  },
+  "dailytrust-arewa-lagos": {
+    "title": "From Arewa to Lagos: a journey of northern enterprise",
+    "by": "Daily Trust",
+    "url": "https://dailytrust.com/from-arewa-to-lagos-a-journey-of-northern-enterprise/",
+    "published": "2025-08-23",
+    "via": "Duet"
+  },
+  "naltf-agyaragu": {
+    "title": "House of Reps moves to save Agyaragu yam hub with new storage facility",
+    "by": "NALTF",
+    "url": "https://naltf.gov.ng/house-of-reps-moves-to-save-agyaragu-yam-hub-with-new-megastructure-storage-facility/",
+    "published": "2026-07",
+    "via": "Duet"
+  },
+  "vanguard-yam-april": {
+    "title": "Yam prices rise across Lagos markets as traders, consumers lament",
+    "by": "Vanguard",
+    "url": "https://www.vanguardngr.com/2026/04/yam-prices-rise-across-lagos-markets-as-traders-consumers-lament/",
+    "published": "2026-04-26",
+    "via": "Duet"
+  },
+  "nairametrics-yamflour-nov": {
+    "title": "Food prices across five Lagos markets in November 2026",
+    "by": "Nairametrics",
+    "url": "https://nairametrics.com/2026/11/22/food-prices-across-five-lagos-markets-in-november-2026-where-staples-are-cheaper-and-where-shoppers-pay-more/",
+    "published": "2026-11-22",
+    "via": "Duet"
+  },
+  "arketdata-yam-large": {
+    "title": "Yam (large) prices in Lagos",
+    "by": "Arketdata (tracker)",
+    "url": "https://arketdata.com/prices/yam-large/lagos",
+    "published": "2026-12",
+    "via": "Duet"
+  },
+  "arketdata-yam-medium": {
+    "title": "Yam (medium) prices in Lagos",
+    "by": "Arketdata (tracker)",
+    "url": "https://arketdata.com/prices/yam-medium/lagos",
+    "published": "2026-12",
+    "via": "Duet"
+  },
+  "arketdata-gboko": {
+    "title": "Gboko main market prices",
+    "by": "Arketdata (tracker)",
+    "url": "https://arketdata.com/markets/gboko-main-market",
+    "published": "2026-12",
+    "via": "Duet"
+  },
+  "nairametrics-yam-levies": {
+    "title": "Truck drivers spend over N450,000 as levies to transport yam from north to south: Taiwo Oyedele",
+    "by": "Nairametrics",
+    "url": "https://nairametrics.com/2024/09/19/nigeria-truck-drivers-spend-over-n450000-as-levies-to-transport-yam-from-north-to-south-taiwo-oyedele/",
+    "published": "2024-09-19",
+    "via": "Duet"
+  },
+  "nepc-feb-2026": {
+    "title": "Local commodity prices, February 2026",
+    "by": "Nigerian Export Promotion Council",
+    "url": "https://nepc.gov.ng/cms/wp-content/uploads/2026/03/Local-Commodity-Price-FEB-2026.pdf",
+    "published": "2026-03",
+    "via": "Duet"
+  },
+  "nepc-may-2026": {
+    "title": "Local commodity prices, May 2026",
+    "by": "Nigerian Export Promotion Council",
+    "url": "https://nepc.gov.ng/cms/wp-content/uploads/2026/06/MAY-2026-LOCAL-COMMODITY-PRICE-LIST.pdf",
+    "published": "2026-06",
+    "via": "Duet"
+  },
+  "nepc-sep-2026": {
+    "title": "Local commodity prices, September 2026",
+    "by": "Nigerian Export Promotion Council",
+    "url": "https://nepc.gov.ng/cms/wp-content/uploads/2026/10/SEPTEMBER-LICPL.pdf",
+    "published": "2026-10",
+    "via": "Duet"
+  },
+  "nepc-sep-2025": {
+    "title": "Local commodity prices, September 2025",
+    "by": "Nigerian Export Promotion Council",
+    "url": "https://nepc.gov.ng/cms/wp-content/uploads/2025/10/Local-Commodity-Price-2025-1September.pdf",
+    "published": "2025-10",
+    "via": "Duet"
+  },
+  "nepc-mar-2025": {
+    "title": "Local commodity prices, March 2025",
+    "by": "Nigerian Export Promotion Council",
+    "url": "https://nepc.gov.ng/cms/wp-content/uploads/2025/04/March-Local-Commodity-Price-2025.pdf",
+    "published": "2025-04",
+    "via": "Duet"
+  },
+  "farmagric-tracker": {
+    "title": "Price tracker data",
+    "by": "FarmAgric (tracker)",
+    "url": "https://farmagric.com/price-tracker-data/",
+    "published": "2026-09",
+    "via": "Duet"
+  },
+  "nairametrics-lagos-jun25": {
+    "title": "Dry onions up 17.65%, pepper down 29.41% as Lagos markets swing in June 2025",
+    "by": "Nairametrics",
+    "url": "https://nairametrics.com/2025/06/17/food-price-dry-onions-up-17-65-pepper-down-29-41-as-lagos-markets-swing-in-june-2025/",
+    "published": "2025-06-17",
+    "via": "Duet"
+  },
+  "nairametrics-lagos-aug25": {
+    "title": "Lagos food market update: price of titus fish, pepper surges as others plunge",
+    "by": "Nairametrics",
+    "url": "https://nairametrics.com/2025/08/14/lagos-food-market-update-price-of-titus-fish-pepper-surges-as-others-plunge/",
+    "published": "2025-08-14",
+    "via": "Duet"
+  },
+  "nairametrics-lagos-nov25": {
+    "title": "Lagos food prices decline except for onions, fish and a few essentials",
+    "by": "Nairametrics",
+    "url": "https://nairametrics.com/2025/11/24/lagos-food-prices-decline-except-for-onions-fish-and-a-few-essentials/",
+    "published": "2025-11-24",
+    "via": "Duet"
+  },
+  "vanguard-yam-oct": {
+    "title": "Why food prices remain high despite FG's interventions, ongoing harvest",
+    "by": "Vanguard",
+    "url": "https://www.vanguardngr.com/2026/10/why-food-prices-remain-high-despite-fgs-interventions-ongoing-harvest/",
+    "published": "2026-10",
+    "via": "Duet"
+  },
+  "fourthplate-floods": {
+    "title": "Nigeria floods destroy farmland",
+    "by": "The Fourth Plate",
+    "url": "https://thefourthplate.com/2026/10/15/nigeria-floods-destroy-farmland/",
+    "published": "2026-10-15",
+    "via": "Duet"
+  },
+  "politicsnigeria-tordonga": {
+    "title": "Soldiers foil attack on Benue yam market, kill two",
+    "by": "Politics Nigeria",
+    "url": "https://politicsnigeria.com/2026/06/28/just-in-soldiers-foil-attack-on-benue-yam-market-kill-two-terrorists/",
+    "published": "2026-06-28",
+    "via": "Duet"
+  },
+  "vanguard-sankera": {
+    "title": "Fresh attacks rock Benue's Sankera axis, one killed",
+    "by": "Vanguard",
+    "url": "https://www.vanguardngr.com/2026/07/fresh-attacks-rock-benues-sankera-axis-one-killed/",
+    "published": "2026-07",
+    "via": "Duet"
+  },
+  "dailytrust-paiko-crash": {
+    "title": "New harvests crash old yams prices in Niger",
+    "by": "Daily Trust",
+    "url": "https://dailytrust.com/new-harvests-crash-old-yams-prices-in-niger/",
+    "published": "2025-08",
+    "via": "Duet"
+  },
+  "shore-ayoola": {
+    "title": "How Segun Olaye built Ayoola Foods",
+    "by": "Shore Africa",
+    "url": "https://shore.africa/2026/09/29/how-segun-olaye-built-ayoola-foods/",
+    "published": "2026-09-29",
+    "via": "Duet"
+  },
+  "nan-chocolate-yam": {
+    "title": "Lagos consumers raise alarm over discoloured yam tubers",
+    "by": "Nigerian Observer, on a NAN report",
+    "url": "https://nigerianobservernews.com/2026/10/lagos-consumers-raise-alarm-over-discoloured-yam-tubers/",
+    "published": "2026-10",
+    "via": "Duet"
+  },
+  "investigator-road": {
+    "title": "The missing road: how FG paid N556 million for a project that doesn't exist",
+    "by": "The Investigator",
+    "url": "https://theinvestigator.ng/2026/01/the-missing-road-how-fg-paid-n556-million-for-a-project-that-doesnt-exist/",
+    "published": "2026-01",
+    "via": "Duet"
+  },
+  "pryme-yam-bulk": {
+    "title": "Buying yam and farm produce in bulk in Makurdi",
+    "by": "Pryme",
+    "url": "https://www.mypryme.com/blog/buying-yam-and-farm-produce-in-bulk-makurdi",
+    "published": "2026-10-19",
+    "via": "Duet"
+  },
+  "legit-yam-loss": {
+    "title": "I regret: Nigerian man buys yams in Makurdi, returns to sell at a loss in Lagos",
+    "by": "Legit.ng",
+    "url": "https://www.legit.ng/people/1531649-i-regret-business-nigerian-man-buys-yams-n20-makurdi-returns-sell-loss-lagos/",
+    "published": "2023-06",
+    "via": "Duet"
+  },
+  "nairaland-mile12-yam": {
+    "title": "Yam business: things you should know",
+    "by": "Nairaland forum",
+    "url": "https://www.nairaland.com/4971184/yam-business-things-should-know",
+    "published": "2019-01",
+    "via": "Duet"
+  },
+  "fao-yam-storage": {
+    "title": "Post-harvest compendium: yams",
+    "by": "FAO",
+    "url": "https://www.fao.org/fileadmin/user_upload/inpho/docs/Post_Harvest_Compendium_-_Yams.pdf",
+    "published": null,
+    "via": "Duet"
+  },
+  "atlanticyam": {
+    "title": "Atlantic Yam",
+    "by": "Atlantic Yam (UK importer)",
+    "url": "https://atlanticyam.co.uk/",
+    "published": null,
+    "via": "Duet"
+  },
+  "gtaic-uk-yam": {
+    "title": "Fresh, frozen or dried yam market, United Kingdom: trends in 2026",
+    "by": "GTAIC, on UK import data",
+    "url": "https://gtaic.ai/market-reports/fresh-frozen-or-dried-yam-pellets-market-united-kingdom-trends-in-2026",
+    "published": null,
+    "via": "Duet"
+  },
+  "statehouse-yam-rejection": {
+    "title": "Exporters debunk yam export rejection stories",
+    "by": "State House",
+    "url": "https://statehouse.gov.ng/news/press-release-exporters-debunk-yam-export-rejection-stories/",
+    "published": null,
+    "via": "Duet"
+  },
+  "usda-yam": {
+    "title": "Commodity import requirements: fresh yam",
+    "by": "USDA APHIS",
+    "url": "https://acir.aphis.usda.gov/s/acir-document-detail?rowId=a0jt000001AiGGZAA3&Document_Type=Commodity%20Import%20Requirements",
+    "published": null,
+    "via": "Duet"
+  },
+  "thecable-yam-ban": {
+    "title": "Tinubu signs bills to expand exports, strengthen rights of IDPs",
+    "by": "TheCable",
+    "url": "https://www.thecable.ng/tinubu-signs-bills-to-expand-exports-strengthen-rights-of-idps/",
+    "published": "2026-02",
+    "via": "Duet"
+  },
+  "newsghana-yam": {
+    "title": "Behind Ghana's 559% yam export surge: a data story",
+    "by": "News Ghana",
+    "url": "https://www.newsghana.com.gh/behind-ghanas-559-yam-export-surge-a-data-story/",
+    "published": "2026-04",
+    "via": "Duet"
+  },
+  "deebestvine-yam": {
+    "title": "Yam (puna) box, 20kg",
+    "by": "Dee Best Vine (UK shop)",
+    "url": "https://deebestvine.co.uk/product/yam-puna-box-20kg/",
+    "published": null,
+    "via": "Duet"
+  },
+  "tribune-food-basket": {
+    "title": "This food basket is gradually becoming empty",
+    "by": "Tribune",
+    "url": "https://tribuneonlineng.com/this-food-basket-is-gradually-becoming-empty/",
+    "published": "2025-01",
+    "via": "Duet"
+  },
+  "ecourseware-roasted": {
+    "title": "Roasted yam business",
+    "by": "eCourseware",
+    "url": "https://ecourseware.ng/roasted-yam-business",
+    "published": "2026-10",
+    "via": "Duet"
+  },
+  "iita-yam-handbook": {
+    "title": "Yam handbook: tuber weights",
+    "by": "IITA",
+    "url": "https://cgspace.cgiar.org/server/api/core/bitstreams/bfc6f472-e015-4a51-98a5-4cd243e0f5b8/content",
+    "published": null,
+    "via": "Duet"
+  },
+  "vanguard-gwagwalada-yam": {
+    "title": "Why yam is expensive: traders",
+    "by": "Vanguard",
+    "url": "https://www.vanguardngr.com/2025/09/why-yam-is-expensive-traders/",
+    "published": "2025-09",
+    "via": "Duet"
+  },
+  "njaat-bauchi-yam": {
+    "title": "Yam marketing margins in Bauchi (2019 data)",
+    "by": "NJAAT journal",
+    "url": "https://njaat.com.ng/index.php/njaat/article/download/1540/1088/3984",
+    "published": null,
+    "via": "Duet"
   }
 }

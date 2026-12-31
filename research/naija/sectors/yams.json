@@ -1,0 +1,890 @@
+{
+  "id": "yams",
+  "code": "YAMS",
+  "name": "Yam trading",
+  "line": "Moving yam from the big markets in Benue, Nasarawa and Niger to Lagos traders, shops and kitchens.",
+  "checked": "2026-12-31",
+  "verdict": {
+    "tone": "careful",
+    "word": "Supply Lagos kitchens first",
+    "text": "Start small in Lagos: about ₦4.8M to supply five food businesses with medium yam bought off the trailer, for about ₦275,000 a month. That also tells you, every week, the Lagos trailer price nobody publishes. Move to one half truck from Benue (₦7.3M, about ₦2.26M a trip on paper) only if a 4-week test shows you keep ₦400 or more a tuber, customers pay within 7 days and you throw away 5% or less. Leave storage alone: it only beats a quick sale if prices rise 30% in four months, and last season they rose 6%. Leave export alone: one container needs about ₦28.1M. Stop if you've lost ₦1M in all."
+  },
+  "items": [
+    "yam",
+    "yam_tuber"
+  ],
+  "pool": [
+    {
+      "value": 55784099,
+      "unit": "tonnes grown in 2025",
+      "date": "2025-10",
+      "src": "agric-wet-season-2025",
+      "label": "Yam grown",
+      "note": "on 6.45M hectares; the UN counts 65.3M t for 2024, so don't mix the two"
+    },
+    {
+      "value": 23500000000000.0,
+      "unit": "₦ at Benue market prices",
+      "date": "2026-11",
+      "src": "nepc-nov-prices",
+      "calc": true,
+      "about": true,
+      "label": "What it's worth",
+      "note": "55.8M t at about ₦421,000 a tonne; much is eaten on the farm or kept as seed"
+    },
+    {
+      "low": 20,
+      "high": 30,
+      "unit": "% lost after harvest",
+      "date": "2026-03",
+      "src": "gobeyondlocal-yam",
+      "label": "Lost",
+      "note": "11–17M tonnes a year; 10–15% on the road alone"
+    },
+    {
+      "value": 2000000,
+      "unit": "tubers a week through Zaki-Biam",
+      "date": "2024-08",
+      "src": "dailytrust-food-waste",
+      "about": true,
+      "label": "The biggest market",
+      "note": "more than 200 trucks a week, by one 2024 account"
+    },
+    {
+      "value": 1800,
+      "unit": "tonnes exported in 2024",
+      "date": "2026-11",
+      "src": "simpson-yam",
+      "about": true,
+      "label": "Exported",
+      "note": "at about US$288 a tonne; Ghana sold 55,754 t at US$1,135"
+    }
+  ],
+  "shares": {
+    "title": "Where each naira goes",
+    "end": "Lagos shoppers pay",
+    "note": "100 big tubers bought in Benue at November's ₦150,000 and sold one by one in Lagos at ₦3,500, the lowest weekly reading that month. 10 are lost on the road and counted at the shop price; the other 90 pay everyone else. The truck, the agent and the retailer's cut are assumptions. At the month's average of ₦4,725 a tuber the trader's slice rises to 30%.",
+    "total": {
+      "value": 350000,
+      "unit": "₦ for 100 big tubers, Lagos shop price",
+      "date": "2026-11-09",
+      "src": "arketdata-yam-large"
+    },
+    "parts": [
+      {
+        "value": 108000,
+        "unit": "₦ for 100 big tubers",
+        "date": "2024-01",
+        "src": "bsum-yam-marketing",
+        "label": "Farmer",
+        "note": "what traders paid for top grade in a 2023 Benue study"
+      },
+      {
+        "value": 42000,
+        "unit": "₦ for 100 big tubers",
+        "date": "2026-11-29",
+        "src": "nepc-nov-prices",
+        "calc": true,
+        "label": "Benue aggregator and wholesaler",
+        "note": "₦150,000 less ₦108,000"
+      },
+      {
+        "value": 2296,
+        "unit": "₦ for 100 big tubers",
+        "date": "2024-01",
+        "src": "bsum-yam-marketing",
+        "calc": true,
+        "label": "Market fees and loading",
+        "note": "₦296 in levies and ₦2,000 to load and offload"
+      },
+      {
+        "value": 25000,
+        "unit": "₦ for 100 big tubers",
+        "date": "2026-11-26",
+        "src": "leadership-cattle-fares",
+        "calc": true,
+        "label": "Truck",
+        "note": "₦2.0M for 8,000 tubers, assumed"
+      },
+      {
+        "value": 5625,
+        "unit": "₦ for 100 big tubers",
+        "date": "2024-09-19",
+        "src": "nairametrics-yam-levies",
+        "calc": true,
+        "label": "Checkpoints",
+        "note": "₦450,000 a truck over 80 heaps"
+      },
+      {
+        "value": 35000,
+        "unit": "₦ for 100 big tubers",
+        "date": "2021-07",
+        "src": "sahel-yam",
+        "calc": true,
+        "label": "Lost on the road",
+        "note": "10 tubers in 100, the low end of 10–15%"
+      },
+      {
+        "value": 12600,
+        "unit": "₦ for 100 big tubers",
+        "date": "2021-07",
+        "src": "sahel-yam",
+        "calc": true,
+        "label": "Lagos market agent",
+        "note": "5% of the wholesale price, assumed"
+      },
+      {
+        "value": 63000,
+        "unit": "₦ for 100 big tubers",
+        "date": "2024-05-25",
+        "src": "guardian-yam-luxury",
+        "calc": true,
+        "label": "Lagos retailer",
+        "note": "20% of its sales, assumed"
+      },
+      {
+        "value": 56479,
+        "unit": "₦ for 100 big tubers",
+        "date": "2026-11-09",
+        "src": "arketdata-yam-large",
+        "calc": true,
+        "label": "Trader who moved the load",
+        "note": "what's left"
+      }
+    ]
+  },
+  "chain": [
+    {
+      "step": "Farmers",
+      "who": "About 14.6M households may grow yam. A hectare yields about 8.65 t and costs ₦0.9–1.2M to grow",
+      "price": {
+        "value": 108000,
+        "unit": "₦ for 100 big tubers",
+        "date": "2024-01",
+        "src": "bsum-yam-marketing",
+        "note": "a 2023 study's price to traders, top grade"
+      }
+    },
+    {
+      "step": "Village aggregators and Benue wholesalers",
+      "who": "14,760 yam marketers on the Benue association's list. Zaki-Biam has about 650 yam shops",
+      "players": {
+        "value": 14760,
+        "unit": "yam marketers in Benue",
+        "date": "2024-01",
+        "src": "bsum-yam-marketing"
+      },
+      "price": {
+        "value": 150000,
+        "unit": "₦ for 100 big tubers",
+        "date": "2026-11-29",
+        "src": "nepc-nov-prices",
+        "note": "Benue market; ₦52,000 for 100 small"
+      },
+      "margin": {
+        "value": 28,
+        "unit": "% gross",
+        "date": "2024-01",
+        "src": "bsum-yam-marketing",
+        "calc": true,
+        "note": "2023 study"
+      }
+    },
+    {
+      "step": "Truckers",
+      "who": "Fare from Benue not published; ₦2.0M assumed. Checkpoints took about ₦450,000 a truck in 2024, though one driver paid ₦67,000 in 2025"
+    },
+    {
+      "step": "Traders who move the load",
+      "who": "Sell off the trailer at Mile 12, Ile-Epo and Oyingbo. Paiko dealers give Lagos buyers about two weeks to sell a load",
+      "price": {
+        "value": 280000,
+        "unit": "₦ for 100 big tubers",
+        "date": "2026-11-09",
+        "src": "arketdata-yam-large",
+        "calc": true,
+        "about": true,
+        "note": "assumed: ₦3,500 shop price less 20%; nobody publishes it"
+      },
+      "margin": {
+        "low": 20,
+        "high": 26,
+        "unit": "% gross, Lagos wholesalers",
+        "date": "2012-12",
+        "src": "iita-yam-2012",
+        "note": "a 2012 study"
+      }
+    },
+    {
+      "step": "Lagos market agents",
+      "who": "Took ₦1,300 per 100 tubers at Mile 12 in 2013/14",
+      "margin": {
+        "low": 3,
+        "high": 6,
+        "unit": "% of the price",
+        "date": "2021-07",
+        "src": "sahel-yam"
+      }
+    },
+    {
+      "step": "Lagos retailers",
+      "who": "One Ile-Epo seller kept ₦100 on a ₦3,000 tuber and sold 10 a day in 2024",
+      "price": {
+        "value": 350000,
+        "unit": "₦ for 100 big tubers",
+        "date": "2026-11-09",
+        "src": "arketdata-yam-large",
+        "note": "₦3,500 a tuber; the November average was ₦4,725"
+      },
+      "margin": {
+        "low": 19,
+        "high": 25,
+        "unit": "% gross",
+        "date": "2024-05-25",
+        "src": "njaat-bauchi-yam",
+        "note": "studies; one seller reported 3%"
+      }
+    },
+    {
+      "step": "Restaurants and caterers",
+      "who": "Fast food outlets buy twice a week. A roasted-yam seller turns a ₦3,000 tuber into ₦4,000 of slices"
+    },
+    {
+      "step": "Flour makers",
+      "who": "Ayoola sells pounded yam flour at about ₦4,100 a kg, so it can't buy yam at Lagos shop prices; it needs cheap small yam near the farm",
+      "margin": {
+        "low": 20,
+        "high": 25,
+        "unit": "%",
+        "date": "2021-07",
+        "src": "sahel-yam",
+        "note": "2013/14"
+      }
+    },
+    {
+      "step": "Exporters",
+      "who": "Mostly small US-bound shippers. The UK paid US$979 a tonne for Nigerian yam in 2024, but only 46.2 t went",
+      "players": {
+        "value": 236,
+        "unit": "names in US-bound customs records",
+        "date": "2026-12",
+        "src": "zauba-yam-exporters"
+      },
+      "price": {
+        "value": 288,
+        "unit": "US$ a tonne declared, 2024",
+        "date": "2026-11",
+        "src": "simpson-yam"
+      },
+      "revenue": {
+        "value": 518819,
+        "unit": "US$ in 2024",
+        "date": "2026-11",
+        "src": "simpson-yam"
+      }
+    }
+  ],
+  "majors": [
+    {
+      "name": "Infrasource Resources",
+      "step": "Exporter to the US",
+      "what": "Latest shipment 1 August 2026",
+      "size": {
+        "value": 700,
+        "unit": "tonnes in 34 shipments",
+        "date": "2026-08",
+        "src": "zauba-yam-exporters"
+      }
+    },
+    {
+      "name": "Larise Foods Nigeria",
+      "step": "Exporter to the US",
+      "what": "Latest shipment 15 May 2026",
+      "size": {
+        "value": 524,
+        "unit": "tonnes in 26 shipments",
+        "date": "2026-05",
+        "src": "zauba-yam-exporters"
+      }
+    },
+    {
+      "name": "Uplove Global Ventures",
+      "step": "Exporter to the US",
+      "what": "Still shipping on 20 October 2026",
+      "size": {
+        "value": 455,
+        "unit": "tonnes in 31 shipments",
+        "date": "2026-10-20",
+        "src": "zauba-yam-exporters"
+      }
+    },
+    {
+      "name": "Ayoola Foods",
+      "step": "Pounded yam flour and elubo",
+      "what": "0.9 kg sells for ₦3,700 in Lagos",
+      "revenue": {
+        "value": 3000000000.0,
+        "unit": "₦ in 2012, more than",
+        "date": "2012-12",
+        "src": "shore-ayoola"
+      }
+    },
+    {
+      "name": "Ola-Ola",
+      "step": "Pounded yam flour",
+      "what": "Sells at about ₦11,000 a kg, nearly three times Ayoola",
+      "src": [
+        "nairametrics-yamflour-nov"
+      ]
+    },
+    {
+      "name": "Zaki-Biam yam market",
+      "step": "Benue",
+      "what": "The council took ₦3,000 a truck and shops paid ₦1,000 a week in 2021",
+      "size": {
+        "value": 650,
+        "unit": "yam shops",
+        "date": "2021-01",
+        "src": "headtopics-zakibiam"
+      }
+    },
+    {
+      "name": "Ile-Epo market",
+      "step": "Lagos",
+      "what": "Fell from almost 10 yam trucks a day to 3 or 4",
+      "size": {
+        "value": 3.5,
+        "unit": "yam trucks a day",
+        "date": "2025-08-23",
+        "src": "dailytrust-arewa-lagos",
+        "about": true
+      }
+    }
+  ],
+  "doing": [
+    {
+      "text": "Selling half and full truckloads to Lagos buyers at Paiko, Niger State: \"we give them two weeks to sell before they return for another purchase\", the dealers' secretary said.",
+      "src": [
+        "dailytrust-arewa-lagos"
+      ]
+    },
+    {
+      "text": "Buying from several states: an Oyingbo seller of 25 years buys from Ado-Ekiti and Kwara; an Ikotun seller buys from Abuja, Oyo, Ilorin, Edo and Kwara.",
+      "src": [
+        "nan-chocolate-yam"
+      ]
+    },
+    {
+      "text": "Selling straight off trailers sent from the north at Oyingbo.",
+      "src": [
+        "vanguard-yam-april"
+      ]
+    },
+    {
+      "text": "Moving yam past checkpoints: about ₦1,000 each, and up to ₦25,000 for fruit and yam trucks at two spots between Benue and Abuja in December.",
+      "src": [
+        "allafrica-road-tolls"
+      ]
+    },
+    {
+      "text": "Losing half a load to a bad road: a Cross River trader's 4-hour trip took 8–10 hours in January.",
+      "src": [
+        "investigator-road"
+      ]
+    },
+    {
+      "text": "Shipping small lots to the US: Uplove, Infrasource and Larise have each sent 450–700 tonnes over several years.",
+      "src": [
+        "zauba-yam-exporters"
+      ]
+    },
+    {
+      "text": "Holding old yam for a better price, and losing: big old yams at Paiko fetched ₦550,000 per 100 in August 2025 when holders had hoped for ₦1M.",
+      "src": [
+        "dailytrust-paiko-crash"
+      ]
+    },
+    {
+      "text": "Roasting it: a ₦3,000 medium tuber cut into 8 pieces at ₦500 leaves ₦1,000 before charcoal and labour.",
+      "src": [
+        "ecourseware-roasted"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "title": "Who pays, and when",
+      "points": [
+        {
+          "text": "Mostly cash. Zaki-Biam buyers carry cash to the market, which is why traders there asked for higher withdrawal limits, and why robberies happen.",
+          "src": [
+            "nationalrecord-zakibiam"
+          ]
+        },
+        {
+          "text": "Supermarkets bought weekly but paid after 30–120 days in 2013/14. Small restaurants' terms aren't published.",
+          "src": [
+            "sahel-yam"
+          ]
+        },
+        {
+          "text": "Pay a deposit, then the balance only after a counted loading: \"Never pay the full amount before loading.\"",
+          "src": [
+            "pryme-yam-bulk"
+          ]
+        },
+        {
+          "text": "Getting in at Lagos markets is disputed: one trader said in 2014 he was forced to sell at a giveaway price for not being in the yam sellers' association; a Mile 12 seller said in 2019 you only need tickets to offload. Mile 12's yam section now has its own chairman.",
+          "src": [
+            "legit-yam-loss",
+            "nairaland-mile12-yam",
+            "fij-mile12-levies"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The calendar",
+      "points": [
+        {
+          "text": "New yam arrives around August, the main harvest runs to December and January, and the lean months are about May to July. In Lagos, prices peaked in June or July and were lowest around November to February in both years.",
+          "src": [
+            "farmagric-tracker",
+            "nairametrics-lagos-jun25",
+            "nairametrics-lagos-nov25"
+          ]
+        },
+        {
+          "text": "A big tuber in Lagos went from ₦5,000 in November 2025 to ₦7,500 in June: 50%. A medium one went from ₦2,442 in December 2025 to ₦3,180 in July 2026: 30%.",
+          "src": [
+            "nairametrics-lagos-nov25",
+            "nairametrics-lagos-jun25",
+            "farmagric-tracker"
+          ]
+        },
+        {
+          "text": "2026 was a cheap year upcountry. In the first week of September, 100 big tubers fell from ₦200,000 to ₦150,000 in Benue and from ₦600,000 to ₦205,000 in Nasarawa on a year earlier. Benue was ₦80,000–82,000 in February.",
+          "src": [
+            "nepc-sep-2025",
+            "nepc-sep-2026",
+            "nepc-feb-2026"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "What's happening now",
+      "points": [
+        {
+          "text": "Floods hit about 107,000 hectares of farmland by mid-October 2026; the yam share isn't known.",
+          "src": [
+            "fourthplate-floods"
+          ]
+        },
+        {
+          "text": "Insecurity: soldiers stopped an attack on Tor Donga yam market in Benue in June, and roads round Zaki-Biam were called unsafe in July.",
+          "src": [
+            "politicsnigeria-tordonga",
+            "vanguard-sankera"
+          ]
+        },
+        {
+          "text": "Truck fares from the north doubled, from ₦1M to ₦2–2.5M.",
+          "src": [
+            "leadership-cattle-fares"
+          ]
+        },
+        {
+          "text": "\"Chocolate yam\", tubers brown inside, put Lagos buyers off in October.",
+          "src": [
+            "nan-chocolate-yam"
+          ]
+        },
+        {
+          "text": "Yam was on the export ban list until a repeal was signed, reported in February 2026.",
+          "src": [
+            "thecable-yam-ban"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Storage: fine for two months, then rot climbs",
+      "points": [
+        {
+          "text": "In a six-month Makurdi trial of 540 tubers, almost none rotted in a barn in the first two months. By month 3, 10% had rotted; month 4, 26.7%; month 6, 50%. They also lost 21.3% of their weight by month 4 and 20% had sprouted. Raised racks cut the weight loss but not the rot.",
+          "src": [
+            "makurdi-yam-trial"
+          ]
+        },
+        {
+          "text": "A traditional barn costs ₦80,000–250,000 and loses 10–15% in 3 months. An improved barn with shade, air and racks is said to lose only 10% over 5–6 months. A cool store at 15–16°C keeps yam 6–7 months, but below about 12°C yam is damaged, so a normal cold room is too cold.",
+          "src": [
+            "vantage-yam",
+            "fao-yam-storage"
+          ]
+        },
+        {
+          "text": "Heal the skin first: 4–8 days at 29–32°C in damp air lets cuts seal. Pull out soft tubers before they spoil their neighbours.",
+          "src": [
+            "fao-yam-storage"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "One truck, Benue to Lagos",
+      "points": [
+        {
+          "text": "8,000 big tubers (about 28.5 t) bought in Benue in November at ₦150,000 per 100, trucked to Lagos, 10% lost on the way, sold off the trailer at ₦2,800 a tuber through an agent taking 5%.",
+          "src": [
+            "nepc-nov-prices",
+            "sahel-yam"
+          ]
+        }
+      ],
+      "math": [
+        "Cost = ₦12,000,000 yam + ₦2,633,680 truck, checkpoints, fees and loading",
+        "Cost = ₦14,633,680",
+        "Sales = 7,200 tubers × ₦2,800",
+        "Sales = ₦20,160,000",
+        "Profit = ₦20,160,000 − ₦1,008,000 agent − ₦14,633,680",
+        "Profit = ₦4,518,320 a trip"
+      ],
+      "after": [
+        {
+          "text": "A half truck is the same at half the size: ₦7.32M in, ₦2.26M out. Plan on one trip a month. It breaks even if Lagos buyers pay ₦213,900 per 100, or if 31% of the load is lost.",
+          "reading": true
+        },
+        {
+          "text": "The buying price matters most: at ₦200,000 per 100 a full truck makes ₦0.52M; at Nasarawa's ₦262,000 it loses ₦4.44M. Forced to sell 25% cheaper as an outsider, it loses ₦0.27M. With 30% rot it makes ₦0.26M; prices down 20%, ₦0.69M; held up a week, ₦2.04M.",
+          "reading": true
+        },
+        {
+          "text": "At the month's average Lagos price (₦3,780 to you), a full truck would make ₦11.2M. That looks too good for such an open trade; \"big\" in Lagos may not be the same tuber as \"big\" in Benue.",
+          "src": [
+            "arketdata-yam-large"
+          ],
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "Storing for the lean months",
+      "points": [
+        {
+          "text": "4,000 big tubers bought at harvest, kept 4 months in a barn with a guard and weekly sorting, 20% rotted, then trucked and sold 17% dearer.",
+          "src": [
+            "nepc-nov-prices",
+            "makurdi-yam-trial"
+          ]
+        }
+      ],
+      "math": [
+        "Cost = ₦6,000,000 yam + ₦640,000 barn, guard and sorting + ₦1,053,472 transport",
+        "Cost = ₦7,693,472",
+        "Sales = 2,880 tubers × ₦3,276",
+        "Sales = ₦9,434,880",
+        "Profit = ₦9,434,880 − ₦471,744 agent − ₦7,693,472",
+        "Profit = ₦1,269,664 after 4 months"
+      ],
+      "after": [
+        {
+          "text": "Selling the same 4,000 tubers straight away makes ₦2.26M. Storing only wins if prices rise 30% or more in four months. Last season's December-to-April rise was 6%, which leaves ₦0.43M. And stored tubers lose about a fifth of their weight, so they may sell as a smaller size.",
+          "src": [
+            "farmagric-tracker"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Supplying Lagos food businesses",
+      "points": [
+        {
+          "text": "Five restaurants, caterers or canteens taking 100 medium tubers a week each, bought off the trailer at ₦2,400 and sold at ₦2,850, just under the ₦3,000 Lagos State shop price, delivered by hired van.",
+          "src": [
+            "lagosagric-tracker",
+            "elorents-truck-hire"
+          ]
+        }
+      ],
+      "math": [
+        "Sales = 2,000 tubers × ₦2,850",
+        "Sales = ₦5,700,000 a month",
+        "Costs = ₦5,052,632 yam, with 5% thrown away + ₦372,105 loading, van, helper and phone",
+        "Profit = ₦275,263 a month",
+        "Cash needed = ₦4,843,158"
+      ],
+      "after": [
+        {
+          "text": "The cash covers a week of stock, two weeks of customer credit, a month of running costs and ₦400,000 to set up. Ten customers make ₦640,526 on ₦9.2M. It needs a gap of about ₦320 a tuber between buying and selling. In 2024 one seller said the gap was only ₦100, ₦2,900 off the trailer against ₦3,000; at that gap five customers lose about ₦0.46M a month. With 30% rot they lose ₦1.54M.",
+          "src": [
+            "guardian-yam-luxury"
+          ],
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "One container to the UK",
+      "points": [
+        {
+          "text": "A 40ft cooled container holds 1,320 cartons of 20 kg, 26.4 t. Buy 33 t, since a fifth fails export sorting, and sell to a UK importer at the US$1,065.60 a tonne the UK paid for Ghana's yam in January–October 2025.",
+          "src": [
+            "atlanticyam",
+            "gtaic-uk-yam"
+          ]
+        }
+      ],
+      "math": [
+        "Cost = ₦13,904,494 yam + ₦14,222,583 haul, cartons, packing, port, freight and insurance",
+        "Cost = ₦28,127,077",
+        "Sale = 26.4 tonnes × US$1,065.60 × ₦1,384, less 10% damaged",
+        "Sale = ₦35,041,020",
+        "Profit = ₦6,913,943"
+      ],
+      "after": [
+        {
+          "text": "It breaks even at US$855 a tonne; at US$288 it would lose ₦18.2M. It needs more than ₦25M. The US also needs methyl bromide gas treatment; the UK a plant health certificate and a pre-arrival notice.",
+          "src": [
+            "usda-yam"
+          ],
+          "reading": true
+        },
+        {
+          "text": "Why US$288 against Ghana's US$1,135 misleads: the UK valued Nigerian yam at US$979 a tonne in 2024 and Ghana's at US$951, but only 46.2 t was Nigerian against 19,728 t from Ghana. US$288 is close to the plain Benue market price, so most of it was probably declared at local value. Ghana also says much of its 2025 jump came from fixing under-declared exports.",
+          "src": [
+            "gtaic-uk-yam",
+            "newsghana-yam"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Who's winning and who's shrinking",
+      "points": [
+        {
+          "text": "Holding up: whoever moves yam fast. Truck owners' fares doubled; a few US shippers keep sending; Lagos buyers saw a Mile 12 tuber fall from ₦7,000 in August to ₦4,000 in September.",
+          "src": [
+            "leadership-cattle-fares",
+            "zauba-yam-exporters",
+            "vanguard-yam-oct"
+          ]
+        },
+        {
+          "text": "Squeezed: whoever holds yam or sells one at a time. Nasarawa's 100 big fell 66% in a year; Ile-Epo went from almost 10 yam trucks a day to 3 or 4; Nigerian yam sold in the UK fell 85% in 2025.",
+          "src": [
+            "nepc-sep-2026",
+            "dailytrust-arewa-lagos",
+            "gtaic-uk-yam"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Where to start",
+      "points": [
+        {
+          "text": "Find out when the yam trailers offload at Mile 12, Ile-Epo and Oyingbo, and be there twice a week. Ask five sellers in each what they pay for 100 big and 100 medium off the trailer that day.",
+          "reading": true
+        },
+        {
+          "text": "Weigh 10 tubers of each size on a kitchen scale. The same day, phone a Benue dealer and a Paiko dealer for 100 of the same weight. Work out the gap per kilo, not per tuber.",
+          "reading": true
+        },
+        {
+          "text": "Buy 100 medium tubers once a week and resell them: a real receipt beats a quoted price. Four weeks gives about 120 Lagos readings for each size.",
+          "reading": true
+        },
+        {
+          "text": "Don't travel upcountry with cash. Buy through a dealer a Lagos trader vouches for, pay a deposit by transfer and the balance only after a counted loading on video.",
+          "src": [
+            "vanguard-sankera",
+            "pryme-yam-bulk"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The number nobody publishes",
+      "points": [
+        {
+          "text": "The price a Lagos buyer pays off the trailer for 100 tubers of a known size, on the same day as a Benue price for that size. Shop prices and Benue prices exist; the middle one doesn't, and it decides whether you should supply kitchens or move trucks. The truck, storage and kitchen sums all lean on the ₦280,000 assumed here.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "Edge: shop between Lagos markets",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "In September a medium tuber averaged ₦2,050 in Agege, ₦2,275 in Ile-Epo and ₦3,000 in Ajah, a 46% gap in one city. Some of that may be size, so weigh before you believe it.",
+          "src": [
+            "farmagric-tracker"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Edge: sell before the rot starts",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "Almost no tuber rotted in the first two months of the Makurdi trial, then 27% had by month 4. A small load can be gone in two weeks; a big holder can't do that.",
+          "src": [
+            "makurdi-yam-trial"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Edge: pick the state each trip",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "In late November, 100 big tubers were ₦150,000 in Benue, ₦262,000 in Nasarawa and ₦500,000 in Niger (possibly stale). With no shop or barn, you can buy wherever is cheapest, and Paiko dealers already sell half truckloads.",
+          "src": [
+            "nepc-nov-prices",
+            "dailytrust-arewa-lagos"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "What kills it",
+      "kind": "risk",
+      "points": [
+        {
+          "text": "Rot and breakage: 10–15% lost on the road, and one trader lost about half a load in January. A full truck earns nothing at 31% lost.",
+          "src": [
+            "sahel-yam",
+            "investigator-road"
+          ]
+        },
+        {
+          "text": "A price crash after you buy: Benue's 100 big fell from ₦200,000 in March 2025 to ₦80,000 in February 2026. A 24% fall in Lagos wipes out a truck's profit.",
+          "src": [
+            "nepc-mar-2025",
+            "nepc-feb-2026"
+          ]
+        },
+        {
+          "text": "Bandits and robbery of cash-carrying buyers round Zaki-Biam.",
+          "src": [
+            "nationalrecord-zakibiam",
+            "politicsnigeria-tordonga"
+          ]
+        },
+        {
+          "text": "Being an outsider in Lagos: selling 25% cheaper turns a truck's ₦4.52M into a ₦0.27M loss.",
+          "src": [
+            "legit-yam-loss"
+          ]
+        },
+        {
+          "text": "Bad buyers and hidden sizes: a buyer could reject up to 50 tubers from a load, and cuts, rot and mixed sizes hide inside a heap. Yam isn't sold by weight.",
+          "src": [
+            "pryme-yam-bulk"
+          ]
+        },
+        {
+          "text": "Holding old yam into mid-July: Lagos big yam fell from ₦7,000 to ₦6,000 between July and August 2025 as new yam arrived.",
+          "src": [
+            "nairametrics-lagos-aug25"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The best way in",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "Supply five Lagos food businesses first (₦4.8M), then try one half truck (₦7.3M). Option 1 finds the trailer price for you every week. With ₦10M, run one at a time.",
+          "reading": true
+        },
+        {
+          "text": "Go with the kitchens only if a 4-week test shows you keep at least ₦400 a tuber on the same size, five customers take 500 tubers a week between them, they pay within 7 days, and you throw away 5% or less.",
+          "reading": true
+        },
+        {
+          "text": "Go with the half truck only after that, and only if Lagos trailer buyers pay at least ₦110,000 more per 100 big than you pay upcountry, a market trader or section chairman tells you before you load how you'll sell and what it costs, and the route is quiet that week.",
+          "reading": true
+        },
+        {
+          "text": "Stop if losses reach ₦1M, the gap is under ₦300 a tuber two weeks running, a customer is more than 14 days late (drop that one), you lose more than 20% of a load, or it's mid-July and you still hold old yam.",
+          "reading": true
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Lagos trailer price, 100 big (assumed; no truck under ₦214,000)",
+      "value": 280000,
+      "unit": "₦ for 100 tubers",
+      "about": true,
+      "date": "2026-11-09",
+      "src": "arketdata-yam-large"
+    },
+    {
+      "label": "Benue market, 100 big (no truck above ₦206,000)",
+      "value": 150000,
+      "unit": "₦ for 100 tubers",
+      "date": "2026-11-29",
+      "src": "nepc-nov-prices"
+    },
+    {
+      "label": "Nasarawa market, 100 big (under ₦206,000 is a second place to buy)",
+      "value": 262000,
+      "unit": "₦ for 100 tubers",
+      "date": "2026-11-29",
+      "src": "nepc-nov-prices"
+    },
+    {
+      "label": "Gap from trailer to customer, medium (assumed; go over ₦400, stop under ₦300)",
+      "value": 450,
+      "unit": "₦ a tuber",
+      "about": true,
+      "date": "2026-12",
+      "src": "lagosagric-tracker"
+    },
+    {
+      "label": "Lagos shop price, medium (a 20% fall in a month: hold under a week of stock)",
+      "value": 3000,
+      "unit": "₦ a tuber",
+      "date": "2026-12",
+      "src": "lagosagric-tracker"
+    },
+    {
+      "label": "Lost on the road (over 20%: stop)",
+      "value": 10,
+      "unit": "% of a load, low end",
+      "date": "2021-07",
+      "src": "sahel-yam"
+    },
+    {
+      "label": "Lagos price rise, December to April (30%+ makes storage pay)",
+      "value": 6,
+      "unit": "%",
+      "date": "2026-04",
+      "src": "farmagric-tracker"
+    },
+    {
+      "label": "Benue to Lagos truck (assumed; ₦4.0M cuts a full truck to ₦2.5M)",
+      "value": 2000000,
+      "unit": "₦ a truck",
+      "about": true,
+      "date": "2026-11-26",
+      "src": "leadership-cattle-fares"
+    },
+    {
+      "label": "UK price for Ghana's yam (export needs over US$855)",
+      "value": 1066,
+      "unit": "US$ a tonne",
+      "date": "2025-10",
+      "src": "gtaic-uk-yam"
+    }
+  ]
+}
