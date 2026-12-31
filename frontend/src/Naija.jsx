@@ -139,7 +139,94 @@ function Split({ m }) {
   );
 }
 
-function MoneyWorks({ m, sid }) {
+// ── the best way in: one block right under "where each naira goes" ─────────────────────────────────────────
+const WAY_TITLES = new Set(["The best way in", "What would reopen it"]);
+const MONEY_AT = /^(about )?([−-])?₦([\d,]+(?:\.\d+)?)(k|M|bn|tn)?/;
+const SCALE = { k: 1e3, M: 1e6, bn: 1e9, tn: 1e12 };
+
+// a step's short lead ("What it is", "Start-up ₦4.27M") and its kind: a numbered step, a go rule or a stop rule
+function stepOf(text) {
+  const t = text.replace(/^\d+\.\s+/, "");
+  const kind = /^Go\b/.test(t) ? "go" : /^Stop\b/.test(t) ? "stop" : /^Ruled out\b/.test(t) ? "out" : "step";
+  if (kind !== "step") return { kind, lead: "", rest: t };
+  const c = t.indexOf(": ");
+  if (c > 0 && c <= 70) return { kind, lead: t.slice(0, c), rest: t.slice(c + 2) };
+  const d = t.indexOf(". ");
+  if (d > 0 && d <= 60) return { kind, lead: t.slice(0, d + 1), rest: t.slice(d + 2) };
+  return { kind, lead: "", rest: t };
+}
+
+// a sum line sorted into: a heading, a formula, the break-even, or a scenario with its naira result
+function sumOf(line) {
+  const at = line.lastIndexOf(" = ");
+  if (at < 0) return { kind: "head", text: line.replace(/:$/, "") };
+  const label = line.slice(0, at), val = line.slice(at + 3);
+  if (/^break-even/i.test(label)) {
+    if (/\[\[/.test(val)) return { kind: "formula", line, label };
+    const first = label.indexOf(" = ");
+    return { kind: "even", label: first < 0 ? label : label.slice(0, first), mid: first < 0 ? "" : label.slice(first + 3), val };
+  }
+  if (/[×+]|\[\[|₦[\d,.]+[kMbnt]*\s[−-]\s/.test(val) || /\[\[/.test(label)) return { kind: "formula", line, label };
+  const m = val.match(MONEY_AT);
+  const amount = m ? (m[2] ? -1 : 1) * parseFloat(m[3].replace(/,/g, "")) * (SCALE[m[4]] || 1) : null;
+  return { kind: "row", label, val, amount, even: /break-even/i.test(val) };
+}
+
+function WayIn({ sec, sid, verdict }) {
+  if (!sec) return null;
+  const steps = sec.points.map((p) => ({ ...stepOf(p.text), refs: p.refs, reading: p.reading }));
+  const sums = sec.math.map(sumOf);
+  const formulaLabels = new Set(sums.filter((x) => x.kind === "formula").map((x) => x.label));
+  const barred = sums.filter((x) => x.kind === "row" && x.amount != null && !formulaLabels.has(x.label));
+  const top = barred.length > 1 ? Math.max(...barred.map((x) => Math.abs(x.amount))) : 0;
+  let n = 0;
+  return (
+    <div className="nj-way">
+      <div className="nj-way-top">
+        <span className="nj-way-t">The best way in</span>
+        {verdict?.word && <span className={`nj-way-v ${verdict.tone || ""}`}>{verdict.word}</span>}
+      </div>
+      <div className={`nj-way-body ${sums.length ? "" : "solo"}`}>
+        <ol className="nj-way-steps">
+          {steps.map((st, i) => (
+            <li key={i} className={st.kind}>
+              <span className="nj-way-n num">{st.kind === "step" ? pad2(++n) : st.kind === "go" ? "GO" : st.kind === "stop" ? "STOP" : "NO"}</span>
+              <span className="nj-way-x">
+                {st.lead && <b>{st.lead}{/[.:]$/.test(st.lead) ? "" : ":"} </b>}<span>{st.rest}</span><Refs refs={st.refs} sid={sid} />
+              </span>
+            </li>
+          ))}
+        </ol>
+        {sums.length > 0 && (
+          <div className="nj-way-sums">
+            <span className="nj-k">The sums</span>
+            {sums.map((x, i) => x.kind === "head" ? <div key={i} className="nj-way-h">{x.text}</div>
+              : x.kind === "formula" ? <div key={i} className="nj-way-f"><MathLine s={x.line} /></div>
+              : x.kind === "even" ? (
+                <div key={i} className="nj-way-r even">
+                  <span>{x.label}{x.mid && <span className="nj-way-mid"><MathLine s={x.mid} /></span>}</span>
+                  <b className="num">{x.val}</b>
+                </div>)
+              : (
+                <div key={i} className={`nj-way-r ${x.even ? "even" : ""} ${x.amount < 0 ? "neg" : ""}`}>
+                  <span>{x.label}</span>
+                  <b className="num">{x.val}</b>
+                  {top > 0 && barred.includes(x) && (
+                    <i className="nj-way-bar"><i style={{ width: `${Math.max(2, (Math.abs(x.amount) / top) * 100)}%` }} /></i>
+                  )}
+                </div>
+              ))}
+          </div>
+        )}
+      </div>
+      {sec.after.length > 0 && (
+        <div className="nj-way-after">{sec.after.map((p, j) => <p key={j}>{p.text}<Refs refs={p.refs} sid={sid} /></p>)}</div>
+      )}
+    </div>
+  );
+}
+
+function MoneyWorks({ m, sid, way, verdict }) {
   const empty = !m.pool.length && !m.chain.length && !m.doing.length && !m.majors.length;
   const shares = m.chain.filter((r) => r.share);
   const withEach = m.chain.filter((r) => r.each);
@@ -165,6 +252,7 @@ function MoneyWorks({ m, sid }) {
         </div>
       )}
       <Split m={m} />
+      <WayIn sec={way} sid={sid} verdict={verdict} />
       {m.chain.length > 0 && (
         <>
           <div className="nj-flow" aria-label="The chain, step by step">
@@ -254,14 +342,15 @@ function Section({ sec, sid }) {
 function Card({ s }) {
   const v = s.verdict || {};
   const facts = s.sections.filter((x) => !x.kind);
-  const edges = s.sections.filter((x) => x.kind === "edge");
+  const way = s.sections.find((x) => WAY_TITLES.has(x.title));
+  const edges = s.sections.filter((x) => x.kind === "edge" && x !== way);
   const risks = s.sections.filter((x) => x.kind === "risk");
   return (
     <section className="panel nj-card" id="p-CARD">
       <Head code={s.code} title={s.name} meta={[["researched", s.checked_when], ["sources", s.sources.length],
         s.recheck ? ["status", <span key="r" className="down">due a recheck</span>] : null]} />
       <p className="nj-line">{s.line}</p>
-      <MoneyWorks m={s.money} sid={s.id} />
+      <MoneyWorks m={s.money} sid={s.id} way={way} verdict={v} />
       {facts.length > 0 && (
         <div className="nj-block">
           <Stage n={2}>What's going on</Stage>
