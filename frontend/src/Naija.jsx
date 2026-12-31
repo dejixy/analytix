@@ -204,7 +204,7 @@ function MoneyWorks({ m, sid }) {
             <tbody>
               {m.chain.map((r, i) => (
                 <tr key={i}>
-                  <td><span className="num muted">{pad2(i + 1)} </span><b>{r.step}</b>{r.who && <span className="muted az-cat">{r.who}</span>}</td>
+                  <td className="nj-who"><span className="num muted">{pad2(i + 1)} </span><b>{r.step}</b>{r.who && <span className="muted az-cat">{r.who}</span>}</td>
                   {cols.map(([k]) => <td key={k} className="r"><Cell f={r[k]} sid={sid} /></td>)}
                 </tr>
               ))}

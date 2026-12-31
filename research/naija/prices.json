@@ -91,6 +91,20 @@
       "name": "Frozen fish (Titus)",
       "show": "kg",
       "note": "mackerel; cartons converted at their stated weight"
+    },
+    "catfish_live": {
+      "name": "Live catfish",
+      "show": "kg"
+    },
+    "catfish_smoked": {
+      "name": "Dried catfish",
+      "show": "kg",
+      "note": "packed asking prices; trackers show far lower"
+    },
+    "catfish_juvenile": {
+      "name": "Catfish juvenile",
+      "show": "juvenile",
+      "note": "sizes vary"
     }
   },
   "prices": [
@@ -1720,6 +1734,188 @@
       "type": "FACT",
       "via": "duet-cold",
       "note": "four-market average"
+    },
+    {
+      "item": "catfish_live",
+      "state": "Lagos",
+      "market": "Lagos farms",
+      "level": "farm gate",
+      "value": 2900,
+      "unit": "kg",
+      "date": "2026-12-27",
+      "src": "thisday-fishfarmers",
+      "type": "CLAIM",
+      "via": "duet-fish",
+      "note": "table size, ₦2,800 to ₦3,000; fish of 300 to 600 g sell for ₦2,300 to ₦2,500"
+    },
+    {
+      "item": "catfish_live",
+      "state": "Lagos",
+      "market": "Ikorodu",
+      "level": "retail",
+      "value": 3500,
+      "unit": "kg",
+      "date": "2026-12-30",
+      "src": "jiji-ikorodu-catfish",
+      "type": "CLAIM",
+      "via": "duet-fish",
+      "note": "1 kg fish; seller's asking price"
+    },
+    {
+      "item": "catfish_live",
+      "state": "Ogun",
+      "market": "Ado-Odo/Ota",
+      "level": "market",
+      "value": 3000,
+      "unit": "kg",
+      "date": "2026-12-30",
+      "src": "jiji-ogun-catfish",
+      "type": "CLAIM",
+      "via": "duet-fish",
+      "note": "seller's price, less in bulk"
+    },
+    {
+      "item": "catfish_live",
+      "state": "Ogun",
+      "market": "Akute, Ifo",
+      "level": "retail",
+      "value": 3500,
+      "unit": "kg",
+      "date": "2026-12-30",
+      "src": "jiji-ogun-catfish",
+      "type": "CLAIM",
+      "via": "duet-fish",
+      "note": "1 kg fish; seller's asking price"
+    },
+    {
+      "item": "catfish_live",
+      "state": "Delta",
+      "market": "Effurun and Ogbogonogo",
+      "level": "retail",
+      "value": 7000,
+      "unit": "kg",
+      "date": "2026-12-21",
+      "src": "arketdata-delta-fish",
+      "type": "CLAIM",
+      "via": "duet-fish",
+      "note": "fresh iced catfish, ₦6,500 to ₦7,500; may include wild fish"
+    },
+    {
+      "item": "catfish_smoked",
+      "state": "Lagos",
+      "market": "Ikeja",
+      "level": "retail",
+      "value": 18000,
+      "unit": "kg",
+      "date": "2026-12-30",
+      "src": "jiji-lagos-catfish",
+      "type": "CLAIM",
+      "via": "duet-fish",
+      "note": "oven dried, 10 to 12 pieces a kilo; asking price"
+    },
+    {
+      "item": "catfish_smoked",
+      "state": "Lagos",
+      "market": "Ikorodu",
+      "level": "retail",
+      "value": 24000,
+      "unit": "kg",
+      "date": "2026-12-28",
+      "src": "jiji-lagos-smoked",
+      "type": "CLAIM",
+      "via": "duet-fish",
+      "note": "smoked whole fish; asking price"
+    },
+    {
+      "item": "catfish_smoked",
+      "state": "Lagos",
+      "market": "Ajah",
+      "level": "market",
+      "value": 6000,
+      "unit": "kg",
+      "date": "2026-12-21",
+      "src": "arketdata-dried-catfish",
+      "type": "CLAIM",
+      "via": "duet-fish",
+      "note": "price tracker, one market"
+    },
+    {
+      "item": "catfish_smoked",
+      "state": "Oyo",
+      "market": "Ibadan",
+      "level": "retail",
+      "value": 25000,
+      "unit": "kg",
+      "date": "2026-12-22",
+      "src": "jiji-ibadan-catfish",
+      "type": "CLAIM",
+      "via": "duet-fish",
+      "note": "oven dried; listings run ₦20,000 to ₦25,000"
+    },
+    {
+      "item": "catfish_smoked",
+      "state": "Kaduna",
+      "market": "Kaduna",
+      "level": "retail",
+      "value": 18000,
+      "unit": "kg",
+      "date": "2026-12-30",
+      "src": "jiji-kaduna-catfish",
+      "type": "CLAIM",
+      "via": "duet-fish",
+      "note": "medium oven dried; asking price"
+    },
+    {
+      "item": "catfish_juvenile",
+      "state": "Lagos",
+      "market": "Agege",
+      "level": "retail",
+      "value": 180,
+      "unit": "juvenile",
+      "date": "2026-12-30",
+      "src": "jiji-lagos-catfish",
+      "type": "CLAIM",
+      "via": "duet-fish",
+      "note": "from ₦180; mixed sizes"
+    },
+    {
+      "item": "catfish_juvenile",
+      "state": "Ogun",
+      "market": "Ado-Odo/Ota",
+      "level": "retail",
+      "value": 150,
+      "unit": "juvenile",
+      "date": "2026-12-30",
+      "src": "jiji-ogun-catfish",
+      "type": "CLAIM",
+      "via": "duet-fish",
+      "note": "12 to 15 cm"
+    },
+    {
+      "item": "catfish_juvenile",
+      "state": "FCT",
+      "market": "Bwari",
+      "level": "retail",
+      "value": 140,
+      "unit": "juvenile",
+      "date": "2026-12-30",
+      "src": "jiji-abuja-catfish",
+      "type": "CLAIM",
+      "via": "duet-fish",
+      "note": "fast-growing juveniles"
+    },
+    {
+      "item": "catfish_juvenile",
+      "state": "Kaduna",
+      "market": "Kaduna",
+      "level": "retail",
+      "value": 180,
+      "unit": "juvenile",
+      "date": "2026-12-29",
+      "src": "jiji-kaduna-livestock",
+      "type": "CLAIM",
+      "via": "duet-fish",
+      "note": "jumbo juveniles"
     }
   ]
 }

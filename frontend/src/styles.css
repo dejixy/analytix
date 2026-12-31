@@ -1856,4 +1856,6 @@ kbd {
 .term .nj-what { max-width: 52ch; }
 .term .nj-chain td.r { white-space: normal; min-width: 96px; }
 .term .nj-chain th.r { white-space: normal; }
+.term .nj-chain td.nj-who { white-space: normal; min-width: 240px; }
+.term .nj-chain td.nj-who .az-cat { display: block; max-width: 48ch; line-height: 1.4; }
 .term .nj-majors td.nj-who { min-width: 230px; }
