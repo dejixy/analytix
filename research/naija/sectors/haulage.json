@@ -951,6 +951,14 @@
           "reading": true
         },
         {
+          "text": "First two weeks: hire a van with a driver and sign up three businesses for about 20 paid days a month between them, paid weekly. Get a licensed courier firm to cover your van in writing (₦25,000–30,000 a month), and ask the regulator in writing that it's allowed: the ₦250,000 small-business licence doesn't cover carrying for others, and the Regional licence costs ₦2M.",
+          "reading": true
+        },
+        {
+          "text": "Then buy: a mechanic passes a van at ₦4.5M or less with clean papers. Start-up is ₦5.12M (van ₦4.0M, first repairs ₦0.5M, tracker, insurance, papers and company ₦620,000), and keep ₦2.3M in cash: about ₦7.4M in all.",
+          "reading": true
+        },
+        {
           "text": "Go only if three businesses agree to about 20 paid days a month at ₦47,500 a day or more, paid weekly; a licensed firm covers your van in writing and the regulator says that's allowed; a mechanic passes a van at ₦4.5M or less; and you still hold ₦2.3M in cash.",
           "reading": true
         },
@@ -960,6 +968,21 @@
         },
         {
           "text": "A 30-tonne truck is worth another look only with about ₦51M in cash (truck plus one spare engine) and three months of matched paid loads on 75% of return trips.",
+          "reading": true
+        }
+      ],
+      "math": [
+        "20 paid days at ₦47,500 = about ₦140,000 a month",
+        "16 paid days = about break-even",
+        "Day rate ₦40,750 over 20 days = break-even",
+        "Petrol 20% dearer = about ₦65,000",
+        "A month off the road = about −₦355,000",
+        "Two vans, own licence, ₦16.6M = about ₦290,000",
+        "Three vans, own licence, ₦23.6M = about ₦468,000"
+      ],
+      "after": [
+        {
+          "text": "₦140,000 a month is a small income: treat it as a paid way to learn who has goods and who pays. Payback on the ₦5.12M is about 27 months. A client 60 days late means holding about ₦1.5M, which the ₦2.3M reserve covers.",
           "reading": true
         }
       ]

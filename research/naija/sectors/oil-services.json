@@ -996,12 +996,52 @@
       "kind": "edge",
       "points": [
         {
-          "text": "Do the payment check first, spending only on travel. Then get one qualified inspection firm in Port Harcourt or Warri to agree a rate and a payment date in writing before buying anything. Spend the ₦6.05M mostly on training and one ultrasonic tester, starting with thickness checks and adding a drone later. After six paid jobs, decide on ISO 9001 and tendering in your own name. Software that turns thickness readings and photos into records showing which pipe will fail first is the natural second step. Stop if the middle wait is over 180 days or no firm will put a rate in writing.",
+          "text": "What it is: a small inspection firm working under one that already holds the contract, in Port Harcourt or Warri, starting with thickness checks and adding a drone later. Not a stand-alone contractor, and not log digitising.",
+          "reading": true
+        },
+        {
+          "text": "The payment check first, spending only on travel: visit 40 small firms (25 in Port Harcourt, 15 in Warri) and ask how many days pass from a certified invoice to money in the bank, operator by operator. Stop if the middle wait is over 180 days.",
+          "src": [
+            "arise-petan-90days"
+          ]
+        },
+        {
+          "text": "Before buying anything, one qualified inspection firm agrees a rate and a payment date in writing. Stop if none will.",
+          "reading": true
+        },
+        {
+          "text": "Spend the ₦6.05M mostly on two people trained in four inspection methods (₦820,000), one ultrasonic flaw detector (₦4.5M) and the regulator's Specialised permit (₦320,000); the rest on cover and registration.",
+          "src": [
+            "deslog-ndt",
+            "jiji-flaw-detector",
+            "nuprc-ogisp-fees"
+          ]
+        },
+        {
+          "text": "After six paid jobs, decide on ISO 9001 and tendering in your own name: NCDMB's capacity certificate wants owned equipment, ISO 9001 and audited accounts.",
+          "src": [
+            "ncdmb-ncec-notes"
+          ]
+        },
+        {
+          "text": "The natural second step is software that turns thickness readings and photos into records of which pipe will fail first. Test data work only with a paid pilot of 20 logs, and stop if nobody pays.",
           "reading": true
         }
       ],
-      "math": [],
-      "after": []
+      "math": [
+        "Year before interest = jobs × ₦641,000 − ₦3,886,000 fees",
+        "6 jobs = −₦40,000",
+        "9 jobs = ₦1,883,000",
+        "12 jobs = ₦3,806,000",
+        "18 jobs = ₦7,652,000",
+        "Break-even = [[₦3,886,000/₦641,000]] = 6.1 jobs a year"
+      ],
+      "after": [
+        {
+          "text": "₦641,000 is what one ₦1.9M drone job leaves after its costs. At 12 jobs, waiting 120 days to be paid costs about ₦1.14M of interest at 29.19%, leaving ₦2.67M before your own pay, tax and rent; one unpaid job takes ₦1.9M. The only Nigerian price found is one drone firm's ₦0.8–3M a project, so jobs and prices are assumptions.",
+          "reading": true
+        }
+      ]
     }
   ],
   "numbers": [

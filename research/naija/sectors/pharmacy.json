@@ -933,6 +933,14 @@
           "reading": true
         },
         {
+          "text": "Count before you sign: at two licensed medicine shops on estates with no pharmacy nearby, count buyers on six days at set hours, split what they buy into allowed medicines, provisions and what a shop shouldn't sell, and leave the last group out. ₦60,000 a day is 60 buyers spending ₦1,000 each.",
+          "reading": true
+        },
+        {
+          "text": "Start-up ₦4.43M: a year's rent ₦650,000, agency and deposit ₦130,000, shelves ₦600,000, fridge ₦350,000, backup power ₦300,000, sign ₦50,000, licence and papers ₦150,000, opening stock ₦1.8M and 10% spare. About ₦5.0M with a reserve.",
+          "reading": true
+        },
+        {
           "text": "Go only if the Pharmacy Council confirms in writing that it's licensing new shops in that exact area with the full fee; the site is 400 m from every pharmacy and 200 m from every medicine shop; a two-week count shows ₦60,000 a day of goods you may legally sell; rent is ₦650,000 a year or less; and two licensed wholesalers will supply you with receipts.",
           "reading": true
         },
@@ -942,6 +950,20 @@
         },
         {
           "text": "Ruled out: a pharmacy in your own name, a van round without a licence, a licensed distribution company at this budget (it loses ₦704,000 a month), and renting a pharmacist's licence.",
+          "reading": true
+        }
+      ],
+      "math": [
+        "₦25,000 a day = −₦25,000 a month",
+        "₦29,000 a day = about break-even",
+        "₦40,000 a day = ₦66,833, back in about 66 months",
+        "₦60,000 a day = ₦190,000, back in about 23 months",
+        "₦80,000 a day = ₦313,000",
+        "Treasury bills on ₦4.43M = about ₦65,000 a month"
+      ],
+      "after": [
+        {
+          "text": "At ₦40,000 a day the shop only matches Treasury bills, which is why the go line is ₦60,000. Running it yourself with no assistant adds about ₦70,000 a month; rent of ₦1M a year cuts the base to about ₦38,000.",
           "reading": true
         }
       ]

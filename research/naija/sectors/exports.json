@@ -1100,6 +1100,14 @@
           "reading": true
         },
         {
+          "text": "Weeks 1–4: buy 20 kg of cleaned flowers from each of three Kano sellers and test them for moisture, pesticide residues and Salmonella. Before a buyer pays, you've spent only registration, samples and tests.",
+          "reading": true
+        },
+        {
+          "text": "The container: ₦20.85M in all, flowers ₦17.06M, truck ₦1.34M, port ₦1.42M, levies ₦0.18M, bags and tests ₦0.85M. Money is tied up about 12 weeks, or about 6 if the buyer pays the balance after inspection in Lagos.",
+          "reading": true
+        },
+        {
           "text": "Go only if all six hold: the buyer is checked by name with a valid import permit; at least 30% is paid up front or your bank accepts their letter of credit; the price is US$1,435 a tonne or more (15% over full cost); a lab passes the actual bags at 12% moisture or less, with no residue or Salmonella problem; ₦25M is in hand; and it loads before the rains.",
           "reading": true
         },
@@ -1109,6 +1117,20 @@
         },
         {
           "text": "With only ₦10–15M, don't split a container with strangers. Clean and supply hibiscus to a company that already exports, for payment on delivery in Lagos, and learn the tests and the buyers. Switch to sesame when Kano is at or below ₦1.59M a tonne and a real offer is US$1,365 or more.",
+          "reading": true
+        }
+      ],
+      "math": [
+        "Profit = 12 t × price × ₦1,390, less levies, − ₦20,670,250",
+        "At US$1,200 = −₦791,860",
+        "At US$1,435 (your floor) = ₦3,100,991",
+        "At US$1,600 = ₦5,834,270",
+        "At US$1,800 = ₦9,147,335",
+        "Break-even = US$1,248 a tonne"
+      ],
+      "after": [
+        {
+          "text": "Levies scale with the sale. Each ₦50 off the dollar takes about ₦960,000 off. A rejected load loses about ₦12.85M with a 30% deposit kept, or all ₦20.85M without one, which is why nothing is bought before the deposit.",
           "reading": true
         }
       ]

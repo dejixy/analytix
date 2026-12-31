@@ -816,6 +816,14 @@
           "reading": true
         },
         {
+          "text": "First two days: visit Ifo and an Ijebu market in Ogun, then Mushin, Mile 12 and Daleko in Lagos, price white garri of the same grade and weigh the bags. Then buy 20 bags the first week and up to 40 a week, so under ₦1M is at risk at any time.",
+          "reading": true
+        },
+        {
+          "text": "Cash: about ₦4.31M, two truckloads of stock ₦3.5M, three months of fixed costs ₦540,000 and set-up ₦271,000. The stock money comes back each time you sell. Write down weighed kg, landed cost, price paid and days to be paid on every trip.",
+          "reading": true
+        },
+        {
           "text": "Go if the gap per weighed 50 kg is ₦6,500 or more in at least 3 of 4 weeks, you sell 40 bags a week by week 4, you have 10 or more repeat buyers, and 95% of sales are paid within 7 days. Keep the total under ₦4.3M until you have three good months.",
           "reading": true
         },
@@ -825,6 +833,19 @@
         },
         {
           "text": "Later: a stock buy only after three good months, only when the Lagos bag is ₦22,000 or less, sold out by 20 December. Packs only if 10 of 20 shops agree to ₦1,500 or more and NAFDAC has registered them.",
+          "reading": true
+        }
+      ],
+      "math": [
+        "160 bags, gap ₦4,160 (November) = −₦130,368",
+        "160 bags, gap ₦4,980 = about break-even",
+        "160 bags, gap ₦6,500 = ₦244,032",
+        "320 bags, gap ₦4,420 = about break-even",
+        "320 bags, gap ₦6,500 = ₦668,064"
+      ],
+      "after": [
+        {
+          "text": "The gap is the Lagos price less the Ogun price for a weighed 50 kg bag. Set-up and reserve (₦811,000) come back in about 3.3 months at the go line. Ogun up 12% with Lagos flat loses ₦136,078 a month; the rains lose ₦119,640.",
           "reading": true
         }
       ]

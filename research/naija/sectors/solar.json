@@ -719,12 +719,52 @@
       "kind": "edge",
       "points": [
         {
-          "text": "Fit 3.5kVA to 5kVA lithium systems for shops, clinics, small schools and offices that run a generator all day, in outer Lagos and on the Ogun edge. Take a 70% deposit and buy per job at Ojo, holding no stock. Test every battery and give the customer the result in writing. Get NEMSA certified or partner with an engineer who is. Send slow payers to a finance firm, and sell a yearly service visit with every job. Hire full time only once three jobs a month hold for three months.",
+          "text": "What it is: fit 3.5–5kVA lithium systems for shops, clinics, small schools and offices that run a generator all day, in outer Lagos and on the Ogun edge. Not a shop, an importer, your own leases or a mini-grid.",
+          "reading": true
+        },
+        {
+          "text": "Paperwork first: only NEMSA-certified contractors may fit rooftop solar. The company certificate is ₦100,000, then ₦50,000 a year, and needs a qualified engineer; partner with one if you aren't.",
+          "src": [
+            "glimsource-nemsa",
+            "nemsa-fees"
+          ]
+        },
+        {
+          "text": "How a job's money moves: take a 70% deposit and buy per job at Ojo, holding no stock. On a ₦4.45M job the deposit is ₦3.115M and parts and fittings cost ₦3.41M, so you carry only about ₦300,000 until the balance is paid.",
+          "src": [
+            "jiji-ibadan-kit"
+          ]
+        },
+        {
+          "text": "Before you quote: get 10 written quotes for the same job to learn what installers really keep, since a 10% lower price takes more than half of a job's profit.",
+          "reading": true
+        },
+        {
+          "text": "Test every battery and give the customer the result in writing: replacing one bad 10kWh battery costs about ₦1.6M. Sell a yearly service visit with every job, and send slow payers to a finance firm such as SunFi (30–35% down).",
+          "src": [
+            "jiji-ojo-lithium",
+            "sunfi-smes"
+          ]
+        },
+        {
+          "text": "Start on ₦2–4M. Hire full time only once three jobs a month hold for three months.",
           "reading": true
         }
       ],
-      "math": [],
-      "after": []
+      "math": [
+        "Month = jobs × ₦701,833 − ₦600,000 fixed costs",
+        "1 job = ₦101,833",
+        "2 jobs = ₦803,666",
+        "3 jobs = ₦1,505,499",
+        "4 jobs = ₦2,207,332",
+        "Break-even = [[₦600,000/₦701,833]] = 0.85 jobs a month"
+      ],
+      "after": [
+        {
+          "text": "₦701,833 is what one ₦4.45M job keeps after parts, mounts, labour, transport and a 3% repair fund. At a 10% lower price each job keeps ₦270,183: two jobs lose ₦59,634, three make ₦210,549, and break-even is 2.2 jobs. Fixed costs and jobs a month are assumptions.",
+          "reading": true
+        }
+      ]
     }
   ],
   "numbers": [
