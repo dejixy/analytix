@@ -1,0 +1,884 @@
+{
+  "id": "cassava",
+  "code": "CASS",
+  "name": "Cassava processing",
+  "line": "Roots into garri, fufu, flour and starch: farmers, makers, factories and the traders who carry the bags to Lagos.",
+  "checked": "2026-12-31",
+  "verdict": {
+    "tone": "careful",
+    "word": "Trade garri, don't make it",
+    "text": "Don't build a garri centre or supply a factory in 2027. A one-tonne-a-day centre costs about ₦13.8M and lost about ₦2.3M a month at November prices; factories run at about 15% of capacity and can take 60 days to pay. Trade instead: buy weighed 50 kg bags of white garri in Ogun and sell them to Lagos shops and kitchens, for about ₦4.3M, mostly stock. It makes about ₦244,000 a month on 160 bags, but only if Lagos pays ₦6,500 a bag more than Ogun; at November's ₦4,160 gap it loses about ₦130,000. Test it in January with under ₦1M at risk, and go on only if the gap is ₦6,500 or more in three of four weeks, you sell 40 bags a week and 95% is paid within 7 days. Stop at ₦1M lost."
+  },
+  "items": [
+    "garri_white",
+    "cassava_roots"
+  ],
+  "pool": [
+    {
+      "value": 65385977.6,
+      "unit": "tonnes grown in 2025",
+      "date": "2025-10",
+      "src": "agric-wet-season-2025",
+      "label": "Cassava grown",
+      "note": "on 9.4M hectares, about 6.9 t a hectare"
+    },
+    {
+      "value": 3040000000000.0,
+      "unit": "₦ a year as roots",
+      "date": "2026-11",
+      "src": "nepc-nov-prices",
+      "calc": true,
+      "about": true,
+      "label": "What the roots are worth",
+      "note": "at Ogun's ₦46,500 a tonne; about 60% becomes garri"
+    },
+    {
+      "value": 6460000000000.0,
+      "unit": "₦ of garri at shop prices, at most",
+      "date": "2026-05",
+      "src": "nbs-zone-prices",
+      "calc": true,
+      "about": true,
+      "label": "Garri as food",
+      "note": "about 7.85M t; counts garri families make and eat themselves"
+    },
+    {
+      "low": 30,
+      "high": 40,
+      "unit": "% lost after harvest",
+      "date": "2026-07",
+      "src": "idh-ifgreen",
+      "label": "Lost",
+      "note": "\"fresh roots perish 2-3 days post harvest\""
+    },
+    {
+      "value": 15,
+      "unit": "% of capacity used by factories",
+      "date": "2026-11-15",
+      "src": "vanguard-cassava-nov",
+      "about": true,
+      "label": "Factories idle",
+      "note": "more than 30 \"not running well\"; starch imports up 13,293% in five years"
+    }
+  ],
+  "shares": {
+    "title": "Where each naira goes",
+    "end": "Lagos buyers pay",
+    "note": "One 50 kg bag of white garri at November's ₦26,000, the average of five Lagos markets, made in Ogun from 227 kg of roots (22% yield) by a maker who pays all its workers. The maker's costs come to ₦26,023 before the bag leaves the site, against a ₦21,840 gate price, so the maker loses money. Labour and fuel are from a worked example, not a real firm's books.",
+    "total": {
+      "value": 26000,
+      "unit": "₦ a 50kg bag of white garri",
+      "date": "2026-11-22",
+      "src": "nairametrics-yamflour-nov"
+    },
+    "parts": [
+      {
+        "value": 10568,
+        "unit": "₦ a 50kg bag of white garri",
+        "date": "2026-11-29",
+        "src": "nepc-nov-prices",
+        "calc": true,
+        "label": "Roots",
+        "note": "227 kg at Ogun's ₦46,500 a tonne"
+      },
+      {
+        "value": 3409,
+        "unit": "₦ a 50kg bag of white garri",
+        "date": "2026-09-28",
+        "src": "guardian-cassava-merchants",
+        "calc": true,
+        "label": "Roots to the maker",
+        "note": "₦15,000 a tonne"
+      },
+      {
+        "value": 6818,
+        "unit": "₦ a 50kg bag of white garri",
+        "date": "2026-10-19",
+        "src": "pryme-garri-cost",
+        "calc": true,
+        "label": "Peeling, grating, pressing, frying"
+      },
+      {
+        "value": 4545,
+        "unit": "₦ a 50kg bag of white garri",
+        "date": "2026-10-19",
+        "src": "pryme-garri-cost",
+        "calc": true,
+        "label": "Firewood and grater fuel"
+      },
+      {
+        "value": 682,
+        "unit": "₦ a 50kg bag of white garri",
+        "date": "2026-10-19",
+        "src": "pryme-garri-cost",
+        "calc": true,
+        "label": "Sack"
+      },
+      {
+        "value": 1875,
+        "unit": "₦ a 50kg bag of white garri",
+        "date": "2026-12-31",
+        "src": "vanlagos-pricing",
+        "calc": true,
+        "label": "Truck to Lagos",
+        "note": "₦150,000 for 80 bags, assumed"
+      },
+      {
+        "value": 1170,
+        "unit": "₦ a 50kg bag of white garri",
+        "date": "2026-11-22",
+        "src": "aujst-kaduna-garri",
+        "calc": true,
+        "label": "Wholesaler",
+        "note": "3.9–5% net"
+      },
+      {
+        "value": 1115,
+        "unit": "₦ a 50kg bag of white garri",
+        "date": "2026-11-22",
+        "src": "nairametrics-yamflour-nov",
+        "calc": true,
+        "label": "Loading, fees, last seller"
+      },
+      {
+        "value": -4183,
+        "unit": "₦ a 50kg bag of white garri",
+        "date": "2026-11-22",
+        "src": "nairametrics-yamflour-nov",
+        "calc": true,
+        "label": "Maker's loss",
+        "note": "₦21,840 at the gate less ₦26,023 of costs"
+      }
+    ]
+  },
+  "chain": [
+    {
+      "step": "Farmers",
+      "who": "Over 14M smallholders; 90,000+ registered in Ogun. A hectare costs about ₦500,000 to grow and brings about ₦323,000 of roots",
+      "price": {
+        "low": 43000,
+        "high": 57000,
+        "unit": "₦ a tonne of roots, Ogun market",
+        "date": "2026-11-29",
+        "src": "nepc-nov-prices"
+      },
+      "margin": {
+        "value": 177000,
+        "unit": "₦ lost a hectare",
+        "date": "2026-11-29",
+        "src": "aps-2024",
+        "calc": true,
+        "about": true
+      }
+    },
+    {
+      "step": "Root buyers",
+      "who": "Buy at the farm and deliver to makers and factories. Ogun/Oyo farm gate fell to ₦5,000 a tonne in May 2026",
+      "price": {
+        "value": 25000,
+        "unit": "₦ a tonne at the factory gate, Ogun/Oyo",
+        "date": "2026-05",
+        "src": "guardian-cassava-merchants",
+        "note": "₦35,000 in December 2025"
+      },
+      "margin": {
+        "value": 6583,
+        "unit": "₦ a tonne kept, May 2026",
+        "date": "2026-05",
+        "src": "guardian-cassava-merchants",
+        "calc": true,
+        "note": "₦1,083 in December 2025"
+      }
+    },
+    {
+      "step": "Small garri and fufu makers",
+      "who": "Mostly at home or tiny firms, often women's groups; 99% of 101 Oyo makers burn firewood",
+      "price": {
+        "low": 18000,
+        "high": 24000,
+        "unit": "₦ a bag to local shops, Ikorodu",
+        "date": "2026-07-11",
+        "src": "vanguard-cassava-jul",
+        "note": "weight not given"
+      },
+      "margin": {
+        "value": 127298,
+        "unit": "₦ a month, Oyo makers' average",
+        "date": "2025-12",
+        "src": "plan-oyo-processors"
+      }
+    },
+    {
+      "step": "A garri centre, 1 tonne a day",
+      "who": "Two graters, two presses, eight fryers, a shed and a borehole: about ₦13.8M",
+      "price": {
+        "value": 21840,
+        "unit": "₦ a 50kg bag of white garri",
+        "date": "2026-11-22",
+        "src": "nairametrics-yamflour-nov",
+        "calc": true,
+        "note": "at the gate, 84% of the Lagos price"
+      },
+      "margin": {
+        "value": 2270400,
+        "unit": "₦ lost a month at November prices",
+        "date": "2026-11-29",
+        "src": "nepc-nov-prices",
+        "calc": true
+      }
+    },
+    {
+      "step": "Big factories",
+      "who": "Starch, flour (HQCF), syrup and ethanol. Run at about 15% of capacity; can take about 60 days to pay",
+      "players": {
+        "value": 62,
+        "unit": "processors on the starch makers' list",
+        "date": "2026-11-15",
+        "src": "vanguard-cassava-nov"
+      },
+      "price": {
+        "value": 1300000,
+        "unit": "₦ a tonne of high-quality cassava flour",
+        "date": "2026-01-08",
+        "src": "blueprint-niji",
+        "note": "the least Niji says it needs; imported starch is ₦717,000–822,000"
+      },
+      "revenue": {
+        "value": 5100000000.0,
+        "unit": "₦ a year (Psaltry)",
+        "date": "2024-04-29",
+        "src": "managingnigeria-psaltry",
+        "about": true
+      }
+    },
+    {
+      "step": "Garri wholesalers",
+      "who": "Hold garri briefly; the only steady margins are here and with retailers",
+      "margin": {
+        "low": 3.9,
+        "high": 5,
+        "unit": "% net after costs",
+        "date": "2019-12",
+        "src": "aujst-kaduna-garri",
+        "note": "16% gross; Kaduna, 2019"
+      }
+    },
+    {
+      "step": "Lagos markets and shops",
+      "who": "₦24,000 at Mile 12, Daleko and Ile-Epo, ₦28,000 at Oyingbo, ₦30,000 at Mushin in November",
+      "price": {
+        "value": 26000,
+        "unit": "₦ a 50kg bag of white garri",
+        "date": "2026-11-22",
+        "src": "nairametrics-yamflour-nov",
+        "note": "₦35,000 in December"
+      },
+      "margin": {
+        "value": 20.1,
+        "unit": "% gross, Oyo garri sellers",
+        "date": "2021-12",
+        "src": "iiard-atiba-garri",
+        "note": "2021 survey"
+      }
+    },
+    {
+      "step": "Peel buyers",
+      "who": "More than 30 firms turn wet peels into animal feed; 3 t of wet peels make 1 t of mash",
+      "price": {
+        "value": 67000,
+        "unit": "₦ a tonne of peel mash, 2021",
+        "date": "2021-03",
+        "src": "naziri-peels",
+        "note": "a 2026 price isn't published"
+      }
+    },
+    {
+      "step": "Exporters",
+      "who": "About 5,000 t of cassava products shipped in 2023. Nigerian chips cost about US$28 a tonne more than Asian ones",
+      "price": {
+        "value": 250,
+        "unit": "US$ a tonne of chips at the port",
+        "date": "2026-07-11",
+        "src": "vanguard-cassava-jul"
+      }
+    }
+  ],
+  "majors": [
+    {
+      "name": "Psaltry International",
+      "step": "Starch and sorbitol, Oyo",
+      "what": "Its boss says factories meant to make \"about N10 billion a year are barely generating N1 billion\"",
+      "size": {
+        "value": 40,
+        "unit": "tonnes of starch a day",
+        "date": "2026-11-15",
+        "src": "vanguard-cassava-nov",
+        "about": true
+      },
+      "revenue": {
+        "value": 5100000000.0,
+        "unit": "₦ a year",
+        "date": "2024-04-29",
+        "src": "managingnigeria-psaltry",
+        "about": true
+      }
+    },
+    {
+      "name": "Dufil Prima (Indomie)",
+      "step": "Cassava flour for noodles, Ogun",
+      "what": "A ₦13bn plant, reported",
+      "size": {
+        "value": 200,
+        "unit": "tonnes of HQCF a day",
+        "date": "2026-07-11",
+        "src": "vanguard-cassava-jul"
+      }
+    },
+    {
+      "name": "Niji Group",
+      "step": "Farm, flour and machines, Oyo",
+      "what": "A 4,000-acre farm; says US$600 a tonne isn't possible for Nigerian makers",
+      "src": [
+        "blueprint-niji"
+      ]
+    },
+    {
+      "name": "Matna Foods",
+      "step": "Starch, Ondo",
+      "what": "Bought by Agbeyewa Farms in January 2026; said to be \"fully operational\"",
+      "size": {
+        "value": 5000,
+        "unit": "tonnes of starch a year, about 2011",
+        "date": "2012-10",
+        "src": "funaab-cassava"
+      }
+    },
+    {
+      "name": "Thai Farm International (Flour Mills)",
+      "step": "Cassava flour, Ogun",
+      "what": "Current status not published",
+      "size": {
+        "value": 60,
+        "unit": "tonnes a day, about 2011",
+        "date": "2012-10",
+        "src": "funaab-cassava"
+      }
+    },
+    {
+      "name": "Nigerian Starch Mills",
+      "step": "Starch, Anambra",
+      "what": "Current status not published",
+      "size": {
+        "value": 15000,
+        "unit": "tonnes a year, about 2011",
+        "date": "2012-10",
+        "src": "funaab-cassava"
+      }
+    },
+    {
+      "name": "IfGreen",
+      "step": "Garri, flour and fufu, Epe",
+      "what": "Raising money; about 70% of roots come through middlemen",
+      "size": {
+        "value": 36000,
+        "unit": "tonnes of roots a year, planned",
+        "date": "2026-07",
+        "src": "idh-ifgreen"
+      }
+    },
+    {
+      "name": "Agbeyewa Farms (Cavista)",
+      "step": "Farms, Ekiti",
+      "what": "Bought Matna Foods in January 2026. A Cavista director says half of Nigeria's cassava plants have gone moribund in a decade",
+      "src": [
+        "matna-agbeyewa",
+        "blueprint-niji"
+      ]
+    },
+    {
+      "name": "Dangote",
+      "step": "Community plant, Ibese, Ogun",
+      "what": "A gift to the community, not a big root buyer",
+      "size": {
+        "value": 5,
+        "unit": "tonnes a day through its peeler",
+        "date": "2026-06-27",
+        "src": "businessam-dangote-cassava"
+      }
+    },
+    {
+      "name": "Nigerian Breweries",
+      "step": "End buyer",
+      "what": "How much cassava it bought in 2026 isn't published",
+      "revenue": {
+        "value": 1100000000000.0,
+        "unit": "₦, Jan–Sep 2026",
+        "date": "2026-12-14",
+        "src": "nairametrics-consumer-9m"
+      },
+      "profit": {
+        "value": 114100000000.0,
+        "unit": "₦ after tax, Jan–Sep 2026",
+        "date": "2026-12-14",
+        "src": "nairametrics-consumer-9m"
+      }
+    }
+  ],
+  "doing": [
+    {
+      "text": "Selling garri in small measures: an Ilesa seller pays ₦18,500 a bag and says the profit \"isn't even enough to take care of my family\".",
+      "src": [
+        "withinnigeria-garri"
+      ]
+    },
+    {
+      "text": "Growing and frying at home: a grower in Ikorodu makes 5–6 bags a harvest and sells them to local shops at ₦18,000–24,000.",
+      "src": [
+        "vanguard-cassava-jul"
+      ]
+    },
+    {
+      "text": "Frying for pay: a fryer in Aguleri, Anambra gets ₦800 a bag; peelers get ₦500.",
+      "src": [
+        "icir-anambra-cassava"
+      ]
+    },
+    {
+      "text": "Giving up processing: a Delta farmer's bag fell from ₦12,000–15,000 to ₦6,000 and she stopped, because \"it's cheaper to buy from the market\".",
+      "src": [
+        "vanguard-cassava-crash-nov25"
+      ]
+    },
+    {
+      "text": "Wholesaling at Mile 2: \"Most buyers still buy in small quantities because money is tight.\"",
+      "src": [
+        "nairametrics-lagos-nov25"
+      ]
+    },
+    {
+      "text": "Holding back the harvest: farmers in Ogun, Nasarawa and Benue saw a pickup load of roots fall by half or more in 2025.",
+      "src": [
+        "guardian-cassava-glut",
+        "dailytrust-benue-cassava"
+      ]
+    },
+    {
+      "text": "Starting to buy again: Green Harvest Foodstuffs in Otukpo, Benue says it can make 250 t of garri and 300 t of flour a month.",
+      "src": [
+        "dailytrust-cassava-picks"
+      ]
+    },
+    {
+      "text": "Running factories well below capacity: Psaltry's boss says the trade is at about 15%.",
+      "src": [
+        "vanguard-cassava-nov"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "title": "Who pays, and when",
+      "points": [
+        {
+          "text": "Factories buying starch paid Psaltry about 60 days after sale. Standard payment days for roots in 2026 aren't published.",
+          "src": [
+            "managingnigeria-psaltry"
+          ]
+        },
+        {
+          "text": "Garri sellers in Oyo towns named late-paying credit customers as their second biggest problem, after price swings. A bad-debt rate isn't published.",
+          "src": [
+            "iiard-atiba-garri"
+          ]
+        },
+        {
+          "text": "Sell garri for cash or a same-week transfer. 200 t of roots a month on 60 days means about ₦10M owed to you.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "The calendar",
+      "points": [
+        {
+          "text": "Lagos white garri was cheapest in September 2026 at ₦19,500 a bag and dearest in December at ₦35,000: a 79.5% jump. In 2025 it fell from ₦45,000 in January to ₦24,000 in November, mostly one long fall.",
+          "src": [
+            "nairametrics-lagos-sep26",
+            "nairametrics-xmas-lagos",
+            "nairametrics-lagos-nov25"
+          ]
+        },
+        {
+          "text": "2026 was a glut year: the South-West white garri price in May was 39.39% below a year earlier. Farmers say they planted less in 2026, so the glut may be ending.",
+          "src": [
+            "nbs-zone-prices",
+            "vanguard-cassava-nov"
+          ]
+        },
+        {
+          "text": "Root prices disagree: the export council's Ogun price ran from ₦35,000 a tonne in January to ₦58,500 in June and back to ₦43,000 from August, while merchants said the farm gate hit ₦5,000 in May. One adviser's rule: about ₦25,000 at harvest, ₦55,000 in the dry season.",
+          "src": [
+            "nepc-nov-prices",
+            "guardian-cassava-merchants",
+            "vantage-cassava-5acre"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "What's happening now",
+      "points": [
+        {
+          "text": "Factories are shrinking: about 15% of capacity used, more than 30 \"not running well\", and some big buyers have locked in imports \"mostly till the end of 2027\".",
+          "src": [
+            "vanguard-cassava-nov"
+          ]
+        },
+        {
+          "text": "Imports are the rival: starch imports went from 24 t in 2020 to 3,228 t in 2025, and the duty on corn starch was cut from about 15% to 5%.",
+          "src": [
+            "vanguard-cassava-nov"
+          ]
+        },
+        {
+          "text": "End buyers are healthy: Nigerian Breweries made ₦114bn after tax and Nestlé ₦103bn in nine months of 2026.",
+          "src": [
+            "nairametrics-consumer-9m"
+          ]
+        },
+        {
+          "text": "Making garri lost money in November: a maker paying all its workers spent about ₦26,000 a bag before it left the site, the same as the Lagos shop price.",
+          "src": [
+            "pryme-garri-cost",
+            "nairametrics-yamflour-nov"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "A garri centre, 1 tonne a day",
+      "points": [
+        {
+          "text": "In Ogun or Oyo, 22 working days a month, 100 t of roots making 22 t of garri (440 bags) sold at the gate for ₦21,840.",
+          "src": [
+            "jiji-garri-machines",
+            "nepc-nov-prices"
+          ]
+        }
+      ],
+      "math": [
+        "Start = ₦13,822,000",
+        "Sales = 440 bags × ₦21,840",
+        "Sales = ₦9,609,600 a month",
+        "Costs = ₦6,150,000 roots delivered + ₦3,000,000 labour + ₦2,300,000 fuel and sacks + ₦430,000 manager and repairs",
+        "Costs = ₦11,880,000",
+        "Result = −₦2,270,400 a month"
+      ],
+      "after": [
+        {
+          "text": "Roots up 30% loses ₦3.67M; garri down 20% loses ₦4.19M; the rains (16 days, 16.9% yield) lose ₦3.40M. At December's Lagos price it makes ₦1.06M, and with roots delivered at ₦25,000 a tonne it makes ₦1.38M, paying back in about 10 months.",
+          "reading": true
+        },
+        {
+          "text": "With working cash it needs about ₦21.8M. Look again only if delivered roots stay at about ₦22,800 a tonne or less for three months with the gate at ₦21,840, and only with a manager you've worked with for months, roots paid by weight, a daily count and workers paid by the bag.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "Trading bags from Ogun to Lagos",
+      "points": [
+        {
+          "text": "Two trips a month of 80 weighed 50 kg bags of white garri, bought in Ogun and sold to Lagos shops, canteens and caterers at ₦26,000, with a ₦6,500 gap.",
+          "src": [
+            "vanlagos-pricing",
+            "nairametrics-yamflour-nov"
+          ]
+        }
+      ],
+      "math": [
+        "Sales = 160 bags × ₦26,000, less 2% short or spoilt",
+        "Sales = ₦4,076,800 a month",
+        "Costs = ₦3,120,000 garri at ₦19,500 + ₦712,768 truck, loading, delivery, bad debts and running",
+        "Profit = ₦244,032 a month",
+        "Cash needed = ₦4,311,000"
+      ],
+      "after": [
+        {
+          "text": "At November's prices (₦21,840 in Ogun) it loses ₦130,368. It breaks even at a gap of about ₦4,980 a bag, or ₦4,420 at 320 bags; 320 bags at a ₦6,500 gap make ₦668,064. Most of the cash is stock that comes back each time you sell.",
+          "reading": true
+        },
+        {
+          "text": "Ogun up 12% with Lagos flat loses ₦136,078; both down 20% with a load unsold loses ₦251,174 that month; the rains (60 bags a trip, dearer trucks, 5% spoilt) lose ₦119,640.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "Your own 1 kg Ijebu packs",
+      "points": [
+        {
+          "text": "Ijebu garri bought at about ₦770 a kg, sieved, packed in labelled 1 kg pouches and sold to shops at ₦1,500, 1,500 packs a month.",
+          "src": [
+            "jiji-garri-50kg"
+          ]
+        }
+      ],
+      "math": [
+        "Sales = 1,500 packs × ₦1,500",
+        "Sales = ₦2,250,000 a month",
+        "Costs = ₦1,201,200 garri and sieving loss + ₦412,500 haulage, pouches, labels and delivery + ₦412,500 returns, room, helper and tests",
+        "Profit = ₦223,800 a month"
+      ],
+      "after": [
+        {
+          "text": "It breaks even at about 860 packs; at ₦1,300 a pack it loses ₦61,200; garri down 20% loses ₦203,700. It needs about ₦5.44M. The ₦1,500 is a price to the public, not to shops, so show samples to 20 shops first.",
+          "reading": true
+        },
+        {
+          "text": "Don't sell packs before NAFDAC registers them: no food may be \"distributed or sold in Nigeria unless it has been registered\". The fee for a business of 1–5 staff is ₦15,750, plus tests, fumigation and labels.",
+          "src": [
+            "nafdac-micro"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Buy in September, sell in December",
+      "points": [
+        {
+          "text": "300 bags bought in September–October and sold to dealers in December made about ₦487,000 in 2025 and ₦3.35M in 2026. Held into January 2026 instead, the 2025 stock lost ₦1.14M as white garri fell from ₦30,000 to ₦24,000. Two good years don't make a rule; sell everything by 20 December.",
+          "src": [
+            "nairametrics-lagos-jan26"
+          ],
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "Supplying a factory",
+      "points": [
+        {
+          "text": "200 t of roots a month at the merchants' prices keeps about ₦1.17M a month in May 2026 but only ₦66,600 at December 2025's. At the export council's ₦46,500 roots and a ₦40,000 factory price, you lose ₦20,667 a tonne. With 60-day payment you fund ₦6.9–12.9M of roots.",
+          "src": [
+            "guardian-cassava-merchants",
+            "nepc-nov-prices"
+          ],
+          "reading": true
+        },
+        {
+          "text": "Chips: a tonne costs about ₦344,195 to make at November prices and sells for ₦260,000 in Lagos. High-quality flour at ₦1.3M a tonne leaves about ₦725,000 for machines, managers, waste and profit, but imported starch is ₦717,000–822,000.",
+          "src": [
+            "nepc-nov-prices",
+            "blueprint-niji",
+            "guardian-starch-imports"
+          ]
+        },
+        {
+          "text": "Peels as feed: about ₦12.7M to set up and ₦383,000 a month in the dry season on a selling price that hasn't been checked since 2021. At the low end of today's maize-linked price it loses money.",
+          "src": [
+            "naziri-peels"
+          ],
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "Who's winning and who's shrinking",
+      "points": [
+        {
+          "text": "Winning: importers of starch, noodle and food giants (Dufil's 200 t-a-day flour plant), garri eaters until December, and anyone who bought garri in September–October 2026 and sold in December.",
+          "src": [
+            "vanguard-cassava-nov",
+            "vanguard-cassava-jul"
+          ]
+        },
+        {
+          "text": "Shrinking: starch and flour factories, farmers (about ₦800,000 a hectare spent for about ₦300,000 back), and garri makers who pay all their labour. Money goes to whoever buys cheaply and sells close to the eater.",
+          "src": [
+            "vanguard-cassava-nov"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Where to start",
+      "points": [
+        {
+          "text": "Within two days, visit Ifo and an Ijebu market in Ogun, then Mushin, Mile 12 and Daleko in Lagos. Price white garri of the same grade and weigh the bags with a hanging scale.",
+          "reading": true
+        },
+        {
+          "text": "Buy 20 bags the first week, then up to 40 a week, so under ₦1M is at risk at any time. Sell to shops, canteens, schools and caterers that come back, for cash or a same-week transfer.",
+          "reading": true
+        },
+        {
+          "text": "Write down four numbers a trip: weighed kg, landed cost, price paid to you, and days to be paid. Pay a small Ogun maker to turn one tonne of roots into garri while you watch, to learn the real yield.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "The number nobody publishes",
+      "points": [
+        {
+          "text": "What a Lagos shop pays for a weighed 50 kg of white garri, less what an Ogun seller takes for the same garri that week. November's sum says ₦4,160, which loses money; one tracker showed ₦18,500 between Ifo and Mushin on 21 December, which would do very well. Both can't be normal, and only your own scale can settle it.",
+          "src": [
+            "arketdata-ifo",
+            "arketdata-mushin"
+          ],
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "Edge: cash in a market short of it",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "Benue farmers said in late 2025 they had to beg processors to take their harvest, and a Mile 2 wholesaler says money is tight. Paying on the spot can buy a better price and better garri.",
+          "src": [
+            "dailytrust-benue-cassava",
+            "nairametrics-lagos-nov25"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Edge: you live where the price is highest",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "In November the same bag was ₦24,000 at Mile 12 and ₦30,000 at Mushin, a ₦6,000 gap inside one city that you can walk in a day and an Oyo maker can't.",
+          "src": [
+            "nairametrics-yamflour-nov"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Edge: start without a factory",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "A one-tonne centre needs about ₦13.8M of machines and buildings; the trade needs about ₦4.3M, mostly stock you can turn back into cash. Factories at 15% capacity show machines aren't what this market lacks. What you don't have is family labour: the makers who survive often don't count their own time.",
+          "src": [
+            "vanguard-cassava-nov"
+          ],
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "What kills it",
+      "kind": "risk",
+      "points": [
+        {
+          "text": "Root price swings: the Ogun/Oyo farm gate went from ₦220,000 a tonne in May 2024 to ₦5,000 in May 2026.",
+          "src": [
+            "guardian-cassava-merchants"
+          ]
+        },
+        {
+          "text": "Roots spoil within 2–3 days of harvest, and garri yield falls in the rains, from 26.5% to 20.3% in Ogun and 24.1% to 15.6% in Oyo.",
+          "src": [
+            "idh-ifgreen",
+            "jarts-garri-yield"
+          ]
+        },
+        {
+          "text": "Quality rejection and late payment for factory supply: rotten loads rejected, about 60 days to be paid, and cheap corn starch imports.",
+          "src": [
+            "thisday-psaltry-2017",
+            "vanguard-cassava-nov"
+          ]
+        },
+        {
+          "text": "For the trade: wrong weights and mixed grades (a \"bag\" can be 50, 60 or 100 kg) and holding stock too long; white garri fell 20% in January 2026.",
+          "src": [
+            "nairametrics-lagos-jan26"
+          ]
+        },
+        {
+          "text": "Damage and theft: a ₦27M cassava farm in Ogun was reported burnt in February 2025.",
+          "src": [
+            "vanguard-ogun-cassava-burnt"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The best way in",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "Start with the bag trade from Ogun to Lagos in January 2027. It's the cheapest to test and the easiest to stop, and it teaches you the supply for a December stock buy or your own packs later.",
+          "reading": true
+        },
+        {
+          "text": "Go if the gap per weighed 50 kg is ₦6,500 or more in at least 3 of 4 weeks, you sell 40 bags a week by week 4, you have 10 or more repeat buyers, and 95% of sales are paid within 7 days. Keep the total under ₦4.3M until you have three good months.",
+          "reading": true
+        },
+        {
+          "text": "Stop if the gap is under ₦5,000 for two weeks running, you sell under 20 bags a week by week 4, you have fewer than 5 repeat buyers, under 90% is paid within 7 days, or you've lost ₦1M. Between go and stop, repeat the test once for two more weeks.",
+          "reading": true
+        },
+        {
+          "text": "Later: a stock buy only after three good months, only when the Lagos bag is ₦22,000 or less, sold out by 20 December. Packs only if 10 of 20 shops agree to ₦1,500 or more and NAFDAC has registered them.",
+          "reading": true
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Ogun to Lagos gap, weighed 50 kg (trade at ₦6,500+, stop under ₦5,000)",
+      "value": 4160,
+      "unit": "₦ a bag, November sum",
+      "date": "2026-11-22",
+      "src": "nairametrics-yamflour-nov"
+    },
+    {
+      "label": "White garri in Lagos (₦22,000 or less in Sept–Oct: consider a stock buy)",
+      "value": 35000,
+      "unit": "₦ a 50kg bag",
+      "date": "2026-12-15",
+      "src": "nairametrics-xmas-lagos"
+    },
+    {
+      "label": "Roots delivered to an Ogun maker (₦22,800 or less for 3 months: look at a centre)",
+      "value": 61500,
+      "unit": "₦ a tonne",
+      "date": "2026-11-29",
+      "src": "nepc-nov-prices"
+    },
+    {
+      "label": "Garri from 100 kg of roots (26+ helps makers, under 20 hurts)",
+      "value": 22,
+      "unit": "kg, assumed",
+      "date": "2024-12",
+      "src": "jarts-garri-yield"
+    },
+    {
+      "label": "1 kg Ijebu pack, public price (shops at ₦1,500+: start packs)",
+      "value": 1500,
+      "unit": "₦ a pack",
+      "date": "2026-12",
+      "src": "jiji-garri-50kg"
+    },
+    {
+      "label": "Truck, Abeokuta to Lagos (above ₦250,000 adds about ₦1,250 to the gap you need)",
+      "value": 150000,
+      "unit": "₦ a trip",
+      "date": "2026-12-31",
+      "src": "vanlagos-pricing"
+    },
+    {
+      "label": "Duty on imported corn starch (back to 15%+: factory supply worth a look)",
+      "value": 5,
+      "unit": "%",
+      "date": "2026-11-15",
+      "src": "vanguard-cassava-nov"
+    }
+  ]
+}

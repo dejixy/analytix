@@ -12,12 +12,11 @@
     "pharmacy",
     "yams",
     "water",
+    "cassava",
     "onions",
     "building-materials",
     "grain-storage",
     "palm-oil"
   ],
-  "planned": [
-    "Cassava processing"
-  ]
+  "planned": []
 }
