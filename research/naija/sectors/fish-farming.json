@@ -9,7 +9,11 @@
     "word": "Buy, dry and pack, not ponds",
     "text": "Don't build a pond farm in 2027: 2,000 fish tie up about ₦8.6M and clear about ₦872,000 a cycle before your own pay, and a small slip in feeding wipes that out. Stand on the buying side instead: buy 300–600 g catfish around Ikorodu or Ijebu-Ode at ₦2,300–2,500 a kilo, which farmers sell at or below cost, pay a service to dry it, and sell sealed 1 kg packs in Lagos. It takes about ₦1.75M after a two-week test costing about ₦382,000. Go on only if buyers pay ₦14,000 a kilo or more in cash."
   },
-  "items": ["catfish_live", "catfish_smoked", "catfish_juvenile"],
+  "items": [
+    "catfish_live",
+    "catfish_smoked",
+    "catfish_juvenile"
+  ],
   "pool": [
     {
       "value": 3600000,
@@ -362,23 +366,34 @@
   "doing": [
     {
       "text": "Growing table fish on a cluster plot: one Ikorodu farmer makes 30–35 tonnes a year from 13 concrete ponds on 700 m².",
-      "src": ["fishsite-olumide"]
+      "src": [
+        "fishsite-olumide"
+      ]
     },
     {
       "text": "Running a farm with its own hatchery and selling direct: Mamijo Farms sold 9.3 tonnes in May 2024 for over ₦21M, about ₦2,258 a kilo, after losing ₦12M on its first try.",
-      "src": ["fishsite-mamijo"]
+      "src": [
+        "fishsite-mamijo"
+      ]
     },
     {
       "text": "Farming and making feed for others: a Kwara farm sells 7 tonnes of fish a month and up to 17 tonnes of feed a week.",
-      "src": ["fishsite-alasinrin"]
+      "src": [
+        "fishsite-alasinrin"
+      ]
     },
     {
       "text": "Hatching and selling fingerlings: 31 Ibadan hatcheries sold about 15,452 fish a batch at ₦34.20 each.",
-      "src": ["ajaf-hatchery"]
+      "src": [
+        "ajaf-hatchery"
+      ]
     },
     {
       "text": "Buying fish to smoke and sell: Osky Catfish turns 20 tonnes of live fish into 5 tonnes smoked a week, and Seadan Farms sells middle cuts by mail order at ₦36,000 a kilo.",
-      "src": ["fishsite-osky", "seadan-farms"]
+      "src": [
+        "fishsite-osky",
+        "seadan-farms"
+      ]
     }
   ],
   "sections": [
@@ -387,19 +402,27 @@
       "points": [
         {
           "text": "Nigeria needs about 3.6 million tonnes of fish a year and produces about 1.4 million from all sources.",
-          "src": ["tribune-fish-gap"]
+          "src": [
+            "tribune-fish-gap"
+          ]
         },
         {
           "text": "Fish imports cost ₦167.91 billion from April to June 2026, down 14.8% from a year earlier.",
-          "src": ["vanguard-fish-q2"]
+          "src": [
+            "vanguard-fish-q2"
+          ]
         },
         {
           "text": "Buyers are market women in bulk, restaurants, hotels, supermarkets and households.",
-          "src": ["withinnigeria-buyers"]
+          "src": [
+            "withinnigeria-buyers"
+          ]
         },
         {
           "text": "The deficit doesn't lift catfish prices: imported blue whiting works out at ₦2,400 a kilo and mackerel at ₦2,650, less than a farmer needs for table-size catfish.",
-          "src": ["jiji-lagos-fish"],
+          "src": [
+            "jiji-lagos-fish"
+          ],
           "reading": true
         }
       ],
@@ -411,23 +434,34 @@
       "points": [
         {
           "text": "Fish farms produced 258,800 tonnes in 2023, down from 316,727 in 2015, FAO's data show.",
-          "src": ["ija-nigeria-fish"]
+          "src": [
+            "ija-nigeria-fish"
+          ]
         },
         {
           "text": "Lagos farmers sell 300–600 g fish at ₦2,300 to ₦2,500 a kilo, at or below the ₦2,400 to ₦2,500 it costs them, and say buyers dictate the price.",
-          "src": ["thisday-fishfarmers"]
+          "src": [
+            "thisday-fishfarmers"
+          ]
         },
         {
           "text": "In Kwara the price is still below ₦2,600, the farmers' association says.",
-          "src": ["agronigeria-kwara"]
+          "src": [
+            "agronigeria-kwara"
+          ]
         },
         {
           "text": "A bag of feed cost about ₦7,000 until 2019. A 15 kg bag of EcoFloat now costs ₦23,000 to ₦27,000.",
-          "src": ["fishsite-abandoning", "punch-maggot-feed"]
+          "src": [
+            "fishsite-abandoning",
+            "punch-maggot-feed"
+          ]
         },
         {
           "text": "Feed is 78–85% of running costs on most farms.",
-          "src": ["fao-fish4acp-2026"]
+          "src": [
+            "fao-fish4acp-2026"
+          ]
         }
       ],
       "math": [],
@@ -438,7 +472,11 @@
       "points": [
         {
           "text": "Five 10 × 10 × 4 ft tarpaulin ponds in Lagos, 2,400 juveniles in and 2,000 fish out at about 1 kg in six months. Each kilo of fish takes 1.2 kg of feed at ₦1,500 a kilo; one worker at the ₦70,000 minimum wage.",
-          "src": ["asherponds-1000", "jiji-tarpaulin", "minwage-2024"]
+          "src": [
+            "asherponds-1000",
+            "jiji-tarpaulin",
+            "minwage-2024"
+          ]
         }
       ],
       "math": [
@@ -454,7 +492,11 @@
       "after": [
         {
           "text": "The ₦8.63M is ₦3.71M of ponds, borehole, generator and tools plus one cycle's running cost, and it's before the owner's pay. If the fish need 1.5 kg of feed a kilo instead of 1.2, the cycle loses ₦28,000; at 1.7 kg it loses ₦628,000. Selling everything yourself at ₦3,500 a kilo clears ₦2.07M. A one-year Treasury bill paid 17.75% on 9 December for no work.",
-          "src": ["pryme-catfish-cycle", "landsofnigeria-borehole", "headtopics-tbill"],
+          "src": [
+            "pryme-catfish-cycle",
+            "landsofnigeria-borehole",
+            "headtopics-tbill"
+          ],
           "reading": true
         }
       ]
@@ -464,7 +506,12 @@
       "points": [
         {
           "text": "Buy 300–600 g fish at ₦2,400 a kilo, the right size for a pack of 10 to 12 pieces. A drying service charges ₦700 per live kilo, and packing and transport about ₦200. About 3 kg of live fish makes 1 kg dried.",
-          "src": ["thisday-fishfarmers", "jiji-ibadan-catfish", "pryme-smoking", "agribusinesscoach-smoking"]
+          "src": [
+            "thisday-fishfarmers",
+            "jiji-ibadan-catfish",
+            "pryme-smoking",
+            "agribusinesscoach-smoking"
+          ]
         }
       ],
       "math": [
@@ -478,7 +525,11 @@
       "after": [
         {
           "text": "At ₦18,000 a kilo it's ₦2.7M; at the ₦6,861 an online grocer charges it's a loss of ₦1.01M. If it takes 4 kg of live fish for each dried kilo, as at Osky Catfish, ₦14,000 leaves only ₦200,000. A ₦800,000 kiln saves about ₦300 a live kilo and pays for itself after about 2.7 tonnes.",
-          "src": ["gomarket-catfish", "fishsite-osky", "jiji-ikorodu-kiln"],
+          "src": [
+            "gomarket-catfish",
+            "fishsite-osky",
+            "jiji-ikorodu-kiln"
+          ],
           "reading": true
         }
       ]
@@ -488,23 +539,33 @@
       "points": [
         {
           "text": "St Mosco FeedNation has 300 to 500 people buying fish at the farm daily, but lost ₦200–300M to one flood.",
-          "src": ["fishsite-stmosco"]
+          "src": [
+            "fishsite-stmosco"
+          ]
         },
         {
           "text": "Platinum Fisheries runs over 95% of its farm on its own 1,000 kg-an-hour feed mill.",
-          "src": ["fishsite-platinum"]
+          "src": [
+            "fishsite-platinum"
+          ]
         },
         {
           "text": "Fezino Farms in Abuja shut its 70 ponds in September 2023 once feed costs outweighed revenue.",
-          "src": ["fishsite-abandoning"]
+          "src": [
+            "fishsite-abandoning"
+          ]
         },
         {
           "text": "Eriwe's cooperative is down to just over 600 farmers from 1,327.",
-          "src": ["dailytrust-eriwe"]
+          "src": [
+            "dailytrust-eriwe"
+          ]
         },
         {
           "text": "Many beginners in Lagos collapse within their first year.",
-          "src": ["sun-fish-collapse"]
+          "src": [
+            "sun-fish-collapse"
+          ]
         },
         {
           "text": "The farms that grew make their own feed or fingerlings, or sell straight to the final buyer.",
@@ -519,19 +580,31 @@
       "points": [
         {
           "text": "Ikorodu, Lagos: 11 farm clusters next to the biggest market, and kilns are made there. But floods keep hitting: one farmer lost 17 ponds in 2025.",
-          "src": ["sun-ikorodu-flood", "jiji-ikorodu-kiln"]
+          "src": [
+            "sun-ikorodu-flood",
+            "jiji-ikorodu-kiln"
+          ]
         },
         {
           "text": "Ijebu-Ode, Ogun: the Eriwe cluster sells 1,700 tonnes a year, with fish sold daily. It flooded in 2022, 2025 and 2026.",
-          "src": ["dailytrust-eriwe", "vanguard-ijebu-flood"]
+          "src": [
+            "dailytrust-eriwe",
+            "vanguard-ijebu-flood"
+          ]
         },
         {
           "text": "Ibadan, Oyo: Skretting and Topfeed plants, hatcheries, a ₦700 a kilo drying service and cheaper land than Lagos. No flood record was found either way, so check a plot's history.",
-          "src": ["skretting-ibadan", "fbo-premier", "jiji-ibadan-catfish"]
+          "src": [
+            "skretting-ibadan",
+            "fbo-premier",
+            "jiji-ibadan-catfish"
+          ]
         },
         {
           "text": "Delta: fresh catfish retails at about ₦7,000 a kilo in Warri and Asaba, the highest live price found.",
-          "src": ["arketdata-delta-fish"]
+          "src": [
+            "arketdata-delta-fish"
+          ]
         }
       ],
       "math": [],
@@ -558,11 +631,16 @@
       "points": [
         {
           "text": "Farmers sell 300–600 g fish at ₦2,300 to ₦2,500 a kilo, at or below their cost. One farmers' leader: anyone who can't raise melange at ₦2,000 a kilo all in \"is not in business\".",
-          "src": ["thisday-fishfarmers"]
+          "src": [
+            "thisday-fishfarmers"
+          ]
         },
         {
           "text": "Packed dried catfish asks ₦18,000 to ₦25,000 a kilo in Lagos and Ibadan.",
-          "src": ["jiji-lagos-catfish", "jiji-ibadan-catfish"]
+          "src": [
+            "jiji-lagos-catfish",
+            "jiji-ibadan-catfish"
+          ]
         }
       ],
       "math": [],
@@ -574,7 +652,9 @@
       "points": [
         {
           "text": "Nigerian floating feed costs ₦1,800 for each kilo of fish, against about ₦2,500 for imported feed. On the 2,000-fish farm, imported feed turns ₦872,000 into a loss of ₦528,000.",
-          "src": ["asherponds-1000"]
+          "src": [
+            "asherponds-1000"
+          ]
         }
       ],
       "math": [],
@@ -586,7 +666,10 @@
       "points": [
         {
           "text": "Live 1 kg catfish asks ₦3,500 in Ikorodu and Akute against ₦2,900 at the farm gate. Selling all 2,000 kg yourself at that price clears ₦2.07M a cycle instead of ₦872,000.",
-          "src": ["jiji-ikorodu-catfish", "jiji-ogun-catfish"]
+          "src": [
+            "jiji-ikorodu-catfish",
+            "jiji-ogun-catfish"
+          ]
         }
       ],
       "math": [],
@@ -598,31 +681,47 @@
       "points": [
         {
           "text": "Floods: in July 2026 more than 150 Ijebuland farmers lost over ₦700M, about ₦4.7M each, a whole crop for a small farm. Ikorodu lost ₦150M in 2025.",
-          "src": ["vanguard-ijebu-flood", "sun-ikorodu-flood"]
+          "src": [
+            "vanguard-ijebu-flood",
+            "sun-ikorodu-flood"
+          ]
         },
         {
           "text": "Feed used badly: trials found 1.35 to 2.81 kg of feed per kilo of fish. At 1.7 kg the small farm loses ₦628,000 a cycle.",
-          "src": ["pryme-catfish-cycle"]
+          "src": [
+            "pryme-catfish-cycle"
+          ]
         },
         {
           "text": "Buyers fixing the price: \"They dictate the price to buy,\" a Lagos farmers' official says.",
-          "src": ["thisday-fishfarmers"]
+          "src": [
+            "thisday-fishfarmers"
+          ]
         },
         {
           "text": "Theft, often by staff: one Lagos farm nearly lost 360 kg of fish in a day.",
-          "src": ["fishsite-mamijo"]
+          "src": [
+            "fishsite-mamijo"
+          ]
         },
         {
           "text": "Loans: at the banks' 33.14%, borrowing the ₦4.93M running cost for six months costs ₦816,570, leaving about ₦55,000.",
-          "src": ["thisday-mlr-oct"]
+          "src": [
+            "thisday-mlr-oct"
+          ]
         },
         {
           "text": "Fry dying at 7 to 21 days, which makes hatcheries hard to run.",
-          "src": ["thisday-fishfarmers"]
+          "src": [
+            "thisday-fishfarmers"
+          ]
         },
         {
           "text": "Export is shut: the US has barred Nigerian catfish since March 2018, and the EU lists Nigeria's farmed entry for crustaceans only.",
-          "src": ["fsis-siluriformes", "eu-2021-405"]
+          "src": [
+            "fsis-siluriformes",
+            "eu-2021-405"
+          ]
         }
       ],
       "math": [],
@@ -651,10 +750,29 @@
         {
           "text": "Add ponds later, and only once you have your own packs to fill.",
           "reading": true
+        },
+        {
+          "text": "Where: buy around Ikorodu or Ijebu-Ode, where farmers sell 300–600 g fish at ₦2,300–2,500 a kilo, at or below their cost; Ibadan has a ₦700-a-kilo drying service.",
+          "src": [
+            "thisday-fishfarmers",
+            "jiji-ibadan-catfish"
+          ]
         }
       ],
-      "math": [],
-      "after": []
+      "math": [
+        "One tonne of live fish = 333 kg dried, for ₦3,300,000",
+        "At ₦12,000 a dried kilo = ₦700,000",
+        "At ₦14,000 = ₦1,366,667",
+        "At ₦16,000 = ₦2,033,333",
+        "At ₦18,000 = ₦2,700,000",
+        "Break-even = [[₦3,300,000/333 kg]] = ₦9,900 a kilo"
+      ],
+      "after": [
+        {
+          "text": "The ₦3.3M is ₦2.4M of fish, ₦700,000 of drying and ₦200,000 of packing and transport. If it takes 4 kg of live fish for each dried kilo instead of 3, ₦14,000 leaves only ₦200,000 a tonne. Your own ₦800,000 kiln saves about ₦300,000 a tonne once running.",
+          "reading": true
+        }
+      ]
     }
   ],
   "numbers": [

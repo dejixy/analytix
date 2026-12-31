@@ -758,11 +758,33 @@
           "reading": true
         },
         {
+          "text": "Weeks 1–4: hire a cargo tricycle (about ₦400,000) and run the round in one tight area. Each week track refills and bags a day, naira kept a refill, trips a day, petrol as a share of margin, and money owed past 14 days.",
+          "reading": true
+        },
+        {
+          "text": "Then buy: ₦7.81M in all, a new 200cc cargo tricycle ₦2.7M, 120 empty dispenser bottles ₦468,000, two days' stock ₦308,000, a store ₦720,000, papers and set-up ₦550,000, the test ₦400,000, two weeks' customer credit ₦1.06M and three months' reserve ₦1.6M.",
+          "reading": true
+        },
+        {
           "text": "Go only if the test's last week averages ₦28,500 a day of margin (sales less what you paid for the water), at least 60 customers have bought twice, a refill supplier agrees ₦1,750 or less in writing, two registered sachet factories are within easy reach, and NESREA and the postal regulator haven't asked for something you can't get.",
           "reading": true
         },
         {
           "text": "Stop if margin stays under ₦23,000 a day for a month, you keep under ₦250 a refill for a month, customers owe you more than ₦1.1M or a tenth of it is over 30 days late, losses reach ₦1.6M, or Lagos or NESREA bans sachets or your refill supplier stops for more than two weeks.",
+          "reading": true
+        }
+      ],
+      "math": [
+        "Each refill a day adds about ₦8,554 a month, with 140 bags",
+        "34 refills a day = about break-even",
+        "40 a day = ₦52,040",
+        "50 a day = ₦137,580",
+        "60 a day = ₦223,120",
+        "80 a day = ₦394,200"
+      ],
+      "after": [
+        {
+          "text": "Refills carry the round: at 60 a day they bring ₦546,000 of its ₦832,000 margin. Keeping ₦250 a refill instead of ₦350 leaves ₦67,120; sachet bags alone lose about ₦141,920 a month. Payback at 60 a day is about 35 months.",
           "reading": true
         }
       ]

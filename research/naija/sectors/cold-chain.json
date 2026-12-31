@@ -731,12 +731,53 @@
       "kind": "edge",
       "points": [
         {
-          "text": "Before spending anything, count cartons a day and naira kept at two small frozen fish shops in Ibadan, with the carton weights and that week's Lagos price. Go ahead only if both sell three or more a day and you'd keep ₦10,000 or more each after the trip. Then open a depot for about ₦4.27M, buying by the carton in Lagos and selling by the kilo for cash. Hire refrigerated trucks by the job until your own loads can fill one. Only build a cold room with a grant for at least 40% of the equipment and a market agreement that keeps it more than half full.",
+          "text": "What it is: a small frozen fish depot in Ibadan (Abeokuta second), buying by the carton in Lagos and selling by the kilo for cash. Not a cold room, and not your own refrigerated truck.",
           "reading": true
+        },
+        {
+          "text": "Count first, for free: stand near two small frozen fish shops in Ibadan for a full day each. Count cartons a day and naira kept, with the carton weights and that week's Lagos price. Go only if both sell three or more a day and you'd keep ₦10,000 or more a carton after the trip.",
+          "reading": true
+        },
+        {
+          "text": "The gap you're buying: on the same day, Titus listed at ₦8,500 a kilo by the 20 kg carton in Lagos and ₦11,000 a kilo in Ibadan.",
+          "src": [
+            "jiji-lagos-frozen",
+            "jiji-ibadan-fish"
+          ]
+        },
+        {
+          "text": "Start-up ₦4.27M: freezers, generator, wiring, scale, rent and fittings ₦2.65M, plus 18 cartons at ₦90,000. Running costs ₦422,975 a month.",
+          "src": [
+            "mypryme-frozen"
+          ]
+        },
+        {
+          "text": "Protect the stock: one long outage that spoils ₦750,000 of fish wipes out what you keep on 75 cartons. NAFDAC's guide covers frozen fish outlets, with a ₦10,000 inspection fee.",
+          "src": [
+            "nafdac-frozen-retail"
+          ]
+        },
+        {
+          "text": "Hire refrigerated trucks by the job: a ₦48.9M truck takes 5.4 years to pay back at 8 paid trips a month.",
+          "src": [
+            "jiji-reefer-trucks"
+          ]
         }
       ],
-      "math": [],
-      "after": []
+      "math": [
+        "Profit = cartons a day × 26 days × ₦10,000 − ₦422,975",
+        "2 a day = ₦97,025",
+        "3 a day = ₦357,025, back in 12 months",
+        "4 a day = ₦617,025, back in 7 months",
+        "5 a day = ₦877,025, back in 5 months",
+        "Break-even = [[₦422,975/₦10,000]] = about 43 cartons a month"
+      ],
+      "after": [
+        {
+          "text": "Keeping only ₦5,000 a carton, three a day loses ₦32,975 a month. The ₦10,000 kept comes from one trader whose carton size isn't known.",
+          "reading": true
+        }
+      ]
     }
   ],
   "numbers": [

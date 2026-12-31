@@ -805,6 +805,14 @@
           "reading": true
         },
         {
+          "text": "First four weeks: be at Mile 12, Ile-Epo or Oyingbo when the trailers offload twice a week, weigh 10 tubers of each size, and phone a Benue and a Paiko dealer the same day for 100 of the same weight. Buy and resell 100 medium tubers a week: a receipt beats a quoted price.",
+          "reading": true
+        },
+        {
+          "text": "Cash for the kitchens: about ₦4.84M, covering a week of stock, two weeks of customer credit, a month of running costs and ₦400,000 to set up. The half truck later needs about ₦7.32M.",
+          "reading": true
+        },
+        {
           "text": "Go with the kitchens only if a 4-week test shows you keep at least ₦400 a tuber on the same size, five customers take 500 tubers a week between them, they pay within 7 days, and you throw away 5% or less.",
           "reading": true
         },
@@ -814,6 +822,20 @@
         },
         {
           "text": "Stop if losses reach ₦1M, the gap is under ₦300 a tuber two weeks running, a customer is more than 14 days late (drop that one), you lose more than 20% of a load, or it's mid-July and you still hold old yam.",
+          "reading": true
+        }
+      ],
+      "math": [
+        "Profit = 2,000 tubers × gap a tuber − ₦624,737",
+        "Gap ₦300 = −₦24,737",
+        "Gap ₦400 = ₦175,263",
+        "Gap ₦450 = ₦275,263",
+        "Gap ₦600 = ₦575,263",
+        "Break-even = [[₦624,737/2,000 tubers]] = ₦312 a tuber"
+      ],
+      "after": [
+        {
+          "text": "The ₦624,737 is the 5% thrown away (₦252,632) plus loading, van, helper and phone (₦372,105). Ten customers make ₦640,526 a month on ₦9.2M. A half truck from Benue makes about ₦2.26M a trip on paper, if the Lagos price holds.",
           "reading": true
         }
       ]
