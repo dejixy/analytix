@@ -163,6 +163,22 @@
       "name": "Yam, one tuber",
       "show": "tuber",
       "note": "size as the source gives it"
+    },
+    "sachet_bag": {
+      "name": "Sachet water, bag of 20",
+      "show": "bag"
+    },
+    "dispenser_refill": {
+      "name": "Dispenser refill, 18.9 litres",
+      "show": "refill"
+    },
+    "bottled_12x75cl": {
+      "name": "Bottled water, 12 × 75cl",
+      "show": "pack"
+    },
+    "sachet_film": {
+      "name": "Sachet water film",
+      "show": "kg"
     }
   },
   "prices": [
@@ -2576,6 +2592,218 @@
       "type": "CLAIM",
       "via": "duet-yams",
       "note": "large"
+    },
+    {
+      "item": "sachet_bag",
+      "state": "Lagos",
+      "market": "factory gate, Oshodi",
+      "level": "wholesale",
+      "value": 350,
+      "unit": "bag",
+      "date": "2026-10-16",
+      "src": "parrot-sachet-500",
+      "type": "CLAIM",
+      "via": "duet-water"
+    },
+    {
+      "item": "sachet_bag",
+      "state": "Lagos",
+      "market": "to shops",
+      "level": "wholesale",
+      "value": 400,
+      "unit": "bag",
+      "date": "2026-10-16",
+      "src": "parrot-sachet-500",
+      "type": "CLAIM",
+      "via": "duet-water"
+    },
+    {
+      "item": "sachet_bag",
+      "state": "Lagos",
+      "market": "street",
+      "level": "retail",
+      "value": 500,
+      "unit": "bag",
+      "date": "2026-10-16",
+      "src": "parrot-sachet-500",
+      "type": "CLAIM",
+      "via": "duet-water"
+    },
+    {
+      "item": "sachet_bag",
+      "state": "Kano",
+      "market": "households",
+      "level": "retail",
+      "low": 300,
+      "high": 350,
+      "unit": "bag",
+      "date": "2026-04",
+      "src": "legit-kano-water",
+      "type": "CLAIM",
+      "via": "duet-water",
+      "note": "up from about ₦250"
+    },
+    {
+      "item": "sachet_bag",
+      "state": "Kwara",
+      "market": "Ilorin",
+      "level": "retail",
+      "value": 500,
+      "unit": "bag",
+      "date": "2026-04",
+      "src": "legit-ilorin-water",
+      "type": "CLAIM",
+      "via": "duet-water",
+      "note": "up from ₦400"
+    },
+    {
+      "item": "sachet_bag",
+      "state": "FCT",
+      "market": "Kurudu, a seller's buying price",
+      "level": "wholesale",
+      "value": 500,
+      "unit": "bag",
+      "date": "2026-03",
+      "src": "nan-sachet-ice",
+      "type": "CLAIM",
+      "via": "duet-water"
+    },
+    {
+      "item": "sachet_bag",
+      "state": "FCT",
+      "market": "Kurudu",
+      "level": "retail",
+      "value": 600,
+      "unit": "bag",
+      "date": "2026-03",
+      "src": "nan-sachet-ice",
+      "type": "CLAIM",
+      "via": "duet-water"
+    },
+    {
+      "item": "dispenser_refill",
+      "state": "Lagos",
+      "market": "CWAY reseller, Lekki",
+      "level": "wholesale",
+      "value": 1750,
+      "unit": "refill",
+      "date": "2026-12-26",
+      "src": "jiji-cway-refill",
+      "type": "CLAIM",
+      "via": "duet-water",
+      "note": "plus ₦200–500 delivery"
+    },
+    {
+      "item": "dispenser_refill",
+      "state": "Lagos",
+      "market": "CWAY, online",
+      "level": "retail",
+      "value": 2100,
+      "unit": "refill",
+      "date": "2026-12",
+      "src": "supermart-water",
+      "type": "CLAIM",
+      "via": "duet-water"
+    },
+    {
+      "item": "dispenser_refill",
+      "state": "Lagos",
+      "market": "a household",
+      "level": "retail",
+      "value": 1700,
+      "unit": "refill",
+      "date": "2026-05",
+      "src": "gazette-water-may",
+      "type": "CLAIM",
+      "via": "duet-water",
+      "note": "up from ₦1,200"
+    },
+    {
+      "item": "bottled_12x75cl",
+      "state": "Lagos",
+      "market": "CWAY distributor, Lekki",
+      "level": "wholesale",
+      "value": 1700,
+      "unit": "pack",
+      "date": "2026-12",
+      "src": "jiji-bottled-water",
+      "type": "CLAIM",
+      "via": "duet-water"
+    },
+    {
+      "item": "bottled_12x75cl",
+      "state": "Lagos",
+      "market": "CWAY, online",
+      "level": "retail",
+      "value": 2350,
+      "unit": "pack",
+      "date": "2026-12",
+      "src": "supermart-water",
+      "type": "CLAIM",
+      "via": "duet-water"
+    },
+    {
+      "item": "bottled_12x75cl",
+      "state": "Lagos",
+      "market": "Bigi, online",
+      "level": "retail",
+      "value": 1920,
+      "unit": "pack",
+      "date": "2026-12",
+      "src": "supermart-water",
+      "type": "CLAIM",
+      "via": "duet-water"
+    },
+    {
+      "item": "bottled_12x75cl",
+      "state": "Lagos",
+      "market": "Eva, online",
+      "level": "retail",
+      "value": 3890,
+      "unit": "pack",
+      "date": "2026-12",
+      "src": "supermart-water",
+      "type": "CLAIM",
+      "via": "duet-water"
+    },
+    {
+      "item": "sachet_film",
+      "state": "Lagos",
+      "market": "Oshodi factory's price",
+      "level": "wholesale",
+      "value": 3900,
+      "unit": "kg",
+      "date": "2026-10-16",
+      "src": "parrot-sachet-500",
+      "type": "CLAIM",
+      "via": "duet-water",
+      "note": "₦3,100 in February"
+    },
+    {
+      "item": "sachet_film",
+      "state": "Lagos",
+      "market": "Ojo and Ketu advert",
+      "level": "wholesale",
+      "low": 3180,
+      "high": 3300,
+      "unit": "kg",
+      "date": "2026-12-24",
+      "src": "jiji-sachet-film",
+      "type": "CLAIM",
+      "via": "duet-water"
+    },
+    {
+      "item": "sachet_film",
+      "state": "Rivers",
+      "market": "Port Harcourt",
+      "level": "wholesale",
+      "low": 3200,
+      "high": 4850,
+      "unit": "kg",
+      "date": "2026-04",
+      "src": "gazette-price-hike",
+      "type": "CLAIM",
+      "via": "duet-water"
     }
   ]
 }

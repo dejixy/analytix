@@ -1,0 +1,822 @@
+{
+  "id": "water",
+  "code": "WATR",
+  "name": "Sachet and bottled water",
+  "line": "Pure water bags, bottled packs and dispenser refills: factories, brands, distributors and the shops that chill them.",
+  "checked": "2026-12-31",
+  "verdict": {
+    "tone": "careful",
+    "word": "Deliver refills, don't build a factory",
+    "text": "Don't build a water factory: one machine costs about ₦24M, pays back in about 67 months, and loses money if film rises 20% and your price doesn't. Start one cargo-tricycle round in Lagos instead, carrying dispenser refills and sachet bags to offices, schools, homes and shops in one area: about ₦7.8M in all, for about ₦223,000 a month at 60 refills and 140 bags a day. Refills carry the round: keep ₦250 on each instead of ₦350 and it drops to about ₦67,000. Test with a hired tricycle for four weeks first (about ₦400,000), and go only if the last week averages ₦28,500 a day after paying for the water and a refill supplier agrees ₦1,750 or less in writing."
+  },
+  "items": [
+    "sachet_bag",
+    "dispenser_refill",
+    "bottled_12x75cl"
+  ],
+  "pool": [
+    {
+      "value": 1095000000.0,
+      "unit": "bags of 20 sachets a year",
+      "date": "2026-09-03",
+      "src": "unep-sachet",
+      "calc": true,
+      "about": true,
+      "label": "Sachet water drunk",
+      "note": "60M+ sachets a day, by the UN; another agency's figure works out at only 250M bags"
+    },
+    {
+      "value": 493000000000.0,
+      "unit": "₦ a year on sachet water",
+      "date": "2026-10",
+      "src": "unep-sachet",
+      "calc": true,
+      "about": true,
+      "label": "What it's worth",
+      "note": "1.1bn bags at about ₦450, between Kano's ₦300–350 and Lagos's ₦500"
+    },
+    {
+      "low": 500000000000.0,
+      "high": 1190000000000.0,
+      "unit": "₦ a year on bottled water",
+      "date": "2026-12",
+      "src": "efm-beverage",
+      "calc": true,
+      "label": "Bottled water",
+      "note": "about 4.55bn litres; estimates clash by up to ten times"
+    },
+    {
+      "value": 32000,
+      "unit": "water producers",
+      "date": "2026-01-27",
+      "src": "nesrea-sachet-litres",
+      "about": true,
+      "label": "Producers",
+      "note": "about 16,000 registered with NAFDAC, so about half aren't; 1,500+ in Lagos"
+    },
+    {
+      "value": 500,
+      "unit": "₦ a bag of 20 sachets",
+      "date": "2026-10-16",
+      "src": "parrot-sachet-500",
+      "label": "Lagos street price",
+      "note": "up about a quarter in 2026; ₦350 at the factory gate"
+    }
+  ],
+  "shares": {
+    "title": "Where each naira goes",
+    "end": "Lagos shoppers pay",
+    "note": "One bag of 20 sachets at ₦500 on a Lagos street in October 2026. It left a small factory at ₦350 and reached the shop at ₦400. The factory lines are a worked month at 500 bags a day with 25 bags from a kilo of film. Sold as cold singles, two for ₦100, the same bag brings the shop ₦1,000.",
+    "total": {
+      "value": 500,
+      "unit": "₦ a bag of 20 sachets",
+      "date": "2026-10-16",
+      "src": "parrot-sachet-500"
+    },
+    "parts": [
+      {
+        "value": 183.8,
+        "unit": "₦ a bag of 20 sachets",
+        "date": "2026-10-16",
+        "src": "parrot-sachet-500",
+        "calc": true,
+        "label": "Film and outer bag",
+        "note": "₦3,900 a kg ÷ 25 bags, plus 5% waste and a ₦20 outer bag"
+      },
+      {
+        "value": 46,
+        "unit": "₦ a bag of 20 sachets",
+        "date": "2026-12",
+        "src": "infrasol-diesel",
+        "calc": true,
+        "label": "Power",
+        "note": "diesel ₦37, grid ₦9"
+      },
+      {
+        "value": 40.8,
+        "unit": "₦ a bag of 20 sachets",
+        "date": "2026-05-01",
+        "src": "nairametrics-min-wage",
+        "calc": true,
+        "label": "Labour",
+        "note": "₦530,000 a month over 13,000 bags"
+      },
+      {
+        "value": 10,
+        "unit": "₦ a bag of 20 sachets",
+        "date": "2026-11",
+        "src": "zrmachine-sachet",
+        "label": "Water and treatment"
+      },
+      {
+        "value": 42.2,
+        "unit": "₦ a bag of 20 sachets",
+        "date": "2026-12",
+        "src": "naijasabi-nafdac",
+        "calc": true,
+        "label": "NAFDAC, rent, repairs, other"
+      },
+      {
+        "value": 27.2,
+        "unit": "₦ a bag of 20 sachets",
+        "date": "2026-10-16",
+        "src": "parrot-sachet-500",
+        "calc": true,
+        "label": "Factory keeps",
+        "note": "what's left of ₦350"
+      },
+      {
+        "value": 50,
+        "unit": "₦ a bag of 20 sachets",
+        "date": "2026-10-16",
+        "src": "parrot-sachet-500",
+        "label": "Distributor",
+        "note": "₦400 less ₦350"
+      },
+      {
+        "value": 100,
+        "unit": "₦ a bag of 20 sachets",
+        "date": "2026-10-16",
+        "src": "parrot-sachet-500",
+        "label": "Shop",
+        "note": "₦500 less ₦400"
+      }
+    ]
+  },
+  "chain": [
+    {
+      "step": "Film, preform, cap and label sellers",
+      "who": "Film was ₦3,100 a kg in February, ₦4,100 in March and ₦3,900 by October; a December advert asked ₦3,180. A 50cl preform is about ₦30",
+      "revenue": {
+        "value": 171000000000.0,
+        "unit": "₦ a year of sachet film, all sellers",
+        "date": "2026-10-16",
+        "src": "parrot-sachet-500",
+        "calc": true,
+        "about": true,
+        "note": "1.1bn bags ÷ 25 a kg × ₦3,900"
+      }
+    },
+    {
+      "step": "Small sachet factories",
+      "who": "Most of the 32,000 producers; about half unregistered. Over 25% of Ogun's shut in a year",
+      "price": {
+        "value": 350,
+        "unit": "₦ a bag of 20 sachets",
+        "date": "2026-10-16",
+        "src": "parrot-sachet-500",
+        "note": "at the gate, Oshodi; up from ₦300"
+      },
+      "margin": {
+        "value": 354157,
+        "unit": "₦ a month, one machine at 500 bags a day",
+        "date": "2026-12",
+        "src": "parrot-sachet-500",
+        "calc": true,
+        "note": "about ₦27 a bag; a factory family reports ₦52 on a ₦400 bag"
+      }
+    },
+    {
+      "step": "Mid-size and big factories",
+      "who": "About 200 larger producers; the rest are tiny",
+      "margin": {
+        "value": 1331646,
+        "unit": "₦ a month, two machines at 1,000 bags a day",
+        "date": "2026-12",
+        "src": "parrot-sachet-500",
+        "calc": true,
+        "note": "but about ₦29.4M to set up"
+      }
+    },
+    {
+      "step": "Bottled water brands",
+      "who": "Nestlé Pure Life, Eva, CWAY, Aquafina, Swan, Bigi and others. A 12 × 75cl pack ran from ₦1,920 (Bigi) to ₦3,890 (Eva) on one Lagos site",
+      "revenue": {
+        "value": 367200000000.0,
+        "unit": "₦ of all drinks, Nestlé Nigeria, Jan–Sep 2026",
+        "date": "2026-10",
+        "src": "nestle-9m-2026",
+        "note": "water isn't split out by any brand"
+      }
+    },
+    {
+      "step": "Distributors",
+      "who": "Buy bags at the gate and CWAY refills at about ₦1,750; deliver by van or tricycle",
+      "price": {
+        "value": 400,
+        "unit": "₦ a bag of 20 sachets",
+        "date": "2026-10-16",
+        "src": "parrot-sachet-500",
+        "note": "to shops"
+      },
+      "margin": {
+        "value": 223120,
+        "unit": "₦ a month, one tricycle round",
+        "date": "2026-12",
+        "src": "jiji-cway-refill",
+        "calc": true,
+        "note": "60 refills and 140 bags a day"
+      }
+    },
+    {
+      "step": "Shops, kiosks and hawkers",
+      "who": "Coca-Cola's bottler alone counts about 1M outlets",
+      "price": {
+        "value": 500,
+        "unit": "₦ a bag of 20 sachets",
+        "date": "2026-10-16",
+        "src": "parrot-sachet-500"
+      },
+      "margin": {
+        "value": 600,
+        "unit": "₦ kept on a bag sold as cold singles",
+        "date": "2026-10-16",
+        "src": "parrot-sachet-500",
+        "calc": true,
+        "note": "two sachets for ₦100, before ice and power"
+      }
+    },
+    {
+      "step": "Dispenser refill shops",
+      "who": "Must be a NAFDAC-licensed water factory with four rooms and automatic filling",
+      "margin": {
+        "value": 181843,
+        "unit": "₦ a month at 40 refills a day",
+        "date": "2026-12",
+        "src": "supermart-water",
+        "calc": true,
+        "note": "about ₦23M to set up"
+      }
+    }
+  ],
+  "majors": [
+    {
+      "name": "Nestlé Nigeria (Pure Life)",
+      "step": "Bottled water, all foods and drinks",
+      "what": "Its water arm is moving into Peranel, owned half by Nestlé and half by Platinum Equity; still needs approval",
+      "revenue": {
+        "value": 976500000000.0,
+        "unit": "₦, whole company, Jan–Sep 2026",
+        "date": "2026-10",
+        "src": "nestle-9m-2026"
+      },
+      "profit": {
+        "value": 193900000000.0,
+        "unit": "₦ before tax, whole company, Jan–Sep 2026",
+        "date": "2026-10",
+        "src": "nestle-9m-2026"
+      }
+    },
+    {
+      "name": "Nigerian Bottling Company (Eva)",
+      "step": "Coca-Cola's bottler",
+      "what": "Water volume up a high single-digit percent in Jul–Sep 2026, after a small fall in 2025",
+      "size": {
+        "value": 8,
+        "unit": "locations",
+        "date": "2025-07",
+        "src": "cchbc-nigeria-2025"
+      }
+    },
+    {
+      "name": "CWAY",
+      "step": "Dispenser refills and bottled water",
+      "what": "Says it is number 1 for 18.9-litre refills; its page gives both 13 and 17 plants. A refill is ₦2,100 on Supermart",
+      "src": [
+        "cway-about"
+      ]
+    },
+    {
+      "name": "Seven-Up Bottling (Aquafina)",
+      "step": "Drinks and bottled water",
+      "what": "Its water line fills 45,000 bottles of 75cl an hour",
+      "size": {
+        "value": 9,
+        "unit": "plants, all drinks",
+        "date": "2026-12",
+        "src": "modernplastics-sevenup"
+      }
+    },
+    {
+      "name": "UAC Foods (Swan)",
+      "step": "Packaged food and drinks",
+      "revenue": {
+        "value": 201700000000.0,
+        "unit": "₦ in 2025, the whole food and drinks arm",
+        "date": "2026-03",
+        "src": "uacn-fy2025"
+      }
+    },
+    {
+      "name": "Rite Foods (Bigi)",
+      "step": "Drinks and bottled water",
+      "what": "12 × 75cl at ₦1,920, among the cheapest in Lagos",
+      "src": [
+        "supermart-water"
+      ]
+    },
+    {
+      "name": "Bogo Beverages",
+      "step": "Drinks and bottled water",
+      "what": "Opened a ₦20bn plant in Ikorodu in July 2026",
+      "src": [
+        "thisday-bogo"
+      ]
+    }
+  ],
+  "doing": [
+    {
+      "text": "Raising the gate price to keep up: Tomis Water in Oshodi went from ₦300 to ₦350 a bag as film reached ₦3,900 a kg.",
+      "src": [
+        "parrot-sachet-500"
+      ]
+    },
+    {
+      "text": "Running a family factory on a thin cut: one owner's family says a bag costs ₦348 to make and sells for ₦400.",
+      "src": [
+        "bawa-pure-water"
+      ]
+    },
+    {
+      "text": "Delivering CWAY refills and packs to Lekki homes and offices: ₦1,750 a refill, plus ₦200–500 for delivery.",
+      "src": [
+        "jiji-cway-refill"
+      ]
+    },
+    {
+      "text": "Making and printing sachet film and setting up factories: ₦3,180–3,300 a kg.",
+      "src": [
+        "jiji-sachet-film"
+      ]
+    },
+    {
+      "text": "Bottling under the customer's own label for events and firms: ₦175 a 50cl bottle.",
+      "src": [
+        "dizpharm-water"
+      ]
+    },
+    {
+      "text": "Selling sachet water and ice in Abuja: buying at ₦500 a bag and selling at ₦600, with power cuts of up to a week.",
+      "src": [
+        "nan-sachet-ice"
+      ]
+    },
+    {
+      "text": "Renting out a working factory rather than running it: one in Abaranje, Ikotun, with a machine, tanks, a generator and NAFDAC approval, for ₦2M.",
+      "src": [
+        "jiji-abaranje-factory"
+      ]
+    },
+    {
+      "text": "Distributing, and selling less: an Ilorin distributor's bag went from ₦400 to ₦500, and \"sales have reduced\".",
+      "src": [
+        "legit-ilorin-water"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "title": "Who buys, and how",
+      "points": [
+        {
+          "text": "Households pay ₦500 a bag in Lagos; shops buy from distributors at ₦400. Kiosks selling two cold sachets for ₦100 take ₦1,000 a bag.",
+          "src": [
+            "parrot-sachet-500"
+          ]
+        },
+        {
+          "text": "Dispenser refills go to homes and offices: a Lagos household paid ₦1,700 in May, up from ₦1,200; CWAY is ₦2,100 online.",
+          "src": [
+            "gazette-water-may",
+            "supermart-water"
+          ]
+        },
+        {
+          "text": "Big offices buy on contract: a UN agency asked Lagos suppliers to quote for refills and 75cl bottles in 2024, paying after 30 days and wanting tax clearance and audited accounts.",
+          "src": [
+            "iom-water-rfq"
+          ]
+        },
+        {
+          "text": "Agreed prices don't always hold: a Lagos producers' group set ₦400 a bag in November 2025 after \"falling prices\"; in October 2026 the agreed price was ₦500, yet some shops still sold at ₦400.",
+          "src": [
+            "brandimpact-hwapan",
+            "parrot-sachet-500"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The rules",
+      "points": [
+        {
+          "text": "NAFDAC approval comes before any sale: register the business and brand, test raw and treated water, hire a technical officer with at least an OND, apply online, pass the inspection. It takes about 4–6 months for small firms.",
+          "src": [
+            "nafdac-water-guideline",
+            "naijasabi-nafdac"
+          ]
+        },
+        {
+          "text": "The building must be fenced with at least four rooms; the borehole at least 150 feet deep and 30 m from any septic tank; filling fully automatic. Lab tests run ₦10,000–20,000 and inspection ₦30,000–40,000 a year. No separate rule was found for dispenser water, so ask NAFDAC in writing.",
+          "src": [
+            "nafdac-water-guideline",
+            "naijasabi-nafdac"
+          ]
+        },
+        {
+          "text": "Lagos says it will seal and prosecute anyone drawing groundwater without a borehole permit; the fee isn't published.",
+          "src": [
+            "nairametrics-laswarco"
+          ]
+        },
+        {
+          "text": "Table water carries 0% VAT. Ogun producers say \"multiple taxes\" helped drive over 25% of them out in a year.",
+          "src": [
+            "nairametrics-ogun-water"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Plastic: what's law and what's talk",
+      "points": [
+        {
+          "text": "Lagos banned foam packs, cups, straws, cutlery and thin bags from 1 July 2025, but left water sachets and PET bottles out. It said in December 2024 it \"has not banned sachet water and does not have plans to do so\".",
+          "src": [
+            "impact-lagos-plastic",
+            "channels-no-sachet-ban"
+          ]
+        },
+        {
+          "text": "The federal plastic waste regulations of February 2026 are law: water brands and fillers must join a producer payment scheme and hold a permit. The fee isn't set yet. Fines start at ₦5M plus ₦50,000 a day. New bottles need 25% recycled plastic from 2028 and 50% from 2030.",
+          "src": [
+            "fed-plastic-regs-2026"
+          ]
+        },
+        {
+          "text": "The grey area is the nylon bag that holds 20 sachets. The rules ban bags thinner than 80 microns, and NESREA's head says that \"applies only to certain plastic bags\". Nobody has said in writing whether the outer bag counts.",
+          "src": [
+            "fed-plastic-regs-2026",
+            "nan-nesrea-plastics"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "What's happening now",
+      "points": [
+        {
+          "text": "Lagos bags rose about a quarter in 2026, from ₦350–450 late in 2025 to ₦400–500 in October, and some areas paid up to ₦800 in May. Buyers answered by buying less.",
+          "src": [
+            "gazette-water-may",
+            "parrot-sachet-500"
+          ]
+        },
+        {
+          "text": "Film went from ₦3,100 a kg in February to ₦4,100 in March and ₦3,900 by October; a December advert asked ₦3,180, so it may be easing. Diesel delivered in Lagos is about ₦1,850 a litre; the best grid band is about ₦225 a unit with VAT.",
+          "src": [
+            "parrot-sachet-500",
+            "jiji-sachet-film",
+            "infrasol-diesel",
+            "pryme-ekedc-tariff"
+          ]
+        },
+        {
+          "text": "Seals: NAFDAC sealed 39 of 43 factories it inspected in Ota in 2025 and 16 in Rivers in May 2026, for dirty premises, poor filters, expired licences and fake numbers. Lagos producers in Agege, Alimosho and Egbeda stopped for three days in October for their own quality checks.",
+          "src": [
+            "allafrica-ota-seals",
+            "topnaija-rivers-seals",
+            "legit-lagos-shutdown"
+          ]
+        },
+        {
+          "text": "Big brands are reshaping: Nestlé is moving its waters into Peranel, and Bogo opened a ₦20bn plant in Ikorodu.",
+          "src": [
+            "nairametrics-nestle-water",
+            "thisday-bogo"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "A small sachet factory, built new",
+      "points": [
+        {
+          "text": "One automatic machine, a borehole, a treatment plant, a 15 kVA generator and a fitted-out rented building, making 500 bags a day for 26 days and selling at the ₦350 gate price.",
+          "src": [
+            "jiji-sachet-machine",
+            "jiji-treatment-plant",
+            "landsofnigeria-drill-cost"
+          ]
+        }
+      ],
+      "math": [
+        "Start = ₦23,855,000",
+        "Sales = 13,000 bags × ₦350",
+        "Sales = ₦4,550,000 a month",
+        "Costs = ₦2,389,400 film and bags + ₦598,110 power + ₦530,000 wages + ₦678,333 rent, treatment, repairs and other",
+        "Profit = ₦354,157 a month",
+        "Payback = [[₦23,855,000/₦354,157]]",
+        "Payback = 67 months"
+      ],
+      "after": [
+        {
+          "text": "It breaks even at 364 bags a day and waits 4–6 months for NAFDAC before the first sale. Diesel 20% dearer leaves ₦257,957; film and bags 20% dearer with no price rise loses ₦123,723; a month sealed loses ₦1,248,333; the rains, with 40% fewer bags, lose ₦166,840. Two machines make ₦1.33M a month but cost about ₦29.4M.",
+          "src": [
+            "nairaland-purewater-10"
+          ],
+          "reading": true
+        },
+        {
+          "text": "Renting a working factory, like the one advertised in Abaranje for ₦2M, takes about ₦9.13M and makes about ₦392,490 a month: 23 months to pay back. But film 20% dearer loses ₦85,390, a month sealed loses ₦1.21M, and an Ikeja lease wants ₦22.2M before the first bag.",
+          "src": [
+            "jiji-abaranje-factory",
+            "jiji-ikeja-factory"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "A delivery round by cargo tricycle",
+      "points": [
+        {
+          "text": "A new 200cc cargo tricycle, 120 empty dispenser bottles and a small store. Each day: 60 refills bought at ₦1,750 and sold at ₦2,100, 100 bags sold to shops and 40 straight to schools, sites and events.",
+          "src": [
+            "jiji-cargo-tricycle",
+            "jiji-cway-refill",
+            "supermart-water"
+          ]
+        }
+      ],
+      "math": [
+        "Start = ₦7,806,040",
+        "Gross margin = (60 refills × ₦350 + 100 bags × ₦50 + 40 bags × ₦150) × 26 days",
+        "Gross margin = ₦832,000 a month",
+        "Profit = ₦832,000 − ₦608,880 rider, helper, petrol, repairs, store and savings",
+        "Profit = ₦223,120 a month",
+        "Payback = [[₦7,806,040/₦223,120]]",
+        "Payback = 35 months"
+      ],
+      "after": [
+        {
+          "text": "Refills carry it: they bring ₦546,000 of the ₦832,000. It breaks even at 34 refills a day; at 40 it keeps ₦52,040; keeping ₦250 a refill instead of ₦350 leaves ₦67,120. Sachet bags alone, 350 a day, lose about ₦141,920 a month.",
+          "reading": true
+        },
+        {
+          "text": "Petrol 20% dearer leaves ₦197,016; film 20% dearer ₦156,217; your sachet factory sealed for a month loses ₦47,280; both suppliers stopping loses ₦560,520; the rains leave ₦12,312. Unlike a factory, the tricycle and bottles can be sold.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "A dispenser refill shop",
+      "points": [
+        {
+          "text": "NAFDAC treats packaged water as factory work, so a refill shop is a small water factory with four rooms, a washer and automatic filler, plus a tricycle, selling refills at ₦1,500 delivered.",
+          "src": [
+            "nafdac-water-guideline"
+          ]
+        }
+      ],
+      "math": [
+        "Start = ₦23,007,670",
+        "Sales = 1,040 refills × ₦1,500",
+        "Sales = ₦1,560,000 a month",
+        "Profit = ₦181,843 a month",
+        "Payback = 127 months"
+      ],
+      "after": [
+        {
+          "text": "At 60 refills a day it makes ₦850,043 and pays back in 27 months; at 25 it loses ₦319,307; it breaks even at 35. A small bottled line doesn't fit: one worked example puts it at ₦34M.",
+          "src": [
+            "pryme-bottled-cost"
+          ],
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "Where each naira goes on bottled water",
+      "points": [
+        {
+          "text": "A CWAY pack of 12 × 75cl at ₦2,350 online: bottles, caps, labels and wrap 30%, water, power, labour and levies about 11%, the factory's overheads and profit 24%, distributor 7%, retailer 28%. The factory lines are estimates; CWAY doesn't publish its costs.",
+          "src": [
+            "supermart-water",
+            "jiji-bottled-water",
+            "pryme-bottled-cost"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Who's winning and who's shrinking",
+      "points": [
+        {
+          "text": "Winning: brands. Eva's water volume grew a high single-digit percent in Jul–Sep 2026; Nestlé Nigeria's drinks sales rose 19.9% in nine months, partly on price.",
+          "src": [
+            "cchbc-q3-2026",
+            "nestle-9m-2026"
+          ]
+        },
+        {
+          "text": "Winning: film sellers, with prices up 26% from February to October, and cold-single sellers, whose bag now brings ₦1,000 against ₦667.",
+          "src": [
+            "parrot-sachet-500"
+          ]
+        },
+        {
+          "text": "Shrinking: small diesel-run factories. Over 25% of Ogun's producers shut in a year, after 20% in six months, by their own association's count.",
+          "src": [
+            "nairametrics-ogun-water",
+            "thecable-ogun-water"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Where to start",
+      "points": [
+        {
+          "text": "Hire a cargo tricycle for four weeks (about ₦400,000) and run the round before buying anything.",
+          "reading": true
+        },
+        {
+          "text": "Ask CWAY and two other refill brands whether they'll sell to you at ₦1,750 or less and let you pick your area. See two sachet factories' NAFDAC certificates and check the numbers.",
+          "src": [
+            "cway-about"
+          ]
+        },
+        {
+          "text": "Ask NESREA in writing whether someone who only distributes packed water needs the new plastic permit, and the postal regulator whether carrying your own goods needs a licence.",
+          "src": [
+            "fed-plastic-regs-2026",
+            "nipost-clrd-classes"
+          ]
+        },
+        {
+          "text": "Each week, track refills and bags a day, naira kept per refill, trips a day, petrol as a share of margin, money owed and how much is over 14 days late, and empty bottles missing.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "The number nobody publishes",
+      "points": [
+        {
+          "text": "How many good, sealed bags a factory really gets from a kilo of film. Answers run from 13.5 to 42; at 13.5 a small factory loses ₦1.46M a month, at 25 it makes ₦354,157, at 42 it makes ₦1.22M. One 2011 owner expected 20 and got 14–15.",
+          "src": [
+            "zrmachine-sachet",
+            "nairaland-purewater-47",
+            "jiji-sachet-film"
+          ]
+        },
+        {
+          "text": "How to find it in a week: empty and dry 20 sachets from each of ten factories' bags and weigh them; 1,000 ÷ the grams is the most bags a kilo can give. Then watch a shift, weigh the film roll before and after, and count good bags. The gap is waste or theft, and it tells you which factories can hold their price.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "Edge: carry refills, not only bags",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "A refill keeps ₦350 on about 19 kg; a bag to a shop keeps ₦50 on 10 kg. That's about 3.7 times more per kilo carried. Supply is patchy in other cities, so a round that always arrives is worth something.",
+          "src": [
+            "premiumtimes-dispenser"
+          ],
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "Edge: sell straight to schools, sites and events",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "A bag bought at ₦350 and sold at the ₦500 street price keeps ₦150, three times what it keeps through a shop. Offices buy this way too.",
+          "src": [
+            "parrot-sachet-500",
+            "iom-water-rfq"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Edge: stay in one tight area",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "100 bags weigh a tonne, so distance eats the margin. Drivers manage 2 trips a day in the rains and 4 or 5 in the heat; two extra trips to shops a day are worth about ₦156,000 a month before fuel.",
+          "src": [
+            "nairaland-purewater-10"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "What kills it",
+      "kind": "risk",
+      "points": [
+        {
+          "text": "Failed tests and seals: a 2025 study of 29 Lagos sachets, all with NAFDAC numbers, is reported to have found 65.5% above the WHO limit for lead. One sealed month costs a small factory 3.5 months of profit.",
+          "src": [
+            "masstechx-sachet",
+            "allafrica-ota-seals"
+          ]
+        },
+        {
+          "text": "Film and power: a 20% film rise with no price rise turns a small factory's profit into a loss. One family says diesel can take 30–60% of sales.",
+          "src": [
+            "bawa-pure-water"
+          ]
+        },
+        {
+          "text": "Price wars: at a ₦325 gate price a small factory keeps only about ₦29,000 a month.",
+          "src": [
+            "brandimpact-hwapan"
+          ]
+        },
+        {
+          "text": "Bad debts: two weeks of unpaid refills on a round is about ₦1.06M, 4.7 months of profit.",
+          "reading": true
+        },
+        {
+          "text": "Plastic rules: no Lagos sachet ban now, but ignoring the federal rules costs at least ₦5M plus ₦50,000 a day.",
+          "src": [
+            "fed-plastic-regs-2026"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The best way in",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "One delivery round of refills and bags, after a four-week hired test. It fails cheaply and teaches you which shops buy. Look at renting a working factory only once your round sells 350 bags a day, and only with a live NAFDAC approval for that address, the Lagos water permit and the lease terms in writing.",
+          "reading": true
+        },
+        {
+          "text": "Go only if the test's last week averages ₦28,500 a day of margin (sales less what you paid for the water), at least 60 customers have bought twice, a refill supplier agrees ₦1,750 or less in writing, two registered sachet factories are within easy reach, and NESREA and the postal regulator haven't asked for something you can't get.",
+          "reading": true
+        },
+        {
+          "text": "Stop if margin stays under ₦23,000 a day for a month, you keep under ₦250 a refill for a month, customers owe you more than ₦1.1M or a tenth of it is over 30 days late, losses reach ₦1.6M, or Lagos or NESREA bans sachets or your refill supplier stops for more than two weeks.",
+          "reading": true
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "label": "CWAY refill to a reseller (above ₦1,890, stop)",
+      "value": 1750,
+      "unit": "₦ a refill",
+      "date": "2026-12-26",
+      "src": "jiji-cway-refill"
+    },
+    {
+      "label": "CWAY refill to a household (under ₦1,960, stop)",
+      "value": 2100,
+      "unit": "₦ a refill",
+      "date": "2026-12",
+      "src": "supermart-water"
+    },
+    {
+      "label": "Bag at the factory gate (₦400 with cheap film makes a rented factory worth a look)",
+      "value": 350,
+      "unit": "₦ a bag",
+      "date": "2026-10-16",
+      "src": "parrot-sachet-500"
+    },
+    {
+      "label": "Bag on the street (₦400 kills the direct-sales margin)",
+      "value": 500,
+      "unit": "₦ a bag",
+      "date": "2026-10-16",
+      "src": "parrot-sachet-500"
+    },
+    {
+      "label": "Sachet film (above ₦4,650, a rented factory loses money)",
+      "value": 3900,
+      "unit": "₦ a kg",
+      "date": "2026-10-16",
+      "src": "parrot-sachet-500"
+    },
+    {
+      "label": "Diesel delivered, Lagos (above ₦3,360, a rented factory loses money)",
+      "value": 1850,
+      "unit": "₦ a litre",
+      "date": "2026-12",
+      "src": "infrasol-diesel"
+    },
+    {
+      "label": "Petrol at the pump, Lagos (above ₦2,000, redo the round)",
+      "value": 1255,
+      "unit": "₦ a litre",
+      "date": "2026-12-05",
+      "src": "sevenbreed-fuel-dec"
+    }
+  ]
+}
