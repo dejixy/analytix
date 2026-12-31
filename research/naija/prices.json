@@ -3233,6 +3233,60 @@
       "src": "pamitadz-sand",
       "type": "CLAIM",
       "via": "duet-blocks"
+    },
+    {
+      "item": "maize",
+      "state": "Kaduna",
+      "market": "Giwa",
+      "level": "market",
+      "low": 47000,
+      "high": 50000,
+      "unit": "100kg bag",
+      "date": "2026-12-24",
+      "src": "rumbu-giwa-dec26",
+      "type": "CLAIM",
+      "via": "duet-maize",
+      "note": "yellow maize"
+    },
+    {
+      "item": "maize",
+      "state": "Kaduna",
+      "market": "Makarfi",
+      "level": "market",
+      "low": 46000,
+      "high": 50000,
+      "unit": "100kg bag",
+      "date": "2026-12-09",
+      "src": "rumbu-makarfi",
+      "type": "CLAIM",
+      "via": "duet-maize",
+      "note": "yellow maize"
+    },
+    {
+      "item": "maize",
+      "state": "Kano",
+      "market": "Dawanau",
+      "level": "wholesale",
+      "value": 46000,
+      "unit": "100kg bag",
+      "date": "2026-11-25",
+      "src": "rumbu-dawanau-nov26",
+      "type": "CLAIM",
+      "via": "duet-maize",
+      "note": "yellow maize, FEWS NET"
+    },
+    {
+      "item": "maize",
+      "state": "Katsina",
+      "market": "Central Market",
+      "level": "market",
+      "low": 50000,
+      "high": 52000,
+      "unit": "100kg bag",
+      "date": "2026-11-21",
+      "src": "parrot-harvest-prices",
+      "type": "CLAIM",
+      "via": "duet-maize"
     }
   ]
 }

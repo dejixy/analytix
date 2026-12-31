@@ -3,11 +3,11 @@
   "code": "GRAN",
   "name": "Grain buying and storage",
   "line": "Buying maize from farmers in the north, storing it safely, and selling it to feed mills and poultry farms.",
-  "checked": "2026-12-29",
+  "checked": "2026-12-31",
   "verdict": {
-    "tone": "careful",
-    "word": "Only with a buyer lined up",
-    "text": "Worth it with storage that doesn't lose grain and a buyer agreed before you buy. Betting on the price this season is weak: it never dipped at harvest."
+    "tone": "bad",
+    "word": "Not at today's price, even with a buyer",
+    "text": "Don't buy maize at today's prices, even with a buyer lined up, unless the price is high enough. 30 tonnes bought at Giwa now and trucked south lose about ₦2.2M sold at once (₦2.7M if paid 60 days late). Stored four months they lose ₦2.4M if prices rise as they did in 2026 and ₦3.8M if they stay flat; six months only breaks even on the 2026 rise and loses ₦4.1M flat; 10% lost in store means a loss either way. One load ties up ₦18.0M and breaks even at about ₦621,000 a tonne delivered, so wait for a written order at ₦675,000 or more, paid within 7 days. The weakest number is the southern price, ₦544,772 a tonne, because no mill says what it pays. Next harvest could work at ₦30,000 a bag or less at Giwa with a buyer near ₦460,000 a tonne."
   },
   "items": [
     "maize"
@@ -26,6 +26,18 @@
           "text": "Feed mills and poultry farms are buying hard right now, competing with households, a Lagos grain merchant says.",
           "src": [
             "nairametrics-lagos-oct"
+          ]
+        },
+        {
+          "text": "Feed takes about 43% of all maize used: 5.2M of 12.1M tonnes.",
+          "src": [
+            "usda-grain-oct26"
+          ]
+        },
+        {
+          "text": "Some poultry feed makers leave money with northern traders who buy for them: the trader earns a fee and the feed maker carries the price risk.",
+          "src": [
+            "dailytrust-door-to-door"
           ]
         }
       ]
@@ -51,67 +63,89 @@
           "src": [
             "guardian-defy-harvest"
           ]
+        },
+        {
+          "text": "At Giwa, Kaduna, a 100kg bag of yellow maize went from ₦24,000 in December 2025 to ₦48,500 in December 2026, almost double.",
+          "src": [
+            "rumbu-giwa-dec25",
+            "rumbu-giwa-dec26"
+          ]
+        },
+        {
+          "text": "Neither year was normal: in 2025 the price fell 56% from May to December, when it usually rises; in 2026 it rose 56% in the ten weeks of harvest, when it usually falls.",
+          "src": [
+            "rumbu-giwa-may25",
+            "rumbu-giwa-oct26",
+            "mypryme-dawanau"
+          ]
+        },
+        {
+          "text": "AFEX expects a crop about 1.5M tonnes smaller, after farmers lost money in 2025.",
+          "src": [
+            "tribune-afex-maize"
+          ]
         }
       ]
     },
     {
-      "title": "Edge: buy in the north, sell in the south",
-      "kind": "edge",
+      "title": "No edge today: 30 tonnes from Giwa, sold at once",
+      "kind": "risk",
       "points": [
         {
-          "text": "In October a tonne cost about ₦578,000 in Kano and ₦771,000 to ₦800,000 in Lagos.",
+          "text": "300 bags at Giwa's ₦48,500, trucked south at ₦2.25M from Kano cut to the shorter distance.",
           "src": [
-            "finelib-maize-oct"
+            "rumbu-giwa-dec26",
+            "leadership-cattle-fares"
           ]
         },
         {
-          "text": "Moving a tonne from Kano to Lagos cost about ₦70,000 in March 2026, up from ₦45,000. That's the latest figure found.",
+          "text": "Sold at an estimated ₦544,772 a tonne delivered: Giwa plus the average Giwa–Ibadan gap in the World Bank price model. No mill publishes its price.",
           "src": [
-            "sbm-jollof-mar"
+            "lokoja-maize-ibadan"
           ]
         }
       ],
       "math": [
-        "Gap = ₦771,000 − ₦578,000",
-        "Gap = ₦193,000",
-        "Left after trucking = ₦193,000 − ₦70,000",
-        "Left after trucking = ₦123,000 a tonne"
+        "Cost = ₦14,550,000 maize + ₦1,864,933 truck + ₦1,628,750 everything else",
+        "Cost = ₦18,043,683",
+        "Tonnes that arrive = 29.36 of 30, after drying and cleaning",
+        "Sales = 29.36 t × ₦544,772 × 99%",
+        "Sales = ₦15,835,909",
+        "Loss = ₦15,835,909 − ₦18,043,683",
+        "Loss = −₦2,207,774"
       ],
       "after": [
         {
-          "text": "That ₦123,000 is a ceiling, not a profit. The Lagos figure is a market retail price, so a feed mill buying in bulk pays less. The gap only pays when a buyer is waiting before the truck is loaded.",
+          "text": "The 99% is what's left after the buyer's 1% deduction. Paid 60 days late, the loss is ₦2.73M. Each ₦10,000 a tonne on the southern price moves the load by about ₦290,700: at the exchange's ₦527,790 it loses ₦2.70M, at ₦635,000 it makes ₦415,000.",
           "reading": true
         }
       ]
     },
     {
-      "title": "Edge: hold until the lean season",
-      "kind": "edge",
+      "title": "Storing doesn't fix it",
+      "kind": "risk",
       "points": [
         {
-          "text": "The usual trade is to buy at harvest and sell from May to July, when stocks cost more.",
+          "text": "Nobody knows the price in April or June 2027, so these are scenarios: from December 2025, Giwa yellow maize rose 10.4% by April and 30.2% by June.",
           "src": [
-            "finelib-maize-oct"
-          ]
-        },
-        {
-          "text": "Borrowed money costs up to 33.14% a year: the banks' average maximum lending rate in October 2026.",
-          "src": [
-            "thisday-mlr-oct"
+            "rumbu-giwa-dec25"
           ]
         }
       ],
       "math": [
-        "Rate for a year = 33.14%",
-        "Rate for 6 months = 33.14% × [[6/12]]",
-        "Rate for 6 months = 16.57%",
-        "Interest per bag = ₦50,000 × 0.1657",
-        "Interest per bag = ₦8,285",
-        "Break-even price = ₦58,285 a bag"
+        "4 months, rise as in 2026 = −₦2,395,280",
+        "4 months, no rise = −₦3,834,492",
+        "6 months, rise as in 2026 = ₦39,223",
+        "6 months, no rise = −₦4,134,492",
+        "4 months, 2026 rise, 10% lost = −₦3,779,639",
+        "6 months, 2026 rise, 10% lost = −₦1,568,361"
       ],
       "after": [
         {
-          "text": "That's before bags and storage rent. This season the harvest dip never came, so much of the usual lean-season rise may already be in today's price.",
+          "text": "To break even the Giwa bag must reach ₦61,960 by April or ₦63,013 by June. The 2025 harvest shows the trap: bought at ₦24,000 and stored, a load lost ₦1.68M over four months and ₦2.15M over six because the southern price didn't rise. Livestock Feeds, with its own mill, bought at harvest and lost the same way.",
+          "src": [
+            "livestock-feeds-ar2025"
+          ],
           "reading": true
         }
       ]
@@ -155,21 +189,74 @@
           "src": [
             "openagrar-bags"
           ]
+        },
+        {
+          "text": "Aflatoxin: AFEX says 37% of maize samples broke the European limit. A rejected load sold elsewhere loses about ₦4.0M, not ₦2.2M.",
+          "src": [
+            "afex-report-summary"
+          ]
+        },
+        {
+          "text": "Mills walking away: Olam and Premier both stopped buying maize in February 2024, when prices were high.",
+          "src": [
+            "dailytrust-offtake-suspended"
+          ]
+        },
+        {
+          "text": "Cash: one load is 72% of ₦25M and more than all of ₦10M; if the buyer pays in 60 days, you stop trading for 60 days.",
+          "reading": true
         }
       ]
     },
     {
-      "title": "Where the real edge is",
+      "title": "The best way in",
       "kind": "edge",
       "points": [
         {
-          "text": "Storage that doesn't lose grain: triple-layer hermetic (PICS) bags kept maize under 0.5% weight loss over six months in field trials. Grain kept that way is also cleaner grain, which is what feed mills want.",
+          "text": "Today: buy no maize unless a mill or large poultry farm agrees in writing to pay at least ₦675,000 a tonne delivered, within 7 days (₦695,000 if it pays in 60 days).",
+          "reading": true
+        },
+        {
+          "text": "First, ask ten feed mills and poultry farms around Ogun and Ibadan what they paid per tonne delivered this week, with the water limit and days to pay. Try mid-size farms and small feed makers first: they buy by the truckload and some pay fast.",
+          "src": [
+            "cgiar-rice-farmers"
+          ]
+        },
+        {
+          "text": "Get three truck quotes for 30 tonnes from Giwa to Ogun, checkpoints included, and pay a lab to test a Giwa sample for water (12% at most for feed) and aflatoxin before buying a load.",
+          "src": [
+            "nias-ingredients-2026"
+          ]
+        },
+        {
+          "text": "The written order names tonnes, delivered price, water and aflatoxin limits, delivery window and days to pay, a fixed price cut rather than a refusal if a load fails, and a deposit.",
+          "reading": true
+        },
+        {
+          "text": "Store only in triple-layer airtight (PICS) bags: they kept maize under 0.5% weight loss over six months in field trials, and add only about ₦0.2M to a load.",
           "src": [
             "purdue-pics"
           ]
         },
         {
-          "text": "A buyer before you buy: the north–south gap is only real when someone is waiting at the other end.",
+          "text": "At the 2027 harvest: new maize at Giwa at ₦30,000 a bag or less, with a buyer signed at about ₦460,000 a tonne. A load then costs ₦12.4M and breaks even at ₦425,023. Expect most buyers to say no.",
+          "reading": true
+        }
+      ],
+      "math": [
+        "Break-even now = [[₦18,043,683/29.07 t sold]]",
+        "Break-even now = ₦620,722 a tonne",
+        "Profit at ₦544,772 (estimate) = −₦2,207,774",
+        "Profit at ₦602,590 (December 2025's gap) = −₦527,070",
+        "Profit at ₦635,000 = ₦415,053",
+        "Profit at ₦675,000 = ₦1,577,808"
+      ],
+      "after": [
+        {
+          "text": "29.07 tonnes is what's paid for after drying, cleaning and the buyer's 1%. One timing did work this year: new maize bought at Giwa on 15 October at ₦31,000 a bag and sold now makes ₦1.24M a load, but the same plan a year earlier lost ₦2.17M.",
+          "src": [
+            "rumbu-giwa-oct26"
+          ],
           "reading": true
         }
       ]
@@ -177,41 +264,481 @@
   ],
   "numbers": [
     {
-      "label": "Maize, exchange spot",
-      "value": 534.51,
-      "unit": "₦ a kg",
-      "date": "2026-12-04",
-      "src": "boa-ikara"
+      "label": "Yellow maize, Giwa, 100kg bag",
+      "value": 48500,
+      "unit": "₦ a bag",
+      "date": "2026-12-24",
+      "src": "rumbu-giwa-dec26"
     },
     {
-      "label": "Maize, 100kg bag in the market",
-      "value": 50000,
-      "unit": "₦ a bag",
-      "date": "2026-12",
-      "src": "legit-maize-50k",
-      "about": true
+      "label": "Maize, exchange spot",
+      "value": 527.79,
+      "unit": "₦ a kg",
+      "date": "2026-12-30",
+      "src": "mansa-maize"
     },
     {
       "label": "Bank of Agriculture's subsidised maize, Ikara",
       "value": 39500,
       "unit": "₦ a 102kg bag",
       "date": "2026-12-05",
-      "src": "boa-ikara"
+      "src": "tribune-boa-ikara"
     },
     {
-      "label": "Banks' average maximum lending rate",
-      "value": 33.14,
+      "label": "Whole truck, Kano to the south (top)",
+      "value": 2500000,
+      "unit": "₦ a truck",
+      "date": "2026-11-26",
+      "src": "leadership-cattle-fares"
+    },
+    {
+      "label": "Maize, 50kg bag, Lagos markets",
+      "value": 60000,
+      "unit": "₦ a bag",
+      "date": "2026-12-15",
+      "src": "nairametrics-xmas-lagos"
+    },
+    {
+      "label": "One-year Treasury bill",
+      "value": 17.72,
       "unit": "% a year",
-      "date": "2026-10",
-      "src": "thisday-mlr-oct"
+      "date": "2026-12-23",
+      "src": "nairametrics-tbill-dec23"
+    }
+  ],
+  "pool": [
+    {
+      "value": 11440000.0,
+      "unit": "tonnes of maize grown, 2025",
+      "date": "2025-10",
+      "src": "agric-wet-season-2025",
+      "label": "Maize grown",
+      "note": "USDA forecasts 11.1M t for 2026/27; an AFEX survey 9.4M t"
     },
     {
-      "label": "Trucking, Kano to Lagos",
-      "value": 70000,
+      "value": 5550000000000.0,
+      "unit": "₦ at today's Giwa market price",
+      "date": "2026-12-24",
+      "src": "rumbu-giwa-dec26",
+      "calc": true,
+      "label": "What the crop is worth",
+      "note": "₦2.75tn at December 2025's price"
+    },
+    {
+      "value": 12100000.0,
+      "unit": "tonnes used, 2026/27",
+      "date": "2026-10-01",
+      "src": "usda-grain-oct26",
+      "label": "Maize used",
+      "note": "5.2M t of it as animal feed, about 43%"
+    },
+    {
+      "value": 15,
+      "unit": "% lost between field and buyer",
+      "date": "2022-07",
+      "src": "vca4d-maize",
+      "about": true,
+      "label": "Lost on the way",
+      "note": "about 1.7M t of the 2025 crop"
+    },
+    {
+      "value": 900000,
+      "unit": "tonnes imported, 2026/27 forecast",
+      "date": "2026-10-01",
+      "src": "usda-grain-oct26",
+      "label": "Imports",
+      "note": "150,000 t in 2025/26"
+    }
+  ],
+  "shares": {
+    "title": "Where each naira goes",
+    "end": "A southern buyer pays",
+    "note": "One tonne of new maize bought at Giwa on 15 October 2026, dried, stored ten weeks and delivered south at Christmas, out of a 30-tonne load: the one timing that made money this year. The ₦544,772 delivered price is an estimate, because no mill publishes what it pays.",
+    "total": {
+      "value": 544772,
       "unit": "₦ a tonne",
-      "date": "2026-03",
-      "src": "sbm-jollof-mar",
+      "date": "2026-12-24",
+      "src": "rumbu-giwa-dec26",
+      "calc": true,
       "about": true
+    },
+    "parts": [
+      {
+        "value": 278367,
+        "unit": "₦ a tonne",
+        "date": "2026-10-15",
+        "src": "rumbu-giwa-oct26",
+        "calc": true,
+        "label": "Farmer"
+      },
+      {
+        "value": 31633,
+        "unit": "₦ a tonne",
+        "date": "2026-01-08",
+        "src": "thisday-kaduna-bailout",
+        "calc": true,
+        "label": "Village aggregator"
+      },
+      {
+        "value": 24738,
+        "unit": "₦ a tonne",
+        "date": "2026-10-19",
+        "src": "mypryme-kaduna-trade-costs",
+        "calc": true,
+        "label": "Weight lost drying and in store"
+      },
+      {
+        "value": 26184,
+        "unit": "₦ a tonne",
+        "date": "2026-07",
+        "src": "transroc-maize",
+        "calc": true,
+        "label": "Drying labour, buying agent, market fees, sacks"
+      },
+      {
+        "value": 24295,
+        "unit": "₦ a tonne",
+        "date": "2026-10-19",
+        "src": "mypryme-kaduna-trade-costs",
+        "calc": true,
+        "label": "Store rent and fumigation"
+      },
+      {
+        "value": 10798,
+        "unit": "₦ a tonne",
+        "date": "2026-12-31",
+        "src": "rumbu-giwa-dec26",
+        "calc": true,
+        "label": "Loading and offloading"
+      },
+      {
+        "value": 67125,
+        "unit": "₦ a tonne",
+        "date": "2026-11-26",
+        "src": "leadership-cattle-fares",
+        "calc": true,
+        "label": "Truck"
+      },
+      {
+        "value": 7608,
+        "unit": "₦ a tonne",
+        "date": "2026-12-14",
+        "src": "allafrica-road-tolls",
+        "calc": true,
+        "label": "Checkpoints and the buyer's deductions"
+      },
+      {
+        "value": 29514,
+        "unit": "₦ a tonne",
+        "date": "2026-06",
+        "src": "finelib-lagos-kano-flights",
+        "calc": true,
+        "label": "Your flights"
+      },
+      {
+        "value": 44510,
+        "unit": "₦ a tonne",
+        "date": "2026-12-24",
+        "src": "rumbu-giwa-dec26",
+        "calc": true,
+        "label": "Left for you, the trader"
+      }
+    ]
+  },
+  "chain": [
+    {
+      "step": "Farmers",
+      "who": "About 2.8M, 2.44M of them on under 2 hectares. Growing a bag cost ₦44,578 in Kaduna in 2025",
+      "price": {
+        "value": 22000,
+        "unit": "₦ a 100kg bag, Kaduna, early January",
+        "date": "2026-01-08",
+        "src": "thisday-kaduna-bailout"
+      },
+      "margin": {
+        "value": 22577,
+        "unit": "₦ a bag lost on the 2025 crop",
+        "date": "2026-01-08",
+        "src": "thisday-kaduna-bailout",
+        "calc": true,
+        "note": "about ₦1.02M a hectare"
+      }
+    },
+    {
+      "step": "Village aggregators",
+      "who": "Gather small lots from farms for the markets",
+      "price": {
+        "low": 24000,
+        "high": 25000,
+        "unit": "₦ a bag at Giwa, January",
+        "date": "2026-01-22",
+        "src": "rumbu-giwa-jan26"
+      },
+      "margin": {
+        "value": 2500,
+        "unit": "₦ a bag before their costs",
+        "date": "2026-01-22",
+        "src": "rumbu-giwa-jan26",
+        "calc": true,
+        "note": "5.5–7.7% of sales in a 2019 study"
+      }
+    },
+    {
+      "step": "Northern markets",
+      "who": "Dawanau in Kano has over 10,000 shops and 600 warehouses, room for about 150,000 t",
+      "price": {
+        "low": 47000,
+        "high": 50000,
+        "unit": "₦ a 100kg bag of yellow maize, Giwa",
+        "date": "2026-12-24",
+        "src": "rumbu-giwa-dec26",
+        "note": "₦46,000 wholesale at Dawanau in November"
+      }
+    },
+    {
+      "step": "Exchanges and warehouse firms",
+      "who": "AFEX, NCX and the Lagos exchange; AFEX closed at ₦374,400 a tonne on 30 September",
+      "price": {
+        "value": 527790,
+        "unit": "₦ a tonne on an exchange, place not stated",
+        "date": "2026-12-30",
+        "src": "mansa-maize"
+      },
+      "revenue": {
+        "value": 4830000000.0,
+        "unit": "₦ of trades, year to August 2026 (AFEX, over 90% maize)",
+        "date": "2026-10-15",
+        "src": "proshare-afex-q3"
+      }
+    },
+    {
+      "step": "Truckers, north to south",
+      "who": "₦8,000 a bag from Kano to Lagos through 2025; a whole truck has since doubled",
+      "price": {
+        "low": 2000000.0,
+        "high": 2500000.0,
+        "unit": "₦ a truck, Kano to the south",
+        "date": "2026-11-26",
+        "src": "leadership-cattle-fares"
+      }
+    },
+    {
+      "step": "Feed mills",
+      "who": "No mill publishes what it pays for maize. Feed sells at ₦21,600–23,000 a 25kg bag in Lagos",
+      "price": {
+        "value": 400000,
+        "unit": "₦ a tonne offered by an Ilorin buyer, August 2025",
+        "date": "2025-08-20",
+        "src": "nairaland-ilorin-buyer"
+      },
+      "revenue": {
+        "value": 37800000000.0,
+        "unit": "₦ in 2025 (Livestock Feeds)",
+        "date": "2026-03",
+        "src": "livestock-feeds-fy2025"
+      },
+      "profit": {
+        "value": 3000000000.0,
+        "unit": "₦ lost in 2025 (Livestock Feeds)",
+        "date": "2026-03",
+        "src": "livestock-feeds-fy2025",
+        "note": "₦1.25bn profit in Jan–Sep 2026"
+      }
+    },
+    {
+      "step": "Poultry farms",
+      "who": "Buy maize by the truckload for their own feed; one Kwara farm took about 170 t a month",
+      "price": {
+        "value": 300,
+        "unit": "₦ a kg, Ogun poultry farmers, February",
+        "date": "2026-02-04",
+        "src": "msme-ogun-poultry",
+        "note": "down from ₦800"
+      }
+    },
+    {
+      "step": "Breweries and food makers",
+      "who": "Maize is a small part of their costs",
+      "revenue": {
+        "value": 1470000000000.0,
+        "unit": "₦ in 2025 (Nigerian Breweries)",
+        "date": "2026-02",
+        "src": "nb-fy2025"
+      },
+      "profit": {
+        "value": 99100000000.0,
+        "unit": "₦ after tax, 2025 (Nigerian Breweries)",
+        "date": "2026-02",
+        "src": "nb-fy2025"
+      }
+    }
+  ],
+  "majors": [
+    {
+      "name": "Olam Agri Nigeria",
+      "step": "Feed and grain",
+      "what": "Says it is the country's largest buyer of maize and soya",
+      "size": {
+        "value": 660000,
+        "unit": "tonnes of poultry feed a year",
+        "date": "2026-11-06",
+        "src": "thisday-olam-delta-feed"
+      }
+    },
+    {
+      "name": "Premier Feed Mills",
+      "step": "Feed, Ibadan and Calabar",
+      "size": {
+        "value": 730000,
+        "unit": "tonnes of feed a year",
+        "date": "2026-12",
+        "src": "premier-feeds"
+      }
+    },
+    {
+      "name": "Livestock Feeds (Sunbeth since November)",
+      "step": "Feed mill",
+      "what": "Its chairman blamed the 2025 loss on grain prices falling after it had bought at harvest",
+      "revenue": {
+        "value": 37800000000.0,
+        "unit": "₦ in 2025",
+        "date": "2026-03",
+        "src": "livestock-feeds-fy2025"
+      },
+      "profit": {
+        "value": 3000000000.0,
+        "unit": "₦ lost in 2025",
+        "date": "2026-03",
+        "src": "livestock-feeds-fy2025"
+      }
+    },
+    {
+      "name": "UAC food oils and feed arm",
+      "step": "Feed and oils",
+      "what": "Operating loss of ₦273M after marking stock down by ₦4.1bn",
+      "revenue": {
+        "value": 91600000000.0,
+        "unit": "₦ in 2025",
+        "date": "2026-04-08",
+        "src": "uacn-fy2025-pres"
+      }
+    },
+    {
+      "name": "Babban Gona",
+      "step": "Farmer group and grain seller",
+      "what": "Debt of ₦87.3bn in June 2025",
+      "size": {
+        "value": 150000,
+        "unit": "tonnes expected to be gathered, 2023",
+        "date": "2025-01",
+        "src": "agresults-aflasafe"
+      },
+      "revenue": {
+        "value": 41700000000.0,
+        "unit": "₦ in the year to September 2024, down 21%",
+        "date": "2025-10-10",
+        "src": "moneycentral-babban-gona"
+      }
+    },
+    {
+      "name": "AFEX",
+      "step": "Exchange and warehouses",
+      "what": "Closed at ₦374,400 a tonne on 30 September 2026",
+      "size": {
+        "value": 4830000000.0,
+        "unit": "₦ of trades, year to August 2026",
+        "date": "2026-10-15",
+        "src": "proshare-afex-q3"
+      }
+    },
+    {
+      "name": "Bank of Agriculture, with Star Agri",
+      "step": "Government buyer and seller",
+      "what": "Pays a ₦350,000-a-tonne floor and sells at ₦39,500 a 102kg bag",
+      "size": {
+        "value": 500000,
+        "unit": "tonnes it aims to gather",
+        "date": "2026-12-05",
+        "src": "boa-ikara"
+      }
+    },
+    {
+      "name": "Northern Nigeria Flour Mills",
+      "step": "Wheat, sorghum and maize mill",
+      "revenue": {
+        "value": 21500000000.0,
+        "unit": "₦ in the year to March 2026",
+        "date": "2026-05",
+        "src": "nnfm-fy2026"
+      },
+      "profit": {
+        "value": 25600000.0,
+        "unit": "₦ after tax",
+        "date": "2026-05",
+        "src": "nnfm-fy2026"
+      }
+    }
+  ],
+  "doing": [
+    {
+      "text": "Buying delivered maize in Ilorin and paying at once: up to ₦370,000 a tonne, then ₦400,000 for 35 tonnes, testing for mixed new maize with a kit (August 2025).",
+      "src": [
+        "nairaland-ilorin-buyer"
+      ]
+    },
+    {
+      "text": "Posting Kano prices and truck fares for southern buyers: white maize ₦30,000 a bag, ₦8,000 a bag to Lagos and ₦7,000 to Ibadan (December 2025).",
+      "src": [
+        "nairaland-kano-grains"
+      ]
+    },
+    {
+      "text": "Financing farmers and taking maize as repayment: about 10,000 hectares and 450,000 bags in Kaduna, where the farmers lost about ₦10.16bn.",
+      "src": [
+        "thisday-kaduna-bailout"
+      ]
+    },
+    {
+      "text": "Storing from harvest in Niger State: a trader bought at ₦30,000 and sold at ₦90,000 a bag in 2024, with no such gain in 2025.",
+      "src": [
+        "dailytrust-hoarders-losses"
+      ]
+    },
+    {
+      "text": "Trading and farming at Saminaka: a merchant sold a bag \"at less than N20,000\" after paying over ₦50,000 for a bag of fertiliser.",
+      "src": [
+        "dailytrust-dealers-collapsed"
+      ]
+    },
+    {
+      "text": "Dealing by the bag in Katsina: ₦36,000 one week and ₦45,000 the next; ₦37,000–40,000 rising to ₦50,000–52,000 in the central market.",
+      "src": [
+        "parrot-harvest-prices"
+      ]
+    },
+    {
+      "text": "Selling the government's maize: Star Agri sold 30 tonnes in Ikara at ₦39,500 a 102kg bag against a market at ₦48,000–50,000.",
+      "src": [
+        "tribune-boa-ikara"
+      ]
+    },
+    {
+      "text": "Storing for members: TransROC takes a 2.5% buying fee and 15% of the storage gain.",
+      "src": [
+        "transroc-maize"
+      ]
+    },
+    {
+      "text": "Selling to Lagos shoppers and small mills at Oyingbo: a 50kg bag went from ₦40,000 to ₦55,000.",
+      "src": [
+        "nairametrics-lagos-oct"
+      ]
+    },
+    {
+      "text": "Lending to farmers and selling their grain: ThriveAgric raised ₦5.3bn in short loans in August.",
+      "src": [
+        "thriveagric-cp"
+      ]
     }
   ]
 }
