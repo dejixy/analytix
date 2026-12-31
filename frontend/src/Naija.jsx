@@ -21,7 +21,7 @@ const big = (f) => {
   if (u.startsWith("₦") || u.startsWith("US$")) {
     const sym = u.startsWith("₦") ? "₦" : "$";
     const rest = u.slice(sym === "₦" ? 1 : 3).trim();
-    const n = range ? `${sym}${one(f.low)}–${one(f.high)}` : `${sym}${one(v)}`;
+    const n = range ? `${sym}${one(f.low)}–${one(f.high)}` : `${v < 0 ? "−" : ""}${sym}${one(Math.abs(v))}`;
     return `${f.about ? "about " : ""}${n}${rest ? ` ${rest}` : ""}`;
   }
   if (u.startsWith("%")) return `${range ? `${f.low}–${f.high}` : v}${u}`;
@@ -108,7 +108,7 @@ const CHAIN_COLS = [
   ["revenue", "Money in"], ["profit", "Profit"], ["each", "Profit each"],
 ];
 const MAJOR_COLS = [["size", "Size"], ["revenue", "Revenue"], ["profit", "Profit"], ["share", "Share"]];
-const pctOf = (x) => `${Math.round(x * 100)}%`;
+const pctOf = (x) => `${x < 0 ? "−" : ""}${Math.round(Math.abs(x) * 100)}%`;
 
 function Split({ m }) {
   const rows = m.split?.rows || [];
@@ -123,7 +123,7 @@ function Split({ m }) {
         <span className="nj-cut-end"><span className="muted">{m.split.end || "buyer pays"} </span><Big f={m.split.final} /></span>
       </div>
       <div className="nj-cut-bar" role="img" aria-label="Each part's slice of the total">
-        {rows.map((r, i) => (
+        {rows.filter((r) => r.keeps_share > 0).map((r, i) => (
           <span key={i} style={{ flexGrow: r.keeps_share, ...splitTone(r.keeps_share / top) }}
             title={`${r.step}: ${big(r.keeps)} (${pctOf(r.keeps_share)})`}>
             {r.keeps_share > 0.1 ? `${r.step} ${pctOf(r.keeps_share)}` : ""}
@@ -132,7 +132,7 @@ function Split({ m }) {
       </div>
       <div className="nj-cut-legend">
         {rows.map((r, i) => (
-          <span key={i}><b className="num">{pctOf(r.keeps_share)}</b> {r.step} <span className="muted num">{big(r.keeps)}</span></span>
+          <span key={i} className={r.keeps_share < 0 ? "down" : ""}><b className="num">{pctOf(r.keeps_share)}</b> {r.step} <span className="muted num">{big(r.keeps)}</span></span>
         ))}
       </div>
     </div>

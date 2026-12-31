@@ -5926,5 +5926,257 @@
     "url": "https://nairametrics.com/2026/05/01/minimum-wage-2026-what-every-state-in-nigeria-pays/",
     "published": "2026-05-01",
     "via": "Duet"
+  },
+  "jarts-garri-yield": {
+    "title": "Garri yields and margins of 300 processors in Ogun and Oyo",
+    "by": "JARTS journal",
+    "url": "https://www.jarts.info/index.php/jarts/article/download/2024121610771/1138",
+    "published": "2024-12",
+    "via": "Duet"
+  },
+  "idh-ifgreen": {
+    "title": "IfGreen, Iba: public report",
+    "by": "IDH",
+    "url": "https://idh-prp.files.prepr.io/315ugkmvyc5k/ifgreen-iba-public-report.pdf",
+    "published": "2026-07",
+    "via": "Duet"
+  },
+  "funaab-cassava": {
+    "title": "Cassava master plan report (about 2011)",
+    "by": "FUNAAB",
+    "url": "https://funaab.edu.ng/wp-content/uploads/2012/10/Cassava%20Report%20Final.pdf",
+    "published": "2012-10",
+    "via": "Duet"
+  },
+  "vanguard-cassava-jul": {
+    "title": "The $7bn root orchestrating Nigeria's cassava industrialisation, export revolution",
+    "by": "Vanguard",
+    "url": "https://www.vanguardngr.com/2026/07/the-7bn-root-orchestrating-nigerias-cassava-industrialisation-export-revolution/",
+    "published": "2026-07-11",
+    "via": "Duet"
+  },
+  "naziri-peels": {
+    "title": "Turning waste to wealth: cassava peels into animal feed",
+    "by": "Naziri and others, University of Greenwich",
+    "url": "https://gala.gre.ac.uk/id/eprint/35841/7/35841_NAZIRI_Turning_waste_to_wealth.pdf",
+    "published": null,
+    "via": "Duet"
+  },
+  "vanguard-cassava-nov": {
+    "title": "As farmers abandon farms in 2026, crisis hits Nigeria's cassava industry with imports rising 13,293% in 5 years",
+    "by": "Vanguard",
+    "url": "https://www.vanguardngr.com/2026/11/as-farmers-abandon-farms-in-2026-crisis-hits-nigerias-cassava-industry-with-imports-rising-13293-in-5yrs/",
+    "published": "2026-11-15",
+    "via": "Duet"
+  },
+  "dawn-postharvest": {
+    "title": "Reducing post-harvest losses in the South-West",
+    "by": "DAWN Commission",
+    "url": "https://dawncommission.org/wp-content/uploads/2025/09/Reducing-Post-Harvest-Losses-in-Southwest-Region.pdf",
+    "published": "2025-09",
+    "via": "Duet"
+  },
+  "naija247-ogun-cassava": {
+    "title": "The root of industrialisation: inside Ogun State's high-stakes bet on the cassava value chain",
+    "by": "Naija247",
+    "url": "https://naija247news.com/the-root-of-industrialisation-inside-ogun-states-high-stakes-bet-on-the-cassava-value-chain/",
+    "published": "2026-06-26",
+    "via": "Duet"
+  },
+  "guardian-cassava-merchants": {
+    "title": "Ogun, Oyo cassava merchants warn of 98% farmgate price collapse",
+    "by": "The Guardian",
+    "url": "https://guardian.ng/business-services/agro-care/ogun-oyo-cassava-merchants-warn-of-98-farmgate-price-collapse/",
+    "published": "2026-09-28",
+    "via": "Duet"
+  },
+  "plan-oyo-processors": {
+    "title": "Survey of garri, fufu and palm oil processors in Oyo State",
+    "by": "PLAN Foundation",
+    "url": "https://planfoundation.org.ng/plan-foundations-comprehensive-survey-among-garri-fufu-and-palm-oil-processors-in-oyo-state-reveals-critical-dependence-on-firewood-resulting-in-rising-health-risks-and-environmental-impacts/",
+    "published": "2025-12",
+    "via": "Duet"
+  },
+  "aujst-kaduna-garri": {
+    "title": "Garri wholesale margins in Kaduna (2019 data)",
+    "by": "AUJST journal",
+    "url": "https://www.aujst.com/vol-6-2/10_AJST_2022-24.pdf",
+    "published": null,
+    "via": "Duet"
+  },
+  "managingnigeria-psaltry": {
+    "title": "Yemisi Iranloye, Nigeria's queen of cassava with an annual revenue of N5 billion",
+    "by": "Managing Nigeria",
+    "url": "https://managingnigeria.com/2024/04/29/yemisi-iranloye-nigerias-queen-of-cassava-with-an-annual-revenue-of-n5-billion/",
+    "published": "2024-04-29",
+    "via": "Duet"
+  },
+  "blueprint-niji": {
+    "title": "Turning Nigeria's cassava abundance into industrial growth",
+    "by": "Blueprint",
+    "url": "https://blueprint.ng/turning-nigerias-cassava-abundance-into-industrial-growth/",
+    "published": "2026-01-08",
+    "via": "Duet"
+  },
+  "pryme-garri-cost": {
+    "title": "Garri processing business cost",
+    "by": "Pryme (worked example)",
+    "url": "https://www.mypryme.com/blog/garri-processing-business-cost",
+    "published": "2026-10-19",
+    "via": "Duet"
+  },
+  "guardian-starch-imports": {
+    "title": "Canvassing better deal for Nigerian processors in cassava export markets",
+    "by": "The Guardian",
+    "url": "https://guardian.ng/business-services/agro-care/canvasing-better-deal-for-nigerian-processors-in-cassava-export-markets/",
+    "published": "2026-05-02",
+    "via": "Duet"
+  },
+  "arketdata-ifo": {
+    "title": "Ifo market prices",
+    "by": "Arketdata (tracker)",
+    "url": "https://arketdata.com/markets/ifo-market",
+    "published": "2026-12",
+    "via": "Duet"
+  },
+  "arketdata-mushin": {
+    "title": "Mushin market prices",
+    "by": "Arketdata (tracker)",
+    "url": "https://arketdata.com/markets/mushin-market",
+    "published": "2026-12",
+    "via": "Duet"
+  },
+  "nairametrics-lagos-sep26": {
+    "title": "Lagos food prices: egusi jumps 29.73% as major staples record wider declines in September",
+    "by": "Nairametrics",
+    "url": "https://nairametrics.com/2026/10/02/lagos-food-prices-egusi-jumps-29-73-as-major-staples-record-wider-declines-in-september/",
+    "published": "2026-10-02",
+    "via": "Duet"
+  },
+  "nairametrics-lagos-jan26": {
+    "title": "Lagos market basket shows relief in January 2026",
+    "by": "Nairametrics",
+    "url": "https://nairametrics.com/2026/01/22/lagos-market-basket-shows-relief-in-january-2026",
+    "published": "2026-01-22",
+    "via": "Duet"
+  },
+  "matna-agbeyewa": {
+    "title": "Agbeyewa acquires Matna Foods Company Limited",
+    "by": "Matna Foods",
+    "url": "https://matnafoods.com.ng/agbeyewa-acquires-matna-foods-company-limited/",
+    "published": "2026-01-19",
+    "via": "Duet"
+  },
+  "businessam-dangote-cassava": {
+    "title": "Dangote boosts Nigeria's cassava economy with modern processing facility",
+    "by": "Business a.m.",
+    "url": "https://businessamlive.com/dangote-boosts-nigerias-cassava-economy-with-modern-processing-facility/",
+    "published": "2026-06-27",
+    "via": "Duet"
+  },
+  "nairametrics-consumer-9m": {
+    "title": "These are the most profitable listed consumer goods companies in Nigeria in 9M 2026",
+    "by": "Nairametrics",
+    "url": "https://nairametrics.com/2026/12/14/these-are-the-most-profitable-listed-consumer-goods-companies-in-nigeria-in-9m-2026/",
+    "published": "2026-12-14",
+    "via": "Duet"
+  },
+  "withinnigeria-garri": {
+    "title": "Surviving on N50,000: inside the low-capital businesses sustaining Nigeria's underprivileged women",
+    "by": "Within Nigeria",
+    "url": "https://www.withinnigeria.com/2026/07/10/surviving-on-%E2%82%A650000-inside-the-low-capital-businesses-sustaining-nigerias-underprivileged-women/",
+    "published": "2026-07-10",
+    "via": "Duet"
+  },
+  "icir-anambra-cassava": {
+    "title": "Infrastructure failures deepen cassava losses in Anambra",
+    "by": "ICIR",
+    "url": "https://www.icirnigeria.org/infrastructure-failures-deepen-cassava-losses-in-anambra/",
+    "published": "2025-12",
+    "via": "Duet"
+  },
+  "vanguard-cassava-crash-nov25": {
+    "title": "Farmers count losses as crash in prices, import policy impact on investment",
+    "by": "Vanguard",
+    "url": "https://www.vanguardngr.com/2025/11/farmers-count-losses-as-crash-in-prices-import-policy-impact-on-investment/",
+    "published": "2025-11",
+    "via": "Duet"
+  },
+  "guardian-cassava-glut": {
+    "title": "Cassava farmers decry huge losses amid glut",
+    "by": "The Guardian",
+    "url": "https://guardian.ng/business-services/agro-care/cassava-farmers-decry-huge-losses-amid-glut/",
+    "published": "2025-07-19",
+    "via": "Duet"
+  },
+  "dailytrust-benue-cassava": {
+    "title": "Benue cassava farmers lament sudden market collapse",
+    "by": "Daily Trust",
+    "url": "https://dailytrust.com/benue-cassava-farmers-lament-sudden-market-collapse/",
+    "published": "2025-12-06",
+    "via": "Duet"
+  },
+  "dailytrust-cassava-picks": {
+    "title": "After losses, cassava market picks up",
+    "by": "Daily Trust",
+    "url": "https://dailytrust.com/after-losses-cassava-market-picks-up/",
+    "published": "2026-09-24",
+    "via": "Duet"
+  },
+  "thisday-psaltry-2017": {
+    "title": "An entrepreneur of note",
+    "by": "ThisDay",
+    "url": "https://www.thisdaylive.com/2017/07/03/an-entrepreneur-of-note/",
+    "published": "2017-07-03",
+    "via": "Duet"
+  },
+  "iiard-atiba-garri": {
+    "title": "Analysis of garri marketing in Atiba, Oyo (2021 survey)",
+    "by": "IIARD journal",
+    "url": "https://iiardjournals.org/get/IJSSMR/VOL.%209%20NO.%205%202023/ANALYSIS%20OF%20GARRI%20MARKETING.pdf",
+    "published": null,
+    "via": "Duet"
+  },
+  "jiji-garri-machines": {
+    "title": "Garri processing machines",
+    "by": "Jiji listings",
+    "url": "https://jiji.ng/farm-machinery-equipment/garri",
+    "published": "2026-12",
+    "via": "Duet"
+  },
+  "vanlagos-pricing": {
+    "title": "Pricing",
+    "by": "VanLagos (listed van rates)",
+    "url": "https://vanlagos.com/pricing",
+    "published": null,
+    "via": "Duet"
+  },
+  "jiji-garri-50kg": {
+    "title": "Garri for sale",
+    "by": "Jiji listings",
+    "url": "https://jiji.ng/287-garri/50kg",
+    "published": "2026-12",
+    "via": "Duet"
+  },
+  "nafdac-micro": {
+    "title": "Guideline for micro-scale enterprises",
+    "by": "NAFDAC",
+    "url": "https://nafdac.gov.ng/food/guideline-for-micro-scale-enterprises/",
+    "published": null,
+    "via": "Duet"
+  },
+  "vantage-cassava-5acre": {
+    "title": "How much can you really earn from a 5-acre cassava farm?",
+    "by": "Vantage",
+    "url": "https://vantagenigeria.com/2025/05/08/how-much-can-you-really-earn-from-a-5-acre-cassava-farm-a-real-investor-breakdown/",
+    "published": "2025-05-08",
+    "via": "Duet"
+  },
+  "vanguard-ogun-cassava-burnt": {
+    "title": "Cattle herders allegedly set ablaze N27m cassava farm in Ogun",
+    "by": "Vanguard",
+    "url": "https://www.vanguardngr.com/2025/02/cattle-herders-allegedly-set-ablaze-n27m-cassava-farm-in-ogun/",
+    "published": "2025-02",
+    "via": "Duet"
   }
 }

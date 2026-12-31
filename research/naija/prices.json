@@ -179,6 +179,20 @@
     "sachet_film": {
       "name": "Sachet water film",
       "show": "kg"
+    },
+    "garri_white": {
+      "name": "White garri",
+      "show": "50kg bag",
+      "note": "many sellers don't state the weight"
+    },
+    "cassava_roots": {
+      "name": "Cassava roots",
+      "show": "tonne",
+      "note": "fresh, unpeeled"
+    },
+    "cassava_chips": {
+      "name": "Cassava chips",
+      "show": "tonne"
     }
   },
   "prices": [
@@ -2804,6 +2818,192 @@
       "src": "gazette-price-hike",
       "type": "CLAIM",
       "via": "duet-water"
+    },
+    {
+      "item": "garri_white",
+      "state": "Lagos",
+      "market": "five-market average",
+      "level": "market",
+      "value": 26000,
+      "unit": "50kg bag",
+      "date": "2026-11-22",
+      "src": "nairametrics-yamflour-nov",
+      "type": "CLAIM",
+      "via": "duet-cassava"
+    },
+    {
+      "item": "garri_white",
+      "state": "Lagos",
+      "market": "Oyingbo",
+      "level": "market",
+      "value": 28000,
+      "unit": "50kg bag",
+      "date": "2026-11-22",
+      "src": "nairametrics-yamflour-nov",
+      "type": "CLAIM",
+      "via": "duet-cassava"
+    },
+    {
+      "item": "garri_white",
+      "state": "Lagos",
+      "market": "Mushin",
+      "level": "market",
+      "value": 30000,
+      "unit": "50kg bag",
+      "date": "2026-11-22",
+      "src": "nairametrics-yamflour-nov",
+      "type": "CLAIM",
+      "via": "duet-cassava"
+    },
+    {
+      "item": "garri_white",
+      "state": "Lagos",
+      "market": "Mile 12",
+      "level": "market",
+      "value": 24000,
+      "unit": "50kg bag",
+      "date": "2026-11-22",
+      "src": "nairametrics-yamflour-nov",
+      "type": "CLAIM",
+      "via": "duet-cassava",
+      "note": "same at Daleko and Ile-Epo"
+    },
+    {
+      "item": "garri_white",
+      "state": "Lagos",
+      "market": "markets",
+      "level": "market",
+      "value": 35000,
+      "unit": "50kg bag",
+      "date": "2026-12-15",
+      "src": "nairametrics-xmas-lagos",
+      "type": "CLAIM",
+      "via": "duet-cassava"
+    },
+    {
+      "item": "garri_white",
+      "state": "Lagos",
+      "market": "markets",
+      "level": "market",
+      "value": 19500,
+      "unit": "50kg bag",
+      "date": "2026-09",
+      "src": "nairametrics-lagos-sep26",
+      "type": "CLAIM",
+      "via": "duet-cassava",
+      "note": "the 2026 low"
+    },
+    {
+      "item": "garri_white",
+      "state": "Lagos",
+      "market": "Mushin",
+      "level": "market",
+      "value": 40000,
+      "unit": "50kg bag",
+      "date": "2026-12-21",
+      "src": "arketdata-mushin",
+      "type": "CLAIM",
+      "via": "duet-cassava",
+      "note": "₦71,000 for 100 kg"
+    },
+    {
+      "item": "garri_white",
+      "state": "Ogun",
+      "market": "Ifo",
+      "level": "market",
+      "value": 34000,
+      "unit": "100kg bag",
+      "date": "2026-12-21",
+      "src": "arketdata-ifo",
+      "type": "CLAIM",
+      "via": "duet-cassava"
+    },
+    {
+      "item": "garri_white",
+      "state": "Benue",
+      "market": "Gboko main market",
+      "level": "market",
+      "value": 17000,
+      "unit": "50kg bag",
+      "date": "2026-12-21",
+      "src": "arketdata-gboko",
+      "type": "CLAIM",
+      "via": "duet-cassava"
+    },
+    {
+      "item": "cassava_roots",
+      "state": "Ogun",
+      "market": "state market",
+      "level": "market",
+      "low": 43000,
+      "high": 57000,
+      "unit": "tonne",
+      "date": "2026-11-29",
+      "src": "nepc-nov-prices",
+      "type": "FACT",
+      "via": "duet-cassava"
+    },
+    {
+      "item": "cassava_roots",
+      "state": "Ogun",
+      "market": "near the farm",
+      "level": "farm gate",
+      "value": 5000,
+      "unit": "tonne",
+      "date": "2026-05",
+      "src": "guardian-cassava-merchants",
+      "type": "CLAIM",
+      "via": "duet-cassava",
+      "note": "merchants' figure; Ogun and Oyo"
+    },
+    {
+      "item": "cassava_roots",
+      "state": "Ogun",
+      "market": "factory gate",
+      "level": "wholesale",
+      "value": 25000,
+      "unit": "tonne",
+      "date": "2026-05",
+      "src": "guardian-cassava-merchants",
+      "type": "CLAIM",
+      "via": "duet-cassava",
+      "note": "Ogun and Oyo"
+    },
+    {
+      "item": "cassava_roots",
+      "state": "Ogun",
+      "market": "near the farm",
+      "level": "farm gate",
+      "value": 20000,
+      "unit": "tonne",
+      "date": "2025-12",
+      "src": "guardian-cassava-merchants",
+      "type": "CLAIM",
+      "via": "duet-cassava"
+    },
+    {
+      "item": "cassava_roots",
+      "state": "Ogun",
+      "market": "factory gate",
+      "level": "wholesale",
+      "value": 35000,
+      "unit": "tonne",
+      "date": "2025-12",
+      "src": "guardian-cassava-merchants",
+      "type": "CLAIM",
+      "via": "duet-cassava"
+    },
+    {
+      "item": "cassava_chips",
+      "state": "Lagos",
+      "market": "state market",
+      "level": "market",
+      "value": 260000,
+      "unit": "tonne",
+      "date": "2026-11-29",
+      "src": "nepc-nov-prices",
+      "type": "FACT",
+      "via": "duet-cassava"
     }
   ]
 }
