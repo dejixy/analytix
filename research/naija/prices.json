@@ -3004,6 +3004,72 @@
       "src": "nepc-nov-prices",
       "type": "FACT",
       "via": "duet-cassava"
+    },
+    {
+      "item": "broiler",
+      "state": "Lagos",
+      "market": "Ketu",
+      "level": "retail",
+      "value": 16000,
+      "unit": "bird",
+      "date": "2026-12-25",
+      "src": "dailyasset-ketu-xmas",
+      "type": "CLAIM",
+      "via": "duet-poultry",
+      "note": "female broilers"
+    },
+    {
+      "item": "broiler",
+      "state": "FCT",
+      "market": "Lugbe",
+      "level": "retail",
+      "low": 7500,
+      "high": 10000,
+      "unit": "bird",
+      "date": "2026-12-21",
+      "src": "leadership-abuja-chicken",
+      "type": "CLAIM",
+      "via": "duet-poultry",
+      "note": "4–5 week birds"
+    },
+    {
+      "item": "broiler",
+      "state": "FCT",
+      "market": "Lugbe",
+      "level": "farm gate",
+      "low": 5500,
+      "high": 6000,
+      "unit": "bird",
+      "date": "2026-12-21",
+      "src": "leadership-abuja-chicken",
+      "type": "CLAIM",
+      "via": "duet-poultry",
+      "note": "4–5 week birds, farm to retailer"
+    },
+    {
+      "item": "broiler",
+      "state": "Kebbi",
+      "level": "market",
+      "low": 8000,
+      "high": 9000,
+      "unit": "bird",
+      "date": "2026-11-16",
+      "src": "parrot-feed-kebbi",
+      "type": "CLAIM",
+      "via": "duet-poultry",
+      "note": "weight not stated"
+    },
+    {
+      "item": "eggs",
+      "state": "Ondo",
+      "level": "farm gate",
+      "value": 4000,
+      "unit": "crate",
+      "date": "2026-11-02",
+      "src": "legit-feed-fall",
+      "type": "CLAIM",
+      "via": "duet-poultry",
+      "note": "to retailers"
     }
   ]
 }

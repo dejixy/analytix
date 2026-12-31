@@ -3,11 +3,11 @@
   "code": "POUL",
   "name": "Poultry and feed",
   "line": "Raising broilers for city markets, timed for the festive months, and mixing your own feed.",
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "verdict": {
-    "tone": "good",
-    "word": "Yes: small broilers, your own money",
-    "text": "Worth entering in 2027 as a small, self-funded broiler grower in the Ogun–Oyo–Lagos corridor, with batches timed to sell in December. Add your own feed mixing once two or three batches prove the numbers. Layers and a feed mill are poorer first steps, and bank money at 33% would wipe out the margin."
+    "tone": "careful",
+    "word": "Christmas broilers only, buyers booked first",
+    "text": "Raise broilers for Christmas only, with buyers booked first. It's a no to year-round broilers for your whole ₦10–25M, and a no to mixing your own feed yet. A Christmas batch of 1,000 birds makes about ₦2.27M on ₦7.03M of costs at ₦10,000 a bird at the farm, but a 15% lower festive price leaves only ₦872,000, and feed up 20%, 10% deaths and that lower price together lose about ₦61,000. One batch a year earns about ₦1.87M after a year's pen rent, about what a Treasury bill pays on ₦10M. Test 300 birds in 2027 (about ₦2.04M plus pen and equipment), and go to 1,000 only if each bird sold eats 4.75 kg of feed or less, 10% or fewer die, and a buyer pays ₦9,000 or more at the farm for a weighed 2.2 kg bird."
   },
   "items": [
     "broiler",
@@ -69,39 +69,59 @@
           "src": [
             "agronigeria-yuletide-chicks"
           ]
+        },
+        {
+          "text": "Chicks changed most: about ₦1,000 each in 2025, ₦1,800–2,200 in October–November 2026, and three to four weeks late. That's about ₦1M more per 1,000 birds than in 2025.",
+          "src": [
+            "ndfr-chicks-oct",
+            "dailytrust-chicks-delays"
+          ]
+        },
+        {
+          "text": "Feed makers' sales fell as grain swung: Livestock Feeds' sales were down 24.8% in nine months, and UAC's food and feed arm down 27.4%.",
+          "src": [
+            "riotimes-livestock-feeds",
+            "brandicon-uac-9m"
+          ]
+        },
+        {
+          "text": "Bird flu stayed mostly in the north in 2026, but Lagos and Oyo are at risk until March 2027.",
+          "src": [
+            "ecofin-birdflu-2026",
+            "fao-hpai-ssa"
+          ]
         }
       ]
     },
     {
-      "title": "Edge: one batch of 1,000 broilers",
-      "kind": "edge",
+      "title": "One Christmas batch of 1,000 broilers",
       "points": [
         {
-          "text": "An Abuja farmer put the cost of raising a broiler to six weeks at ₦6,800–7,000, and six-week birds sold for ₦10,000–12,000 at Lugbe market in December.",
+          "text": "1,000 chicks bought at October's ₦2,000, 7% dying, each bird sold eating 4.5 kg of feed, sold at the farm at ₦10,000 for a 2.2 kg bird.",
           "src": [
-            "freedomonline-abuja-chicken"
-          ]
-        },
-        {
-          "text": "Chicks from the big hatchery brands cost ₦77,500–85,800 a carton of 50.",
-          "src": [
-            "farmpays-chicks"
+            "ndfr-chicks-oct",
+            "farmpays-feed-guide"
           ]
         }
       ],
       "math": [
-        "Cost per batch = ₦7,116,500",
-        "Birds sold after 7% deaths = 930",
-        "Revenue at ₦10,000 a bird = ₦9,300,000",
-        "Profit = ₦9,300,000 − ₦7,116,500",
-        "Profit = ₦2,183,500 a batch",
-        "Cash to start = ₦8,379,000",
-        "Payback = [[₦8,379,000/₦2,183,500]]",
-        "Payback = about 4 batches, or 8 months"
+        "Cost = ₦2,000,000 chicks + ₦3,941,141 feed + ₦1,091,667 drugs, litter, power, labour, rent and equipment",
+        "Cost = ₦7,032,808",
+        "Sales = 930 birds × ₦10,000",
+        "Sales = ₦9,300,000",
+        "Profit = ₦9,300,000 − ₦7,032,808",
+        "Profit = ₦2,267,192 a batch"
       ],
       "after": [
         {
-          "text": "The cost is mostly chicks (₦1.55M for 1,000) and feed (₦4.45M for 160 bags). The weak point is how much feed a bird eats: about 4 kg in one plan, 6.9 kg in another. At 6.9 kg the profit falls to about ₦290,000 a batch. At ₦8,500 a bird with 10% deaths it's ₦533,500.",
+          "text": "Feed up 20% leaves ₦1.48M; 10% of birds dying leaves ₦2.06M; a 15% lower festive price leaves ₦872,000; all three together lose about ₦61,000. A rough first batch (15% dying, 5 kg of feed a bird, ₦9,000 a bird) makes about ₦469,000.",
+          "reading": true
+        },
+        {
+          "text": "Two numbers decide it. Each ₦1,000 off the farm price takes ₦930,000 off the profit, and at ₦8,000 a bird it makes only ₦407,000. Feed eaten swings it from ₦3.5M (3 kg a bird) to ₦808,000 (6.2 kg, the national average).",
+          "src": [
+            "aiid-livestock"
+          ],
           "reading": true
         }
       ]
@@ -136,30 +156,40 @@
       ]
     },
     {
-      "title": "Edge: mix your own feed",
-      "kind": "edge",
+      "title": "Ordinary months, and the year",
       "points": [
         {
-          "text": "A farm mixing its own feed put the cost at ₦12,800 a bag, against ₦15,500–25,800 for branded bags.",
+          "text": "Outside Christmas the batch has little room: with chicks at ₦1,600 it breaks even at ₦7,132 a bird. At ₦8,500 (a Kebbi price, weight not given) it makes ₦1.27M; at ₦7,500, ₦342,000; at ₦7,000 it loses ₦123,000. A processor could pay at most about ₦6,590 for a bird that fails to sell live.",
           "src": [
-            "legit-feed-fall",
-            "freedomonline-abuja-chicken"
+            "parrot-feed-kebbi"
+          ],
+          "reading": true
+        },
+        {
+          "text": "One Christmas batch a year carries the full ₦500,000 pen rent and earns about ₦1.87M: 18.7% on ₦10M, against 17.72% from a one-year Treasury bill. One Christmas and four ordinary batches would make ₦7.36M at ₦8,500 a bird, but ₦1.78M at ₦7,000, which is why a test batch comes first.",
+          "src": [
+            "nairametrics-tbill-dec23"
+          ],
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "Mixing your own feed: a smaller saving than it looked",
+      "points": [
+        {
+          "text": "At ₦500 a kg of maize, your own broiler feed costs about ₦19,838 a 25 kg bag against ₦23,080 bought: about ₦3,240 a bag, or ₦554,000 a batch. Buy maize like a trader at ₦455 and it saves ₦3,901; buy it in Lagos food markets at ₦1,200 and it costs ₦7,000 more.",
+          "src": [
+            "fmproduce-prices",
+            "mansa-maize-aug",
+            "rhosey-feeds"
           ]
         },
         {
-          "text": "Most poultry farmers are already switching to homemade feed, the USDA says.",
+          "text": "The saving leaves out the mixer, and if birds need 16% more of the home feed to reach 2.2 kg, it's gone. The ₦12,800 bag quoted earlier was an Ondo layer farm at harvest, not broiler feed in December.",
           "src": [
-            "usda-gain-grain-2026"
-          ]
-        },
-        {
-          "text": "Maize is cheapest at harvest: ₦28,000 a 100kg bag in September 2026.",
-          "src": [
-            "ukragro-maize-80"
-          ]
-        },
-        {
-          "text": "This is where the grain storage card joins in: maize bought at harvest and stored cleanly is the cheapest feed there is. The big winners do exactly that, at scale.",
+            "legit-feed-fall"
+          ],
           "reading": true
         }
       ]
@@ -203,6 +233,19 @@
           "text": "Diesel for generators: ₦1,380–1,400 a litre in December.",
           "src": [
             "legit-diesel-17dec"
+          ]
+        },
+        {
+          "text": "Late chicks: a chick that arrives late misses Christmas, where the profit is; some Lagos farmers waited six months this year.",
+          "src": [
+            "dailytrust-chicks-delays",
+            "agronigeria-yuletide-chicks"
+          ]
+        },
+        {
+          "text": "Deaths: one report puts farmers' bird deaths at nearly 25%; at that, a batch makes about ₦1.02M.",
+          "src": [
+            "thenextafrica-pullus"
           ]
         }
       ]
@@ -256,7 +299,46 @@
       "kind": "edge",
       "points": [
         {
-          "text": "Run 500–1,000-bird broiler batches in Ogun or Oyo for the Lagos market, with your own money. Book chicks months ahead so a batch sells in December, and start mixing your own feed from harvest-bought maize once two or three batches have proved your numbers. Skip layers for now: pullets can take six months to arrive and four to five more months to lay.",
+          "text": "What it is: one batch of broilers a year, timed to sell at Christmas in Lagos, grown in Ogun or Oyo with your own money. Not a year-round farm, and not your own feed yet.",
+          "reading": true
+        },
+        {
+          "text": "Book the buyers before the chicks: aggregators, market sellers or Lagos restaurants who'll take weighed birds in the week before Christmas. Each 100 birds sold straight to Lagos buyers at ₦16,000 instead of ₦10,000 at the farm brings in up to ₦565,000 more, but Arepo sellers still had birds left this Christmas.",
+          "src": [
+            "dailyasset-ketu-xmas"
+          ]
+        },
+        {
+          "text": "Book chicks by mid-October from a big hatchery (₦77,500–85,800 a carton of 50 in December, ₦1,800–2,200 a chick in October) and expect delays of weeks.",
+          "src": [
+            "farmpays-chicks",
+            "dailytrust-chicks-delays"
+          ]
+        },
+        {
+          "text": "2027 is a test of 300 birds, about ₦2.04M to run plus pen rent (about ₦500,000 a year for a 1,000-bird pen at Arigbajo) and equipment (up to ₦850,000).",
+          "src": [
+            "jiji-farmland-lagos",
+            "smartsms-poultry-setup"
+          ]
+        },
+        {
+          "text": "Go to 1,000 birds for Christmas 2027 only if the test shows all three: 4.75 kg of feed or less for each bird sold, 10% or fewer dying, and a buyer paying ₦9,000 or more at the farm for a weighed 2.2 kg bird. At exactly those limits, 1,000 birds make about ₦951,000. Stop if a bird costs more than ₦8,000 to raise.",
+          "reading": true
+        }
+      ],
+      "math": [
+        "Profit = 930 birds × farm price − ₦7,032,808",
+        "At ₦8,000 a bird = ₦407,192",
+        "At ₦9,000 a bird = ₦1,337,192",
+        "At ₦10,000 a bird = ₦2,267,192",
+        "At ₦12,000 a bird = ₦4,127,192",
+        "Break-even = [[₦7,032,808/930 birds]]",
+        "Break-even = ₦7,562 a bird"
+      ],
+      "after": [
+        {
+          "text": "These all assume 7% die and each bird eats 4.5 kg. At the go limits (10% dying, 4.75 kg, ₦9,000) a bird costs about ₦7,940 to raise and the batch makes about ₦951,000, which is why ₦8,000 a bird is the stop line.",
           "reading": true
         }
       ]
@@ -264,19 +346,19 @@
   ],
   "numbers": [
     {
-      "label": "Maize, 100kg bag",
-      "value": 50000,
-      "unit": "₦ a bag",
-      "date": "2026-12-02",
-      "src": "ukragro-maize-80",
-      "about": true
+      "label": "Farm price for a 2.2 kg bird near Lagos at Christmas (assumed; ₦8,000 cuts a batch to ₦407,000)",
+      "value": 10000,
+      "unit": "₦ a bird",
+      "about": true,
+      "date": "2026-12-25",
+      "src": "dailyasset-ketu-xmas"
     },
     {
-      "label": "Branded feed, 25kg bag, Lagos (top)",
-      "value": 23000,
-      "unit": "₦ a bag",
-      "date": "2026-12-16",
-      "src": "legit-maize-50k"
+      "label": "Broiler chick when Christmas chicks are booked",
+      "value": 2000,
+      "unit": "₦ a chick",
+      "date": "2026-10-17",
+      "src": "ndfr-chicks-oct"
     },
     {
       "label": "Broiler chicks, big brands",
@@ -286,25 +368,537 @@
       "src": "farmpays-chicks"
     },
     {
-      "label": "6-week broiler, Lugbe, Abuja (low end)",
-      "value": 10000,
+      "label": "Broiler finisher feed, 25 kg (20% dearer cuts a batch to ₦1.48M)",
+      "value": 22900,
+      "unit": "₦ a bag",
+      "date": "2026-12-24",
+      "src": "farmpays-feed-guide"
+    },
+    {
+      "label": "Maize, exchange price (home feed only pays well under ₦500)",
+      "value": 528,
+      "unit": "₦ a kg",
+      "date": "2026-12-30",
+      "src": "mansa-maize-aug"
+    },
+    {
+      "label": "Female broiler, Ketu market, Christmas",
+      "value": 16000,
       "unit": "₦ a bird",
-      "date": "2026-12-21",
-      "src": "freedomonline-abuja-chicken"
+      "date": "2026-12-25",
+      "src": "dailyasset-ketu-xmas"
     },
     {
-      "label": "Egg crate, NBS national average",
-      "value": 6127.62,
-      "unit": "₦ a crate",
-      "date": "2026-03",
-      "src": "nairametrics-nbs-eggs"
-    },
-    {
-      "label": "Banks' average maximum lending rate",
-      "value": 33.14,
+      "label": "One-year Treasury bill (what one batch a year must beat)",
+      "value": 17.72,
       "unit": "% a year",
-      "date": "2026-10",
-      "src": "thisday-mlr-oct"
+      "date": "2026-12-23",
+      "src": "nairametrics-tbill-dec23"
+    }
+  ],
+  "pool": [
+    {
+      "low": 4000000000000.0,
+      "high": 5600000000000.0,
+      "unit": "₦ a year on chicken and eggs",
+      "date": "2026-05",
+      "src": "nbs-zone-prices",
+      "calc": true,
+      "label": "What Nigerians spend",
+      "note": "chicken about ₦2.1tn, eggs about ₦3.0tn; no official total exists"
+    },
+    {
+      "value": 342933,
+      "unit": "tonnes of chicken meat, 2024",
+      "date": "2024-12",
+      "src": "geofactbook-chicken",
+      "label": "Chicken produced",
+      "note": "658,008 t of eggs; counts disagree by up to 25%"
+    },
+    {
+      "value": 1000000.0,
+      "unit": "tonnes of smuggled chicken a year, by the feed makers' claim",
+      "date": "2024-09-26",
+      "src": "thisday-fipan-smuggled",
+      "about": true,
+      "label": "Smuggled in",
+      "note": "imports are banned; treat it as a lobby figure"
+    },
+    {
+      "value": 50,
+      "unit": "% of producers closed, 2023 to 2025",
+      "date": "2026-11",
+      "src": "apeda-usda-poultry-nov",
+      "about": true,
+      "label": "Farms shut",
+      "note": "the poultry association's claim"
+    },
+    {
+      "value": 640000000000.0,
+      "unit": "₦ a year on chicken and eggs in Lagos",
+      "date": "2026-05",
+      "src": "nairametrics-food-spend-2020",
+      "calc": true,
+      "about": true,
+      "label": "Lagos alone",
+      "note": "if Lagos buys in line with its 12.6% share of all spending"
+    }
+  ],
+  "shares": {
+    "title": "Where each naira goes",
+    "end": "Lagos buyers pay",
+    "note": "One live broiler of about 2.2 kg at ₦16,000, the price for female broilers at Ketu Market on Christmas Day 2026, from a 1,000-bird batch. The ₦10,000 the farmer is paid at the farm is an assumption: no source gave a December farm price near Lagos. Out of the market side's slice come the stall, helpers, feed while waiting, and dead or unsold birds.",
+    "total": {
+      "value": 16000,
+      "unit": "₦ a bird",
+      "date": "2026-12-25",
+      "src": "dailyasset-ketu-xmas"
+    },
+    "parts": [
+      {
+        "value": 2000,
+        "unit": "₦ a bird",
+        "date": "2026-10-17",
+        "src": "ndfr-chicks-oct",
+        "label": "Chick",
+        "note": "₦1,800–2,100 when Christmas chicks were booked"
+      },
+      {
+        "value": 4154,
+        "unit": "₦ a bird",
+        "date": "2026-12-24",
+        "src": "farmpays-feed-guide",
+        "calc": true,
+        "label": "Feed",
+        "note": "4.5 kg at ₦923 a kg"
+      },
+      {
+        "value": 915,
+        "unit": "₦ a bird",
+        "date": "2026-10-19",
+        "src": "mypryme-broiler-6wk",
+        "calc": true,
+        "label": "Drugs, litter, power, labour, transport in"
+      },
+      {
+        "value": 234,
+        "unit": "₦ a bird",
+        "date": "2026-10",
+        "src": "mypryme-broiler-6wk",
+        "calc": true,
+        "label": "Birds that died",
+        "note": "7%"
+      },
+      {
+        "value": 260,
+        "unit": "₦ a bird",
+        "date": "2026-12",
+        "src": "jiji-farmland-lagos",
+        "calc": true,
+        "label": "Pen rent and equipment"
+      },
+      {
+        "value": 2437,
+        "unit": "₦ a bird",
+        "date": "2026-12-25",
+        "src": "dailyasset-ketu-xmas",
+        "calc": true,
+        "label": "Farmer keeps",
+        "note": "₦10,000 at the farm less the lines above"
+      },
+      {
+        "value": 350,
+        "unit": "₦ a bird",
+        "date": "2026-12-25",
+        "src": "dailyasset-ketu-xmas",
+        "calc": true,
+        "label": "Van to the Lagos market"
+      },
+      {
+        "value": 5650,
+        "unit": "₦ a bird",
+        "date": "2026-12-25",
+        "src": "dailyasset-ketu-xmas",
+        "calc": true,
+        "label": "Aggregator and market seller",
+        "note": "before their own costs"
+      }
+    ]
+  },
+  "chain": [
+    {
+      "step": "Maize and soybean suppliers",
+      "who": "Maize fed to animals is about 4.9M t a year, worth about ₦2.6tn at today's exchange price",
+      "price": {
+        "value": 380000,
+        "unit": "₦ a tonne of maize, Kano",
+        "date": "2026-12-30",
+        "src": "fmproduce-prices",
+        "note": "₦528 a kg on the exchange"
+      },
+      "margin": {
+        "value": 73,
+        "unit": "₦ a kg kept before storage",
+        "date": "2026-12-30",
+        "src": "fmproduce-prices",
+        "calc": true,
+        "note": "about 14%"
+      }
+    },
+    {
+      "step": "Feed mills",
+      "who": "Three to five big ones make over 70% of feed. A 25 kg broiler finisher bag is about ₦21,000–26,500",
+      "revenue": {
+        "value": 22390000000.0,
+        "unit": "₦ in Jan–Sep 2026 (Livestock Feeds Plc)",
+        "date": "2026-11",
+        "src": "riotimes-livestock-feeds",
+        "note": "down 24.8%"
+      },
+      "margin": {
+        "value": 5.6,
+        "unit": "% after everything (Livestock Feeds)",
+        "date": "2026-11",
+        "src": "riotimes-livestock-feeds",
+        "calc": true
+      },
+      "profit": {
+        "value": 1250000000.0,
+        "unit": "₦ after tax, Jan–Sep 2026 (Livestock Feeds)",
+        "date": "2026-11",
+        "src": "riotimes-livestock-feeds",
+        "note": "about ₦1,280 on a ₦22,900 bag; it lost ₦2.94bn in 2025"
+      }
+    },
+    {
+      "step": "Hatcheries",
+      "who": "Five placed about 90% of broiler chicks in 2019: Zartech, CHI, Amo, Agrited, Olam. Chick prices roughly doubled in a year",
+      "price": {
+        "low": 50500,
+        "high": 85800,
+        "unit": "₦ a carton of 50 broiler chicks",
+        "date": "2026-12-24",
+        "src": "farmpays-chicks",
+        "note": "₦1,800–2,200 a chick in October"
+      },
+      "revenue": {
+        "value": 540000000000.0,
+        "unit": "₦ a year, all hatcheries",
+        "date": "2026-12-24",
+        "src": "rvo-poultry-study",
+        "calc": true,
+        "about": true,
+        "note": "2019 chick numbers at today's prices, likely too high"
+      }
+    },
+    {
+      "step": "Vet drugs and vaccines",
+      "who": "About ₦250 a broiler",
+      "revenue": {
+        "value": 50000000000.0,
+        "unit": "₦ a year for broilers",
+        "date": "2026-10",
+        "src": "mypryme-broiler-6wk",
+        "calc": true,
+        "about": true
+      }
+    },
+    {
+      "step": "Broiler farms",
+      "who": "About 17,000 commercial farms of all kinds (2020); an average poultry farmer earns about US$125 (₦173,000) a year",
+      "price": {
+        "value": 10000,
+        "unit": "₦ a 2.2 kg bird at the farm, assumed",
+        "date": "2026-12-25",
+        "src": "dailyasset-ketu-xmas",
+        "about": true,
+        "note": "Abuja farms sold 4–5 week birds to retailers at ₦5,500–6,000"
+      },
+      "margin": {
+        "value": 24,
+        "unit": "% of sales, a 1,000-bird Christmas batch",
+        "date": "2026-12-31",
+        "src": "farmpays-feed-guide",
+        "calc": true,
+        "note": "16% in an ordinary month"
+      }
+    },
+    {
+      "step": "Layer farms",
+      "who": "A crate fetched ₦4,000 at the farm in Ondo in November; ₦5,500 is used for Lagos",
+      "margin": {
+        "value": 277,
+        "unit": "₦ a crate kept",
+        "date": "2026-12-15",
+        "src": "nairametrics-xmas-lagos",
+        "calc": true,
+        "note": "about ₦860 counting old hens sold"
+      }
+    },
+    {
+      "step": "Live-bird markets and aggregators",
+      "who": "Abuja retailers buy at ₦5,500–6,000 and sell at ₦7,500–10,000",
+      "price": {
+        "value": 16000,
+        "unit": "₦ a female broiler, Ketu, Lagos",
+        "date": "2026-12-25",
+        "src": "dailyasset-ketu-xmas",
+        "note": "male broilers ₦25,000"
+      },
+      "margin": {
+        "low": 1500,
+        "high": 4500,
+        "unit": "₦ a bird before stall, helpers and dead birds",
+        "date": "2026-12-21",
+        "src": "leadership-abuja-chicken",
+        "calc": true
+      }
+    },
+    {
+      "step": "Processors and cold rooms",
+      "who": "A 2020 study names 10. Dressing a bird costs about ₦300; a dressed broiler weighs 1.2–1.4 kg",
+      "revenue": {
+        "value": 1800000000000.0,
+        "unit": "₦ a year, the whole poultry cold chain",
+        "date": "2025-12",
+        "src": "kenresearch-cold-chain",
+        "about": true
+      }
+    },
+    {
+      "step": "Frozen chicken sellers",
+      "who": "Much of it smuggled; Lagos frozen chicken fell from ₦6,500 to ₦5,500 a kg by November",
+      "price": {
+        "value": 5500,
+        "unit": "₦ a kg, Lagos",
+        "date": "2026-11",
+        "src": "ashenews-meat-prices"
+      },
+      "margin": {
+        "value": 4,
+        "unit": "% before power and rent",
+        "date": "2026-11",
+        "src": "ashenews-meat-prices",
+        "calc": true,
+        "about": true
+      }
+    },
+    {
+      "step": "Food businesses",
+      "who": "Chicken Republic's owner has 307 outlets in Nigeria and Ghana",
+      "revenue": {
+        "value": 95300000000.0,
+        "unit": "₦ in 2024 (Food Concepts)",
+        "date": "2024-12",
+        "src": "moneycentral-foodconcepts"
+      },
+      "margin": {
+        "value": 3.5,
+        "unit": "% after everything, 2024",
+        "date": "2024-12",
+        "src": "notadeepdive-supply",
+        "note": "6.7% in 2025"
+      }
+    }
+  ],
+  "majors": [
+    {
+      "name": "Livestock Feeds Plc",
+      "step": "Feed mill",
+      "what": "UAC sold its 73.29% to Sunbeth for ₦19.5bn on 17 November 2026. Profit came back as loan costs halved; it lost ₦2.94bn in 2025",
+      "revenue": {
+        "value": 22390000000.0,
+        "unit": "₦ in Jan–Sep 2026",
+        "date": "2026-11",
+        "src": "riotimes-livestock-feeds"
+      },
+      "profit": {
+        "value": 1250000000.0,
+        "unit": "₦ after tax, Jan–Sep 2026",
+        "date": "2026-11",
+        "src": "riotimes-livestock-feeds"
+      }
+    },
+    {
+      "name": "UAC food and feed (Grand Cereals, Vital Feed)",
+      "step": "Feed and food",
+      "what": "Bought maize and soya dear, then wrote off ₦4.1bn of stock when prices fell",
+      "revenue": {
+        "value": 51300000000.0,
+        "unit": "₦ in Jan–Sep 2026, down 27.4%",
+        "date": "2026-10",
+        "src": "brandicon-uac-9m"
+      }
+    },
+    {
+      "name": "Olam Agri (Chikun, Ultima)",
+      "step": "Feed and chicks",
+      "what": "Up to 50M chicks a year. Saudi SALIC took 80.01% in April; a $70M Delta mill for 450,000 t more started in November",
+      "size": {
+        "value": 660000,
+        "unit": "tonnes of poultry feed a year",
+        "date": "2026-11-06",
+        "src": "thisday-olam-delta-feed"
+      },
+      "share": {
+        "value": 20,
+        "unit": "% of chicks, about",
+        "date": "2026-12",
+        "src": "olamagri-feed-protein",
+        "calc": true,
+        "about": true
+      }
+    },
+    {
+      "name": "Premier Feed Mills (Top Feeds)",
+      "step": "Feed, Flour Mills group",
+      "what": "Its parent left the stock exchange, so accounts aren't public",
+      "size": {
+        "value": 730000,
+        "unit": "tonnes a year of capacity",
+        "date": "2026-12",
+        "src": "premier-feeds"
+      }
+    },
+    {
+      "name": "Agrited",
+      "step": "Hatchery",
+      "what": "1.5M chicks a week; cheapest big brand on 24 December",
+      "size": {
+        "value": 78000000.0,
+        "unit": "chicks a year of capacity",
+        "date": "2026-12",
+        "src": "agrited-site",
+        "about": true
+      },
+      "share": {
+        "value": 31,
+        "unit": "% of chicks, about",
+        "date": "2026-12",
+        "src": "agrited-site",
+        "calc": true,
+        "about": true
+      }
+    },
+    {
+      "name": "CHI Farms",
+      "step": "Hatchery",
+      "size": {
+        "value": 52000000.0,
+        "unit": "chicks a year",
+        "date": "2023-05",
+        "src": "pulse-chi-hatchery"
+      },
+      "share": {
+        "value": 21,
+        "unit": "% of chicks, about",
+        "date": "2023-05",
+        "src": "pulse-chi-hatchery",
+        "calc": true,
+        "about": true
+      }
+    },
+    {
+      "name": "Amo Farm Sieberer (Amo Byng)",
+      "step": "Hatchery",
+      "what": "Opened a Noiler hatchery at Awe, Oyo, in February 2025",
+      "size": {
+        "value": 2500000.0,
+        "unit": "chicks a month, new hatchery",
+        "date": "2025-03-01",
+        "src": "amobyng-noiler"
+      },
+      "share": {
+        "value": 12,
+        "unit": "% of chicks, this hatchery alone",
+        "date": "2025-03-01",
+        "src": "amobyng-noiler",
+        "calc": true,
+        "about": true
+      }
+    },
+    {
+      "name": "Tuns Farms",
+      "step": "Processor, Osun",
+      "size": {
+        "value": 15000,
+        "unit": "birds a day, up to",
+        "date": "2026-12",
+        "src": "tuns-farms"
+      }
+    },
+    {
+      "name": "New Hope",
+      "step": "Feed (Chinese)",
+      "what": "Another Chinese maker, Haid, is due in January 2027",
+      "size": {
+        "value": 50000,
+        "unit": "tonnes of feed a year added",
+        "date": "2026-09",
+        "src": "africafeedprice-growth"
+      }
+    },
+    {
+      "name": "Food Concepts (Chicken Republic)",
+      "step": "Chicken restaurants",
+      "what": "Yum! Brands agreed to buy control on 30 December 2026",
+      "revenue": {
+        "value": 95300000000.0,
+        "unit": "₦ in 2024",
+        "date": "2024-12",
+        "src": "moneycentral-foodconcepts"
+      }
+    }
+  ],
+  "doing": [
+    {
+      "text": "Buying birds from small farmers and selling to shops and hotels: Pullus Africa sold about 246,000 birds in 2025 from about 900 farmers.",
+      "src": [
+        "acumen-pullus",
+        "thenextafrica-pullus"
+      ]
+    },
+    {
+      "text": "Running 500 layers: one farmer sells about 15 crates a day at ₦4,800–5,000 and says he keeps 35–40%.",
+      "src": [
+        "legit-ajah-layers"
+      ]
+    },
+    {
+      "text": "Losing a first flock: Golden Hen Poultry spent over ₦5M on 800 layers and quit after heavy deaths.",
+      "src": [
+        "legit-golden-hen"
+      ]
+    },
+    {
+      "text": "Running below capacity on dear money: Rhyss Farms makes 700–800 crates a day against room for 1,500, and 4,000 broilers a cycle against room for 10,000.",
+      "src": [
+        "nairametrics-rhyss"
+      ]
+    },
+    {
+      "text": "Mixing its own layer feed: an Ondo farm makes a bag for ₦12,800 and sells eggs at ₦4,000 a crate.",
+      "src": [
+        "legit-feed-fall"
+      ]
+    },
+    {
+      "text": "Raising broilers in Abuja: ₦6,800–7,000 a bird for 6 weeks, with the feed bag up from ₦22,400 to ₦25,800.",
+      "src": [
+        "leadership-abuja-chicken"
+      ]
+    },
+    {
+      "text": "Selling live birds at Ketu: old layers about ₦10,000, male broilers ₦25,000, down from ₦30,000 a year earlier.",
+      "src": [
+        "dailyasset-ketu-xmas"
+      ]
+    },
+    {
+      "text": "Supplying chicks, and waiting: an Abuja supplier booked about 1,800 and received 250 after three weeks; another lost 4 of 10 cartons on the road.",
+      "src": [
+        "dailytrust-chicks-delays"
+      ]
     }
   ]
 }
