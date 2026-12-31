@@ -7326,5 +7326,257 @@
     "url": "https://lokoja.app/prices/maize-ibadan/",
     "published": null,
     "via": "Duet"
+  },
+  "ecofin-palm-investment": {
+    "title": "Nigeria's palm oil industry attracts new public-private investments to close production gap",
+    "by": "Ecofin Agency (USDA figures)",
+    "url": "https://www.ecofinagency.com/news-agriculture/1910-59898-nigeria-s-palm-oil-industry-attracts-new-public-private-investments-to-close-production-gap",
+    "published": "2026-10-19",
+    "via": "Duet"
+  },
+  "vanguard-palm-imports-q3": {
+    "title": "Palm oil imports rise 8.9% to ₦56.63bn in Q3'26",
+    "by": "Vanguard",
+    "url": "https://www.vanguardngr.com/2026/12/palm-oil-imports-rise-8-9-to-n56-63bn-in-q326/",
+    "published": "2026-12-23",
+    "via": "Duet"
+  },
+  "nigerianobserver-palm": {
+    "title": "Palm oil: Nigeria's green gold and the battle for a $72bn global market",
+    "by": "Nigerian Observer",
+    "url": "https://nigerianobservernews.com/2026/04/palm-oil-nigerias-green-gold-and-the-battle-for-72bn-global-market/",
+    "published": "2026-04-28",
+    "via": "Duet"
+  },
+  "pind-palm-brief": {
+    "title": "Palm oil strategy brief",
+    "by": "PIND Foundation",
+    "url": "https://pindfoundation.org/wp-content/uploads/2020/06/Palm-Oil-Strategy-Brief.pdf",
+    "published": "2020-06",
+    "via": "Duet"
+  },
+  "okomu-iba": {
+    "title": "Okomu smallholder study (IBA report)",
+    "by": "IDH",
+    "url": "https://idh-playbook.s3.eu-central-1.amazonaws.com/farmfit-playbook/assets/0vVNEWnh/okomu-iba-report-public.pdf",
+    "published": "2025-08",
+    "via": "Duet"
+  },
+  "cardinalstone-okomu": {
+    "title": "CardinalStone on Okomu Oil Palm: pricing pressure weighs on target price",
+    "by": "Proshare (CardinalStone)",
+    "url": "https://www.proshare.co/articles/cardinalstone-okomu-oil-palm-plc-pricing-pressure-weighs-on-tp",
+    "published": "2026-11-25",
+    "via": "Duet"
+  },
+  "cardinalstone-presco": {
+    "title": "CardinalStone on Presco: expansion to drive FY27 growth",
+    "by": "Proshare (CardinalStone)",
+    "url": "https://www.proshare.co/articles/cardinalstone-presco-plc-expansion-to-drive-fy27-growth-hold-retained",
+    "published": "2026-12-16",
+    "via": "Duet"
+  },
+  "pmnews-se-palm-crash": {
+    "title": "South-East traders count heavy losses as palm oil prices crash",
+    "by": "P.M. News",
+    "url": "https://pmnewsnigeria.com/2026/12/11/south-east-traders-count-heavy-losses-as-palm-oil-prices-crash/",
+    "published": "2026-12-11",
+    "via": "Duet"
+  },
+  "freedom-abia-imo-palm": {
+    "title": "Palm oil price crash: Abia, Imo dealers count losses, blame cheap imports and market glut",
+    "by": "Freedom Online",
+    "url": "https://freedomonline.com.ng/palm-oil-price-crash-abia-imo-dealers-count-losses-blame-cheap-imports-and-market-glut/",
+    "published": "2026-12-18",
+    "via": "Duet"
+  },
+  "saerem-akwa-marketers": {
+    "title": "Palm oil marketers in Akwa Ibom: costs and returns",
+    "by": "Journal of Agricultural Economics (Oke and others)",
+    "url": "https://saerem.com/wp-content/uploads/2026/06/jaerem-Oke-U.-R-26.pdf",
+    "published": "2026-06",
+    "via": "Duet"
+  },
+  "riotimes-presco-okomu": {
+    "title": "Nigeria palm oil: Presco and Okomu profits diverge",
+    "by": "The Rio Times",
+    "url": "https://www.riotimesonline.com/nigeria-palm-oil-presco-okomu-profits-diverge/",
+    "published": "2026-12-14",
+    "via": "Duet"
+  },
+  "nairametrics-pz-fy2026": {
+    "title": "PZ Cussons records ₦260.46bn revenue, profit after tax grows by 349%",
+    "by": "Nairametrics",
+    "url": "https://nairametrics.com/2026/08/31/2026-fy-pz-cussons-records-n260-46-billion-revenue-profit-after-tax-grows-by-349/",
+    "published": "2026-08-31",
+    "via": "Duet"
+  },
+  "farmvest-kernel": {
+    "title": "Cracked palm kernel, per ton",
+    "by": "Farmvest (advert)",
+    "url": "https://www.farmvest.ng/products/cracked-palm-kernel-per-ton-1f0c/",
+    "published": null,
+    "via": "Duet"
+  },
+  "jiji-palm-kernel": {
+    "title": "Palm kernel for sale",
+    "by": "Jiji listings",
+    "url": "https://jiji.ng/feeds-supplements-seeds/palm-kernel",
+    "published": null,
+    "via": "Duet"
+  },
+  "9jatoday-prices": {
+    "title": "Price list",
+    "by": "9jatoday (tracker)",
+    "url": "https://9jatoday.com/price-list/",
+    "published": "2026-12-25",
+    "via": "Duet"
+  },
+  "thisday-food-mar25": {
+    "title": "ThisDay survey reveals sustained drop in food prices",
+    "by": "ThisDay",
+    "url": "https://www.thisdaylive.com/2025/03/15/thisday-survey-reveals-sustained-drop-in-food-prices/",
+    "published": "2025-03-15",
+    "via": "Duet"
+  },
+  "nairaland-genz-miller": {
+    "title": "Meet a Gen Z palm oil miller",
+    "by": "Nairaland (an Uyo miller)",
+    "url": "https://www.nairaland.com/8655668/meet-genz-palm-oil-miller",
+    "published": "2026-04-20",
+    "via": "Duet"
+  },
+  "nairaland-uyo-palm-price": {
+    "title": "Updated price of palm oil in Nigeria",
+    "by": "Nairaland (an Uyo miller)",
+    "url": "https://www.nairaland.com/8430385/updated-price-palm-oil-nigeria",
+    "published": "2026-02",
+    "via": "Duet"
+  },
+  "afreeque-palm-two-states": {
+    "title": "Palm oil prices fall in two Nigerian states",
+    "by": "Afreeque",
+    "url": "https://afreeque.com/en/news/palm-oil-prices-fall-in-two-nigerian-states",
+    "published": "2026-12-15",
+    "via": "Duet"
+  },
+  "pmnews-sw-palm": {
+    "title": "Palm oil: South-West stakeholders blame importation for price crash",
+    "by": "P.M. News",
+    "url": "https://pmnewsnigeria.com/2026/12/13/palm-oil-south-west-stakeholders-blame-importation-for-price-crash/",
+    "published": "2026-12-13",
+    "via": "Duet"
+  },
+  "okomu-fy2025": {
+    "title": "Okomu Oil Palm 2025 audited financial statements",
+    "by": "Okomu Oil Palm (NGX filing)",
+    "url": "https://doclib.ngxgroup.com/Financial_NewsDocs/46405_OKOMU_OIL_PALM_PLC.-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2025_FINANCIAL_STATEMENTS_MARCH_2026.pdf",
+    "published": "2026-03",
+    "via": "Duet"
+  },
+  "nairametrics-presco-fy2025": {
+    "title": "Presco's profit jumps 57.4% to ₦178bn in FY2025 on sales growth",
+    "by": "Nairametrics",
+    "url": "https://nairametrics.com/2026/05/01/prescos-profit-jumps-57-4-to-n178-billion-fy2025-on-sales-growth/",
+    "published": "2026-05-01",
+    "via": "Duet"
+  },
+  "marketforces-presco-gopdc": {
+    "title": "Presco to acquire GOPDC and SOP in $171.64m deal",
+    "by": "MarketForces",
+    "url": "https://dmarketforces.com/presco-plc-to-acquire-gopdc-and-sop-in-171-64-million-deal/",
+    "published": null,
+    "via": "Duet"
+  },
+  "justfood-wilmar-tgi": {
+    "title": "Wilmar and TGI Group form agri-food joint venture",
+    "by": "Just Food",
+    "url": "https://www.just-food.com/news/wilmar-tgi-group-agri-food-jv/",
+    "published": "2026-06-03",
+    "via": "Duet"
+  },
+  "dailytrust-jb-farms": {
+    "title": "FCMB invests ₦7bn in palm oil production",
+    "by": "Daily Trust",
+    "url": "https://dailytrust.com/fcmb-invests-n7bn-in-palm-oil-production/",
+    "published": "2026-12-23",
+    "via": "Duet"
+  },
+  "nigeria24-jb-farms": {
+    "title": "Nigeria palm oil production: JB Farms, Ondo",
+    "by": "Nigeria24",
+    "url": "https://nigeria24.ng/nigeria-palm-oil-production-jb-farms-ondo/",
+    "published": "2026-12-15",
+    "via": "Duet"
+  },
+  "papaverai-palm-equipment": {
+    "title": "Palm oil processing equipment for sale in Nigeria",
+    "by": "Papaverai (machinery site)",
+    "url": "https://papaverai.com/blog/palm-oil-processing-equipment-for-sale-nigeria/",
+    "published": "2026-05-31",
+    "via": "Duet"
+  },
+  "guardpost-ud-farms": {
+    "title": "Inside UD Farms' palm oil revolution in Akwa Ibom State",
+    "by": "Guardpost",
+    "url": "https://guardpost.ng/inside-ud-farms-palm-oil-revolution-in-akwa-ibom-state/",
+    "published": "2026-02-21",
+    "via": "Duet"
+  },
+  "akstrending-super-mills": {
+    "title": "Governor Eno launches super oil mills, ₦890m boost for women cooperatives in Abak",
+    "by": "AKS Trending",
+    "url": "https://akstrending.com/governor-eno-launches-super-oil-mills-%E2%82%A6890m-boost-for-women-cooperatives-in-abak/",
+    "published": "2026-01-26",
+    "via": "Duet"
+  },
+  "managingnigeria-releaf": {
+    "title": "Meet the Nigerian founders who raised over $10m from palm processing ventures",
+    "by": "Managing Nigeria",
+    "url": "https://managingnigeria.com/2026/04/15/meet-the-nigerian-founders-who-raised-over-10m-from-palm-processing-ventures/",
+    "published": "2026-04-15",
+    "via": "Duet"
+  },
+  "jiji-palm-mill-machines": {
+    "title": "Palm oil machinery for sale, Lagos",
+    "by": "Jiji listings",
+    "url": "https://jiji.ng/lagos/farm-machinery-equipment/palm-oil",
+    "published": null,
+    "via": "Duet"
+  },
+  "afrimash-palm-line": {
+    "title": "Palm oil processing line",
+    "by": "Afrimash (online shop)",
+    "url": "https://afrimash.com/shop/agricultural-equipment-section/agricultural-equipment/agro-processing-equipment/palm-oil-processing-line/",
+    "published": null,
+    "via": "Duet"
+  },
+  "palmoilpalm-storage": {
+    "title": "How to store crude palm oil properly",
+    "by": "Palm Oil Palm",
+    "url": "https://palmoilpalm.com/how-to-store-crude-palm-oil-properly/",
+    "published": null,
+    "via": "Duet"
+  },
+  "dailyinsider-palm-dye": {
+    "title": "Lagos adulterated palm oil warning raises concern as South-East prices vary",
+    "by": "Daily Insider",
+    "url": "https://dailyinsider.blog/Lagos-Adulterated-Palm-Oil-Warning-Raises-Concern-As-South-East-Palm-Oil-Prices-Vary",
+    "published": "2026-09-22",
+    "via": "Duet"
+  },
+  "allafrica-palm-trader-2024": {
+    "title": "Palm oil trader on transport and margins, Akwa Ibom",
+    "by": "AllAfrica",
+    "url": "https://allafrica.com/stories/202406180111.html",
+    "published": "2024-06-18",
+    "via": "Duet"
+  },
+  "aktc-bus-fare": {
+    "title": "AKTC bus fares",
+    "by": "Akwa Ibom Transport Company",
+    "url": "https://aktc.com.ng/p/aktc-bus-fare",
+    "published": "2026-10-19",
+    "via": "Duet"
   }
 }

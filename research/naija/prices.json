@@ -3287,6 +3287,54 @@
       "src": "parrot-harvest-prices",
       "type": "CLAIM",
       "via": "duet-maize"
+    },
+    {
+      "item": "palm_oil",
+      "state": "Rivers",
+      "level": "market",
+      "value": 30000,
+      "unit": "25 litres",
+      "date": "2026-12-15",
+      "src": "afreeque-palm-two-states",
+      "type": "CLAIM",
+      "via": "duet-palm"
+    },
+    {
+      "item": "palm_oil",
+      "state": "Cross River",
+      "level": "market",
+      "value": 28000,
+      "unit": "25 litres",
+      "date": "2026-12-15",
+      "src": "afreeque-palm-two-states",
+      "type": "CLAIM",
+      "via": "duet-palm"
+    },
+    {
+      "item": "palm_oil",
+      "state": "Ondo",
+      "market": "Akure",
+      "level": "market",
+      "low": 30000,
+      "high": 33000,
+      "unit": "25 litres",
+      "date": "2026-12-13",
+      "src": "pmnews-sw-palm",
+      "type": "CLAIM",
+      "via": "duet-palm"
+    },
+    {
+      "item": "palm_oil",
+      "state": "Lagos",
+      "level": "retail",
+      "low": 45000,
+      "high": 50000,
+      "unit": "25 litres",
+      "date": "2026-12-25",
+      "src": "9jatoday-prices",
+      "type": "CLAIM",
+      "via": "duet-palm",
+      "note": "tracker"
     }
   ]
 }

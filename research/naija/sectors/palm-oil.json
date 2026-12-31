@@ -3,11 +3,11 @@
   "code": "PALM",
   "name": "Palm oil milling",
   "line": "Pressing fresh palm fruit into crude palm oil in a small mill, and selling it in 25-litre kegs.",
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "verdict": {
     "tone": "bad",
-    "word": "Not now, unless a field check says so",
-    "text": "Not worth starting in 2027 as a plain small mill that buys fruit at market price: South-East keg prices fell by up to 53% by December 2026 while imports surged. It works only inside a fruit-rich cluster in Edo or Akwa Ibom, if two weeks of measuring show fruit near ₦120,000 a tonne and about 180 litres of oil per tonne."
+    "word": "Not now for the mill; test 100 kegs at most",
+    "text": "Palm oil milling stays at not now: a small mill pressing 50 tonnes of bought fruit a month, on about ₦22M of cash, loses about ₦358,000 a month at today's prices. Fruit up 20% makes that ₦1.78M, oil yield 2 points lower ₦1.52M, kegs 15% cheaper ₦1.92M. The estates keep the money because they grow their own fruit and get 23% oil. Storing 300 kegs from peak to lean season lost ₦875,000 in 2026 but made ₦6.7M in 2025; if you try it, stop at 100 kegs in March or April 2027, about ₦4M, and only at ₦30,000 a keg or less for the oil. The weakest number is the fruit price, ₦142,000 a tonne, carried forward from an April 2025 study; the mill breaks even at about ₦135,000."
   },
   "items": [
     "palm_oil"
@@ -60,6 +60,21 @@
           "src": [
             "pmnews-palm-imports"
           ]
+        },
+        {
+          "text": "The lean-season rise mostly vanished in 2026: the Lagos keg went from ₦45,000 in March 2025 to ₦70,000 in October 2025, but from ₦45,000 in May 2026 only to ₦50,000 in July and ₦47,000 in October.",
+          "src": [
+            "thisday-food-mar25",
+            "nairametrics-lagos-nov25",
+            "nairametrics-lagos-may26",
+            "nairametrics-lagos-oct"
+          ]
+        },
+        {
+          "text": "Late December is before the 2027 peak: Cross River's main season was only starting in mid-December, so kegs could fall further by March or April.",
+          "src": [
+            "afreeque-palm-two-states"
+          ]
         }
       ]
     },
@@ -67,10 +82,10 @@
       "title": "Where the margin sits",
       "points": [
         {
-          "text": "With mills that own their plantations: Presco's gross margin was over 73% and Okomu's 54% in the nine months to September 2026.",
+          "text": "With estates that grow their own fruit: Presco kept 40% of sales as profit after tax in the nine months to September 2026, and Okomu 24%. Okomu's own fruit costs about ₦130,000 a tonne; fruit it buys in costs about ₦340,000.",
           "src": [
-            "brandicon-presco",
-            "africanfinancials-okomu-q3"
+            "riotimes-presco-okomu",
+            "cardinalstone-okomu"
           ]
         },
         {
@@ -93,70 +108,146 @@
       ]
     },
     {
-      "title": "A small mill's month: 50 tonnes of fruit",
+      "title": "A small mill's month: 50 tonnes of bought fruit",
       "points": [
         {
-          "text": "Fruit costs ₦120,000–180,000 a tonne, from a January 2026 guide that names no sources. No 2026 fruit price from a named mill or market was found.",
+          "text": "Fruit at ₦142,000 a tonne, moved forward with the oil price from an open-market $93 a tonne in an April 2025 study. No small-mill fruit price for 2026 is published.",
           "src": [
-            "9japolytv-palm-costs"
+            "okomu-iba"
           ]
         },
         {
-          "text": "The oil a tonne of fruit gives decides everything: that guide says 180–230 litres, but a study of small Niger Delta mills found only 9.4–12.8% of the fruit's weight.",
+          "text": "15% oil yield (good small machines get 13–18%), oil at the December producing-state low of ₦31,000 a keg, and 50 kg of kernels a tonne of fruit at ₦455,000 a tonne.",
           "src": [
-            "9japolytv-palm-costs",
-            "uniben-palm-yields"
+            "pind-palm-brief",
+            "pmnews-se-palm-crash",
+            "jiji-palm-kernel"
           ]
         }
       ],
       "math": [
-        "Oil, good case = 50 × 180 litres",
-        "Oil, good case = 9,000 litres = 360 kegs",
-        "Revenue = 360 × ₦31,000",
-        "Revenue = ₦11,160,000",
-        "Costs = ₦9,584,583",
-        "Profit, good case = ₦1,575,417 a month",
-        "Profit at 12.8% of the fruit's weight = −₦414,471 a month"
+        "Fruit = 50 t × ₦142,000 = ₦7,100,000",
+        "Carting, labour, fuel, kegs and the rest = ₦4,821,197",
+        "Oil = 50 t × 15% = 7.5 t = 336.3 kegs",
+        "Income = 336.3 kegs × ₦31,000 + ₦1,137,500 kernels",
+        "Income = ₦11,563,509",
+        "Profit = ₦11,563,509 − ₦11,921,197",
+        "Profit = −₦357,688 a month"
       ],
       "after": [
         {
-          "text": "Costs are Duet's: fruit ₦6M, kegs ₦1.26M, diesel ₦1.05M, labour ₦0.6M, haulage ₦0.56M, plus rent and repairs. I re-ran every line. Fruit is 62.6% of the cost: at ₦180,000 a tonne, the good case becomes a ₦1.42M monthly loss.",
+          "text": "Break-even is fruit at ₦134,846 a tonne or less, a keg at ₦32,064 or more, or 15.6% oil. Each ₦10,000 a tonne on fruit moves the month by ₦500,000. At UD Farms' 17.8% yield the month makes ₦1.27M; if buyers bring their own kegs, ₦1.16M.",
+          "src": [
+            "guardpost-ud-farms"
+          ],
           "reading": true
         },
         {
-          "text": "Setting up plus a month of fruit is about ₦14.85M. Borrowed at 33.14%, that's another ₦410,000 a month the model leaves out. Kernel sales aren't in it either, because no naira kernel price could be found.",
+          "text": "Start-up is about ₦21.95M: ₦10.2M of machines, shed, borehole and generator plus a month of running cash. A year with peak and lean months at 2026 prices makes about ₦2.27M; a one-year Treasury bill pays ₦3.89M on the same cash.",
+          "src": [
+            "jiji-palm-mill-machines",
+            "9japolytv-palm-costs",
+            "nairametrics-tbill-dec23"
+          ],
           "reading": true
         }
       ]
     },
     {
-      "title": "Edges",
+      "title": "Shocks to the mill's month",
+      "kind": "risk",
+      "points": [
+        {
+          "text": "Each line changes one thing from today's month.",
+          "reading": true
+        }
+      ],
+      "math": [
+        "Today = −₦357,688",
+        "Fruit up 20%, to ₦170,400 = −₦1,777,688",
+        "Oil yield 2 points lower, 13% = −₦1,523,608",
+        "Keg price down 15%, to ₦26,350 = −₦1,921,590",
+        "All three together = −₦4,298,989"
+      ],
+      "after": [
+        {
+          "text": "Selling its own oil in Lagos shows ₦1.25–2.87M a month on paper, but a trader buying the same kegs makes ₦357,688 more with no mill: the profit is in the trip, not the milling.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "Storing kegs: peak to lean season",
       "kind": "edge",
       "points": [
         {
-          "text": "Buy where oil is cheap and sell where it's dear: ₦28,000–33,000 a keg in Anambra against ₦40,000–45,000 in Ebonyi in December, and ₦47,000 in Lagos in October.",
+          "text": "300 kegs bought in a producing state, stored there and sent to a Lagos market, where the shop keeps 8.3% on top.",
           "src": [
-            "gazette-palm-crash",
+            "allafrica-palm-trader-2024"
+          ]
+        },
+        {
+          "text": "2026: bought in April at ₦37,000 for oil alone, sold in September–October at an average ₦47,500.",
+          "src": [
+            "nairaland-genz-miller",
             "nairametrics-lagos-oct"
           ]
         },
         {
-          "text": "Season: a trader bought at ₦38,000–40,000 a keg during this year's glut, when the same keg had sold for ₦49,000–60,000 earlier.",
+          "text": "2025: bought February–April at ₦32,500, sold September–October at an average ₦69,500.",
           "src": [
-            "gazette-palm-crash"
+            "nairaland-uyo-palm-price",
+            "nairametrics-lagos-nov25"
+          ]
+        }
+      ],
+      "math": [
+        "2026 cost = ₦11,100,000 oil + ₦2,670,000 kegs, truck, store and trips",
+        "2026 sales = 294 kegs × [[₦47,500/1.083]] = ₦12,894,737",
+        "2026 profit = −₦875,263",
+        "2025 profit = ₦18,867,036 − ₦12,146,667",
+        "2025 profit = ₦6,720,369"
+      ],
+      "after": [
+        {
+          "text": "294 kegs is 300 less 2% leaked. Bought at Imo's ₦32,000 in February 2026, the trade made ₦504,737, less than a Treasury bill would have paid. Palm oil turns sour as it ages, so start with fresh oil and sell within about six months; sour oil sold for 7–25% less in one study.",
+          "src": [
+            "freedom-abia-imo-palm",
+            "palmoilpalm-storage"
+          ],
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "A lead to check from Lagos: kegs straight to Lagos",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "Kegs bought at ₦31,000 at the source and trucked straight to Lagos show a profit on paper, with no mill and no storing.",
+          "src": [
+            "pmnews-se-palm-crash",
+            "nairametrics-lagos-oct"
           ]
         },
         {
-          "text": "Kernels: the world palm kernel oil price hit a record $2,630 a tonne in November 2026.",
+          "text": "It isn't proven: the two prices are from different weeks and towns, and no Lagos shop's buying price was found. A 5-litre keg in Lagos fell 11.1% in December.",
           "src": [
-            "ukragro-pko"
+            "nairametrics-xmas-lagos"
           ]
-        },
+        }
+      ],
+      "math": [
+        "Lagos price less the shop's 8.3% = [[₦47,000/1.083]] = ₦43,398",
+        "Left per keg = ₦43,398 − ₦31,000 − ₦2,800 trip",
+        "Left per keg = ₦9,598",
+        "336 kegs a month = ₦3,228,016 on about ₦11.4M",
+        "If Lagos fell to ₦41,783 = ₦1,607,890 a month"
+      ],
+      "after": [
         {
-          "text": "Better extraction: small mills get only 9.4–12.8% of the fruit's weight out as oil, so a better press is where a small operator can beat the mill next door.",
-          "src": [
-            "uniben-palm-yields"
-          ]
+          "text": "Ask a few Lagos shops what they pay, not charge, for a filled 25-litre keg, and whether the keg is in the price, then compare with a source price from the same day.",
+          "reading": true
         }
       ]
     },
@@ -193,16 +284,33 @@
           ]
         },
         {
-          "text": "Even the leaders feel it: Okomu's nine-month profit fell from ₦60.33bn to ₦43.69bn.",
+          "text": "Sour oil: in one study, oil in opaque plastic went from 4.18% to 10.16% free fatty acid in a year.",
           "src": [
-            "africanfinancials-okomu-q3"
+            "palmoilpalm-storage"
           ]
+        },
+        {
+          "text": "Dyed oil: Lagos has a red alert on coloured palm oil, so buyers there may ask more questions.",
+          "src": [
+            "dailyinsider-palm-dye"
+          ]
+        },
+        {
+          "text": "Cash: April needs about ₦20.1M of running costs, more than the start-up sum allows, so a mill has to sell oil every week to keep buying fruit.",
+          "reading": true
         }
       ]
     },
     {
       "title": "Who's winning and who failed",
       "points": [
+        {
+          "text": "Presco held its profit in 2026 by leaning on its own fruit; Okomu nearly tripled its bought-in fruit just as oil prices fell, and its nine-month profit fell 27.6%.",
+          "src": [
+            "riotimes-presco-okomu",
+            "cardinalstone-okomu"
+          ]
+        },
         {
           "text": "Okomu buys fruit on contract from 998 registered smallholders, on top of its own estate.",
           "src": [
@@ -243,7 +351,40 @@
       "kind": "edge",
       "points": [
         {
-          "text": "Measure first: spend two weeks at two or three small mills in one Edo or Akwa Ibom cluster, recording what they pay per tonne of fruit and how many litres a tonne gives. Build only if those numbers clear break-even, with savings rather than loans, add a kernel cracker from day one, and sell into Ebonyi and Lagos.",
+          "text": "Not now for the mill. The first step is a small test of the keg trade, not a business.",
+          "reading": true
+        },
+        {
+          "text": "From Lagos first: ask a few Lagos shops what they pay per filled keg, and compare with a source price from the same day.",
+          "reading": true
+        },
+        {
+          "text": "Buy at most 100 kegs in March or April 2027, only at ₦30,000 or less for oil alone: about ₦4M. Start with fresh, low-sour oil and sell by September or October.",
+          "src": [
+            "palmoilpalm-storage"
+          ]
+        },
+        {
+          "text": "If the source price is above ₦30,000, leave the money in Treasury bills.",
+          "src": [
+            "nairametrics-tbill-dec23"
+          ]
+        },
+        {
+          "text": "Reopen the mill only if a two-week visit in Akwa Ibom or Edo in February or March 2027 shows all four: five mills paying ₦134,000 a tonne or less for fruit plus ₦15,000 carting; a weighed tonne giving at least 16% oil; buyers paying ₦32,000 or more a keg at the mill or bringing their own kegs; a kernel buyer's price in writing.",
+          "reading": true
+        }
+      ],
+      "math": [
+        "100 kegs at ₦30,000, about ₦4,030,000 in all:",
+        "Lagos up like 2025 (+55.6%) = ₦2,585,779",
+        "Lagos up half as much (+27.8%) = ₦1,404,390",
+        "Lagos unchanged at ₦47,000 = ₦223,001",
+        "Lagos down like 2026 (−14.5%) = −₦395,617"
+      ],
+      "after": [
+        {
+          "text": "On 300 kegs bought at ₦31,000, an unchanged price makes ₦729,003, less than the ₦1,002,099 a six-month Treasury bill pays; to match the bill the oil must cost ₦30,160 a keg or less. That's why the test stops at ₦30,000.",
           "reading": true
         }
       ]
@@ -251,46 +392,505 @@
   ],
   "numbers": [
     {
-      "label": "25-litre keg, Anambra (low end)",
-      "value": 28000,
+      "label": "25-litre keg at the source, Enugu (low end)",
+      "value": 31000,
       "unit": "₦ a keg",
       "date": "2026-12-11",
-      "src": "gazette-palm-crash"
+      "src": "pmnews-se-palm-crash"
     },
     {
-      "label": "25-litre keg, Ebonyi (high end)",
-      "value": 45000,
+      "label": "25-litre keg, Lagos markets",
+      "value": 47000,
       "unit": "₦ a keg",
-      "date": "2026-12-11",
-      "src": "gazette-palm-crash"
-    },
-    {
-      "label": "Crude palm oil imports, April to June",
-      "value": 68.46,
-      "unit": "₦ billion",
-      "date": "2026-06",
-      "src": "ukragro-cpo-imports"
-    },
-    {
-      "label": "Palm kernel oil, world price",
-      "value": 2630,
-      "unit": "US$ a tonne",
-      "date": "2026-11",
-      "src": "ukragro-pko"
-    },
-    {
-      "label": "Diesel at Lagos depots",
-      "value": 1400,
-      "unit": "₦ a litre",
-      "date": "2026-12-17",
-      "src": "legit-diesel-17dec"
-    },
-    {
-      "label": "Banks' average maximum lending rate",
-      "value": 33.14,
-      "unit": "% a year",
       "date": "2026-10",
-      "src": "thisday-mlr-oct"
+      "src": "nairametrics-lagos-oct"
+    },
+    {
+      "label": "25-litre keg, Akure",
+      "value": 30000,
+      "unit": "₦ a keg",
+      "date": "2026-12-13",
+      "src": "pmnews-sw-palm"
+    },
+    {
+      "label": "Fruit Okomu buys in",
+      "value": 340000,
+      "unit": "₦ a tonne",
+      "date": "2026-11-25",
+      "src": "cardinalstone-okomu"
+    },
+    {
+      "label": "Crude palm oil imports, July to September",
+      "value": 56.53,
+      "unit": "₦ billion",
+      "date": "2026-12-23",
+      "src": "vanguard-palm-imports-q3"
+    },
+    {
+      "label": "Diesel, Lagos site price",
+      "value": 1850,
+      "unit": "₦ a litre",
+      "date": "2026-12-06",
+      "src": "infrasol-diesel"
+    },
+    {
+      "label": "One-year Treasury bill",
+      "value": 17.72,
+      "unit": "% a year",
+      "date": "2026-12-23",
+      "src": "nairametrics-tbill-dec23"
+    }
+  ],
+  "pool": [
+    {
+      "value": 1500000.0,
+      "unit": "tonnes of palm oil made, 2026/27 forecast",
+      "date": "2026-10-19",
+      "src": "ecofin-palm-investment",
+      "label": "Oil made",
+      "note": "1.57M t in 2025 by the producers' council; 1.06M t by Brazil's farm office"
+    },
+    {
+      "value": 2090000000000.0,
+      "unit": "₦ a year at producing-state keg prices",
+      "date": "2026-12-11",
+      "src": "pmnews-se-palm-crash",
+      "calc": true,
+      "label": "What it's worth",
+      "note": "₦1,390,135 a tonne at ₦31,000 a keg"
+    },
+    {
+      "value": 1910000.0,
+      "unit": "tonnes used, 2026/27 forecast",
+      "date": "2026-10-19",
+      "src": "ecofin-palm-investment",
+      "label": "Oil used",
+      "note": "2.61M t by the producers' council"
+    },
+    {
+      "value": 148150000000.0,
+      "unit": "₦ of crude palm oil imported, Jan–Sep 2026",
+      "date": "2026-12-23",
+      "src": "vanguard-palm-imports-q3",
+      "calc": true,
+      "label": "Imports",
+      "note": "₦91.62bn in Jan–Jun alone, against ₦15.61bn a year earlier"
+    },
+    {
+      "value": 80,
+      "unit": "% of the oil grown by smallholders",
+      "date": "2026-02-21",
+      "src": "nairametrics-palm-157m",
+      "about": true,
+      "label": "Smallholders",
+      "note": "70% in a lower count"
+    }
+  ],
+  "shares": {
+    "title": "Where each naira goes",
+    "end": "A Lagos buyer pays",
+    "note": "One 25-litre keg (22.3 kg of oil) from a small mill at 15% oil yield, 149 kg of fruit, sold at ₦31,000 in a producing state and then trucked to a Lagos market at ₦47,000. The mill ends ₦4,447 short on the oil; kernels, sold apart, win back ₦3,382. The trader's slice mixes an October Lagos price with a December source price.",
+    "total": {
+      "value": 47000,
+      "unit": "₦ a keg",
+      "date": "2026-11-01",
+      "src": "nairametrics-lagos-oct"
+    },
+    "parts": [
+      {
+        "value": 21111,
+        "unit": "₦ a keg",
+        "date": "2025-08",
+        "src": "okomu-iba",
+        "calc": true,
+        "label": "Fruit, including harvesting",
+        "note": "149 kg at ₦142 a kilo"
+      },
+      {
+        "value": 2230,
+        "unit": "₦ a keg",
+        "date": "2026-01-16",
+        "src": "9japolytv-palm-costs",
+        "calc": true,
+        "label": "Carting fruit to the mill"
+      },
+      {
+        "value": 3234,
+        "unit": "₦ a keg",
+        "date": "2026-12-13",
+        "src": "pmnews-sw-palm",
+        "calc": true,
+        "label": "Milling labour"
+      },
+      {
+        "value": 2840,
+        "unit": "₦ a keg",
+        "date": "2026-12-06",
+        "src": "infrasol-diesel",
+        "calc": true,
+        "label": "Fuel, power and water"
+      },
+      {
+        "value": 4500,
+        "unit": "₦ a keg",
+        "date": "2026-04-20",
+        "src": "nairaland-genz-miller",
+        "label": "The keg",
+        "note": "used keg"
+      },
+      {
+        "value": 1032,
+        "unit": "₦ a keg",
+        "date": "2026-01-16",
+        "src": "9japolytv-palm-costs",
+        "calc": true,
+        "label": "Repairs, rent, papers, wear"
+      },
+      {
+        "value": 500,
+        "unit": "₦ a keg",
+        "date": "2026-12-31",
+        "src": "pmnews-se-palm-crash",
+        "calc": true,
+        "about": true,
+        "label": "Delivery to the local market"
+      },
+      {
+        "value": -4447,
+        "unit": "₦ a keg",
+        "date": "2026-12-11",
+        "src": "pmnews-se-palm-crash",
+        "calc": true,
+        "label": "Mill's loss on the oil"
+      },
+      {
+        "value": 2800,
+        "unit": "₦ a keg",
+        "date": "2026-12-14",
+        "src": "allafrica-road-tolls",
+        "calc": true,
+        "label": "Truck to Lagos, loading, roadblocks"
+      },
+      {
+        "value": 9598,
+        "unit": "₦ a keg",
+        "date": "2026-11-01",
+        "src": "nairametrics-lagos-oct",
+        "calc": true,
+        "label": "Trader",
+        "note": "unproven gap"
+      },
+      {
+        "value": 3602,
+        "unit": "₦ a keg",
+        "date": "2024-06-18",
+        "src": "allafrica-palm-trader-2024",
+        "calc": true,
+        "label": "Lagos shop",
+        "note": "8.3% on top"
+      }
+    ]
+  },
+  "chain": [
+    {
+      "step": "Smallholder growers",
+      "who": "Over 80% of the oil; the Niger Delta had about 169,000 grove leasers and 43,000 planters (about 2012)",
+      "price": {
+        "value": 149000,
+        "unit": "₦ a tonne of fruit at the farm gate, open market, Edo (April 2025)",
+        "date": "2025-08",
+        "src": "okomu-iba",
+        "calc": true
+      },
+      "profit": {
+        "value": 2080000.0,
+        "unit": "₦ a year, a 6-hectare farm (2025 model)",
+        "date": "2025-08",
+        "src": "okomu-iba",
+        "calc": true
+      }
+    },
+    {
+      "step": "Growers selling to Okomu",
+      "who": "998 registered in 2026; they sold 31,181 t of fruit in 2025, up from 20,449",
+      "price": {
+        "low": 231000,
+        "high": 285000,
+        "unit": "₦ a tonne paid by Okomu, mixed and improved fruit (April 2025)",
+        "date": "2025-08",
+        "src": "okomu-iba",
+        "calc": true
+      },
+      "profit": {
+        "low": 7340000.0,
+        "high": 12180000.0,
+        "unit": "₦ a year, a 6-hectare farm (2025 model)",
+        "date": "2025-08",
+        "src": "okomu-iba",
+        "calc": true
+      }
+    },
+    {
+      "step": "Small local mills",
+      "who": "About 150,000 in Akwa Ibom alone (about 2013), 95% run by women; most are hand-worked village sites",
+      "price": {
+        "low": 28000,
+        "high": 45000,
+        "unit": "₦ a keg, South-East markets, December",
+        "date": "2026-12-11",
+        "src": "pmnews-se-palm-crash"
+      },
+      "margin": {
+        "value": 4447,
+        "unit": "₦ a keg lost on the oil at 15% yield",
+        "date": "2026-12-31",
+        "src": "pmnews-se-palm-crash",
+        "calc": true,
+        "note": "₦1,064 short after kernels"
+      }
+    },
+    {
+      "step": "Big plantations",
+      "who": "Mostly their own fruit, at about ₦130,000 a tonne for Okomu against ₦340,000 for fruit it buys in",
+      "price": {
+        "value": 1850000.0,
+        "unit": "₦ a tonne of crude oil (Presco, analyst)",
+        "date": "2026-12-16",
+        "src": "cardinalstone-presco"
+      },
+      "revenue": {
+        "value": 276500000000.0,
+        "unit": "₦ in Jan–Sep 2026 (Presco)",
+        "date": "2026-12-14",
+        "src": "riotimes-presco-okomu"
+      },
+      "profit": {
+        "value": 111200000000.0,
+        "unit": "₦ after tax, Jan–Sep 2026 (Presco)",
+        "date": "2026-12-14",
+        "src": "riotimes-presco-okomu",
+        "note": "40% of sales; Okomu 24%"
+      }
+    },
+    {
+      "step": "Keg traders and bulk buyers",
+      "who": "The Niger Delta had about 26,700 wholesalers (about 2012). Akwa Ibom's travelling marketers kept ₦263,004 a month on ₦706,960 of sales (2025 survey)",
+      "price": {
+        "low": 28000,
+        "high": 34000,
+        "unit": "₦ a keg, Anambra and Enugu, December",
+        "date": "2026-12-11",
+        "src": "pmnews-se-palm-crash",
+        "note": "₦38,000–45,000 paid earlier in 2026"
+      },
+      "margin": {
+        "value": 9598,
+        "unit": "₦ a keg from source to a Lagos market, on paper",
+        "date": "2026-11-01",
+        "src": "nairametrics-lagos-oct",
+        "calc": true,
+        "note": "about ₦4,800 if Lagos fell as much as the 5-litre keg"
+      }
+    },
+    {
+      "step": "Retailers",
+      "who": "A bottle seller's gross gain is 52–79% over the keg price, before the bottle and time",
+      "price": {
+        "value": 1500,
+        "unit": "₦ for 0.75 litre, Anambra, December",
+        "date": "2026-12-11",
+        "src": "pmnews-se-palm-crash"
+      },
+      "margin": {
+        "value": 3602,
+        "unit": "₦ a keg, Lagos shop (8.3% on top)",
+        "date": "2024-06-18",
+        "src": "allafrica-palm-trader-2024",
+        "calc": true
+      }
+    },
+    {
+      "step": "Refiners, food and soap makers",
+      "who": "18 refineries, 5 of them working (April 2026)",
+      "price": {
+        "value": 2020000.0,
+        "unit": "₦ a tonne of refined oil (Presco, analyst)",
+        "date": "2026-12-16",
+        "src": "cardinalstone-presco"
+      },
+      "revenue": {
+        "value": 260460000000.0,
+        "unit": "₦ in the year to May 2026 (PZ Cussons)",
+        "date": "2026-08-31",
+        "src": "nairametrics-pz-fy2026"
+      },
+      "profit": {
+        "value": 45200000000.0,
+        "unit": "₦ after tax (PZ Cussons, lifted by asset sales)",
+        "date": "2026-08-31",
+        "src": "nairametrics-pz-fy2026"
+      }
+    },
+    {
+      "step": "Palm kernel crushers",
+      "who": "World palm kernel oil hit a record $2,630 a tonne in November 2026",
+      "price": {
+        "low": 230000,
+        "high": 680000,
+        "unit": "₦ a tonne of cracked kernels, adverts",
+        "date": "2026-12-31",
+        "src": "jiji-palm-kernel"
+      }
+    }
+  ],
+  "majors": [
+    {
+      "name": "Okomu Oil Palm, Edo",
+      "step": "Plantation and mills",
+      "what": "Bought-in fruit went from 27,143 to 73,183 t just as its oil price fell about 18%; 23.1% oil yield",
+      "size": {
+        "value": 78388,
+        "unit": "tonnes of crude oil, Jan–Sep 2026",
+        "date": "2026-12-14",
+        "src": "riotimes-presco-okomu"
+      },
+      "revenue": {
+        "value": 184350000000.0,
+        "unit": "₦ in Jan–Sep 2026, up 6%",
+        "date": "2026-12-14",
+        "src": "riotimes-presco-okomu"
+      },
+      "profit": {
+        "value": 43690000000.0,
+        "unit": "₦ after tax, down 27.6%",
+        "date": "2026-12-14",
+        "src": "riotimes-presco-okomu"
+      }
+    },
+    {
+      "name": "Presco, Edo and Ghana",
+      "step": "Plantation, mills and refinery",
+      "what": "Bought the rest of Ghana's GOPDC and all of Saro Oil Palm, about ₦237.5bn together",
+      "size": {
+        "value": 48083,
+        "unit": "hectares mature, 2026 forecast",
+        "date": "2026-12-16",
+        "src": "cardinalstone-presco"
+      },
+      "revenue": {
+        "value": 276500000000.0,
+        "unit": "₦ in Jan–Sep 2026, up 0.7%",
+        "date": "2026-12-14",
+        "src": "riotimes-presco-okomu"
+      },
+      "profit": {
+        "value": 111200000000.0,
+        "unit": "₦ after tax, up 0.4%",
+        "date": "2026-12-14",
+        "src": "riotimes-presco-okomu"
+      }
+    },
+    {
+      "name": "Wilmar, Cross River (was PZ Wilmar)",
+      "step": "Plantation and mill",
+      "what": "Bought out PZ Cussons for $70M; a 50:50 venture with TGI was due to close by end-2026. Declined to share figures",
+      "size": {
+        "value": 45,
+        "unit": "tonnes of fruit an hour, one mill",
+        "date": "2026-05-31",
+        "src": "papaverai-palm-equipment"
+      }
+    },
+    {
+      "name": "JB Farms, Ondo, Ogun, Cross River",
+      "step": "Plantations and mills",
+      "what": "Opened a 30-tonne-an-hour mill at Ore on 16 December 2026 with a ₦7bn bank loan; over 17,000 hectares",
+      "size": {
+        "value": 69,
+        "unit": "tonnes of fruit an hour, all mills",
+        "date": "2026-12-23",
+        "src": "dailytrust-jb-farms"
+      }
+    },
+    {
+      "name": "Ellah Lakes, Edo",
+      "step": "Plantation, still building",
+      "what": "Agreed to buy a farm company with 6,280 hectares of palm",
+      "revenue": {
+        "value": 533860000.0,
+        "unit": "₦ in Jan–Jun 2026, up 264%",
+        "date": "2026-08-05",
+        "src": "nairametrics-ellah"
+      },
+      "profit": {
+        "value": 782630000.0,
+        "unit": "₦ lost before tax, Jan–Jun 2026",
+        "date": "2026-08-05",
+        "src": "nairametrics-ellah"
+      }
+    }
+  ],
+  "doing": [
+    {
+      "text": "Milling and storing for Lagos and northern buyers in Uyo: oil alone at ₦36,000–38,000 a keg in April and May 2026; in an earlier season, bought at ₦40,000–45,000 and made ₦6,500 a keg.",
+      "src": [
+        "nairaland-uyo-palm-price",
+        "nairaland-genz-miller"
+      ]
+    },
+    {
+      "text": "Running a mechanised mill: UD Farms in Akwa Ibom presses a tonne of fruit an hour, at least 2,000 litres a 10-hour shift.",
+      "src": [
+        "guardpost-ud-farms"
+      ]
+    },
+    {
+      "text": "Holding stored oil in Abia: dealers paid ₦40,000–45,000 a container, and some now keep it at home rather than sell at a loss.",
+      "src": [
+        "freedom-abia-imo-palm"
+      ]
+    },
+    {
+      "text": "Retailing in Imo: a keg at ₦32,000 in February and March 2026, ₦38,000 in August.",
+      "src": [
+        "freedom-abia-imo-palm"
+      ]
+    },
+    {
+      "text": "Dealing at Shasha Market, Akure: ₦33,000 for the \"Tera\" keg, down from ₦57,000 in 2025.",
+      "src": [
+        "pmnews-sw-palm"
+      ]
+    },
+    {
+      "text": "Trading in Ekiti: workers cost ₦5,000–10,000 a session while a keg sells for ₦30,000.",
+      "src": [
+        "pmnews-sw-palm"
+      ]
+    },
+    {
+      "text": "Selling to Okomu as a smallholder: 998 farmers registered in 2026.",
+      "src": [
+        "okomu-smallholders"
+      ]
+    },
+    {
+      "text": "Running state-backed women's mills in Akwa Ibom: up to 10 tonnes of fruit a day each, with ₦890M of revolving loans.",
+      "src": [
+        "akstrending-super-mills"
+      ]
+    },
+    {
+      "text": "Cracking palm nuts for factories: Releaf raised over $10M; its machine handles 500 tonnes a week.",
+      "src": [
+        "managingnigeria-releaf"
+      ]
+    },
+    {
+      "text": "Building plantation mills on loans: JB Farms' ₦7bn mill at Ore opened on 16 December 2026.",
+      "src": [
+        "dailytrust-jb-farms"
+      ]
     }
   ]
 }
