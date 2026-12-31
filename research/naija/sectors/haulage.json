@@ -1,0 +1,1037 @@
+{
+  "id": "haulage",
+  "code": "HAUL",
+  "name": "Haulage and logistics",
+  "line": "Moving goods by truck, van and bike: who owns the trucks, who finds the loads, and who gets paid last.",
+  "checked": "2026-12-31",
+  "verdict": {
+    "tone": "careful",
+    "word": "One van, weekly payers, no truck",
+    "text": "Don't buy a 30-tonne truck with ₦10–25M. A workable used one costs about ₦41.5M, and on Kano–Lagos it only breaks even if 40% of return trips carry a paid load, while one platform saw just 2 in 100. Start with one small used van in Lagos, working under a courier firm that already holds the right licence, for businesses that pay every week: about ₦7.4M with three months of costs, for about ₦140,000 a month. That's a paid way to learn who has goods and who pays, not a living. Go only if three businesses agree to about 20 paid days a month at ₦47,500 a day before you buy, and stop if the van gets under 16 paid days two months running."
+  },
+  "items": [
+    "diesel",
+    "petrol"
+  ],
+  "pool": [
+    {
+      "value": 24500000000000.0,
+      "unit": "₦ a year, all freight and logistics",
+      "date": "2026-01",
+      "src": "mordor-logistics",
+      "calc": true,
+      "about": true,
+      "label": "Freight and logistics market",
+      "note": "one research firm's US$17.73bn estimate; no official figure exists"
+    },
+    {
+      "value": 90,
+      "unit": "% of goods moved by road",
+      "date": "2026-11-05",
+      "src": "realnews-backhaul",
+      "about": true,
+      "label": "Goes by road",
+      "note": "port cargo leaves 90% by road, 7% by barge, 3% by rail"
+    },
+    {
+      "value": 204100000000.0,
+      "unit": "₦ spent on haulage in Jan–Jun 2026",
+      "date": "2026-07",
+      "src": "dangote-cement-h1-2026",
+      "label": "One company's trucking bill",
+      "note": "Dangote Cement: about ₦21,050 a tonne sold"
+    },
+    {
+      "value": 55929,
+      "unit": "truck visits to Apapa and Tin Can in November",
+      "date": "2026-12-16",
+      "src": "guardian-port-trucks-nov",
+      "label": "Trucks at the Lagos ports",
+      "note": "43 hours on average to get in and out; up 11% on a year earlier"
+    },
+    {
+      "value": 13.67,
+      "unit": "% growth after inflation, Jul–Sep 2026",
+      "date": "2026-12-01",
+      "src": "nairametrics-q3-sectors",
+      "label": "Road transport growth",
+      "note": "goods and passengers together"
+    }
+  ],
+  "shares": {
+    "title": "Where each naira goes",
+    "end": "Cargo owner pays",
+    "note": "One 30-tonne load from Kano to Lagos at ₦2.25M, the middle of the ₦2.0–2.5M Kano traders said they pay in late November. Diesel is 477 litres at ₦1,750. What's left must still pay for the trip back if it's empty, big breakdowns and the truck losing value. At the ₦1.34M a price tracker models for the same trip, the owner keeps almost nothing.",
+    "total": {
+      "value": 2250000,
+      "unit": "₦ a Kano–Lagos load",
+      "date": "2026-11-26",
+      "src": "leadership-cattle-fares",
+      "about": true
+    },
+    "parts": [
+      {
+        "value": 834400,
+        "unit": "₦ a Kano–Lagos load",
+        "date": "2026-12",
+        "src": "infrasol-diesel",
+        "calc": true,
+        "label": "Diesel",
+        "note": "1,192 km at 2.5 km a litre × ₦1,750"
+      },
+      {
+        "value": 125000,
+        "unit": "₦ a Kano–Lagos load",
+        "date": "2026-10-19",
+        "src": "pryme-trucking",
+        "calc": true,
+        "label": "Driver and motor boy",
+        "note": "half of a ₦250,000 round-trip allowance; about two-thirds to the driver"
+      },
+      {
+        "value": 119200,
+        "unit": "₦ a Kano–Lagos load",
+        "date": "2026-10-19",
+        "src": "pryme-trucking",
+        "calc": true,
+        "label": "Tyres and repairs",
+        "note": "₦100 a km"
+      },
+      {
+        "value": 75000,
+        "unit": "₦ a Kano–Lagos load",
+        "date": "2026-03-28",
+        "src": "margincos-lanes",
+        "label": "Levies and checkpoints",
+        "note": "₦50,000–100,000 a trip on Lagos–Kano"
+      },
+      {
+        "value": 225000,
+        "unit": "₦ a Kano–Lagos load",
+        "date": "2025-11-24",
+        "src": "simplvest-truck",
+        "calc": true,
+        "label": "Broker",
+        "note": "10%; platforms were said to take 10–15%"
+      },
+      {
+        "value": 50000,
+        "unit": "₦ a Kano–Lagos load",
+        "date": "2026-10-19",
+        "src": "pryme-trucking",
+        "calc": true,
+        "label": "Insurance, permits, papers",
+        "note": "₦300,000 a month over 6 one-way trips"
+      },
+      {
+        "value": 821400,
+        "unit": "₦ a Kano–Lagos load",
+        "date": "2026-11-26",
+        "src": "leadership-cattle-fares",
+        "calc": true,
+        "label": "Owner keeps",
+        "note": "36.5%, before the empty trip home, breakdowns and wear"
+      }
+    ]
+  },
+  "chain": [
+    {
+      "step": "Cargo owners",
+      "who": "Traders, factories and importers. They pay; Dangote Cement pays about ₦21,050 a tonne",
+      "price": {
+        "low": 2000000,
+        "high": 2500000,
+        "unit": "₦ a 30-tonne truck, Kano to the south",
+        "date": "2026-11-26",
+        "src": "leadership-cattle-fares",
+        "note": "₦1M before fuel costs rose"
+      }
+    },
+    {
+      "step": "Truck owners with 1–5 trucks",
+      "who": "60–65% of trucks at the Lagos ports; about 2.5 trucks each on the Lekki–Epe booking system",
+      "players": {
+        "value": 11000,
+        "unit": "operators on the Lekki–Epe booking system alone",
+        "date": "2026-09-17",
+        "src": "nairametrics-eto-lekki",
+        "note": "with over 28,000 trucks"
+      },
+      "price": {
+        "low": 5500000,
+        "high": 7000000,
+        "unit": "₦ a month a truck, before costs",
+        "date": "2026-07-24",
+        "src": "counseal-transport"
+      },
+      "margin": {
+        "value": 19800,
+        "unit": "₦ a round trip, Kano–Lagos, 40% of returns paid",
+        "date": "2026-12",
+        "src": "pryme-trucking",
+        "calc": true,
+        "note": "₦594,000 a year; guides claim ₦1.5–3.0M a month, which needs a paid load both ways"
+      }
+    },
+    {
+      "step": "Fleet companies",
+      "who": "102 in the truck owners' association. Yearly contracts with factories; GPC is the clearest, with over 930 trucks",
+      "revenue": {
+        "value": 42110000000.0,
+        "unit": "₦ in 2024 (GPC)",
+        "date": "2026-08-24",
+        "src": "nairametrics-gpc"
+      },
+      "margin": {
+        "value": 21,
+        "unit": "% before interest and tax (GPC)",
+        "date": "2026-08-24",
+        "src": "nairametrics-gpc",
+        "calc": true
+      },
+      "profit": {
+        "value": 8960000000.0,
+        "unit": "₦ before interest and tax, 2024 (GPC)",
+        "date": "2026-08-24",
+        "src": "nairametrics-gpc"
+      }
+    },
+    {
+      "step": "Drivers and motor boys",
+      "who": "Wages plus trip money: a Kaduna owner gave his driver ₦700,000 for one trip to Ibadan",
+      "price": {
+        "low": 200000,
+        "high": 250000,
+        "unit": "₦ a month basic, articulated trucks, Lagos",
+        "date": "2026-09-04",
+        "src": "profolio-drivers"
+      }
+    },
+    {
+      "step": "Brokers and park agents",
+      "who": "Match loads to trucks; park agents' cash rate isn't published",
+      "price": {
+        "low": 5,
+        "high": 20,
+        "unit": "% of the fare",
+        "date": "2026-12",
+        "src": "travo-broker",
+        "note": "load apps were said to take 10–15%"
+      }
+    },
+    {
+      "step": "Unions and park levies",
+      "who": "Lekki–Epe park ₦10,000 a use; a Jos potato trailer paid ₦23,500 at Mile 12",
+      "price": {
+        "low": 50000,
+        "high": 150000,
+        "unit": "₦ a vehicle in union dues",
+        "date": "2026-07-24",
+        "src": "counseal-transport"
+      }
+    },
+    {
+      "step": "Checkpoints and touts",
+      "who": "Over 30 checkpoints in Kogi alone; up to ₦300,000 from Sokoto to Port Harcourt; touts on Lagos port roads took about ₦105M a day in 2024",
+      "price": {
+        "low": 50000,
+        "high": 100000,
+        "unit": "₦ a trip, Lagos–Kano",
+        "date": "2026-03-28",
+        "src": "margincos-lanes"
+      }
+    },
+    {
+      "step": "Container trucks, Apapa and Tin Can",
+      "who": "55,929 truck visits in November; 43 hours on average to get in and out",
+      "price": {
+        "value": 300000,
+        "unit": "₦ a 20ft within Lagos, normal times",
+        "date": "2026-07-01",
+        "src": "streamline-maci-gridlock",
+        "note": "over ₦1.2M in gridlock"
+      },
+      "margin": {
+        "value": 75000,
+        "unit": "₦ a trip at ₦350,000, Apapa to Ikeja",
+        "date": "2026-09",
+        "src": "brandicon-eto",
+        "calc": true,
+        "note": "21.4% of the fare; about ₦30,000 at ₦300,000"
+      }
+    },
+    {
+      "step": "Vans and bikes in Lagos",
+      "who": "716 licensed and 500 unlicensed courier firms nationwide in 2022",
+      "players": {
+        "value": 716,
+        "unit": "licensed courier firms nationwide",
+        "date": "2022-12",
+        "src": "thisday-couriers-2022"
+      },
+      "price": {
+        "low": 1500,
+        "high": 3000,
+        "unit": "₦ a short delivery",
+        "date": "2026-12-31",
+        "src": "careerbuddy-riders"
+      },
+      "margin": {
+        "low": 100000,
+        "high": 250000,
+        "unit": "₦ a month a bike",
+        "date": "2026-07-24",
+        "src": "counseal-delivery"
+      }
+    },
+    {
+      "step": "Cold trucks",
+      "who": "Nigeria is 6,000–7,000 short, the trade body says. A used one costs ₦27–77M in Lagos",
+      "price": {
+        "low": 220000,
+        "high": 300000,
+        "unit": "₦ a job, Lagos",
+        "date": "2026-12",
+        "src": "jiji-reefer-hire"
+      }
+    },
+    {
+      "step": "Fuel tankers",
+      "who": "About 2,000 of the 60,000-litre kind in 2025; Dangote brought in 4,000 gas trucks of its own. A used 45,000-litre tanker was listed at ₦35M",
+      "price": {
+        "value": 35,
+        "unit": "₦ a litre carried, Lagos",
+        "date": "2026-11-03",
+        "src": "nairametrics-petrol-freight",
+        "note": "₦100 a litre outside Lagos with insurance, an analyst's view"
+      }
+    },
+    {
+      "step": "Load-matching apps",
+      "who": "Haul247 lists 3,310+ trucks and pays owners every 14 days; Kobo360 is largely gone and Lori shrank from about US$120M to US$5M in value",
+      "price": {
+        "low": 10,
+        "high": 15,
+        "unit": "% of the fare",
+        "date": "2025-11-24",
+        "src": "simplvest-truck"
+      },
+      "revenue": {
+        "value": 1930000.0,
+        "unit": "US$ in 2024 (Haul247)",
+        "date": "2026-12-31",
+        "src": "careerbuddy-haul247"
+      }
+    }
+  ],
+  "majors": [
+    {
+      "name": "Dangote Cement (own trucks)",
+      "step": "Carries its own cement",
+      "what": "Bringing in 6,000+ gas trucks during 2026; cargo it carries itself is cargo others don't",
+      "size": {
+        "value": 9000,
+        "unit": "trucks",
+        "date": "2026-05-31",
+        "src": "dangote-cement-presentation"
+      },
+      "revenue": {
+        "value": 204100000000.0,
+        "unit": "₦ spent on haulage, Jan–Jun 2026",
+        "date": "2026-07",
+        "src": "dangote-cement-h1-2026"
+      }
+    },
+    {
+      "name": "GPC Energy and Logistics",
+      "step": "Contract haulage",
+      "what": "Started with 5 used Mack trucks and one client in 2010; raised a ₦27.5bn bond in November",
+      "size": {
+        "value": 930,
+        "unit": "trucks",
+        "date": "2026-11-27",
+        "src": "thisday-gpc-bond",
+        "note": "from 564 in five years"
+      },
+      "revenue": {
+        "value": 42110000000.0,
+        "unit": "₦ in 2024",
+        "date": "2026-08-24",
+        "src": "nairametrics-gpc",
+        "note": "₦17.65bn in 2022"
+      },
+      "profit": {
+        "value": 8960000000.0,
+        "unit": "₦ before interest and tax, 2024",
+        "date": "2026-08-24",
+        "src": "nairametrics-gpc"
+      }
+    },
+    {
+      "name": "Red Star Express",
+      "step": "Courier, haulage and storage",
+      "what": "Customers owed it about 85 days of sales",
+      "size": {
+        "value": 700,
+        "unit": "vehicles",
+        "date": "2026-03",
+        "src": "redstar-ar-2026"
+      },
+      "revenue": {
+        "value": 23490000000.0,
+        "unit": "₦, year to March 2026",
+        "date": "2026-03",
+        "src": "redstar-ar-2026",
+        "note": "₦13.22bn in Apr–Sep 2026, up 18.2%"
+      },
+      "profit": {
+        "value": 585300000.0,
+        "unit": "₦ after tax, year to March 2026",
+        "date": "2026-03",
+        "src": "redstar-ar-2026",
+        "note": "2.5%"
+      }
+    },
+    {
+      "name": "ABC Transport",
+      "step": "Buses and cement haulage",
+      "what": "Carries 150,000 tonnes of loose cement a year for Lafarge",
+      "revenue": {
+        "value": 13160000000.0,
+        "unit": "₦, Jan–Sep 2026",
+        "date": "2026-09",
+        "src": "worldstage-abc",
+        "note": "mostly buses"
+      },
+      "profit": {
+        "value": 577750000.0,
+        "unit": "₦ after tax, Jan–Sep 2026",
+        "date": "2026-09",
+        "src": "worldstage-abc",
+        "note": "4.4%"
+      }
+    },
+    {
+      "name": "Trans-Nationwide Express",
+      "step": "Courier",
+      "what": "Wrote down 68% of what customers owed it",
+      "revenue": {
+        "value": 72000000.0,
+        "unit": "₦, Jan–Jun 2026",
+        "date": "2026-06",
+        "src": "tranex-h1-2026",
+        "note": "down from ₦96.2M"
+      },
+      "profit": {
+        "value": 46700000.0,
+        "unit": "₦ lost, Jan–Jun 2026",
+        "date": "2026-06",
+        "src": "tranex-h1-2026"
+      }
+    },
+    {
+      "name": "GIG Logistics",
+      "step": "Courier",
+      "what": "Private; works in all 36 states",
+      "size": {
+        "value": 170,
+        "unit": "centres",
+        "date": "2026-11",
+        "src": "launchpad-logistics"
+      }
+    },
+    {
+      "name": "DP World Logistics (formerly MDS)",
+      "step": "Depots and distribution",
+      "what": "TGI bought UAC's 43% in September 2026; no price given",
+      "size": {
+        "value": 660000,
+        "unit": "tonnes a year through 19 depots",
+        "date": "2026-09-28",
+        "src": "billionaires-dpworld"
+      }
+    },
+    {
+      "name": "JMG Haulage",
+      "step": "Own-fleet haulage",
+      "what": "Had 4 trucks in 2019; ten new trucks run on gas",
+      "size": {
+        "value": 67,
+        "unit": "trucks, 51 heavy and 16 light",
+        "date": "2026-02-12",
+        "src": "newtelegraph-jmg"
+      }
+    },
+    {
+      "name": "Haul247",
+      "step": "Load matching",
+      "what": "Owns few trucks; pays truck owners every 14 days",
+      "size": {
+        "value": 3310,
+        "unit": "trucks listed",
+        "date": "2026-12",
+        "src": "haul247-site"
+      },
+      "revenue": {
+        "value": 1930000.0,
+        "unit": "US$ in 2024",
+        "date": "2026-12-31",
+        "src": "careerbuddy-haul247",
+        "note": "US$0.10M in 2021"
+      }
+    },
+    {
+      "name": "truQ",
+      "step": "App for van and truck owners",
+      "what": "300,000 trips recorded in five cities",
+      "size": {
+        "value": 3000,
+        "unit": "transporters",
+        "date": "2025-10-10",
+        "src": "disrupt-truq"
+      }
+    },
+    {
+      "name": "Lodapoint",
+      "step": "Truck hailing",
+      "what": "Launched November 2026",
+      "size": {
+        "value": 10000,
+        "unit": "trucks signed up",
+        "date": "2026-11-16",
+        "src": "nairametrics-lodapoint"
+      }
+    },
+    {
+      "name": "Lori Systems",
+      "step": "Load matching",
+      "what": "Value fell from about US$120M around 2020 to about US$5M in 2025",
+      "size": {
+        "value": 20000,
+        "unit": "trucks in its network, across countries",
+        "date": "2026-11",
+        "src": "launchpad-logistics"
+      }
+    },
+    {
+      "name": "Kobo360",
+      "step": "Load matching",
+      "what": "Laid off 60% of staff with about ₦10bn of debt; clients paid late",
+      "size": {
+        "value": 50000,
+        "unit": "trucks once signed up",
+        "date": "2025-03-26",
+        "src": "proshare-kobo360"
+      }
+    }
+  ],
+  "doing": [
+    {
+      "text": "Growing a fleet on factory contracts: Elvis Okonji's GPC went from 5 used Mack trucks and one client in 2010 to 900+ trucks, 1,200+ staff and 3 million km a month.",
+      "src": [
+        "vanguard-okonji"
+      ]
+    },
+    {
+      "text": "Building a small own fleet: JMG Haulage went from 4 trucks in 2019 to 51 heavy and 16 light, with ten new ones on gas.",
+      "src": [
+        "newtelegraph-jmg"
+      ]
+    },
+    {
+      "text": "Matching loads without owning trucks: Haul247 grew revenue from US$0.10M in 2021 to US$1.93M in 2024; Lodapoint signed up 10,000+ trucks in November.",
+      "src": [
+        "careerbuddy-haul247",
+        "nairametrics-lodapoint"
+      ]
+    },
+    {
+      "text": "One-truck owners on grain and building goods: a Kano MAN truck owner went from 4–5 trips a week to about 2 after diesel rose; a load now sells for ₦50,000.",
+      "src": [
+        "whistler-kano-donkeys"
+      ]
+    },
+    {
+      "text": "Riding under someone else's licence: independent Lagos riders pay a licensed firm ₦25,000–30,000 a month to work under its courier licence.",
+      "src": [
+        "nairametrics-lagos-riders"
+      ]
+    },
+    {
+      "text": "App delivery: Chowdeck riders average ₦100,000 a week before their own costs; a Glovo rider makes ₦700–2,000 an order, up to ₦30,000 on a strong day.",
+      "src": [
+        "legit-chowdeck",
+        "nairametrics-lagos-riders"
+      ]
+    },
+    {
+      "text": "Switching to gas: a loaded Lagos–Abuja trip costs about ₦146,000 on gas against ₦553,000 on diesel, Lori's chief said, and gas vehicles carry no VAT from 1 January 2027.",
+      "src": [
+        "tribune-gas-diesel",
+        "vanguard-tax-reliefs"
+      ]
+    },
+    {
+      "text": "Stealing the load: a driver planned to sell a ₦32M grain load for ₦11M in August; six people were arrested over ₦20bn of goods diverted from Apapa over 19 years.",
+      "src": [
+        "tribune-grain-driver",
+        "dailytrust-20bn-diversion"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "title": "Who pays, and when",
+      "points": [
+        {
+          "text": "Big factories and brands often pay 30–60 days after delivery, while diesel and allowances are paid before the truck moves. Across Africa, truckers often wait 60–90 days.",
+          "src": [
+            "pryme-trucking",
+            "trajectory-logistics"
+          ]
+        },
+        {
+          "text": "Traders pay part up front: 40% at pickup and the rest on delivery on one Lagos platform; 50% before the trip for one Lagos-bound trader.",
+          "src": [
+            "btsh-apapa",
+            "tao-fares"
+          ]
+        },
+        {
+          "text": "Red Star Express was owed about 85 days of sales. Trans-Nationwide Express wrote off 68% of what customers owed it. The late payer is more dangerous than the low payer.",
+          "src": [
+            "redstar-ar-2026",
+            "tranex-h1-2026"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "What's happening now",
+      "points": [
+        {
+          "text": "Diesel swung wildly. At Dangote's gate it went from ₦880 a litre in February to ₦1,950 in April, then down to ₦1,380 on 17 December. Pumps in Lagos and Ogun hit about ₦2,100 in September.",
+          "src": [
+            "petroleumprice-dangote-diesel",
+            "natcatalyst-diesel"
+          ]
+        },
+        {
+          "text": "About 70% of roads are rated poor or unreliable; some Benin–Asaba trips took 3 days in September.",
+          "src": [
+            "transportagenda-roads",
+            "withinnigeria-travel"
+          ]
+        },
+        {
+          "text": "Lagos port queues are shorter but gridlock still returns: Mile 2 to Apapa was blocked in July, and about 60% of the 3,000 trucks lifting port cargo daily are old and badly kept.",
+          "src": [
+            "vanguard-apapa-gridlock",
+            "newtelegraph-rickety"
+          ]
+        },
+        {
+          "text": "Rail is no rival yet: the old line ran only 6 freight trips from Lagos port in January–March 2026, about 128 truckloads.",
+          "src": [
+            "guardian-port-rail"
+          ]
+        },
+        {
+          "text": "Gunmen hit two Osun roads on 13 December. Tolls continue despite a police ban.",
+          "src": [
+            "truthnigeria-highways",
+            "allafrica-road-tolls"
+          ]
+        },
+        {
+          "text": "Elections: the presidential vote is on 16 January 2027 and governorship votes on 6 February. In 2023 vehicles were banned on voting days, so avoid sending goods across states in those weeks.",
+          "src": [
+            "riotimes-election-travel"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Can ₦10–25M buy a truck?",
+      "points": [
+        {
+          "text": "No, not with money left for repairs. A workable DAF 85 head is ₦26.0–26.5M in Mushin and a 40ft flat trailer ₦15M: ₦41.5M together. The cheapest pair listed in Lagos was about ₦29M, with nothing left for an engine.",
+          "src": [
+            "jiji-tractor-heads",
+            "jiji-trailers-mack"
+          ]
+        },
+        {
+          "text": "A rebuilt Howo engine is ₦9.0–9.5M, a gearbox ₦2.2–2.9M, and one truck tyre ₦280,000, so a full set of 22 is about ₦6.2M.",
+          "src": [
+            "sellatease-howo",
+            "jiji-truck-tyre"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "One truck, Kano–Lagos, a year",
+      "points": [
+        {
+          "text": "2.5 round trips a month. The Kano–Lagos leg is always paid; the trip back to Kano carries a paid load 40% of the time, at ₦1.45M. That's generous: one platform saw only 2 in 100 northbound trips get a load back.",
+          "src": [
+            "btsh-lagos-kano",
+            "margincos-lanes",
+            "liners-lori-empty"
+          ]
+        }
+      ],
+      "math": [
+        "Money in = 30 round trips × (₦2,250,000 + 40% × ₦1,450,000)",
+        "Money in = ₦84,900,000",
+        "Money out = ₦50,064,000 diesel + ₦34,242,000 everything else",
+        "Money out = ₦84,306,000",
+        "Profit = ₦594,000 a year",
+        "Payback = [[₦41,500,000/₦594,000]]",
+        "Payback = about 70 years"
+      ],
+      "after": [
+        {
+          "text": "The trip home decides everything. With no paid returns it loses ₦15.1M a year; at 50% it makes ₦4.5M (9.2 years to pay back); at 75% ₦14.3M (2.9 years); paid both ways every time, ₦24.1M (1.7 years).",
+          "reading": true
+        },
+        {
+          "text": "Diesel 20% dearer turns it into a ₦9.4M loss. At a ₦2.0M fare it loses ₦6.2M; at ₦2.5M it makes ₦7.3M. A client 60 days late means holding about ₦13.6M in cash. None of this counts the truck losing value.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "One van under a licensed courier firm",
+      "points": [
+        {
+          "text": "A used Suzuki Every or Daihatsu Hijet (₦3.8–4.5M in Lagos), hired out with a driver to a few Lagos businesses. Mini trucks hired for ₦35,000–60,000 a day in May, and Lagos movers list ₦38,000–56,000 a job.",
+          "src": [
+            "jiji-vans-lagos",
+            "elorents-truck-hire",
+            "jiji-movers-lagos"
+          ]
+        }
+      ],
+      "math": [
+        "Start = ₦4,000,000 van + ₦500,000 first repairs + ₦620,000 tracker, insurance, papers, company",
+        "Start = ₦5,120,000",
+        "Money in = 20 paid days × ₦47,500",
+        "Money in = ₦950,000 a month",
+        "Profit = about ₦140,000 a month, or ₦192,000 in cash before the van wears out",
+        "Payback = [[₦5,120,000/₦192,000]]",
+        "Payback = 27 months"
+      ],
+      "after": [
+        {
+          "text": "It breaks even at 16 paid days a month, or ₦40,750 a day over 20 days. Petrol 20% dearer cuts the profit to about ₦65,000; a month off the road costs about ₦355,000; a client 60 days late means holding about ₦1.5M, which a ₦2.3M reserve covers.",
+          "reading": true
+        },
+        {
+          "text": "Two vans with your own licence need ₦16.6M all in for about ₦290,000 a month. Five bikes need ₦15.3M for about ₦248,000, but break even at 7 deliveries a day each against a base of 8: one bike off the road wipes out the month.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "A broker who owns no trucks",
+      "points": [
+        {
+          "text": "Matching 6 loads a month between cargo owners and truckers, for a 10% commission. Brokers take 5–20%.",
+          "src": [
+            "travo-broker"
+          ],
+          "reading": true
+        }
+      ],
+      "math": [
+        "Freight arranged = 6 loads × ₦1,850,000",
+        "Commission = 10% × ₦11,100,000",
+        "Commission = ₦1,110,000",
+        "Profit = ₦1,110,000 − ₦450,000 running costs − ₦111,000 for loads that go wrong",
+        "Profit = ₦549,000 a month"
+      ],
+      "after": [
+        {
+          "text": "At 3 loads it makes ₦49,500; at 2 it loses ₦117,000; at a 5% commission even 6 loads lose ₦6,000. A newcomer should expect 0–3 loads in the first month. If you pay truckers before clients pay you, a 60-day delay needs ₦20.9M; let clients pay truckers directly and it's about ₦0.9M.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "The licence most guides get wrong",
+      "points": [
+        {
+          "text": "The ₦250,000 small-business courier licence that guides recommend doesn't allow paid deliveries for others: the regulator says it \"does not authorise the holder to offer courier or logistics services to third parties for a fee\".",
+          "src": [
+            "nipost-clrd-classes"
+          ]
+        },
+        {
+          "text": "To deliver for others in the South-West you need the Regional class: ₦2,000,000 new, about ₦440,000 a year to renew, plus a ₦20,000 application fee.",
+          "src": [
+            "nipost-faqs",
+            "techfaculty-licence"
+          ]
+        },
+        {
+          "text": "The 2020 rules also count haulage of goods of 50 kg and above as logistics, so they may cover vans and trucks too. How strictly that's enforced isn't known. Ask the regulator in writing whether a van under another firm's licence is allowed.",
+          "src": [
+            "nipost-clrd-2020"
+          ]
+        },
+        {
+          "text": "Third-party cover for commercial trucks is ₦100,000 a year; cover for customers' goods runs 0.15–0.50% of their value a trip. Bikes are banned in ten Lagos council areas.",
+          "src": [
+            "pryme-insurance",
+            "smartsms-git",
+            "pryme-vans"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Who's winning and who's shrinking",
+      "points": [
+        {
+          "text": "Winning: fleets with yearly factory contracts and cheap long-term money. GPC's revenue rose 139% from 2022 to 2024; Red Star's sales rose 18.2% to ₦13.22bn in six months.",
+          "src": [
+            "nairametrics-gpc",
+            "worldstage-redstar"
+          ]
+        },
+        {
+          "text": "Winning: Dangote's own fleet of 9,000+ cement trucks, which takes cargo off the open market.",
+          "src": [
+            "dangote-cement-presentation"
+          ]
+        },
+        {
+          "text": "Shrinking: apps that paid truckers fast and got paid late. Kobo360 shut with about ₦10bn of debt; Lori's value fell from about US$120M to US$5M; Gokada filed for bankruptcy.",
+          "src": [
+            "proshare-kobo360",
+            "techawk-freight"
+          ]
+        },
+        {
+          "text": "Squeezed: Lagos port truckers say extra levies take 20–25% of the profit on an export container trip.",
+          "src": [
+            "dailyquery-tincan"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Where to start",
+      "points": [
+        {
+          "text": "Hire a van with a driver for two weeks before you buy one, and sign up three businesses for about 20 paid days a month between them, paid weekly.",
+          "reading": true
+        },
+        {
+          "text": "Get a licensed courier firm to agree in writing to cover your van, and confirm with the regulator that it's allowed.",
+          "src": [
+            "nipost-clrd-classes"
+          ]
+        },
+        {
+          "text": "Pay a mechanic to pass the van. Buy only if it's ₦4.5M or less with clean papers, and you still hold ₦2.3M in cash afterwards.",
+          "reading": true
+        },
+        {
+          "text": "Test return-load matching on the side with no more than ₦1M at risk, and have clients pay truckers directly.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "The number nobody publishes",
+      "points": [
+        {
+          "text": "The share of kilometres a truck is paid for, by route. In the truck sums it moves the year from a ₦15.1M loss to a ₦24.1M profit. The only public figure is Lori's 2 in 100, for its own platform and northbound trips only. The park agent's commission is the second.",
+          "src": [
+            "liners-lori-empty"
+          ],
+          "reading": true
+        },
+        {
+          "text": "How to find it in two weeks: interview 30 drivers at a park serving the north (where they loaded, the fare, the last load the other way, days waited, the agent's cut), and count loaded and empty trucks heading north for an hour, three times a day, for five days. Under 65% paid returns, a small owner has no cushion against a 20% diesel rise.",
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "Edge: finding the load home",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "Only 2 in 100 northbound trips on one platform got a return load. Going from 40% to 75% paid returns adds ₦13.7M a year to one truck. Someone who knows who has goods in Lagos on a given day can earn from that gap without owning a truck.",
+          "src": [
+            "liners-lori-empty"
+          ],
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "Edge: short routes",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "A March 2026 cost model put Lagos–Ibadan ₦45,000 a trip above the level it needed and Port Harcourt–Aba ₦62,000 above, while Lagos–Kano was ₦260,000 below. Short trips bring the driver home the same day.",
+          "src": [
+            "margincos-lanes"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Edge: the van a business can trust",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "Goods go missing on Lagos roads, from a ₦20bn Apapa case to a ₦32M grain load. A tracked van, a known driver and same-day proof of delivery are worth something to a shop owner, and digital proof can bring payment up to a week sooner. How much more they'd pay isn't known.",
+          "src": [
+            "dailytrust-20bn-diversion",
+            "realnews-backhaul"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "What kills it",
+      "kind": "risk",
+      "points": [
+        {
+          "text": "Empty returns: with none paid, one truck loses ₦15.1M a year.",
+          "reading": true
+        },
+        {
+          "text": "Late payment: clients 30–60 days late mean a truck owner needs up to ₦13.6M in cash, since diesel is paid before the truck moves.",
+          "src": [
+            "pryme-trucking"
+          ]
+        },
+        {
+          "text": "Theft: drivers diverting loads, and a Lagos rider who left with a new company bike a month after he was hired.",
+          "src": [
+            "tribune-grain-driver",
+            "tribune-rider-theft"
+          ]
+        },
+        {
+          "text": "Diesel jumps: wholesale went from ₦880 to ₦1,950 in under two months early in 2026. A 20% rise turns the truck's small profit into a ₦9.4M loss.",
+          "src": [
+            "petroleumprice-dangote-diesel"
+          ]
+        },
+        {
+          "text": "Repairs: an engine is ₦9–10M and a set of tyres about ₦6.2M, either of which can end a one-truck business.",
+          "src": [
+            "sellatease-howo",
+            "jiji-truck-tyre"
+          ]
+        },
+        {
+          "text": "Crashes: 2,098 crashes and 941 deaths in July–September 2026. Tolls and touts: ₦50,000 per export container at Tin Can.",
+          "src": [
+            "streamline-frsc",
+            "dailyquery-tincan"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The best way in",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "One small used van, working under a licensed courier firm, for Lagos businesses that pay every week. Buy your own licence and a second van only after eight weeks in which you turned away at least 8 paid days a month. Don't buy a 30-tonne truck.",
+          "reading": true
+        },
+        {
+          "text": "Go only if three businesses agree to about 20 paid days a month at ₦47,500 a day or more, paid weekly; a licensed firm covers your van in writing and the regulator says that's allowed; a mechanic passes a van at ₦4.5M or less; and you still hold ₦2.3M in cash.",
+          "reading": true
+        },
+        {
+          "text": "Stop if the van gets fewer than 16 paid days two months running, the day rate stays under ₦40,750 for a month, repairs pass ₦160,000 a month for three months, or any client owes you more than 14 days or ₦500,000 (then stop working for that client).",
+          "reading": true
+        },
+        {
+          "text": "A 30-tonne truck is worth another look only with about ₦51M in cash (truck plus one spare engine) and three months of matched paid loads on 75% of return trips.",
+          "reading": true
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Diesel at Dangote's gate (truck loses money above ₦1,770 at the pump)",
+      "value": 1380,
+      "unit": "₦ a litre",
+      "date": "2026-12-17",
+      "src": "petroleumprice-dangote-diesel"
+    },
+    {
+      "label": "Kano–Lagos fare, 30 tonnes (₦2.0M loses, ₦2.5M makes ₦7.3M a year)",
+      "value": 2250000,
+      "unit": "₦ a load",
+      "about": true,
+      "date": "2026-11-26",
+      "src": "leadership-cattle-fares"
+    },
+    {
+      "label": "Return trips with a paid load (75%+ reopens the truck)",
+      "value": 2,
+      "unit": "% of northbound trips, one platform",
+      "date": "2026-11-05",
+      "src": "liners-lori-empty"
+    },
+    {
+      "label": "Usable 30-tonne truck (₦15M or less reopens it)",
+      "value": 41500000,
+      "unit": "₦",
+      "date": "2026-12-21",
+      "src": "jiji-tractor-heads"
+    },
+    {
+      "label": "Small used van in Lagos (above ₦6M, payback passes 3 years)",
+      "value": 4000000,
+      "unit": "₦",
+      "about": true,
+      "date": "2026-12-31",
+      "src": "jiji-vans-lagos"
+    },
+    {
+      "label": "Van day rate (don't buy below ₦40,750)",
+      "value": 47500,
+      "unit": "₦ a day",
+      "about": true,
+      "date": "2026-05-29",
+      "src": "elorents-truck-hire"
+    },
+    {
+      "label": "Petrol, eight-market average (20% higher cuts a van to ₦65,000 a month)",
+      "value": 1366.67,
+      "unit": "₦ a litre",
+      "date": "2026-12-28",
+      "src": "legit-petrol-dec"
+    },
+    {
+      "label": "Days big clients take to pay (14 or less opens them to you)",
+      "value": 45,
+      "unit": "days",
+      "about": true,
+      "date": "2026-10-19",
+      "src": "pryme-trucking"
+    },
+    {
+      "label": "Lagos port turnaround (under 24 hours means many more trips)",
+      "value": 43,
+      "unit": "hours",
+      "date": "2026-12-16",
+      "src": "guardian-port-trucks-nov"
+    }
+  ]
+}

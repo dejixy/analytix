@@ -2303,6 +2303,44 @@
       "type": "FACT",
       "via": "duet-exports",
       "note": "₦760,000 at the start of November"
+    },
+    {
+      "item": "diesel",
+      "state": "Lagos",
+      "market": "Dangote refinery gate",
+      "level": "wholesale",
+      "value": 1380,
+      "unit": "litre",
+      "date": "2026-12-17",
+      "src": "petroleumprice-dangote-diesel",
+      "type": "CLAIM",
+      "via": "duet-haulage"
+    },
+    {
+      "item": "diesel",
+      "state": "Lagos",
+      "market": "filling station",
+      "level": "retail",
+      "value": 1850,
+      "unit": "litre",
+      "date": "2026-12",
+      "src": "infrasol-diesel",
+      "type": "CLAIM",
+      "via": "duet-haulage",
+      "note": "one buyer's report"
+    },
+    {
+      "item": "diesel",
+      "state": "Lagos",
+      "market": "filling stations, Lagos and Ogun",
+      "level": "retail",
+      "value": 2100,
+      "unit": "litre",
+      "date": "2026-09-08",
+      "src": "natcatalyst-diesel",
+      "type": "CLAIM",
+      "via": "duet-haulage",
+      "note": "about; the September peak"
     }
   ]
 }
