@@ -1,0 +1,739 @@
+{
+  "id": "rice-milling",
+  "code": "RICE",
+  "name": "Rice milling",
+  "line": "Turning paddy into bagged rice: hired small mills, big integrated mills, and the traders between the farm and the shop.",
+  "checked": "2026-12-31",
+  "verdict": {
+    "tone": "careful",
+    "word": "Own the rice, hire the mill",
+    "text": "Don't build a mill in 2027: a small one needs about ₦153M with a month of paddy, earns ₦7.4M in a perfect month but ₦1.1M if it finds paddy on 40% of days, and more than 90 of 260 big mills are shut. Instead buy 10 tonnes of dried paddy around Lafia or Doma, pay a mill with a destoner to process it, and sell bagged rice to shops in Abuja: about ₦7.6M of your own cash and about ₦1.2M a batch if it goes to plan. Go only if your own test gives 65 kg of clean rice from 100 kg of paddy."
+  },
+  "items": ["rice_local", "rice_foreign", "paddy"],
+  "pool": [
+    {
+      "value": 8800000,
+      "unit": "tonnes of milled rice eaten a year",
+      "date": "2026-11-16",
+      "src": "spglobal-rice-paddy",
+      "label": "Rice Nigerians eat",
+      "note": "USDA's 2026/27 forecast; local farms are forecast to supply 5.67M t"
+    },
+    {
+      "value": 3100000,
+      "unit": "tonnes a year",
+      "date": "2026-11-24",
+      "src": "ecofin-rice-imports",
+      "label": "Rice imports",
+      "note": "USDA's forecast; millers say over 2.5M t came in through Benin's Cotonou port in 2026"
+    },
+    {
+      "value": 11100000000000,
+      "unit": "₦ a year at the shop",
+      "date": "2026-11",
+      "src": "afreeque-rice-abuja",
+      "calc": true,
+      "about": true,
+      "label": "The rice market",
+      "note": "8.8M t at November's ₦1,259 a kg average"
+    },
+    {
+      "value": 90,
+      "unit": "of 260 integrated mills shut",
+      "date": "2026-12-27",
+      "src": "leadership-rice-mills-shut",
+      "label": "Mills shut",
+      "note": "more than 90; the rest run at 30–70% of 7.5M t a year of capacity"
+    }
+  ],
+  "shares": {
+    "title": "Where each naira goes",
+    "end": "Shopper pays",
+    "note": "One 50kg bag of Nigerian rice at November's ₦58,428.57 national average, from Nasarawa or Niger paddy through a mill selling in Dawanau, Kano, hauled to Lagos. It assumes 65 kg of rice from 100 kg of dried paddy, so a bag takes 76.92 kg of dried paddy. The last slice is what's left; at the ₦55,000 Lagos traders quoted in October it would be negative.",
+    "total": {
+      "value": 58428.57,
+      "unit": "₦ a 50kg bag",
+      "date": "2026-11",
+      "src": "legit-rice-dec"
+    },
+    "parts": [
+      {
+        "label": "Farmer",
+        "value": 40109,
+        "unit": "₦ a 50kg bag",
+        "date": "2026-10-10",
+        "src": "dailytrust-rice-dispute",
+        "calc": true,
+        "note": "89.13 kg of wet paddy at ₦450 a kg"
+      },
+      {
+        "label": "Paddy buyer",
+        "value": 891,
+        "unit": "₦ a 50kg bag",
+        "date": "2026-10-10",
+        "src": "dailytrust-rice-dispute",
+        "calc": true,
+        "note": "the same paddy at the ₦460 average less the farmer's ₦450"
+      },
+      {
+        "label": "Mill's running costs",
+        "value": 8389,
+        "unit": "₦ a 50kg bag",
+        "date": "2026-10-10",
+        "src": "dailytrust-rice-dispute",
+        "calc": true,
+        "note": "the ministry's ₦49,389.23 average cost less ₦41,000 of dried paddy"
+      },
+      {
+        "label": "Mill's margin",
+        "value": 3611,
+        "unit": "₦ a 50kg bag",
+        "date": "2026-11-21",
+        "src": "dailytrust-rice-harvest",
+        "calc": true,
+        "note": "₦53,000 in Dawanau less ₦49,389.23"
+      },
+      {
+        "label": "Haulage and loading to Lagos",
+        "value": 2734,
+        "unit": "₦ a 50kg bag",
+        "date": "2026-12",
+        "src": "lokoja-haulage",
+        "calc": true,
+        "note": "₦44,687 a tonne × 0.05, plus ₦500 loading"
+      },
+      {
+        "label": "Lagos wholesaler and shop",
+        "value": 2694.57,
+        "unit": "₦ a 50kg bag",
+        "date": "2026-11",
+        "src": "legit-rice-dec",
+        "calc": true,
+        "note": "what's left; no source splits the two"
+      }
+    ]
+  },
+  "chain": [
+    {
+      "step": "Farmers",
+      "who": "about 2.5 million; a Katsina hectare costs about ₦600,000 to grow and leaves about ₦100,000",
+      "players": {
+        "value": 2500000,
+        "unit": "rice farmers",
+        "date": "2025-12",
+        "src": "cgiar-rice-farmers",
+        "about": true
+      },
+      "price": {
+        "value": 450000,
+        "unit": "₦ a tonne of wet paddy",
+        "date": "2026-10-10",
+        "src": "dailytrust-rice-dispute",
+        "note": "Nasarawa and Niger, at or near the farm; 20% moisture"
+      },
+      "margin": {
+        "value": 14,
+        "unit": "% net",
+        "date": "2026-12-12",
+        "src": "dailytrust-paddy-scarcity",
+        "calc": true,
+        "note": "₦100,000 on ₦700,000 a hectare"
+      }
+    },
+    {
+      "step": "Paddy buyers",
+      "who": "count not found; they keep about ₦10,000 a tonne before transport",
+      "price": {
+        "value": 460000,
+        "unit": "₦ a tonne of wet paddy",
+        "date": "2026-10-10",
+        "src": "dailytrust-rice-dispute",
+        "note": "average paid by mills; ₦533,000 dried"
+      }
+    },
+    {
+      "step": "Processors who hire a mill",
+      "who": "own the paddy and pay for milling; 115 in Otukpo made ₦24,600 on each 100 kg of paddy, 80 in Kano and Kaduna made 10.6% gross",
+      "margin": {
+        "value": 23,
+        "unit": "% net",
+        "date": "2024-12",
+        "src": "amsoshi-otukpo",
+        "calc": true,
+        "note": "₦24,600 on ₦108,000 of rice"
+      }
+    },
+    {
+      "step": "Small mills charging a fee",
+      "who": "300 machines at Zabarmari, Borno, over 500 private mills in Benue, over 3,000 mini machines in Jigawa",
+      "players": {
+        "value": 3800,
+        "unit": "machines counted in three states",
+        "date": "2023-08",
+        "src": "leadership-north-mills",
+        "about": true
+      },
+      "price": {
+        "value": 1200,
+        "unit": "₦ a bag milled",
+        "date": "2022-12",
+        "src": "bauchi-rice-milling",
+        "note": "Bauchi; bag size not stated"
+      },
+      "margin": {
+        "value": 59.5,
+        "unit": "% net",
+        "date": "2022-12",
+        "src": "bauchi-rice-milling",
+        "calc": true,
+        "note": "₦714 on ₦1,200 a bag"
+      }
+    },
+    {
+      "step": "Integrated mills",
+      "who": "260, more than 90 shut; the ministry puts the average cost at ₦49,389 a bag, Labana says it loses money below ₦58,000",
+      "players": {
+        "value": 260,
+        "unit": "integrated mills",
+        "date": "2026-12-27",
+        "src": "leadership-rice-mills-shut"
+      },
+      "price": {
+        "low": 60000,
+        "high": 62000,
+        "unit": "₦ a 50kg bag, wholesale",
+        "date": "2026-11-21",
+        "src": "dailytrust-rice-harvest",
+        "note": "Gerawa and Rano at Singer market, Kano"
+      },
+      "margin": {
+        "low": 17.7,
+        "high": 20.3,
+        "unit": "% on paper",
+        "date": "2026-10-10",
+        "src": "dailytrust-rice-dispute",
+        "calc": true,
+        "note": "₦10,611 to ₦12,611 a bag over the ministry's cost; a best case"
+      }
+    },
+    {
+      "step": "Wholesalers and traders",
+      "who": "count not found; Bauchi traders kept ₦1,672 a bag",
+      "margin": {
+        "value": 10.5,
+        "unit": "% net",
+        "date": "2022-12",
+        "src": "bauchi-rice-milling",
+        "calc": true,
+        "note": "₦1,672 on ₦15,952 a bag"
+      }
+    },
+    {
+      "step": "Lagos shops",
+      "who": "imported Royal Stallion short grain: ₦54,000 at Daleko, ₦60,000 at Mushin, ₦65,000 at Oyingbo",
+      "price": {
+        "value": 60000,
+        "unit": "₦ a 50kg bag, retail",
+        "date": "2026-11-22",
+        "src": "nairametrics-lagos-nov",
+        "note": "imported short grain at Mushin"
+      },
+      "margin": {
+        "low": 10,
+        "high": 17,
+        "unit": "% before costs",
+        "date": "2026-11-22",
+        "src": "nairametrics-lagos-nov",
+        "calc": true,
+        "note": "Mushin and Oyingbo against Daleko, the cheapest market"
+      }
+    }
+  ],
+  "majors": [
+    {
+      "name": "Popular Farms and Mills (Stallion)",
+      "step": "Integrated mills, Kano and Lagos",
+      "what": "Running below half its capacity, operators say",
+      "size": {
+        "value": 430000,
+        "unit": "tonnes a year of capacity",
+        "date": "2026-11-16",
+        "src": "billionaires-stallion"
+      },
+      "share": {
+        "value": 5.7,
+        "unit": "% of installed capacity",
+        "date": "2026-12-27",
+        "src": "leadership-rice-mills-shut",
+        "calc": true,
+        "note": "430,000 of about 7.5M t"
+      }
+    },
+    {
+      "name": "Olam Agri",
+      "step": "Integrated mill, Rukubi, Nasarawa",
+      "what": "Saudi-owned SALIC took 80.01% in 2026; an exit rumour was denied",
+      "size": {
+        "value": 200000,
+        "unit": "tonnes a year of capacity",
+        "date": "2026-12",
+        "src": "olamagri-nigeria",
+        "note": "company page, read December 2026"
+      },
+      "share": {
+        "value": 2.7,
+        "unit": "% of installed capacity",
+        "date": "2026-12-27",
+        "src": "leadership-rice-mills-shut",
+        "calc": true
+      }
+    },
+    {
+      "name": "WACOT (TGI)",
+      "step": "Integrated mill, Argungu, Kebbi",
+      "what": "Sources give 120,000 to 500,000 t",
+      "size": {
+        "value": 240000,
+        "unit": "tonnes a year of capacity",
+        "date": "2024-02",
+        "src": "techeconomy-wacot",
+        "note": "doubled from 120,000"
+      },
+      "share": {
+        "value": 3.2,
+        "unit": "% of installed capacity",
+        "date": "2026-12-27",
+        "src": "leadership-rice-mills-shut",
+        "calc": true
+      }
+    },
+    {
+      "name": "Umza",
+      "step": "Integrated mill, Kano",
+      "what": "Spends about ₦100M a month on electricity; added a solar plant",
+      "size": {
+        "value": 200000,
+        "unit": "tonnes of paddy a year",
+        "date": "2026-10",
+        "src": "legit-rice-millers-floor"
+      },
+      "share": {
+        "value": 2.7,
+        "unit": "% of installed capacity",
+        "date": "2026-12-27",
+        "src": "leadership-rice-mills-shut",
+        "calc": true
+      }
+    },
+    {
+      "name": "Labana",
+      "step": "Integrated mill, Birnin Kebbi",
+      "what": "Says it loses money below ₦58,000 a bag",
+      "size": {
+        "value": 96000,
+        "unit": "tonnes a year of capacity",
+        "date": "2019-12",
+        "src": "gain-rice-fort",
+        "note": "KPMG's count"
+      },
+      "share": {
+        "value": 1.3,
+        "unit": "% of installed capacity",
+        "date": "2026-12-27",
+        "src": "leadership-rice-mills-shut",
+        "calc": true
+      }
+    },
+    {
+      "name": "Dangote",
+      "step": "Integrated mill, Hadin, Jigawa",
+      "what": "Handed over 11 November 2026, eight years after building began; agreed to buy 1M t of paddy from Niger State's farm company",
+      "size": {
+        "value": 16,
+        "unit": "tonnes of paddy an hour",
+        "date": "2026-11-17",
+        "src": "ecofin-dangote-rice",
+        "note": "US$150M"
+      }
+    },
+    {
+      "name": "Crescent Rice (BlackHorse)",
+      "step": "Integrated mill, Danzaki, Kano",
+      "what": "Grew from 80 to 400 t a day in two years, with its own 3 MW power plant",
+      "size": {
+        "value": 400,
+        "unit": "tonnes a day",
+        "date": "2026-08-13",
+        "src": "millingmea-crescent"
+      }
+    },
+    {
+      "name": "Lagos State mill (Eko Rice)",
+      "step": "Integrated mill, Imota, Lagos",
+      "what": "Launched fortified Eko Rice in December",
+      "size": {
+        "value": 32,
+        "unit": "tonnes an hour",
+        "date": "2026-12-16",
+        "src": "guardian-eko-rice"
+      }
+    },
+    {
+      "name": "A.R.N. Foods",
+      "step": "Integrated mill, Abuja",
+      "what": "Bought an existing mill instead of building; an Epe mill is next",
+      "size": {
+        "value": 120,
+        "unit": "tonnes a day",
+        "date": "2026-09-23",
+        "src": "shore-arn"
+      }
+    }
+  ],
+  "doing": [
+    {
+      "text": "Big groups adding mills: Dangote opened a 16-tonne-an-hour mill in Jigawa in November, and Crescent Rice in Kano grew fivefold in two years with its own power.",
+      "src": ["ecofin-dangote-rice", "millingmea-crescent"]
+    },
+    {
+      "text": "Buying instead of building: A.R.N. Foods bought an existing 120-tonne-a-day mill in Abuja.",
+      "src": ["shore-arn"]
+    },
+    {
+      "text": "Cutting the power bill: Umza added a solar plant, and small millers spend about ₦700,000 a month on energy alone.",
+      "src": ["vanguard-umza-solar", "parrot-rice-policies"]
+    },
+    {
+      "text": "Shutting or cutting hours: more than 90 of 260 integrated mills are shut, open ones run six to eight hours a day for lack of paddy, and cluster mills in Ebonyi and small mills in Jalingo and Makurdi have closed.",
+      "src": ["leadership-rice-mills-shut", "alltimepost-ebonyi-mills", "dailytrust-mills-wiped"]
+    },
+    {
+      "text": "Smuggling through Benin: over 2.5M t of foreign rice came through Cotonou in 2026, where duty is 10% against Nigeria's 47.5%.",
+      "src": ["journal-rice-69", "parrot-rice-policies"]
+    }
+  ],
+  "sections": [
+    {
+      "title": "Who pays, and why they need you",
+      "points": [
+        {
+          "text": "Nigerians are forecast to eat 8.8 million tonnes of milled rice in 2026/27, against 5.67 million from local farms.",
+          "src": ["spglobal-rice-paddy"]
+        },
+        {
+          "text": "Rice averaged ₦1,259 a kilo in November, up 6.8% in a year.",
+          "src": ["afreeque-rice-abuja"]
+        },
+        {
+          "text": "The government wants a 50kg bag at ₦55,000 to ₦57,000; local rice sold for ₦63,000 to ₦65,000 in Abuja in November.",
+          "src": ["dailytrust-rice-dispute", "dailytrust-rice-90k"]
+        },
+        {
+          "text": "Abuja buyers punish broken grains most: they paid 47.6% less for the most broken rice than the least, against 12.4% less in Kano.",
+          "src": ["cambridge-rice-quality"]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "What's happening now",
+      "points": [
+        {
+          "text": "Paddy was about ₦350,800 a tonne in April and averaged ₦342 a kilo on the exchange from July to September. By December it was ₦500,000 to ₦630,000 a tonne, and ₦633 a kilo on the exchange on 24 December.",
+          "src": ["ecofin-dangote-rice", "proshare-afex-q3", "leadership-rice-mills-shut", "proshare-afex-24dec"]
+        },
+        {
+          "text": "Fewer than 30% of Kebbi's 500,000-plus rice farmers planted in the 2026 wet season, after paddy fell below what it cost to grow.",
+          "src": ["parrot-rice-policies"]
+        },
+        {
+          "text": "Import duty on packed rice was cut from 70% to 47.5% in 2026, and on broken rice to 30%. A 150,000-tonne duty-free licence was issued.",
+          "src": ["stren-tariffs-2026", "parrot-dangote-rice"]
+        },
+        {
+          "text": "The 4% customs charge on food is to go in the 2027 Finance Bill. A bill to protect the rice industry passed the Senate in April and has sat in the House since 4 June.",
+          "src": ["vanguard-4pct-duty", "leadership-rice-mills-shut"]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "A small mill's month",
+      "points": [
+        {
+          "text": "Five tonnes of paddy a day. Set-up is about ₦73M: a milling line rated up to 20 tonnes a day (₦14.97M), a 300 m² building (₦43.5M), a 60kVA generator (₦6.5M), a borehole, parboiling tanks and permits. With one month of paddy and running costs (₦80.3M), that's about ₦153M.",
+          "src": ["farmpays-rice-line", "asia-structures-steel", "naijatechguide-gen"]
+        }
+      ],
+      "math": [
+        "Rice = 1,625 bags × ₦53,000",
+        "Rice = ₦86,125,000",
+        "Profit = ₦86,125,000 + ₦1,500,000 bran − ₦66,625,000 paddy − ₦13,632,125 other costs",
+        "Profit = ₦7,367,875 a month",
+        "With paddy on 40% of days = ₦1,123,150 a month",
+        "Payback at 40% = [[₦72,965,000/₦1,123,150]]",
+        "Payback at 40% = 65 months"
+      ],
+      "after": [
+        {
+          "text": "125 tonnes of dried paddy at ₦533 a kilo, 65 kg of rice from each 100 kg, sold at Dawanau's ₦53,000. At a 60% yield the month makes ₦742,875; at the 50% the government's plan gives small mills, it loses ₦12.5M. Paddy 10% dearer leaves ₦705,375. Most mills run at 30–40% of capacity.",
+          "src": ["amsoshi-otukpo", "leadership-rice-mills-shut", "parrot-rice-policies"],
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "Own the rice, hire the mill",
+      "points": [
+        {
+          "text": "Buy 10 tonnes of dried paddy around Lafia or Doma at ₦533 a kilo, pay a mill with a destoner the ministry's average ₦8,389 a bag for parboiling, milling and bags, and truck 130 bags to Abuja at about ₦1,334 a bag.",
+          "src": ["dailytrust-rice-dispute", "leadership-rice-mills-shut", "agronigeria-millers"]
+        }
+      ],
+      "math": [
+        "Rice = 130 bags × ₦60,000",
+        "Rice = ₦7,800,000",
+        "Costs = ₦5,330,000 paddy + ₦1,090,570 milling and bags + ₦173,420 truck",
+        "Costs = ₦6,593,990",
+        "Profit = ₦7,800,000 − ₦6,593,990",
+        "Profit = ₦1,206,010 a batch, 18.3%"
+      ],
+      "after": [
+        {
+          "text": "₦60,000 is below Abuja's ₦63,000–65,000 shop price, since shops pay you less than they charge. A 60% yield leaves ₦619,350; paddy 10% dearer ₦673,010; Abuja 10% lower ₦426,010; all three at once lose ₦633,650. Cash to start, with a buffer for one bad batch, tests, registration and NAFDAC, is about ₦7.6M, back after about seven good batches.",
+          "src": ["dailytrust-rice-90k", "naijasabi-nafdac"],
+          "reading": true
+        }
+      ]
+    },
+    {
+      "title": "Holding paddy for a price rise",
+      "points": [
+        {
+          "text": "In 2024 a tonne in Nasarawa went from ₦500,000 in January to about ₦920,000 in June: ₦3.9M gained on 10 tonnes.",
+          "src": ["dailytrust-small-mills-2024"]
+        },
+        {
+          "text": "From November 2025 to April 2026 it went from about ₦350,000 to ₦350,800, a small loss after 3% lost in store. On the exchange it fell 24.7% from January to September 2026.",
+          "src": ["proshare-smuggling", "ecofin-dangote-rice", "proshare-afex-q3"]
+        },
+        {
+          "text": "A one-year Treasury bill paid 17.75%, so paddy must rise more than 10% in five months just to match it. It's a bet on price, not an edge.",
+          "src": ["headtopics-tbill"],
+          "reading": true
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "Who's winning and who's shrinking",
+      "points": [
+        {
+          "text": "Winning: smugglers through Benin, where duty is 10%; farmers and traders who held paddy into December, up 85% on the exchange from the third-quarter average; Crescent Rice and A.R.N. Foods.",
+          "src": ["parrot-rice-policies", "proshare-afex-q3", "proshare-afex-24dec", "millingmea-crescent", "shore-arn"]
+        },
+        {
+          "text": "Earning, on older data: small processors who own the paddy and hire the mill, 23% in Otukpo.",
+          "src": ["amsoshi-otukpo"]
+        },
+        {
+          "text": "Shrinking: Umza and Stallion at under half their capacity, Ebonyi's cluster mills, small mills in Jalingo and Makurdi, and Kebbi's rice farmers.",
+          "src": ["journal-rice-69", "alltimepost-ebonyi-mills", "dailytrust-mills-wiped", "parrot-rice-policies"]
+        },
+        {
+          "text": "The winners buy paddy with their own cash, or bought it cheap and waited. None is a new small mill.",
+          "reading": true
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "Where to start",
+      "points": [
+        {
+          "text": "Lafia and Doma, Nasarawa, first: paddy at ₦450,000 a tonne wet, a Lafia cooperative milling up to 45 bags on busy days with a destoner, and the state handed out 16 steam parboilers, 18 mills, 10 destoners and 3 colour sorters. The donor programme behind it closes in December 2027.",
+          "src": ["dailytrust-rice-dispute", "von-nasarawa-rice", "champion-nasarawa"]
+        },
+        {
+          "text": "Niger: the same paddy price and close to Abuja, but a truck to Abuja went from ₦200,000 to over ₦800,000.",
+          "src": ["dailytrust-rice-dispute", "leadership-rice-mills-shut"]
+        },
+        {
+          "text": "Kano has the best machines and the biggest market, but you'd sell beside Gerawa, Crescent and Umza, and buyers there pay least for unbroken rice. Kebbi's big mills fight over shrinking paddy.",
+          "src": ["dailytrust-rice-harvest", "cambridge-rice-quality", "parrot-rice-policies"]
+        },
+        {
+          "text": "Sell in Abuja: the highest local rice price of the three big cities, and the buyers who pay most for clean grain.",
+          "src": ["dailytrust-rice-90k", "cambridge-rice-quality"],
+          "reading": true
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "The number nobody publishes",
+      "points": [
+        {
+          "text": "How much clean rice your paddy really gives. Sources say anything from 50% to 75%, and it changes the answer more than anything else. The 2026 price for hired milling isn't published either.",
+          "reading": true
+        },
+        {
+          "text": "To find both: take three 100 kg batches of dried paddy to a Lafia mill with a destoner and weigh the clean rice, the broken grains and the bran. Ask three mills around Lafia and Doma for one all-in price, and take samples to ten Abuja shops.",
+          "reading": true
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "Edge: clean, destoned rice sells higher",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "On 21 November loose local rice sold for ₦52,000 to ₦54,000 a 50kg bag at Dawanau, and branded Gerawa and Rano for ₦60,000 and ₦62,000 at Singer, both in Kano.",
+          "src": ["dailytrust-rice-harvest"]
+        },
+        {
+          "text": "A one-tonne-an-hour destoner costs ₦1.495M. At only ₦2,000 extra a bag it pays back after 748 bags, about 58 tonnes of paddy.",
+          "src": ["farmpays-destoner"]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "Edge: rent what others went broke building",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "The machine is a tiny slice: in Otukpo milling and destoning cost ₦1,000 of ₦83,400 per 100 kg of paddy. Paddy takes about ₦70 of every ₦100 a shopper pays, and more than 90 big mills stand idle.",
+          "src": ["amsoshi-otukpo", "leadership-rice-mills-shut"]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "Edge: bran and husk",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "Bran is 8–10% of the paddy's weight, worth ₦12,000 to ₦37,100 for each tonne milled. Husk is 20–22%, and parboiling burns about 150 kg a tonne, so it can replace bought firewood.",
+          "src": ["starlight-bran", "jiji-bran", "mygotovet-bran"]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "What kills it",
+      "kind": "risk",
+      "points": [
+        {
+          "text": "Poor paddy and old machines: a 50% yield instead of 65% turns the small mill's ₦7.4M month into a ₦12.5M loss. Older machines break up to half the grain.",
+          "src": ["rmi-rice-mills"]
+        },
+        {
+          "text": "Buying paddy dear, then rice prices falling: Labana's manager said mills lost ₦15,000 to ₦20,000 on every bag in late 2025.",
+          "src": ["hallmark-labana"]
+        },
+        {
+          "text": "Not enough paddy: about 4.1M t reaches 7.5M t of mill capacity.",
+          "src": ["leadership-rice-mills-shut"]
+        },
+        {
+          "text": "Loans: at 33.14%, borrowing one month's paddy and costs takes about ₦2.2M a month.",
+          "src": ["thisday-mlr-oct"]
+        },
+        {
+          "text": "Power and diesel: about ₦700,000 a month, paid even when paddy is short; diesel at ₦2,000 a litre in some places.",
+          "src": ["parrot-rice-policies", "dailytrust-rice-dispute"]
+        },
+        {
+          "text": "Policy swings: three rice policy changes in three years. A new import waiver would push prices down while you hold dear paddy.",
+          "src": ["parrot-rice-policies"]
+        },
+        {
+          "text": "Insecurity where rice grows: armed groups demanded ₦4M to ₦6M from each of 26 communities in Sabon Birni, Sokoto, before farming.",
+          "src": ["leadership-bandit-levies"]
+        }
+      ],
+      "math": [],
+      "after": []
+    },
+    {
+      "title": "The best way in",
+      "kind": "edge",
+      "points": [
+        {
+          "text": "Own the paddy and the rice, and hire someone else's mill: 10 tonnes of dried paddy around Lafia or Doma, milled with a destoner, sold bagged to Abuja shops.",
+          "reading": true
+        },
+        {
+          "text": "Spend two weeks and no more than ₦300,000 on tests. Go only if three 100 kg batches give at least 65 kg of destoned rice each (under 60 kg, stop), three Abuja shops pay cash for your sample at ₦60,000 or more and will take 130 bags within a month, and a mill will do 10 tonnes in ten days for ₦8,400 a bag or less, bags included.",
+          "reading": true
+        },
+        {
+          "text": "The most to pay for dried paddy at the mill: ₦523 a kilo if shops pay ₦55,000, ₦588 at ₦60,000, ₦653 at ₦65,000. That leaves ₦5,000 a bag at a 65% yield.",
+          "reading": true
+        },
+        {
+          "text": "Stop if two batches in a row lose money, shops drop below ₦55,000 or a new import waiver comes. Don't store paddy for a price rise before five batches, and don't buy a mill before selling 600 bags a month for six months; even then, lease an idle one first.",
+          "reading": true
+        }
+      ],
+      "math": [],
+      "after": []
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Dried paddy, mills' average",
+      "value": 533000,
+      "unit": "₦ a tonne",
+      "date": "2026-10-10",
+      "src": "dailytrust-rice-dispute"
+    },
+    {
+      "label": "Paddy on the exchange (AFEX)",
+      "value": 633.37,
+      "unit": "₦ a kg",
+      "date": "2026-12-24",
+      "src": "proshare-afex-24dec"
+    },
+    {
+      "label": "Local rice in Abuja",
+      "value": 64000,
+      "unit": "₦ a 50kg bag",
+      "about": true,
+      "date": "2026-11-10",
+      "src": "dailytrust-rice-90k"
+    },
+    {
+      "label": "Imported short grain, Lagos",
+      "value": 58000,
+      "unit": "₦ a 50kg bag",
+      "date": "2026-12-15",
+      "src": "lagosagric-tracker"
+    },
+    {
+      "label": "Import duty on packed rice",
+      "value": 47.5,
+      "unit": "%",
+      "date": "2026-04-01",
+      "src": "stren-tariffs-2026"
+    },
+    {
+      "label": "Indian parboiled rice, 5% broken",
+      "value": 393,
+      "unit": "US$ a tonne",
+      "date": "2026-11-16",
+      "src": "spglobal-rice-paddy"
+    }
+  ]
+}
