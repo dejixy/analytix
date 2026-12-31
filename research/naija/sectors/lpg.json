@@ -690,12 +690,65 @@
       "kind": "edge",
       "points": [
         {
-          "text": "Open a Category D swap shop with one delivery bike on the Ogun side of the Lagos border (Mowe, Magboro or Ifo) or in outer Ikorodu. Buy filled, sealed cylinders from one licensed plant that loads at Dangote, and never decant. About ₦5.9M with the first gas. Go ahead only if a count shows room for 100 kg a day at ₦200 a kg or more, and stop if you're under 70 kg a day by the fourth month.",
+          "text": "What it is: a small shop that swaps cooking-gas cylinders. A customer brings an empty 12.5 kg cylinder and leaves with a full, sealed one, paying only for the gas. One bike adds home delivery.",
+          "reading": true
+        },
+        {
+          "text": "The licence comes first: a Category D licence lets you hold up to 500 kg (40 cylinders) and allows swapping only. Never decant, which means pouring gas into a customer's cylinder: it's banned and it causes fires. Plants have been told not to load gas for unlicensed shops.",
+          "src": [
+            "pryme-lpg-licences",
+            "pryme-lpg-retail"
+          ]
+        },
+        {
+          "text": "Where: the Ogun side of the Lagos border (Mowe, Magboro or Ifo) or outer Ikorodu. Ogun already has over 600 gas sellers, so the spot is picked by counting, not by guessing.",
+          "src": [
+            "lpgng-ogun-crackdown"
+          ]
+        },
+        {
+          "text": "Who supplies you: one licensed plant that loads at Dangote's terminal, selling you filled, sealed cylinders. In October a Lagos plant kept ₦360 a kg on Dangote gas against ₦200 on Nipco gas. Ask two or three plants their price for a filled cylinder; nobody publishes it.",
+          "src": [
+            "legit-lpg-oct5"
+          ]
+        },
+        {
+          "text": "What it costs to start, about ₦5.9M: 60 cylinders at about ₦45,000 (₦2.7M), the first 500 kg of gas at about ₦1,250 a kg (₦625,000), and the rest for a 200cc bike (₦0.8–1.5M), rent and the licence. Buy registered cylinders: from June 2027 only registered ones may be refilled.",
+          "src": [
+            "pryme-lpg-retail",
+            "vanguard-ncrp"
+          ]
+        },
+        {
+          "text": "Go only if a count shows room for 100 kg a day (8 swaps) at ₦200 a kg or more: before you open, count how many cylinders the shops near your site swap each day for a week. Stop if you're under 70 kg a day by the fourth month, since the shop breaks even at 67 kg.",
           "reading": true
         }
       ],
-      "math": [],
-      "after": []
+      "math": [
+        "One swap = 12.5 kg × ₦200",
+        "One swap = ₦2,500",
+        "Profit = ₦200 × kg sold a day × 26 days − ₦350,000",
+        "At 100 kg a day (8 swaps) = ₦170,000 a month",
+        "At 200 kg a day (16 swaps) = ₦690,000 a month",
+        "At 300 kg a day (24 swaps) = ₦1,210,000 a month",
+        "At 500 kg a day (40 swaps, the licence's limit) = ₦2,250,000 a month",
+        "Break-even = [[₦350,000/₦200 × 26 days]]",
+        "Break-even = 67 kg a day, about 5 swaps"
+      ],
+      "after": [
+        {
+          "text": "Paying back the ₦5.9M takes about 35 months at 100 kg a day, 9 months at 200 kg, 5 at 300 kg and 3 at 500 kg.",
+          "reading": true
+        },
+        {
+          "text": "At a ₦150 margin instead of ₦200, the same days make ₦40,000 a month at 100 kg, ₦430,000 at 200 kg, ₦820,000 at 300 kg and ₦1.6M at 500 kg, and break-even rises to 90 kg a day.",
+          "reading": true
+        },
+        {
+          "text": "The 300 kg and 500 kg lines keep costs at ₦350,000 a month, so they're too kind: 40 swaps a day needs a trip to the plant every day, more than 60 cylinders and probably a second rider. Plan on 100–200 kg a day, and let the count near your site decide.",
+          "reading": true
+        }
+      ]
     }
   ],
   "numbers": [
