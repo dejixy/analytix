@@ -3159,6 +3159,80 @@
       "type": "CLAIM",
       "via": "duet-onions",
       "note": "weight not stated"
+    },
+    {
+      "item": "cement",
+      "state": "Lagos",
+      "level": "wholesale",
+      "value": 12500,
+      "unit": "50kg bag",
+      "date": "2026-12-27",
+      "src": "naijasabi-cement",
+      "type": "CLAIM",
+      "via": "duet-blocks",
+      "note": "depot deals"
+    },
+    {
+      "item": "cement",
+      "state": "Lagos",
+      "level": "retail",
+      "value": 12700,
+      "unit": "50kg bag",
+      "date": "2026-12-30",
+      "src": "planlab-prices",
+      "type": "CLAIM",
+      "via": "duet-blocks",
+      "note": "tracker"
+    },
+    {
+      "item": "block_9in",
+      "state": "Lagos",
+      "level": "retail",
+      "value": 1150,
+      "unit": "block",
+      "date": "2026-12-30",
+      "src": "planlab-prices",
+      "type": "CLAIM",
+      "via": "duet-blocks",
+      "note": "tracker"
+    },
+    {
+      "item": "block_9in",
+      "state": "Lagos",
+      "level": "retail",
+      "value": 900,
+      "unit": "block",
+      "date": "2026-12-26",
+      "src": "nbc-blocks-price",
+      "type": "CLAIM",
+      "via": "duet-blocks",
+      "note": "tracker"
+    },
+    {
+      "item": "block_9in",
+      "state": "Ogun",
+      "market": "Isheri",
+      "level": "retail",
+      "low": 900,
+      "high": 1000,
+      "unit": "block",
+      "date": "2026-12-31",
+      "src": "jiji-ogun-blocks",
+      "type": "CLAIM",
+      "via": "duet-blocks",
+      "note": "asking prices; ₦1,000 includes delivery"
+    },
+    {
+      "item": "sharp_sand",
+      "state": "Lagos",
+      "market": "Akoka, delivered",
+      "level": "retail",
+      "value": 272500,
+      "unit": "20-tonne tipper",
+      "date": "2026-11-26",
+      "src": "pamitadz-sand",
+      "type": "CLAIM",
+      "via": "duet-blocks"
     }
   ]
 }
