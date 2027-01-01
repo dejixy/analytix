@@ -401,3 +401,33 @@ def test_the_nba_machine_takes_the_nights_likeliest_and_swaps_before_tip_off(tmp
     board.append(_leg("nba:10:BW1", now + 9 * HR, 0.84, 1.20))
     svc.pass_(now + 8.6 * HR)                                               # the open leg has tipped off: it stands
     assert svc.book.open_pick()["key"] == total["key"]
+
+
+def test_a_leg_missed_for_five_days_still_settles(tmp_path):
+    """The Mavericks v Suns under from 27 Dec, still open on 1 Jan because the laptop wasn't sending: its day is still
+    asked for, its game isn't dropped as old, and the scoreboard the laptop sends settles it."""
+    from api.bets import BetsService
+    from api.nba import NbaService
+    N = _collector()
+    rt = SimpleNamespace(mode="live")
+    rt.bets = BetsService(rt)
+    svc = NbaService(rt, tmp_path / "nba.json")
+    now = int(time.time() * 1000)
+    tip = now - 5 * B.DAY - 21 * HR
+    pick = {"key": "nba:401810001:BU2365", "match_id": "nba:401810001", "home": "Dallas Mavericks", "away": "Phoenix Suns",
+            "t_ms": tip, "market": "BU2365", "book": "sportybet", "odds": 1.26, "p": 0.817, "edge": 0.03}
+    svc.book.add_pick(pick, "2026-12-26", tip - 5 * HR)
+    day = time.strftime("%Y%m%d", time.gmtime(tip / 1000 - 5 * 3600))
+    assert day in svc.espn_days(now)
+    raw = {"events": [_espn_event("401810001", "Dallas Mavericks", "Phoenix Suns", tip, "112", "109", True)]}
+    reply = svc.push({"book": "sportybet", "rows": None, "espn": {day: {"events": [N.espn_slim(ev) for ev in raw["events"]]}}},
+                     "", public=False)
+    p = svc.book.picks[0]
+    assert (p["status"], p["score"]) == ("won", "112-109") and svc.book.chain["day"] == 1 and reply["espn"] == 1
+
+    async def nothing(sport, league, date):
+        return []
+    svc.fetch_scoreboard = nothing
+    svc.book.picks[0]["status"] = "open"                               # an open leg's old game survives the clean-up
+    asyncio.run(svc.read_espn())
+    assert "401810001" in svc.games
