@@ -28,6 +28,7 @@ LAPTOP_ESPN_S = 45 * 60          # ESPN's scoreboards as the laptop sent them co
 CHASE_AFTER_H, CHASE_EVERY_S = 3, 900   # a bet still open 3 hours after tip-off: its game asked for by id, every 15 min
 LIVE_FRESH_S = 120
 KEEP_DAYS = 4
+OPEN_DAYS = 30                   # an open bet's game is still looked for this long (a week offline doesn't strand it)
 
 
 class NbaService:
@@ -97,14 +98,24 @@ class NbaService:
                 out += [g for g in b["legs"] if g["status"] == "open"] if b.get("legs") else [b]
         return out
 
+    def _open_ids(self) -> set[str]:
+        """ESPN ids of the games open bets wait on ("nba:<id>" in their match id or key)."""
+        out = set()
+        for b in self._open_games():
+            part = str(b.get("match_id") or b.get("key") or "").split(":")
+            if len(part) > 1 and part[0] == "nba":
+                out.add(part[1])
+        return out
+
     def espn_days(self, now_ms: int | None = None) -> list[str]:
-        """The US days to read: yesterday, today and tomorrow, and the day of any game an open bet waits on."""
+        """The US days to read: yesterday, today and tomorrow, and the day of any game an open bet waits on (up to a
+        month back, so a leg whose result was missed while the laptop was off still settles)."""
         now = now_ms or int(time.time() * 1000)
         us = datetime.fromtimestamp(now / 1000, timezone.utc) - timedelta(hours=5)
         days = [(us + timedelta(days=k)).strftime("%Y%m%d") for k in (-1, 0, 1)]
         for b in self._open_games():
             d = (datetime.fromtimestamp(b["t_ms"] / 1000, timezone.utc) - timedelta(hours=5)).strftime("%Y%m%d")
-            if b["t_ms"] > now - KEEP_DAYS * B.DAY and d not in days:
+            if b["t_ms"] > now - OPEN_DAYS * B.DAY and d not in days:
                 days.append(d)
         return days
 
@@ -150,7 +161,8 @@ class NbaService:
         if read or now - self._laptop_ms > LAPTOP_ESPN_S * 1000:       # the laptop's recent read stands for a failed one
             self.status["espn"] = {"ok": read > 0, "at": now if read else self.status["espn"]["at"],
                                    "error": "; ".join(errors)[:200] or None}
-        for k in [k for k, g in self.games.items() if g["t_ms"] < now - KEEP_DAYS * B.DAY]:
+        waited = self._open_ids()
+        for k in [k for k, g in self.games.items() if g["t_ms"] < now - KEEP_DAYS * B.DAY and k not in waited]:
             del self.games[k]
         self._v += 1
 
@@ -164,7 +176,7 @@ class NbaService:
         for b in self._open_games():
             espn = str(b.get("match_id") or b.get("key") or "").split(":")
             espn = espn[1] if len(espn) > 1 and espn[0] == "nba" else ""
-            if (not espn or not now - KEEP_DAYS * B.DAY < b["t_ms"] < now - CHASE_AFTER_H * B.HOUR
+            if (not espn or not now - OPEN_DAYS * B.DAY < b["t_ms"] < now - CHASE_AFTER_H * B.HOUR
                     or now - self._chased.get(espn, 0) < CHASE_EVERY_S * 1000
                     or B.match_fixture(b["home"], b["away"], b["t_ms"], done, within_h=12)):
                 continue
