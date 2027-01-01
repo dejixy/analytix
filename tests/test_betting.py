@@ -1633,3 +1633,33 @@ def test_the_last_credits_go_on_prices_not_results():
     with pytest.raises(RuntimeError, match="no credits left"):
         asyncio.run(svc._sharp())
     assert len(asked) == 1 and AB.RESULTS_MIN_CREDITS == 40
+
+
+def test_credits_used_up_last_month_come_back_on_the_first(tmp_path):
+    """A count of 0 from December stops the paid reads only in December: on the 1st it's dropped, the daily read runs
+    again and the count it reports is kept, also across a restart."""
+    import api.bets as AB
+    sharp = tmp_path / "sharp.json"
+    sharp.write_text(json.dumps({"read_ms": NOW, "rows": [], "credits": 0}))               # ran out in November 2026
+    svc = BetsService(SimpleNamespace(mode="live"), sharp_path=sharp)
+    assert svc._credits == 0 and svc.credits is None                                      # a new month: unknown again
+    asked = []
+
+    async def sports():
+        return []
+
+    async def odds(want, what):
+        asked.append(sorted(want))
+        return {}, 498, ["no games"]
+    svc.fetch_sports, svc.fetch_odds_api = sports, odds
+    svc._sport = lambda k: (k, k)
+    with pytest.raises(RuntimeError, match="no games"):                                   # it asked, not "no credits left"
+        asyncio.run(svc._sharp())
+    assert asked and svc.credits == 498 and svc._credits_month == AB._month()
+    svc.credits = 0
+    svc._credits_month = "2000-01"
+    assert svc.credits is None
+    svc.credits = 7
+    svc._save_sharp(NOW)
+    again = BetsService(SimpleNamespace(mode="live"), sharp_path=sharp)
+    assert again.credits == 7                                                             # this month's count survives

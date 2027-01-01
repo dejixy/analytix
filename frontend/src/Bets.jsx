@@ -1195,6 +1195,18 @@ function Sources({ s, now, d }) {
   );
 }
 
+// Football and basketball share one switch in the header, on every copy of the page (the public link too)
+function SportSwitch({ on }) {
+  const opts = [["football", "/bets", "Football"], ["nba", "/nba", "Basketball"]];
+  return (
+    <nav className="az-seg sport-seg" aria-label="Sport">
+      {opts.map(([k, href, label]) => (
+        <a key={k} href={href} className={on === k ? "on" : ""} aria-current={on === k ? "page" : undefined}>{label}</a>
+      ))}
+    </nav>
+  );
+}
+
 export default function Bets() {
   const [d, setD] = useState(null);
   const [error, setError] = useState(null);
@@ -1232,6 +1244,7 @@ export default function Bets() {
           <span className="brand-tag">bets · value and rollover</span>
         </div>
         <div className="header-right">
+          <SportSwitch on="football" />
           {d && !d.public && <>
             <a className="alerts-open term-link" href="/analyzer">‹ Analyzer</a>
             <a className="alerts-open term-link" href="/terminal">‹ Terminal</a>
@@ -1263,4 +1276,4 @@ export default function Bets() {
 }
 
 // Shared with the NBA page (Nba.jsx)
-export { Combo, InGame, Rollover, Record, Recommend, Top, Seg, pick, odd, pct, sgn, tone, kick, naira, ago, chance, BOOK, MODEL };
+export { Combo, InGame, Rollover, Record, Recommend, SportSwitch, Top, Seg, pick, odd, pct, sgn, tone, kick, naira, ago, chance, BOOK, MODEL };
