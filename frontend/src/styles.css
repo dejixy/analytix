@@ -1541,6 +1541,10 @@ kbd {
 .term .az-seg button:last-child { border-right: 0; }
 .term .az-seg button:hover { color: var(--t-ink); }
 .term .az-seg button.on { background: var(--t-ink); color: #060a09; font-weight: 600; }
+.term .sport-seg a { color: var(--t-ink2); font-size: 12px; padding: 4px 12px; text-decoration: none; border-right: 1px solid var(--t-edge); }
+.term .sport-seg a:last-child { border-right: 0; }
+.term .sport-seg a:hover { color: var(--t-ink); }
+.term .sport-seg a.on { background: var(--t-ink); color: #060a09; font-weight: 600; }
 .term .az-go { background: none; border: 0; padding: 0; margin: 0 12px 0 0; font: inherit; color: var(--t-ink); cursor: pointer; border-bottom: 1px dotted var(--t-strong); }
 .term .az-go:hover { border-bottom-color: var(--t-ink); }
 .term .az-top .az-go { color: var(--t-ink2); font-size: 12px; margin-right: 0; }

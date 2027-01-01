@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { fmtTime } from "./format.js";
-import { Combo, InGame, Rollover, Record, Recommend, Top, Seg, pick, odd, pct, sgn, tone, kick, naira, ago } from "./Bets.jsx";
+import { Combo, InGame, Rollover, Record, Recommend, SportSwitch, Top, Seg, pick, odd, pct, sgn, tone, kick, naira, ago } from "./Bets.jsx";
 
 // The NBA bets page: football's rollover, in-game section, combo builder and value bets, on SportyBet's NBA prices with
 // fair chances from ESPN's pre-game lines (api/nba.py, engine/hoops.py)
@@ -92,7 +92,7 @@ export default function Nba() {
           <span className="brand-tag">bets · NBA</span>
         </div>
         <div className="header-right">
-          <a className="alerts-open term-link" href="/bets">‹ Football</a>
+          <SportSwitch on="nba" />
           {d && !d.public && <a className="alerts-open term-link" href="/">‹ Dashboard</a>}
           <span className="badge" title={error || ""}>
             <span className={`dot ${error ? "critical" : "good pulse"}`} />

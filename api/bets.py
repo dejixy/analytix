@@ -51,6 +51,12 @@ from engine import live as L
 from engine import vet as V
 from ingestion import football as F
 
+
+def _month(ms: int | None = None) -> str:
+    """The calendar month (UTC) of a time in ms, or of now: The Odds API's free credits come back on the 1st."""
+    return datetime.fromtimestamp(ms / 1000 if ms else time.time(), timezone.utc).strftime("%Y-%m")
+
+
 log = logging.getLogger("analytix.bets")
 LAGOS = ZoneInfo("Africa/Lagos")
 FIRST_LEAGUES = ("E0", "E1", "E2", "E3", "SP1", "I1", "D1", "F1", "UCL", "UEL", "UECL")   # read before a save named them
@@ -104,7 +110,8 @@ class BetsService:
         self._combos: tuple | None = None                     # (board, {days: {book: Solver}})
         self.sharp_fd: list[dict] = []
         self.sharp_oa: list[dict] = []
-        self.credits: int | None = None
+        self._credits: int | None = None                       # The Odds API credits left, as last reported
+        self._credits_month: str | None = None                # the month (UTC) that count belongs to
         self.intl: dict[str, tuple[str, str]] = {}            # international competitions in season: {sport key: (title, key)}
         self.cups: dict[str, tuple[str, str]] = dict(F.CUPS)  # the European cups: {code: (name, sport key)}
         self._fresh_at: dict[str, int] = {}                   # when each league last had a pre-kick-off read
@@ -130,6 +137,18 @@ class BetsService:
         self.fetch_sports = F.fetch_sports
         self._read_leagues: set = set(FIRST_LEAGUES)          # the competitions the saved sharp read covered
         self._load_sharp()
+
+    @property
+    def credits(self) -> int | None:
+        """Credits left this month, or None when unknown. A count from an earlier month is dropped: the month's credits
+        have come back since, so the reads it held back run again and the next one reports the new count."""
+        if self._credits is not None and self._credits_month != _month():
+            return None
+        return self._credits
+
+    @credits.setter
+    def credits(self, left: int | None) -> None:
+        self._credits, self._credits_month = left, (_month() if left is not None else None)
 
     # ── lifecycle ──────────────────────────────────────────────────────────
     async def start(self) -> None:
@@ -444,7 +463,8 @@ class BetsService:
             return
         if read_ms:
             self._sharp_read_ms = read_ms
-        keep = {"read_ms": getattr(self, "_sharp_read_ms", None), "rows": self.sharp_oa, "credits": self.credits,
+        keep = {"read_ms": getattr(self, "_sharp_read_ms", None), "rows": self.sharp_oa, "credits": self._credits,
+                "credits_month": self._credits_month,
                 "intl": self.intl, "cups": self.cups, "fresh_at": self._fresh_at, "leagues": sorted(self._read_leagues)}
         try:
             self.sharp_path.parent.mkdir(parents=True, exist_ok=True)
@@ -461,7 +481,9 @@ class BetsService:
             got = None
         if not got or not got.get("read_ms") or not isinstance(got.get("rows"), list):
             return
-        self.sharp_oa, self.credits, self._sharp_read_ms = got["rows"], got.get("credits"), got["read_ms"]
+        self.sharp_oa, self._sharp_read_ms = got["rows"], got["read_ms"]
+        self._credits = got.get("credits")
+        self._credits_month = got.get("credits_month") or _month(got["read_ms"])
         self.intl = {k: tuple(v) for k, v in (got.get("intl") or {}).items()}
         self.cups = {**self.cups, **{k: tuple(v) for k, v in (got.get("cups") or {}).items()}}
         self._fresh_at = {k: int(v) for k, v in (got.get("fresh_at") or {}).items()}
