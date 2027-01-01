@@ -530,19 +530,20 @@
       "step": "Maize and soybean suppliers",
       "who": "Maize fed to animals is about 4.9M t a year, worth about ₦2.6tn at today's exchange price",
       "price": {
-        "value": 380000,
-        "unit": "₦ a tonne of maize, Kano",
-        "date": "2026-12-30",
-        "src": "fmproduce-prices",
-        "note": "₦528 a kg on the exchange"
+        "low": 47000,
+        "high": 50000,
+        "unit": "₦ a 100kg bag of yellow maize, Giwa",
+        "date": "2026-12-24",
+        "src": "rumbu-giwa-dec26",
+        "note": "the ₦380,000-a-tonne Dawanau listing looked out of date"
       },
       "margin": {
-        "value": 73,
-        "unit": "₦ a kg kept before storage",
-        "date": "2026-12-30",
-        "src": "fmproduce-prices",
+        "value": 2500,
+        "unit": "₦ a bag kept by a village buyer, before costs",
+        "date": "2026-01-22",
+        "src": "rumbu-giwa-jan26",
         "calc": true,
-        "note": "about 14%"
+        "note": "trucking it south loses money at today's prices: see the grain card"
       }
     },
     {
